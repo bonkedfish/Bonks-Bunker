@@ -334,7 +334,8 @@ func _split(path: String, limit: int) -> PackedStringArray:
 
 
 # Release notes with the exact commands for THIS release's files (user, 2026-11-29: real file names, ready to paste
-# into a terminal - not "file1 file2"). Assumes the downloads are in the Downloads folder.
+# into a terminal - not "file1 file2"). Assumes the downloads are in the Downloads folder. No double quotes in the
+# text: OS.execute's Windows command line split the notes at them and gh read the pieces as file names.
 func _notes(ver: String, exe: String, assets: PackedStringArray) -> String:
 	var win: Array = []
 	var mac: Array = []
@@ -358,7 +359,7 @@ func _notes(ver: String, exe: String, assets: PackedStringArray) -> String:
 		n += "cat %s > %s\n" % [" ".join(mac), mac_zip]
 	n += "unzip -oq %s\n" % mac_zip
 	n += "xattr -cr %s.app\nopen %s.app\n```\n\n" % [exe, exe]
-	n += "(`xattr` clears the \"damaged / unidentified developer\" block - the app isn't notarized.) Next time, just open "
+	n += "(`xattr` clears the damaged / unidentified-developer block - the app isn't notarized.) Next time, just open "
 	n += "`%s.app` in Downloads.\n" % exe
 	return n
 
