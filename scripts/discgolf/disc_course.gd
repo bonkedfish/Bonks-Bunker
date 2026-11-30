@@ -204,7 +204,7 @@ func _add_tee(local: Vector3, dir: Vector3, number: String, h: Dictionary) -> No
 	var tc: Array = sign_style.get("text_color", [0.95, 0.92, 0.8])
 	var label := _label("HOLE %s\nPAR %d\n%d FT" % [number, int(h.par), int(h.length_ft)], 34,
 		Color(tc[0], tc[1], tc[2]).lerp(Color(0.7, 0.7, 0.68), _wear * 0.3))
-	label.pixel_size = 0.0022
+	label.pixel_size = float(sign_style.get("text_px", 0.0022))  # D-129: smaller on Cottonmill's small boards
 	label.outline_size = 4
 	label.width = float(built[2]) / label.pixel_size
 	label.autowrap_mode = TextServer.AUTOWRAP_OFF

@@ -6,6 +6,7 @@
 # hand tip hangs off), tip [x, y, z] in that bone's space}. Work in skeleton space; `node_to_skel` maps the
 # character node's frame (x right, y up, -z forward) into it. Call right after the AnimationPlayer has advanced.
 # find(..., "left") reads the rig's "left" entry {upper, lower, end, tip} instead (D-123: the support hand on a gun).
+# Bone names also match a bone named <prefix>_<name> (D-128: Mixamo's mixamorig_ / mixamorig9_ ... prefixes).
 # Depends on: Skeleton3D only.
 class_name ArmIK
 extends RefCounted
@@ -26,13 +27,13 @@ static func find(skel: Skeleton3D, rigs: Array, side := "") -> ArmIK:
 		var ids := PackedInt32Array()
 		var ok := true
 		for b: Variant in r.get("spine", []):
-			var i := skel.find_bone(str(b))
+			var i := bone(skel, str(b))
 			ok = ok and i >= 0
 			ids.append(i)
 		var a: Dictionary = r.get(side, {}) if side != "" else r
-		var u := skel.find_bone(str(a.get("upper", "")))
-		var l := skel.find_bone(str(a.get("lower", "")))
-		var e := skel.find_bone(str(a.get("end", "")))
+		var u := bone(skel, str(a.get("upper", "")))
+		var l := bone(skel, str(a.get("lower", "")))
+		var e := bone(skel, str(a.get("end", "")))
 		if ok and u >= 0 and l >= 0 and e >= 0:
 			ik.spine = ids
 			ik.upper = u
@@ -43,6 +44,20 @@ static func find(skel: Skeleton3D, rigs: Array, side := "") -> ArmIK:
 			ik.valid = true
 			return ik
 	return ik
+
+
+# Bone `bone_name`, or one named <any prefix>_<bone_name> (-1 if neither exists).
+static func bone(skel: Skeleton3D, bone_name: String) -> int:
+	var i := skel.find_bone(bone_name)
+	if i >= 0 or bone_name == "":
+		return i
+	for b in skel.get_bone_count():
+		if skel.get_bone_name(b).ends_with("_" + bone_name):
+			return b
+	for b in skel.get_bone_count():  # D-131: MakeHuman's "head" for gear made on "Head"
+		if skel.get_bone_name(b).to_lower() == bone_name.to_lower():
+			return b
+	return -1
 
 
 # Shoulder (upper arm root) and hand tip, skeleton space.

@@ -939,3 +939,72 @@ a release, then gh release view) went to main as 02768d7.
 - 2026-11-23 user approved: deleted tests/weapon_anim_dbg.* and its wdbg_*.png shots (one-run tools/delete_once,
   which removed itself). Releasing alpha3.4 ("Lock and Load", notes data/release/notes/alpha3.4.md) with
   tools/release/release.tscn, then release_notes.tscn for the long notes.
+- 2026-11-23 alpha3.4 PUBLISHED (pre-release, 6 assets: Windows + Mac zips in 2 parts each, upload took 22 min);
+  source committed + pushed by release.tscn; release_notes.tscn put the full notes on (all releases exit 0).
+  https://github.com/bonkedfish/Bonks-Bunker/releases/tag/alpha3.4
+- 2026-11-29 D-125: launches open on the mouse's monitor; first-person gun back to a fifth of the screen (gun_feel_test
+  shots gun_*.png). gun_feel_test: all checks pass except the known object-count noise (27841, 27840, 27856); one
+  12.9 ms frame sample (373 draw calls, 1.7 GB VRAM) - earlier runs 5.8-6.6 ms. Open asks: MakeHuman NPC models
+  (user making them now) and realistic weapons - waiting on the user's picks.
+- 2026-11-29 D-127 realistic weapons IN (not yet pushed): 10 baked .glb (0.6-2.6 MB each, 0.9k-36k tris; AR 30k,
+  hunting 36k). weapon_anim_test 0 failures, perf 6.8 ms / 28 draw calls / 498 MB VRAM (3 bodies). Shots: real
+  guns on the UBC body look right; on the chibi kit survivor they look small (cartoon proportions). First person
+  shows the gun alone, lower right, about a quarter of the screen. User asked: MakeHuman NPCs from photos - offered
+  A (build + look .mhm I write), B (+ face sliders), C (paid photo-to-head tool); waiting for photos + pick.
+- 2026-11-29 D-126 option A (user pick): wrote MakeHuman characters bonk / micah / hunter / evan .mhm into the user's
+  MakeHuman models folder (Documents/makehuman/v1py3/models, outside the repo) from his photos: body + head-shape
+  sliders and skin only. Hair, eyebrows, glasses and beards are left for him to pick in MakeHuman, because their IDs
+  live in the MakeHuman install folder (AppData, access declined earlier). Unknown slider names are skipped by
+  MakeHuman with a log warning. Next: he exports each as FBX to assets/characters/makehuman/<name>.fbx.
+- 2026-11-29 D-128 friend NPCs IN (not yet pushed): mx_bonk (Leonard/Ch31), mx_meekachu (Lewis/Ch12, Micah),
+  mx_hunter (Adam/Ch08), mx_evan (Remy), mx_john_pork (Josh/Ch23 - he downloaded Josh, not Bryce) in
+  character_models.json with anim_set mixamo_human (Idle, "Walking human", Running, Pistol Idle, Punching, Hit
+  Reaction, Dying, Talking1 - all in the gitignored mixamo folder). NPC data switched: npcs/evan, hunter, john_pork,
+  meekachu, companions/bonk, enemies hunter_conner (fallbacks = the old kit / UBC models). Recolours via
+  shaders/recolor.gdshader ("recolor" per mesh name), Hunter's glasses = 9 gear boxes on the head bone, Bonk + Hunter
+  hold real guns via weapon_ids_by_slot. Their textures re-imported VRAM-compressed at 2K (scene VRAM 1335 -> 280 MB).
+  35k-68k triangles each. tests/friends_lineup.tscn: heights 1.80 / 1.88 / 1.83 / 1.68 / 1.52 m, all 8 clips on all
+  five, grips 0.000 m; perf all five animating 6.0-6.6 ms (vsync-bound, 200 draw calls); update() 0.04-0.14 ms each.
+  Open: Micah's shirt can't be recoloured (one mesh); Hunter boss still scale 1.12 + red tint from enemies.json.
+- 2026-11-29 D-129 IN PROGRESS: leaf_litter texture downloaded (13.1 MB, sizes match the API). Committed: GroundPaint
+  edge_m soft edges + normal maps, build_cells only_rows + ground_cover plants (lift 0.06, allowed in no_plant_rects),
+  PlantMesh "leaves", vegetation plant leaf_litter, data/landmarks/cottonmill_paint.json (69 leaf shapes, 19 dirt
+  paths) + cottonmill_trees.json re-mixed (cedar 320, pine 161, spruce 73, cottonwood 107, bare 320) + 1,036 leaf
+  drifts, both from tools/discgolf/build_cottonmill_ground.py; course sign "wood_post". Rebuilding rows 0-2 with
+  tools/map_import/rebuild_cottonmill.tscn (one 120-cell batch); then build_grass_masks, then tests/cottonmill_look.
+- 2026-11-29 D-129 DONE (not pushed): Cottonmill rows 0-2 / cols 0-2 rebuilt (rebuild_cottonmill ~10 min, then
+  build_grass_masks). tests/cottonmill_look 0 failures: leaf litter 7,527 paint triangles, dirt paths 2,407, 945 leaf
+  drifts in the loaded cells; hole 4 tee 8.2 ms, 319 draw calls, 575 k primitives, 1.5 GB VRAM. Paths use
+  gravel_shoulder (grey-brown); signs are black boards on pine posts with smaller text (text_px 0.0017).
+  Known: the procedural tree meshes are still low-poly shapes; the lake-shore cottonwoods (generic water nature) stay leafy.
+- 2026-11-29 D-129 soft paths DONE (not pushed): Cottonmill rebuilt again; cottonmill_look 0 failures, dirt paths now
+  13,382 paint triangles (3 bands per segment), hole 4 tee 8.0 ms / 324 draw calls / 585 k primitives / 1.56 GB VRAM.
+- 2026-11-29 D-129 smooth blend DONE (not pushed): soft paint = shaders/ground_paint.gdshader (alpha-blended, per-pixel
+  fade from the UV2 edge distance, noise-broken edge; leaves edge 5 m, dirt 1.4 m; leaf corridors 18 m wide, spots
+  r 10 m). cottonmill_look 0 failures; top-down shots show a continuous path fading into the leaves. Hole 4 tee
+  5.5 ms, 323 draw calls, 577 k primitives, 1.6 GB VRAM. The hard-edged grey strip near hole 4 is the OSM paved trail.
+- 2026-11-29 D-130 realistic trees DONE (not pushed): 4 CC0 downloads (bark_broad = Poly Haven bark_brown_02,
+  bark_pine = pine_bark, leaves_broad = ambientCG LeafSet024, leaves_needle = LeafSet019; tools/assets/fetch_atlases.tscn
+  for the ambientCG zips). tools/trees/bake_tree_cards.py -> assets/textures/tree_cards/ (broad twig clusters 2x2,
+  needle sprigs x3, cards.json). TreeMesh "look" mode: UV'd bark tubes + leaf cards (clusters / crossed sprig tiers /
+  tufts) from the same rng draws as the old mesh; shaders/tree_leaves.gdshader. VegetationBuilder: textured mesh to
+  cards.near_m 160 m, old mesh "mid_..." layer to 300 m, far shell unchanged. All 572 built cells updated in ~4 min by
+  tools/map_import/retrofit_tree_lods.tscn (no 80-min rebuild; a full build_cells gives the same). tests/tree_lineup
+  (elm 1,444 tris, conifers ~300) + cottonmill_look 0 failures: hole 4 tee 5.8 ms, 415 draw calls (was 323),
+  634 k primitives, 1.69 GB VRAM. Known: bare trees are still bare bark tubes (no twigs); cards are big leaves up close.
+- 2026-11-29 D-131 parts EXPORTED (by me, driving MakeHuman 1.3 on screen): assets/characters/makehuman_parts/ - 4 bodies
+  (body_male_avg / male_heavy / female_avg / female_heavy; skins young light male, young dark male, young light female,
+  young "lightskinned_female_diffuse3"), 8 outfits (male: casual = shirt+jeans, work = overalls; female: casual =
+  tee+jeans, shorts = tee+denim shorts; all with shoes01) per build, 6 hairs (female bob / ponytail / long on
+  female_avg; male short / messy / afro on male_avg). Game engine skeleton (53 bones), binary FBX, metres, feet on
+  ground, ~89 MB with textures. Gotcha: a proxy (hair / clothes) added after typing slider values stays fitted to the
+  OLD body until another modifier change - nudge a value (height +0.01 and back) before export; the male hairs were
+  re-exported after that. MakeHuman's Save As dialog froze under remote input (user restarted it) - type the name in
+  the Export tab's File Name box instead (saves to Documents/makehuman/v1py3/exports, then copied over).
+- 2026-11-29 D-131 creator DONE (not pushed): HumanoidRetarget (UAL -> MakeHuman, 12 clips, ~200-300 ms the first
+  time per body file, cached), CharacterAnimator keys retarget_from / hide_mesh_re / skin_texture / parts /
+  fix_normals, model mh_human, appearance.json + AppearanceRules + creator rows rewritten. tests/creator_test 0
+  failures; tests/mh_body_test: 40-52k triangles per body (LODs rebuilt after the normal fix), 4 bodies idle / running
+  at ~180 fps, GPU 0.8-1.9 ms, update() 0.2-0.4 ms for all four, gun grips 0.000 m. MakeHuman textures re-imported
+  VRAM + mipmaps (normal maps flagged). Known: hands stay open around guns; old saves' looks reset to the default
+  (the old UBC keys are gone); Performance TIME_PROCESS in that test is unreliable (18 ms with nothing on screen).

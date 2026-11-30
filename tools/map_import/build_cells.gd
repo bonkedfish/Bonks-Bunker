@@ -15,7 +15,9 @@
 #                         curb cars, trash cans, porch packages, yard barrels/boxes; no sync node), Navigation (navmesh baked here, tile-aligned),
 #                         Water (lakes/ponds/rivers from WaterBuilder, D-047: terrain carved under them, the carved
 #                         bed's collider on its own layer 16 so the navmesh skips it, surface collider layer 32),
-#                         plus landmark plantings from each landmark's "plants_file", and Paint_<layer> meshes
+#                         plus landmark plantings from each landmark's "plants_file" (vegetation.json plants with
+#                         "ground_cover" - fallen leaves, D-129 - lie on the ground and may go inside no_plant_rects),
+#                         and Paint_<layer> meshes
 #                         (golf greens, fairways, bunkers, cart paths...) from each landmark's "ground_paint" (D-080)
 #   cell_<x>_<z>_far.scn  low-detail shell: coarse terrain + building blocks, ONE mesh, vertex colours, no shadows
 #   index.json            grid, cell files, landmark heights and the player spawn hint for the streamer
@@ -59,6 +61,11 @@ const COLOR_FAR_TREE_BARE := Color(0.3, 0.27, 0.22)
 const DEDUPE_GRID := 32.0
 const STREET_GRID := 32.0
 const BED_LAYER := 16
+
+# D-129: rows to rebuild (inclusive), set by tools/map_import/rebuild_rows.gd before this node enters the tree; the
+# other cells stay as they are on disk (their entries are kept in index.json). (-1, -1) = the whole map.
+static var only_rows := Vector2i(-1, -1)
+static var only_cols := Vector2i(-1, -1)  # and columns (with one context column each side), same convention
 
 var _cfg: Dictionary
 var _proj: MapProjection
@@ -185,18 +192,24 @@ func _ready() -> void:
 	var index := {"version": 2, "cell_size": _grid.cell_size, "cells_x": _grid.cells_x, "cells_z": _grid.cells_z,
 		"origin": [_grid.origin.x, _grid.origin.y], "datum_elevation_m": snappedf(_field.datum, 0.01),
 		"landmarks": landmark_y, "cells": {}}
+	if only_rows.x >= 0 and FileAccess.file_exists(out_dir + "/index.json"):
+		index.cells = DataLoader.load_json(out_dir + "/index.json").get("cells", {})
 	var errors := 0
 	var totals := {"buildings": 0, "plants": 0, "props": 0, "spawns": 0, "nav": 0, "ways": 0, "loot": 0}
 	var rows := maxi(1, int(_cfg.get("build_batch_rows", 3.0)))
 	for row0 in range(0, _grid.cells_z, rows):
 		var row1 := mini(row0 + rows, _grid.cells_z)
+		if only_rows.x >= 0 and (row1 - 1 < only_rows.x or row0 > only_rows.y):
+			continue
 		_reset_batch()
 		var batch: Array[Vector2i] = []
 		for z in range(maxi(row0 - 1, 0), mini(row1 + 1, _grid.cells_z)):
 			for x in _grid.cells_x:
+				if only_cols.x >= 0 and (x < only_cols.x - 1 or x > only_cols.y + 1):
+					continue
 				var c := Vector2i(x, z)
 				_cells[c] = _new_cell(c)
-				if z >= row0 and z < row1:
+				if z >= row0 and z < row1 and (only_cols.x < 0 or (x >= only_cols.x and x <= only_cols.y)):
 					batch.append(c)
 		print("CELLS: rows %d-%d of %d (%d cells + %d context), %.0f s so far" % [row0, row1 - 1, _grid.cells_z,
 			batch.size(), _cells.size() - batch.size(), (Time.get_ticks_msec() - t0) / 1000.0])
@@ -1085,10 +1098,11 @@ func _in_map(p: Vector2) -> bool:
 
 # Adds one plant to its cell's list if the spot is on the map (and clear, when checked by the caller).
 # yaw NAN = random; clutter = true puts it in the clutter list (data/art/clutter.json kinds).
-func _plant(kind: String, rng: RandomNumberGenerator, p: Vector2, yaw := NAN, clutter := false, lift := -0.05) -> bool:
+func _plant(kind: String, rng: RandomNumberGenerator, p: Vector2, yaw := NAN, clutter := false, lift := -0.05,
+		ignore_no_plant := false) -> bool:
 	if _water.is_water(p) or not _in_map(p):
 		return false
-	for r in _no_plant:
+	for r in _no_plant if not ignore_no_plant else []:
 		if r.has_point(p):
 			return false
 	var cell: Dictionary = _cells[_grid.cell_of(Vector3(p.x, 0, p.y))]
@@ -1219,8 +1233,9 @@ func _build_vegetation() -> int:
 			continue
 		for e: Array in DataLoader.load_json(file).get("plants", []):
 			var p := Vector2(float(e[1]), float(e[2]))
+			var cover := bool(_veg.data.get("plants", {}).get(str(e[0]), {}).get("ground_cover", false))
 			if _in_map(p) and _clear_of_roads(p, 1.0) and _clear_of_buildings(p, 1.0):
-				_plant(str(e[0]), rng, p)
+				_plant(str(e[0]), rng, p, NAN, false, 0.06 if cover else -0.05, cover)
 	var total := 0
 	for c: Vector2i in _cells:
 		total += _cells[c].veg.size()

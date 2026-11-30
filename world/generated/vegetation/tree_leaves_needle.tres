@@ -1,0 +1,11 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/tree_leaves.gdshader" id="1_52lkl"]
+[ext_resource type="Texture2D" path="res://assets/textures/tree_cards/needle_sprigs.png" id="2_afq3u"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_52lkl")
+shader_parameter/albedo_tex = ExtResource("2_afq3u")
+shader_parameter/alpha_cut = 0.4
+shader_parameter/backlight = 0.35

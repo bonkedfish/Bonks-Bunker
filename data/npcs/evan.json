@@ -3,7 +3,7 @@
 	"display_name": "Evan \"Jerkin'\" Jenkins",
 	"dialogue_tree": "evan_talk",
 	"bark_prefix": "evan_",
-	"model": "survivor_shaun",
+	"model": "mx_evan",
 	"talk_range": 3.0,
 	"subtitle_range": 20.0,
 	"greet_range": 12.0,

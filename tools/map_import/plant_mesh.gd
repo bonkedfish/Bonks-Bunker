@@ -1,12 +1,12 @@
 # PlantMesh — builds small ground plants for the map importer (D-098): tall prairie grass tufts, wildflower clumps
-# and cattail reeds for pond edges. Vertex coloured, double-sided (the shared tree material), origin at the base,
+# and cattail reeds for pond edges; "leaves" (D-129) = a little drift of fallen leaves lying flat on the ground. Vertex coloured, double-sided (the shared tree material), origin at the base,
 # height 1 (scaled per instance). Blades are thin bent triangles; flower heads and cattail heads are tiny octahedra.
 # Deterministic from the RandomNumberGenerator passed in. Depends on: nothing.
 class_name PlantMesh
 extends RefCounted
 
 
-# kind: "grass" | "flowers" | "reeds". p: the plant's vegetation.json entry (colors, head_colors, blades).
+# kind: "grass" | "flowers" | "reeds" | "leaves". p: the plant's vegetation.json entry (colors, head_colors, blades).
 static func build(rng: RandomNumberGenerator, kind: String, p: Dictionary) -> ArrayMesh:
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
@@ -32,8 +32,33 @@ static func build(rng: RandomNumberGenerator, kind: String, p: Dictionary) -> Ar
 				var tip := _blade(st, rng, rng.randf_range(0.55, 1.0), 0.02, rng.randf_range(0.05, 0.15), col)
 				var s := rng.randf_range(0.05, 0.08)
 				_head(st, tip, Vector3(s, s * 0.6, s), hc * rng.randf_range(0.9, 1.1))
+		"leaves":
+			for i in n:
+				_leaf(st, rng, _c(cols[rng.randi_range(0, cols.size() - 1)]) * rng.randf_range(0.8, 1.15), i)
+			return st.commit()  # normals set per leaf (straight up): generated ones came out facing down = lit grey
 	st.generate_normals()
 	return st.commit()
+
+
+# One fallen leaf: a pointed oval of 6 triangles, length 4-9 cm, lying within 0.45 m of the origin, slightly curled,
+# each one a hair higher than the last so a drift never z-fights.
+static func _leaf(st: SurfaceTool, rng: RandomNumberGenerator, col: Color, i: int) -> void:
+	var r := sqrt(rng.randf()) * 0.45
+	var a := rng.randf() * TAU
+	var c := Vector3(cos(a) * r, 0.004 + i * 0.0015, sin(a) * r)
+	var yaw := rng.randf() * TAU
+	var fwd := Vector3(cos(yaw), 0, sin(yaw))
+	var side := Vector3(-fwd.z, 0, fwd.x)
+	var ln := rng.randf_range(0.04, 0.09) * 0.5
+	var w := ln * rng.randf_range(0.45, 0.7)
+	var curl := Vector3(0, rng.randf_range(0.0, 0.012), 0)
+	var pts := [c + fwd * ln + curl, c + fwd * ln * 0.3 + side * w, c - fwd * ln * 0.4 + side * w * 0.8,
+		c - fwd * ln + curl * 0.5, c - fwd * ln * 0.4 - side * w * 0.8, c + fwd * ln * 0.3 - side * w]
+	for k in 6:
+		for v: Vector3 in [c, pts[(k + 1) % 6], pts[k]]:
+			st.set_color(col)
+			st.set_normal(Vector3.UP)
+			st.add_vertex(v)
 
 
 # One blade / stalk from a random spot near the base, leaning out by `bend` at the tip. Returns the tip.

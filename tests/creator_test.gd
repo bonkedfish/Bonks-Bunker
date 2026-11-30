@@ -1,6 +1,6 @@
 # CreatorTest — the character creator (D-096).
-# Pure: sanitize (junk, unknown keys, beards on women), random looks are valid, dress() gives outfit / hair /
-# gear, every hat and extra resolves its colours.
+# Pure: sanitize (junk, unknown keys, an outfit the body doesn't have), random looks are valid, dress() gives the
+# body file / skin / hair part / gear, every hat and extra resolves its colours (MakeHuman bodies, D-131).
 # In game (offline world): the creator opens on load-in with a look filled in; the pickers change it; Play sends
 # name + look to the host (net_look set, cleaned); the save keeps the look and gives it back; a lineup of looks
 # (every hat and extra) is rendered for a visual check. Screenshots tests/_look/creator_*.png.
@@ -29,16 +29,17 @@ func _ready() -> void:
 	creator._step("body", 1)
 	creator._step("hat", 1)
 	creator._step("extra", 2)
-	creator._step("shirt", 3)
+	creator._step("outfit", 1)
+	creator._step("height", 2)
 	await get_tree().create_timer(0.6).timeout
 	await _shot("creator_screen.png")
 	var picked: Dictionary = creator.look.duplicate()
 	creator.submit("Bonk")
 	await get_tree().create_timer(0.4).timeout
 	_check(me.net_name == "Bonk" and me.net_look == picked, "Play: host set the name and look (%s)" % me.net_look)
-	me.submit_look("Bonk", {"body": "female", "beard": true, "hat": "crown", "skin": 99})
-	_check(me.net_look.body == "female" and not me.net_look.beard and me.net_look.hat == "none" and int(me.net_look.skin) == 2,
-		"host cleans a bad look (no beard on women, unknown hat, skin out of range)")
+	me.submit_look("Bonk", {"body": "female_avg", "outfit": "work", "hat": "crown", "skin": 99})
+	_check(me.net_look.body == "female_avg" and me.net_look.outfit == "casual" and me.net_look.hat == "none" and int(me.net_look.skin) == 0,
+		"host cleans a bad look (an outfit the body doesn't have, unknown hat, skin out of range)")
 	me.submit_look("Bonk", picked)
 	main.saves.host_save("test")
 	var key: String = main.saves.key_of(multiplayer.get_unique_id())
@@ -57,7 +58,7 @@ func _ready() -> void:
 
 func _pure() -> void:
 	var junk := AppearanceRules.sanitize({"body": "robot", "skin": "red", "hat": 7, "extra": "backpack", "zz": 1})
-	_check(junk.body == "male" and int(junk.skin) == 2 and junk.hat == "none" and junk.extra == "backpack" and not junk.has("zz"),
+	_check(junk.body == "male_avg" and int(junk.skin) == 0 and junk.hat == "none" and junk.extra == "backpack" and not junk.has("zz"),
 		"sanitize: junk back to defaults, good keys kept, unknown keys dropped")
 	_check(AppearanceRules.sanitize("nope") == AppearanceRules.default_look(), "sanitize: not a dictionary = default look")
 	var rng := RandomNumberGenerator.new()
@@ -73,9 +74,17 @@ func _pure() -> void:
 			var d := AppearanceRules.dress({"hat": hat, "extra": extra})
 			for g: Dictionary in d.gear:
 				all_ok = all_ok and typeof(g.color) == TYPE_ARRAY
-	var dressed := AppearanceRules.dress({"body": "male", "hair": "long", "beard": true, "hat": "cap"})
-	_check(all_ok and (dressed.hair as Array).size() == 3 and (dressed.gear as Array).size() == 2 and dressed.outfit.has("skin"),
-		"dress: hair + beard + eyebrows, cap = 2 pieces, every hat / extra colour resolved")
+	var dressed := AppearanceRules.dress({"body": "male_heavy", "outfit": "work", "hair": "long", "hat": "cap"})
+	var files_ok := true
+	for body: String in AppearanceRules.choices("body"):
+		for outfit: String in AppearanceRules.choices("outfit", {"body": body}):
+			files_ok = files_ok and ResourceLoader.exists(AppearanceRules.dress({"body": body, "outfit": outfit}).path)
+	for hair: String in AppearanceRules.choices("hair"):
+		for p: Dictionary in AppearanceRules.dress({"hair": hair}).parts:
+			files_ok = files_ok and ResourceLoader.exists(str(p.from))
+	_check(all_ok and files_ok and (dressed.parts as Array).size() == 1 and (dressed.gear as Array).size() == 2
+		and str(dressed.path).ends_with("outfit_work_male_heavy.fbx"),
+		"dress: body + outfit file, hair part, cap = 2 pieces, every hat / extra colour resolved, every file there")
 
 
 # Six looks side by side in their own little lit world (no walls in the way): every hat and extra at least once.
@@ -102,9 +111,12 @@ func _lineup(_me: Node3D) -> void:
 	cam.fov = 40.0
 	vp.add_child(cam)
 	var nodes: Array[CharacterAnimator] = []
+	var bodies := AppearanceRules.choices("body")
 	for i in 6:
-		var look := {"body": "male" if i % 2 == 0 else "female", "skin": i, "hair": AppearanceRules.choices("hair")[i % 6],
-			"hair_color": i, "beard": i == 2, "shirt": i + 3, "pants": i, "shoes": 2, "hat": hats[i % hats.size()],
+		var body: String = bodies[i % bodies.size()]
+		var outfits := AppearanceRules.choices("outfit", {"body": body})
+		var look := {"body": body, "outfit": outfits[(i / 4) % outfits.size()], "skin": i % 4, "height": 2 + i,
+			"hair": AppearanceRules.choices("hair")[(i + 1) % 7], "hair_color": i, "hat": hats[i % hats.size()],
 			"extra": extras[(i + 1) % extras.size()], "accent": 10 - i}
 		var a := CharacterAnimator.new()
 		vp.add_child(a)

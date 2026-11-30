@@ -20,6 +20,9 @@
 		"grass_dirt": {"polyhaven_id": "grass_ground", "use": "second ground layer: dry grass with dirt (D-115)"},
 		"dirt": {"polyhaven_id": "dirt_floor", "use": "bare dirt patches, worn ground (D-115)"},
 		"gravel_shoulder": {"polyhaven_id": "gravel_ground_01", "use": "dirt and gravel drifted onto road edges (D-115)"},
-		"asphalt_b": {"polyhaven_id": "asphalt_02", "use": "second asphalt blended with road_cracked so roads don't repeat (D-115)"}
+		"asphalt_b": {"polyhaven_id": "asphalt_02", "use": "second asphalt blended with road_cracked so roads don't repeat (D-115)"},
+		"leaf_litter": {"polyhaven_id": "leaves_forest_ground", "use": "fallen leaves under the trees at the disc golf courses (D-129)"},
+		"bark_broad": {"polyhaven_id": "bark_brown_02", "use": "trunks and limbs of leafy trees (D-130)"},
+		"bark_pine": {"polyhaven_id": "pine_bark", "use": "trunks of pines, spruces and cedars (D-130)"}
 	}
 }

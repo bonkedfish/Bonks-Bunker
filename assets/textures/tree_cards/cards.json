@@ -1,0 +1,77 @@
+{
+	"_comment": "D-130, written by tools/trees/bake_tree_cards.py. UV rects are [u0, v0, u1, v1] with the twig / sprig base at v1 (bottom) and the tip at v0. Textures are grey, 0.5 on average (linear): tint with vertex colour = canopy_color * 2.",
+	"broad": {
+		"texture": "res://assets/textures/tree_cards/broad_clusters.png",
+		"rects": [
+			[
+				0.0,
+				0.0,
+				0.5,
+				0.5
+			],
+			[
+				0.5,
+				0.0,
+				1.0,
+				0.5
+			],
+			[
+				0.0,
+				0.5,
+				0.5,
+				1.0
+			],
+			[
+				0.5,
+				0.5,
+				1.0,
+				1.0
+			]
+		],
+		"aspect": [
+			1.0,
+			1.0,
+			1.0,
+			1.0
+		],
+		"source_mean_linear": [
+			0.1696339196762902,
+			0.29541671265492364,
+			0.05597272817273472
+		],
+		"coverage": 0.506
+	},
+	"needle": {
+		"texture": "res://assets/textures/tree_cards/needle_sprigs.png",
+		"rects": [
+			[
+				0.00390625,
+				0.3251953125,
+				0.3291015625,
+				0.99609375
+			],
+			[
+				0.3369140625,
+				0.0986328125,
+				0.662109375,
+				0.99609375
+			],
+			[
+				0.669921875,
+				0.1259765625,
+				0.9951171875,
+				0.99609375
+			]
+		],
+		"aspect": [
+			0.485,
+			0.362,
+			0.374
+		],
+		"source_mean_linear": [
+			0.06638459632481775,
+			0.15746344173751803,
+			0.03861531736763572
+		]
+	}
+}

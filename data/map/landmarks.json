@@ -396,7 +396,7 @@
 		"lon": -99.1422814,
 		"rotation_deg": 0.0,
 		"scene": "res://scenes/disc_course.tscn",
-		"plants_file": "res://data/discgolf/cottonmill_trees.json",
+		"plants_file": "res://data/discgolf/cottonmill_trees.json", "ground_paint": "res://data/landmarks/cottonmill_paint.json",
 		"no_plant_rects": [
 			[-5.5, 1.0, -0.5, 6.0],
 			[37.4, -39.1, 41.4, -35.1],

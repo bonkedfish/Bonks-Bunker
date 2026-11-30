@@ -4150,6 +4150,165 @@
 				}
 			]
 		},
+		"mh_human": {
+			"note": "D-131 player body from the character creator: a MakeHuman export (Game engine skeleton) chosen per look by AppearanceRules.dress (path, skin_texture, height_m, parts = hair); UAL clips retargeted onto it by HumanoidRetarget.",
+			"path": "res://assets/characters/makehuman_parts/outfit_casual_male_avg.fbx",
+			"retarget_from": "res://assets/characters/ual/UAL1_Standard.glb",
+			"hide_mesh_re": "^(short|afro|bob|long|ponytail|braid)\\d",
+			"alpha_scissor": true,
+			"fix_normals": true,
+			"height_m": 1.8,
+			"yaw_offset_deg": 180.0,
+			"walk_ref_speed": 3.8,
+			"run_ref_speed": 6.5,
+			"run_above_speed": 5.0,
+			"clips": {
+				"idle": "Idle",
+				"walk": "Jog_Fwd",
+				"run": "Sprint",
+				"idle_gun": "Pistol_Idle",
+				"attack": "Punch_Cross",
+				"attack_gun": "Pistol_Shoot",
+				"hit": "Hit_Chest",
+				"death": "Death01",
+				"crouch": "Crouch_Idle",
+				"throw": "Sword_Attack",
+				"putt": "Spell_Simple_Shoot",
+				"ride": "Driving"
+			},
+			"props": [
+				{
+					"node": "Pistol",
+					"from": "res://assets/characters/zombie_apocalypse_kit/glTF/Characters_Matt.gltf",
+					"bone": "hand_r",
+					"pos": [
+						0.0,
+						0.08,
+						0.03
+					],
+					"rot_deg": [
+						0,
+						90,
+						90
+					],
+					"scale": 0.25
+				},
+				{
+					"node": "WoodenBat_Barbed",
+					"from": "res://assets/characters/zombie_apocalypse_kit/glTF/Characters_Matt.gltf",
+					"bone": "hand_r",
+					"pos": [
+						0.0,
+						0.08,
+						0.03
+					],
+					"rot_deg": [
+						-90,
+						180,
+						0
+					],
+					"scale": 0.25
+				},
+				{
+					"node": "SMG",
+					"from": "res://assets/characters/zombie_apocalypse_kit/glTF/Characters_Matt.gltf",
+					"bone": "hand_r",
+					"pos": [
+						0.0,
+						0.08,
+						0.03
+					],
+					"rot_deg": [
+						0,
+						90,
+						90
+					],
+					"scale": 0.25
+				},
+				{
+					"node": "Shotgun",
+					"from": "res://assets/characters/zombie_apocalypse_kit/glTF/Characters_Matt.gltf",
+					"bone": "hand_r",
+					"pos": [
+						0.0,
+						0.08,
+						0.03
+					],
+					"rot_deg": [
+						0,
+						90,
+						90
+					],
+					"scale": 0.25
+				},
+				{
+					"node": "Rifle",
+					"from": "res://assets/characters/zombie_apocalypse_kit/glTF/Characters_Matt.gltf",
+					"bone": "hand_r",
+					"pos": [
+						0.0,
+						0.08,
+						0.03
+					],
+					"rot_deg": [
+						0,
+						90,
+						90
+					],
+					"scale": 0.25
+				},
+				{
+					"node": "Knife",
+					"from": "res://assets/characters/zombie_apocalypse_kit/glTF/Characters_Matt.gltf",
+					"bone": "hand_r",
+					"pos": [
+						0.0,
+						0.08,
+						0.03
+					],
+					"rot_deg": [
+						-90,
+						180,
+						0
+					],
+					"scale": 0.25
+				},
+				{
+					"node": "Axe",
+					"from": "res://assets/characters/zombie_apocalypse_kit/glTF/Characters_Matt.gltf",
+					"bone": "hand_r",
+					"pos": [
+						0.0,
+						0.08,
+						0.03
+					],
+					"rot_deg": [
+						-90,
+						180,
+						0
+					],
+					"scale": 0.25
+				}
+			],
+			"weapons_by_slot": [
+				"Pistol",
+				"WoodenBat_Barbed"
+			],
+			"fp_model": "survivor_sam",
+			"disc_hand": {
+				"bone": "hand_r",
+				"pos": [
+					0.0,
+					0.1,
+					0.05
+				],
+				"rot_deg": [
+					0,
+					0,
+					90
+				]
+			}
+		},
 		"mx_warzombie": {
 			"note": "D-112 shambler: lurching stumble-walk",
 			"path": "res://assets/characters/mixamo/characters/Warzombie F Pedroso.fbx",
@@ -4229,6 +4388,542 @@
 			"yaw_offset_deg": 180.0,
 			"anim_set": "mixamo_zombie",
 			"fallback": "zombie_basic"
+		},
+		"mx_bonk": {
+			"note": "D-128 Bonk: Mixamo Leonard (Ch31) - black jacket, grey tee",
+			"path": "res://assets/characters/mixamo/characters/Ch31_nonPBR.fbx",
+			"height_m": 1.8,
+			"walk_ref_speed": 1.4,
+			"run_ref_speed": 4.5,
+			"run_above_speed": 2.6,
+			"yaw_offset_deg": 180.0,
+			"anim_set": "mixamo_human",
+			"fallback": "survivor_matt",
+			"recolor": {
+				"Ch31_Sweater": [
+					0.05,
+					0.05,
+					0.06
+				],
+				"Ch31_Collar": [
+					0.42,
+					0.42,
+					0.44
+				]
+			},
+			"weapons_by_slot": [
+				"Pistol",
+				"WoodenBat_Barbed"
+			],
+			"props": [
+				{
+					"node": "Pistol",
+					"from": "res://assets/characters/zombie_apocalypse_kit/glTF/Characters_Matt.gltf",
+					"bone": "RightHand",
+					"pos": [
+						0.0,
+						0.08,
+						0.03
+					],
+					"rot_deg": [
+						0,
+						90,
+						90
+					],
+					"scale": 0.25
+				},
+				{
+					"node": "WoodenBat_Barbed",
+					"from": "res://assets/characters/zombie_apocalypse_kit/glTF/Characters_Matt.gltf",
+					"bone": "RightHand",
+					"pos": [
+						0.0,
+						0.08,
+						0.03
+					],
+					"rot_deg": [
+						-90,
+						180,
+						0
+					],
+					"scale": 0.25
+				},
+				{
+					"node": "SMG",
+					"from": "res://assets/characters/zombie_apocalypse_kit/glTF/Characters_Matt.gltf",
+					"bone": "RightHand",
+					"pos": [
+						0.0,
+						0.08,
+						0.03
+					],
+					"rot_deg": [
+						0,
+						90,
+						90
+					],
+					"scale": 0.25
+				},
+				{
+					"node": "Shotgun",
+					"from": "res://assets/characters/zombie_apocalypse_kit/glTF/Characters_Matt.gltf",
+					"bone": "RightHand",
+					"pos": [
+						0.0,
+						0.08,
+						0.03
+					],
+					"rot_deg": [
+						0,
+						90,
+						90
+					],
+					"scale": 0.25
+				},
+				{
+					"node": "Rifle",
+					"from": "res://assets/characters/zombie_apocalypse_kit/glTF/Characters_Matt.gltf",
+					"bone": "RightHand",
+					"pos": [
+						0.0,
+						0.08,
+						0.03
+					],
+					"rot_deg": [
+						0,
+						90,
+						90
+					],
+					"scale": 0.25
+				},
+				{
+					"node": "Knife",
+					"from": "res://assets/characters/zombie_apocalypse_kit/glTF/Characters_Matt.gltf",
+					"bone": "RightHand",
+					"pos": [
+						0.0,
+						0.08,
+						0.03
+					],
+					"rot_deg": [
+						-90,
+						180,
+						0
+					],
+					"scale": 0.25
+				},
+				{
+					"node": "Axe",
+					"from": "res://assets/characters/zombie_apocalypse_kit/glTF/Characters_Matt.gltf",
+					"bone": "RightHand",
+					"pos": [
+						0.0,
+						0.08,
+						0.03
+					],
+					"rot_deg": [
+						-90,
+						180,
+						0
+					],
+					"scale": 0.25
+				}
+			],
+			"weapon_ids_by_slot": [
+				"pistol_9mm",
+				"bat_baseball"
+			]
+		},
+		"mx_meekachu": {
+			"note": "D-128 Micah (Meekachu): Mixamo Lewis (Ch12) - one mesh, so his shirt keeps its colour",
+			"path": "res://assets/characters/mixamo/characters/Ch12_nonPBR.fbx",
+			"height_m": 1.88,
+			"walk_ref_speed": 1.4,
+			"run_ref_speed": 4.5,
+			"run_above_speed": 2.6,
+			"yaw_offset_deg": 180.0,
+			"anim_set": "mixamo_human",
+			"fallback": "survivor_sam",
+			"alpha_scissor": true
+		},
+		"mx_hunter": {
+			"note": "D-128 Hunter: Mixamo Adam (Ch08) - orange-red hoodie, jeans, ginger hair + beard, black glasses",
+			"path": "res://assets/characters/mixamo/characters/Ch08_nonPBR.fbx",
+			"height_m": 1.83,
+			"walk_ref_speed": 1.4,
+			"run_ref_speed": 4.5,
+			"run_above_speed": 2.6,
+			"yaw_offset_deg": 180.0,
+			"anim_set": "mixamo_human",
+			"fallback": "survivor_shaun",
+			"recolor": {
+				"Ch08_Hoodie": [
+					0.85,
+					0.16,
+					0.05
+				],
+				"Ch08_Pants": [
+					0.16,
+					0.24,
+					0.42
+				],
+				"Ch08_Hair": [
+					0.62,
+					0.42,
+					0.22
+				],
+				"Ch08_Beard": [
+					0.6,
+					0.3,
+					0.12
+				]
+			},
+			"weapons_by_slot": [
+				"Pistol",
+				"WoodenBat_Barbed"
+			],
+			"props": [
+				{
+					"node": "Pistol",
+					"from": "res://assets/characters/zombie_apocalypse_kit/glTF/Characters_Matt.gltf",
+					"bone": "RightHand",
+					"pos": [
+						0.0,
+						0.08,
+						0.03
+					],
+					"rot_deg": [
+						0,
+						90,
+						90
+					],
+					"scale": 0.25
+				},
+				{
+					"node": "WoodenBat_Barbed",
+					"from": "res://assets/characters/zombie_apocalypse_kit/glTF/Characters_Matt.gltf",
+					"bone": "RightHand",
+					"pos": [
+						0.0,
+						0.08,
+						0.03
+					],
+					"rot_deg": [
+						-90,
+						180,
+						0
+					],
+					"scale": 0.25
+				},
+				{
+					"node": "SMG",
+					"from": "res://assets/characters/zombie_apocalypse_kit/glTF/Characters_Matt.gltf",
+					"bone": "RightHand",
+					"pos": [
+						0.0,
+						0.08,
+						0.03
+					],
+					"rot_deg": [
+						0,
+						90,
+						90
+					],
+					"scale": 0.25
+				},
+				{
+					"node": "Shotgun",
+					"from": "res://assets/characters/zombie_apocalypse_kit/glTF/Characters_Matt.gltf",
+					"bone": "RightHand",
+					"pos": [
+						0.0,
+						0.08,
+						0.03
+					],
+					"rot_deg": [
+						0,
+						90,
+						90
+					],
+					"scale": 0.25
+				},
+				{
+					"node": "Rifle",
+					"from": "res://assets/characters/zombie_apocalypse_kit/glTF/Characters_Matt.gltf",
+					"bone": "RightHand",
+					"pos": [
+						0.0,
+						0.08,
+						0.03
+					],
+					"rot_deg": [
+						0,
+						90,
+						90
+					],
+					"scale": 0.25
+				},
+				{
+					"node": "Knife",
+					"from": "res://assets/characters/zombie_apocalypse_kit/glTF/Characters_Matt.gltf",
+					"bone": "RightHand",
+					"pos": [
+						0.0,
+						0.08,
+						0.03
+					],
+					"rot_deg": [
+						-90,
+						180,
+						0
+					],
+					"scale": 0.25
+				},
+				{
+					"node": "Axe",
+					"from": "res://assets/characters/zombie_apocalypse_kit/glTF/Characters_Matt.gltf",
+					"bone": "RightHand",
+					"pos": [
+						0.0,
+						0.08,
+						0.03
+					],
+					"rot_deg": [
+						-90,
+						180,
+						0
+					],
+					"scale": 0.25
+				}
+			],
+			"gear": [
+				{
+					"shape": "box",
+					"bone": "Head",
+					"pos": [
+						-0.032,
+						0.106,
+						0.142
+					],
+					"size": [
+						0.05,
+						0.008,
+						0.005
+					],
+					"color": [
+						0.03,
+						0.03,
+						0.03
+					]
+				},
+				{
+					"shape": "box",
+					"bone": "Head",
+					"pos": [
+						-0.032,
+						0.074,
+						0.142
+					],
+					"size": [
+						0.05,
+						0.005,
+						0.005
+					],
+					"color": [
+						0.03,
+						0.03,
+						0.03
+					]
+				},
+				{
+					"shape": "box",
+					"bone": "Head",
+					"pos": [
+						-0.055,
+						0.09,
+						0.142
+					],
+					"size": [
+						0.006,
+						0.036,
+						0.005
+					],
+					"color": [
+						0.03,
+						0.03,
+						0.03
+					]
+				},
+				{
+					"shape": "box",
+					"bone": "Head",
+					"pos": [
+						-0.066,
+						0.098,
+						0.087
+					],
+					"size": [
+						0.005,
+						0.009,
+						0.11
+					],
+					"color": [
+						0.03,
+						0.03,
+						0.03
+					]
+				},
+				{
+					"shape": "box",
+					"bone": "Head",
+					"pos": [
+						0.032,
+						0.106,
+						0.142
+					],
+					"size": [
+						0.05,
+						0.008,
+						0.005
+					],
+					"color": [
+						0.03,
+						0.03,
+						0.03
+					]
+				},
+				{
+					"shape": "box",
+					"bone": "Head",
+					"pos": [
+						0.032,
+						0.074,
+						0.142
+					],
+					"size": [
+						0.05,
+						0.005,
+						0.005
+					],
+					"color": [
+						0.03,
+						0.03,
+						0.03
+					]
+				},
+				{
+					"shape": "box",
+					"bone": "Head",
+					"pos": [
+						0.055,
+						0.09,
+						0.142
+					],
+					"size": [
+						0.006,
+						0.036,
+						0.005
+					],
+					"color": [
+						0.03,
+						0.03,
+						0.03
+					]
+				},
+				{
+					"shape": "box",
+					"bone": "Head",
+					"pos": [
+						0.066,
+						0.098,
+						0.087
+					],
+					"size": [
+						0.005,
+						0.009,
+						0.11
+					],
+					"color": [
+						0.03,
+						0.03,
+						0.03
+					]
+				},
+				{
+					"shape": "box",
+					"bone": "Head",
+					"pos": [
+						0,
+						0.096,
+						0.146
+					],
+					"size": [
+						0.016,
+						0.006,
+						0.005
+					],
+					"color": [
+						0.03,
+						0.03,
+						0.03
+					]
+				}
+			],
+			"weapon_ids_by_slot": [
+				"pistol_9mm",
+				"bat_baseball"
+			]
+		},
+		"mx_evan": {
+			"note": "D-128 Evan Jerkin Jenkins: Mixamo Remy - orange zip-up, dark grey shorts",
+			"path": "res://assets/characters/mixamo/characters/Remy.fbx",
+			"height_m": 1.68,
+			"walk_ref_speed": 1.4,
+			"run_ref_speed": 4.5,
+			"run_above_speed": 2.6,
+			"yaw_offset_deg": 180.0,
+			"anim_set": "mixamo_human",
+			"fallback": "survivor_shaun",
+			"recolor": {
+				"Tops": [
+					0.95,
+					0.32,
+					0.06
+				],
+				"Bottoms": [
+					0.17,
+					0.18,
+					0.21
+				]
+			}
+		},
+		"mx_john_pork": {
+			"note": "D-128 John Pork: Mixamo Josh (Ch23) - greys",
+			"path": "res://assets/characters/mixamo/characters/Ch23_nonPBR.fbx",
+			"height_m": 1.52,
+			"walk_ref_speed": 1.4,
+			"run_ref_speed": 4.5,
+			"run_above_speed": 2.6,
+			"yaw_offset_deg": 180.0,
+			"anim_set": "mixamo_human",
+			"fallback": "vendor_john_pork",
+			"recolor": {
+				"Ch23_Suit": [
+					0.45,
+					0.45,
+					0.46
+				],
+				"Ch23_Shirt": [
+					0.55,
+					0.55,
+					0.56
+				],
+				"Ch23_Pants": [
+					0.32,
+					0.32,
+					0.33
+				]
+			}
 		}
 	},
 	"fp_offset": [
@@ -4245,14 +4940,140 @@
 		"Foot.R"
 	],
 	"throw_rigs": [
-		{"spine": ["Abdomen", "Torso"], "upper": "UpperArm.R", "lower": "LowerArm.R", "end": "LowerArm.R", "tip": [0, 0.3, 0],
-			"left": {"upper": "UpperArm.L", "lower": "LowerArm.L", "end": "LowerArm.L", "tip": [0, 0.3, 0]},
-			"leg_l": {"upper": "UpperLeg.L", "lower": "LowerLeg.L", "end": "Foot.L", "tip": [0, 0, 0]},
-			"leg_r": {"upper": "UpperLeg.R", "lower": "LowerLeg.R", "end": "Foot.R", "tip": [0, 0, 0]}},
-		{"spine": ["spine_01", "spine_02", "spine_03"], "upper": "upperarm_r", "lower": "lowerarm_r", "end": "hand_r", "tip": [0, 0.09, 0.02],
-			"left": {"upper": "upperarm_l", "lower": "lowerarm_l", "end": "hand_l", "tip": [0, 0.09, 0.02]},
-			"leg_l": {"upper": "thigh_l", "lower": "calf_l", "end": "foot_l", "tip": [0, 0, 0]},
-			"leg_r": {"upper": "thigh_r", "lower": "calf_r", "end": "foot_r", "tip": [0, 0, 0]}}
+		{
+			"spine": [
+				"Abdomen",
+				"Torso"
+			],
+			"upper": "UpperArm.R",
+			"lower": "LowerArm.R",
+			"end": "LowerArm.R",
+			"tip": [
+				0,
+				0.3,
+				0
+			],
+			"left": {
+				"upper": "UpperArm.L",
+				"lower": "LowerArm.L",
+				"end": "LowerArm.L",
+				"tip": [
+					0,
+					0.3,
+					0
+				]
+			},
+			"leg_l": {
+				"upper": "UpperLeg.L",
+				"lower": "LowerLeg.L",
+				"end": "Foot.L",
+				"tip": [
+					0,
+					0,
+					0
+				]
+			},
+			"leg_r": {
+				"upper": "UpperLeg.R",
+				"lower": "LowerLeg.R",
+				"end": "Foot.R",
+				"tip": [
+					0,
+					0,
+					0
+				]
+			}
+		},
+		{
+			"spine": [
+				"spine_01",
+				"spine_02",
+				"spine_03"
+			],
+			"upper": "upperarm_r",
+			"lower": "lowerarm_r",
+			"end": "hand_r",
+			"tip": [
+				0,
+				0.09,
+				0.02
+			],
+			"left": {
+				"upper": "upperarm_l",
+				"lower": "lowerarm_l",
+				"end": "hand_l",
+				"tip": [
+					0,
+					0.09,
+					0.02
+				]
+			},
+			"leg_l": {
+				"upper": "thigh_l",
+				"lower": "calf_l",
+				"end": "foot_l",
+				"tip": [
+					0,
+					0,
+					0
+				]
+			},
+			"leg_r": {
+				"upper": "thigh_r",
+				"lower": "calf_r",
+				"end": "foot_r",
+				"tip": [
+					0,
+					0,
+					0
+				]
+			}
+		},
+		{
+			"spine": [
+				"Spine",
+				"Spine1",
+				"Spine2"
+			],
+			"upper": "RightArm",
+			"lower": "RightForeArm",
+			"end": "RightHand",
+			"tip": [
+				0,
+				0.09,
+				0.02
+			],
+			"left": {
+				"upper": "LeftArm",
+				"lower": "LeftForeArm",
+				"end": "LeftHand",
+				"tip": [
+					0,
+					0.09,
+					0.02
+				]
+			},
+			"leg_l": {
+				"upper": "LeftUpLeg",
+				"lower": "LeftLeg",
+				"end": "LeftFoot",
+				"tip": [
+					0,
+					0,
+					0
+				]
+			},
+			"leg_r": {
+				"upper": "RightUpLeg",
+				"lower": "RightLeg",
+				"end": "RightFoot",
+				"tip": [
+					0,
+					0,
+					0
+				]
+			}
+		}
 	],
 	"player_models": [
 		"survivor_lis",
@@ -4296,6 +5117,31 @@
 				"crawl",
 				"twitch",
 				"stumble"
+			]
+		},
+		"mixamo_human": {
+			"note": "D-128: Mixamo human clips for the friend NPCs (gitignored like mixamo_zombie)",
+			"dir": "res://assets/characters/mixamo/animations",
+			"files": {
+				"idle": "Idle.fbx",
+				"walk": "Walking human.fbx",
+				"run": "Running.fbx",
+				"idle_gun": "Pistol Idle.fbx",
+				"attack": "Punching.fbx",
+				"hit": "Hit Reaction.fbx",
+				"death": "Dying.fbx",
+				"talk": "Talking1.fbx"
+			},
+			"in_place": [
+				"walk",
+				"run"
+			],
+			"loop": [
+				"idle",
+				"walk",
+				"run",
+				"idle_gun",
+				"talk"
 			]
 		}
 	}

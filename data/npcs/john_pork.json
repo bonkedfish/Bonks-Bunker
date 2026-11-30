@@ -3,7 +3,7 @@
 	"display_name": "John Pork",
 	"dialogue_tree": "john_pork_talk",
 	"bark_prefix": "john_pork_",
-	"model": "vendor_john_pork",
+	"model": "mx_john_pork",
 	"talk_range": 3.5,
 	"subtitle_range": 18.0,
 	"greet_range": 10.0,

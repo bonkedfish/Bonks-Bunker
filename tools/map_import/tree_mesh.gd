@@ -9,16 +9,31 @@
 # maple), vase (American elm), tall_open (cottonwood), airy (honey locust), weeping (willow), cone (spruce), pine
 # (ponderosa), column (eastern red cedar), bush (no trunk). Conifer tiers are drawn as cones; their tree_shape blobs
 # are spheres along the trunk sized to each tier, so colliders and disc hits still work.
+# Textured trees (D-130): pass `look` ({leaf: a tree_cards/cards.json entry, needle: bool}) to build() /
+# build_species() and the same tree (same rng draws, so it matches the untextured one used as the mid-distance LOD)
+# comes out as two surfaces: bark tubes with UVs, normals and tangents, then leaf cards - broadleaf twig clusters
+# where the blobs were, needle sprigs radiating from the trunk where conifer tiers were (tufts on pines and
+# junipers), with crown-shaped normals so the foliage shades softly. Mesh metadata "surfaces" names them in order
+# (["bark", "leaves"], or one of them). Leaf vertex colour = canopy colour * 2 (the card textures average 0.5 grey).
 # Depends on: nothing.
 class_name TreeMesh
 extends RefCounted
 
 const SIDES := 6
+const CARD_SIDES := 8
+const BARK_V := 12.0  # bark texture repeats per tree height along a limb (~1.2 m on a 15 m tree)
+
+static var _look: Dictionary = {}  # set while a textured tree is being built
+static var _leaf_st: SurfaceTool
+static var _scratch: SurfaceTool   # the untextured blob / cone geometry goes here in textured mode (keeps rng draws)
+static var _crng := RandomNumberGenerator.new()
+static var _shape := ""
+static var _counts := [0, 0]  # bark, leaf vertices written
 
 
-static func build(rng: RandomNumberGenerator, bare: bool, trunk_radius: float, bark: Color, leaf: Color) -> ArrayMesh:
-	var st := SurfaceTool.new()
-	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+static func build(rng: RandomNumberGenerator, bare: bool, trunk_radius: float, bark: Color, leaf: Color,
+		look := {}) -> ArrayMesh:
+	var st := _begin(look, rng)
 	var top := Vector3(rng.randf_range(-0.04, 0.04), 0.55 if not bare else 0.7, rng.randf_range(-0.04, 0.04))
 	_limb(st, Vector3.ZERO, top, trunk_radius, trunk_radius * 0.6, bark)
 	var limbs := []
@@ -43,21 +58,18 @@ static func build(rng: RandomNumberGenerator, bare: bool, trunk_radius: float, b
 		var r := rng.randf_range(0.24, 0.3)
 		_blob(st, rng, top + Vector3(0, 0.22, 0), r, leaf)
 		blobs.append([top + Vector3(0, 0.22, 0), r])
-	st.generate_normals()
-	var mesh := st.commit()
-	mesh.set_meta("tree_shape", {"trunk": [Vector3.ZERO, top, trunk_radius, trunk_radius * 0.6], "limbs": limbs,
-		"blobs": blobs})
-	return mesh
+	return _finish(st, {"trunk": [Vector3.ZERO, top, trunk_radius, trunk_radius * 0.6], "limbs": limbs, "blobs": blobs})
 
 
 # One tree of a species shape (height 1, origin at the trunk base). sp: {shape, dense (0..1), ...};
 # trunk_radius in height units.
-static func build_species(rng: RandomNumberGenerator, sp: Dictionary, trunk_radius: float, bark: Color, leaf: Color) -> ArrayMesh:
-	var st := SurfaceTool.new()
-	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+static func build_species(rng: RandomNumberGenerator, sp: Dictionary, trunk_radius: float, bark: Color, leaf: Color,
+		look := {}) -> ArrayMesh:
+	var st := _begin(look, rng)
 	var limbs := []
 	var blobs := []
 	var shape := str(sp.get("shape", "round"))
+	_shape = shape
 	var dense := float(sp.get("dense", 0.5))
 	var lean := Vector3(rng.randf_range(-0.03, 0.03), 0.0, rng.randf_range(-0.03, 0.03))
 	var top := Vector3.ZERO
@@ -154,14 +166,53 @@ static func build_species(rng: RandomNumberGenerator, sp: Dictionary, trunk_radi
 				var r := rng.randf_range(0.3, 0.4)
 				_blob_s(st, rng, c, r, leaf, 0.85)
 				blobs.append([c, r])
-	st.generate_normals()
-	var mesh := st.commit()
-	mesh.set_meta("tree_shape", {"trunk": [Vector3.ZERO, top, trunk_radius, trunk_radius * 0.6], "limbs": limbs, "blobs": blobs})
+	return _finish(st, {"trunk": [Vector3.ZERO, top, trunk_radius, trunk_radius * 0.6], "limbs": limbs, "blobs": blobs})
+
+
+static func _begin(look: Dictionary, rng: RandomNumberGenerator) -> SurfaceTool:
+	_look = look
+	_shape = ""
+	_counts = [0, 0]
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	if not look.is_empty():
+		_leaf_st = SurfaceTool.new()
+		_leaf_st.begin(Mesh.PRIMITIVE_TRIANGLES)
+		_scratch = SurfaceTool.new()
+		_scratch.begin(Mesh.PRIMITIVE_TRIANGLES)
+		_crng.seed = rng.state  # reading the state draws nothing
+	return st
+
+
+static func _finish(st: SurfaceTool, shape: Dictionary) -> ArrayMesh:
+	var mesh: ArrayMesh
+	if _look.is_empty():
+		st.generate_normals()
+		mesh = st.commit()
+	else:
+		var names := []
+		mesh = ArrayMesh.new()
+		if _counts[0] > 0:
+			st.generate_normals()
+			st.generate_tangents()
+			st.commit(mesh)
+			names.append("bark")
+		if _counts[1] > 0:
+			_leaf_st.commit(mesh)
+			names.append("leaves")
+		mesh.set_meta("surfaces", names)
+		_look = {}
+		_leaf_st = null
+		_scratch = null
+	mesh.set_meta("tree_shape", shape)
 	return mesh
 
 
 # 7-sided jagged cone (a conifer tier) standing on `base`, open underneath (the material is double sided).
 static func _cone(st: SurfaceTool, rng: RandomNumberGenerator, base: Vector3, r: float, h: float, col: Color) -> void:
+	if not _look.is_empty():
+		_tier(base, r, h, col)
+		st = _scratch
 	var n := 7
 	var tip := base + Vector3(rng.randf_range(-0.01, 0.01), h, rng.randf_range(-0.01, 0.01))
 	var shade := col * rng.randf_range(0.85, 1.08)
@@ -180,6 +231,9 @@ static func _cone(st: SurfaceTool, rng: RandomNumberGenerator, base: Vector3, r:
 
 # Tapered 6-sided tube from a to b (radii r0 -> r1), no caps.
 static func _limb(st: SurfaceTool, a: Vector3, b: Vector3, r0: float, r1: float, col: Color) -> void:
+	if not _look.is_empty():
+		_bark_tube(st, a, b, r0, r1)
+		return
 	var axis := (b - a).normalized()
 	var u := axis.cross(Vector3.FORWARD if absf(axis.y) > 0.9 else Vector3.UP).normalized()
 	var v := axis.cross(u)
@@ -201,6 +255,12 @@ static func _blob(st: SurfaceTool, rng: RandomNumberGenerator, c: Vector3, r: fl
 
 # _blob with a chosen vertical squash (< 1 flat, > 1 tall / hanging).
 static func _blob_s(st: SurfaceTool, rng: RandomNumberGenerator, c: Vector3, r: float, col: Color, squash_y: float) -> void:
+	if not _look.is_empty():
+		if bool(_look.get("needle", false)):
+			_tuft(c, r, col)
+		else:
+			_cluster(c, r, col, squash_y)
+		st = _scratch
 	var p := [Vector3.UP, Vector3.DOWN, Vector3.LEFT, Vector3.RIGHT, Vector3.FORWARD, Vector3.BACK]
 	var faces := [[0, 4, 3], [0, 3, 5], [0, 5, 2], [0, 2, 4], [1, 3, 4], [1, 5, 3], [1, 2, 5], [1, 4, 2]]
 	var shade := col * rng.randf_range(0.85, 1.1)
@@ -220,3 +280,131 @@ static func _blob_s(st: SurfaceTool, rng: RandomNumberGenerator, c: Vector3, r: 
 					jitter[key] = rng.randf_range(0.8, 1.15)
 				st.set_color(shade)
 				st.add_vertex(c + q * squash * r * float(jitter[key]))
+
+
+# --- textured mode (D-130) ---
+
+# Bark tube a -> b with UVs (u around, v along: BARK_V repeats per unit height), no caps; normals come from
+# generate_normals. Vertex colour white with a little variation (the bark texture gives the colour).
+static func _bark_tube(st: SurfaceTool, a: Vector3, b: Vector3, r0: float, r1: float) -> void:
+	var axis := (b - a).normalized()
+	var u := axis.cross(Vector3.FORWARD if absf(axis.y) > 0.9 else Vector3.UP).normalized()
+	var v := axis.cross(u)
+	var len_v := a.distance_to(b) * BARK_V
+	var v0 := a.y * BARK_V
+	var wraps := 2.0 if r0 > 0.012 else 1.0
+	var shade := Color.WHITE * _crng.randf_range(0.85, 1.0)
+	for i in CARD_SIDES:
+		var a0 := TAU * i / CARD_SIDES
+		var a1 := TAU * (i + 1) / CARD_SIDES
+		var d0 := u * cos(a0) + v * sin(a0)
+		var d1 := u * cos(a1) + v * sin(a1)
+		var q := [a + d0 * r0, a + d1 * r0, b + d1 * r1, b + d0 * r1]
+		var uv := [Vector2(wraps * i / CARD_SIDES, v0), Vector2(wraps * (i + 1) / CARD_SIDES, v0),
+			Vector2(wraps * (i + 1) / CARD_SIDES, v0 + len_v), Vector2(wraps * i / CARD_SIDES, v0 + len_v)]
+		for k in [0, 2, 1, 0, 3, 2]:
+			st.set_color(shade)
+			st.set_uv(uv[k])
+			st.add_vertex(q[k])
+	_counts[0] += CARD_SIDES * 6
+
+
+# One leaf card: base at `base`, growing along `up` (unit) for `length`, `width` wide across `right` (unit).
+# rect = [u0, v0, u1, v1] with the base at v1. Normals: from `centre` (the crown part it belongs to), tipped up.
+static func _card(base: Vector3, up: Vector3, right: Vector3, length: float, width: float, rect: Array,
+		col: Color, centre: Vector3) -> void:
+	var tip := base + up * length
+	var hw := right * width * 0.5
+	var q: Array[Vector3] = [base - hw, base + hw, tip + hw, tip - hw]
+	var uv: Array[Vector2] = [Vector2(rect[0], rect[3]), Vector2(rect[2], rect[3]), Vector2(rect[2], rect[1]), Vector2(rect[0], rect[1])]
+	for k in [0, 1, 2, 0, 2, 3]:
+		var n := (q[k] - centre).normalized() + Vector3.UP * 0.15
+		_leaf_st.set_normal(n.normalized())
+		_leaf_st.set_color(col)
+		_leaf_st.set_uv(uv[k])
+		_leaf_st.add_vertex(q[k])
+	_counts[1] += 6
+
+
+static func _rect(i: int) -> Array:
+	var rects: Array = _look.leaf.rects
+	return rects[i % rects.size()]
+
+
+static func _tint(col: Color, k: float) -> Color:
+	var c := col * 2.0 * k
+	return Color(minf(c.r, 1.0), minf(c.g, 1.0), minf(c.b, 1.0), 1.0)
+
+
+# Broadleaf: twig-cluster cards scattered through the blob (centre c, radius r, vertical squash), twigs pointing
+# outward (hanging down for weeping crowns); inner cards darker (cheap ambient occlusion).
+static func _cluster(c: Vector3, r: float, col: Color, squash: float) -> void:
+	var n := clampi(roundi(r / 0.2 * 30.0), 14, 56)
+	var weeping := squash > 1.2
+	for i in n:
+		var dir := Vector3(_crng.randf_range(-1, 1), _crng.randf_range(-0.6, 1), _crng.randf_range(-1, 1)).normalized()
+		var depth := _crng.randf_range(0.3, 0.85)
+		var p := c + Vector3(dir.x, dir.y * squash, dir.z) * r * depth
+		var up := (dir + Vector3(_crng.randf_range(-0.4, 0.4), 0.3, _crng.randf_range(-0.4, 0.4))).normalized()
+		var size := r * _crng.randf_range(0.45, 0.62)
+		var length := size
+		var width := size
+		if weeping:
+			up = (Vector3(dir.x * 0.25, -1.0, dir.z * 0.25)).normalized()
+			length = size * 1.9
+			width = size * 0.8
+			p.y += length * 0.45
+		var right := up.cross(Vector3(_crng.randf_range(-1, 1), _crng.randf_range(-0.3, 0.3), _crng.randf_range(-1, 1))).normalized()
+		if right.length_squared() < 0.5:
+			right = up.cross(Vector3.RIGHT).normalized()
+		var shade := lerpf(0.65, 1.05, depth) * _crng.randf_range(0.9, 1.08)
+		_card(p - up * length * 0.5, up, right, length, width, _rect(_crng.randi()), _tint(col, shade), c)
+
+
+# A needle sprig as two crossed cards (one card alone vanishes when seen edge-on).
+static func _sprig(base: Vector3, d: Vector3, right: Vector3, length: float, width: float, ri: int, col: Color,
+		centre: Vector3) -> void:
+	_card(base, d, right, length, width, _rect(ri), col, centre)
+	_card(base, d, right.rotated(d, PI * 0.5), length, width, _rect(ri + 1), col * 0.92, centre)
+
+
+# Conifer tier on the trunk (base y, radius r, height h): sprigs radiating out and drooping (spruce) or angled up
+# (red cedar's narrow column), rolled a little about their own axis; a tip spire on the top tier.
+static func _tier(base: Vector3, r: float, h: float, col: Color) -> void:
+	var column := _shape == "column"
+	var n := clampi(roundi(r / 0.3 * 12.0) + 6, 7, 18)
+	var aspects: Array = _look.leaf.aspect
+	for i in n:
+		var a := TAU * (float(i) + _crng.randf_range(0.0, 0.7)) / n
+		var lift := _crng.randf_range(0.35, 0.75) if column else -_crng.randf_range(0.12, 0.35)
+		var d := Vector3(cos(a), lift, sin(a)).normalized()
+		var reach := r * _crng.randf_range(1.0, 1.25)
+		var length := reach / maxf(Vector2(d.x, d.z).length(), 0.3)
+		var o := base + Vector3(0, h * _crng.randf_range(0.2, 0.5), 0) - Vector3(d.x, 0, d.z) * length * 0.08
+		var ri := _crng.randi()
+		var right := d.cross(Vector3.UP).normalized().rotated(d, _crng.randf_range(-0.6, 0.6))
+		var width := length * float(aspects[ri % aspects.size()]) * 1.15
+		var shade := _crng.randf_range(0.8, 1.08)
+		_sprig(o, d, right, length, width, ri, _tint(col, shade), Vector3(0, o.y, 0))
+	if base.y + h > 0.95:  # top spire: two crossed upright sprigs
+		for k in 2:
+			var ri := _crng.randi()
+			var length := h * 0.9
+			var right := Vector3(cos(k * PI * 0.5), 0, sin(k * PI * 0.5))
+			_card(base + Vector3(0, h * 0.35, 0), Vector3.UP, right, length, length * float(aspects[ri % aspects.size()]),
+				_rect(ri), _tint(col, 1.0), base)
+
+
+# Needle tuft (pine limb ends, juniper): sprigs bursting out of c in all directions, biased upward.
+static func _tuft(c: Vector3, r: float, col: Color) -> void:
+	var n := clampi(roundi(r / 0.15 * 14.0), 10, 22)
+	var aspects: Array = _look.leaf.aspect
+	for i in n:
+		var d := Vector3(_crng.randf_range(-1, 1), absf(_crng.randf_range(-0.5, 1.0)) + 0.1, _crng.randf_range(-1, 1)).normalized()
+		var length := r * _crng.randf_range(1.6, 2.0)
+		var ri := _crng.randi()
+		var right := d.cross(Vector3(_crng.randf_range(-1, 1), 0.2, _crng.randf_range(-1, 1))).normalized()
+		if right.length_squared() < 0.5:
+			right = d.cross(Vector3.RIGHT).normalized()
+		_sprig(c - d * length * 0.3, d, right, length, length * float(aspects[ri % aspects.size()]) * 1.15, ri,
+			_tint(col, _crng.randf_range(0.8, 1.08)), c)

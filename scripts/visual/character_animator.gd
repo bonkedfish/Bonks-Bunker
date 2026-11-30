@@ -32,10 +32,19 @@
 # reload, swing - gun_action) and kick (gun_kick) clips, then ArmIK puts the right hand on the grip and the left hand
 # on the support point (or lets it hang free where the clip says). Switching weapons holsters the old one first.
 # Works the same in first person and on other players' bodies, on both rigs ("left" entries in throw_rigs).
+# Realistic models (D-127): a weapon whose weapon_anims.json entry names a "model" (.glb from
+# tools/weapons/bake_real_weapons.py: grip at the origin, muzzle -Z, up +Y, metres) is drawn with that mesh instead,
+# fitted onto the kit mesh's grip and axes.
 # Riding (D-124): set_ride_pose() puts the hands on the bar grips and the feet on the pegs (ArmIK, "leg_l" / "leg_r"
 # rig entries) with the torso tucked forward, on top of the "ride" clip, while on_bike.
-# Never affects gameplay. Depends on: DataLoader, MixamoRetarget, shaders/outfit.gdshader, ThrowPose, ArmIK, DiscMesh,
-# GunPose.
+# MakeHuman models (D-131): "retarget_from" (a scene whose AnimationPlayer clips HumanoidRetarget puts on this
+# skeleton; "clips" names which, keys as usual), "hide_mesh_re" (regex: the file's own meshes to drop, e.g. hair that
+# came along in an outfit export), "skin_texture" on the meshes matching "skin_mesh_re", and "parts" [{from, mesh_re,
+# tint}]: skinned meshes copied from another export of the same skeleton (hair), drawn with hair_recolor.gdshader in
+# `tint` - parts don't count toward height_m. "fix_normals": rebuild every mesh's normals and tangents once (the
+# MakeHuman FBX normals came in speckled - lit and unlit dots on the shaded side).
+# Never affects gameplay. Depends on: DataLoader, MixamoRetarget, HumanoidRetarget, shaders/outfit.gdshader,
+# shaders/hair_recolor.gdshader, ThrowPose, ArmIK, DiscMesh, GunPose.
 class_name CharacterAnimator
 extends Node3D
 
@@ -43,6 +52,8 @@ const DATA_PATH := "res://data/art/character_models.json"
 const LOOPING := ["idle", "walk", "run", "idle_gun", "walk_gun", "run_gun", "crouch"]
 
 const OUTFIT_SHADER := preload("res://shaders/outfit.gdshader")
+const RECOLOR_SHADER := preload("res://shaders/recolor.gdshader")
+const HAIR_SHADER := preload("res://shaders/hair_recolor.gdshader")
 const DiscMesh := preload("res://scripts/discgolf/disc_mesh.gd")
 const GRIP_M := 0.085  # disc centre from the fingertips (they hold the rim)
 
@@ -50,6 +61,7 @@ static var _data: Dictionary = {}
 static var _anim_libs: Dictionary = {}  # anim_source path -> AnimationLibrary
 static var _gear_mats: Dictionary = {}  # "r,g,b,metal" -> shared StandardMaterial3D
 static var _gear_meshes: Dictionary = {}  # shape + size -> shared PrimitiveMesh
+static var _fixed_meshes: Dictionary = {}  # D-131: source mesh -> the same mesh with rebuilt normals
 
 var _def: Dictionary = {}
 var _model_id := ""
@@ -100,6 +112,9 @@ var _barrel_ax := Vector3.FORWARD  # weapon-local unit axes (from the clip's hol
 var _up_ax := Vector3.UP
 var _side_ax := Vector3.RIGHT
 var _grip_local := Vector3.ZERO
+var _real_mesh: Mesh                # D-127 realistic model in hand (null = the kit mesh)
+var _real_fit := Transform3D.IDENTITY  # realistic model space -> kit mesh space
+static var _real_meshes: Dictionary = {}  # model path -> Mesh
 var _ik_l: ArmIK
 var _act := ""                   # draw / holster / reload / swing, "" = none
 var _act_clip: GunPose.Clip
@@ -218,6 +233,8 @@ static func model_def(id: String) -> Dictionary:
 
 
 # Universal-rig extras: shared animation library, outfit colours, hair, hand-held weapon props.
+# "recolor" (D-128): {mesh node name: [r, g, b]} redraws those meshes in that colour, keeping the texture's shading
+# (shaders/recolor.gdshader) - Mixamo characters' clothes, hair and beards.
 func _dress(model: Node3D) -> void:
 	var skels := model.find_children("*", "Skeleton3D", true, false)
 	var skel: Skeleton3D = skels[0] if skels.size() > 0 else null
@@ -237,6 +254,69 @@ func _dress(model: Node3D) -> void:
 			clips[str(k)] = str(k)
 		_def = _def.duplicate()
 		_def.clips = clips
+	if _def.has("retarget_from") and skel:
+		for old: Node in model.find_children("*", "AnimationPlayer", true, false):
+			old.get_parent().remove_child(old)
+			old.free()
+		var rl := HumanoidRetarget.library(str(_def.path), model, skel, str(_def.retarget_from), _def.clips)
+		var rp := AnimationPlayer.new()
+		rp.name = "AnimationPlayer"
+		model.add_child(rp)
+		rp.root_node = NodePath("..")
+		rp.add_animation_library("", rl)
+		var rclips := {}
+		for k: StringName in rl.get_animation_list():
+			rclips[str(k)] = str(k)
+		_def = _def.duplicate()
+		_def.clips = rclips
+	if _def.has("hide_mesh_re"):
+		var hide := RegEx.create_from_string(str(_def.hide_mesh_re))
+		for mi: MeshInstance3D in model.find_children("*", "MeshInstance3D", true, false):
+			if hide.search(str(mi.name)):
+				mi.get_parent().remove_child(mi)
+				mi.free()
+	if _def.has("skin_texture"):
+		var skin_re := RegEx.create_from_string(str(_def.get("skin_mesh_re", ".")))
+		var tex := load(str(_def.skin_texture)) as Texture2D
+		for mi: MeshInstance3D in model.find_children("*", "MeshInstance3D", true, false):
+			if tex and mi.mesh and skin_re.search(str(mi.name)):
+				var sm := mi.get_active_material(0) as BaseMaterial3D
+				if sm:
+					sm = sm.duplicate() as BaseMaterial3D
+					sm.albedo_texture = tex
+					mi.set_surface_override_material(0, sm)
+	for part: Dictionary in _def.get("parts", []):
+		if skel == null:
+			break
+
+		var pscene := load(str(part.from)) as PackedScene
+		if pscene == null:
+			continue
+		var pinst := pscene.instantiate()
+		var pre := RegEx.create_from_string(str(part.get("mesh_re", ".")))
+		for pm: MeshInstance3D in pinst.find_children("*", "MeshInstance3D", true, false):
+			if not pre.search(str(pm.name)):
+				continue
+			var pc := pm.duplicate() as MeshInstance3D
+			skel.add_child(pc)
+			pc.skeleton = NodePath("..")
+			pc.set_meta("no_bounds", true)
+			if part.has("tint"):
+				var pt: Array = part.tint
+				var src_m := pm.get_active_material(0) as BaseMaterial3D
+				var hm := ShaderMaterial.new()
+				hm.shader = HAIR_SHADER
+				if src_m:
+					hm.set_shader_parameter("albedo_tex", src_m.albedo_texture)
+					hm.set_shader_parameter("normal_tex", src_m.normal_texture)
+					hm.set_shader_parameter("has_normal", src_m.normal_texture != null)
+				hm.set_shader_parameter("tint", Color(pt[0], pt[1], pt[2]))
+				pc.material_override = hm
+		pinst.free()
+	if _def.get("fix_normals", false):
+		for mi: MeshInstance3D in model.find_children("*", "MeshInstance3D", true, false):
+			if mi.mesh is ArrayMesh and mi.skin != null:
+				mi.mesh = _fixed_normals(mi.mesh as ArrayMesh)
 	if _def.has("anim_source"):
 		var src := str(_def.anim_source)
 		if not _anim_libs.has(src):
@@ -267,6 +347,29 @@ func _dress(model: Node3D) -> void:
 					var c: Array = o[k]
 					m.set_shader_parameter(k + "_color", Color(c[0], c[1], c[2]))
 			mi.material_override = m
+	var recolor: Dictionary = _def.get("recolor", {})
+	for mi: MeshInstance3D in model.find_children("*", "MeshInstance3D", true, false):
+		if recolor.is_empty() or mi.mesh == null or not recolor.has(str(mi.name)):
+			continue
+		var c: Array = recolor[str(mi.name)]
+		for si in mi.mesh.get_surface_count():
+			var src := mi.get_active_material(si) as BaseMaterial3D
+			var rm := ShaderMaterial.new()
+			rm.shader = RECOLOR_SHADER
+			if src:
+				rm.set_shader_parameter("albedo_tex", src.albedo_texture)
+				rm.set_shader_parameter("normal_tex", src.normal_texture)
+				rm.set_shader_parameter("has_normal", src.normal_texture != null)
+			rm.set_shader_parameter("tint", Color(c[0], c[1], c[2]))
+			mi.set_surface_override_material(si, rm)
+	if _def.get("alpha_scissor", false):  # D-128: a texture with an alpha channel made the whole body see-through
+		for mi: MeshInstance3D in model.find_children("*", "MeshInstance3D", true, false):
+			for si in (mi.mesh.get_surface_count() if mi.mesh else 0):
+				var am := mi.get_active_material(si) as BaseMaterial3D
+				if am and am.transparency != BaseMaterial3D.TRANSPARENCY_DISABLED:
+					am = am.duplicate() as BaseMaterial3D
+					am.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR
+					mi.set_surface_override_material(si, am)
 	var hairs: Array = _def.hair if typeof(_def.get("hair")) == TYPE_ARRAY else ([_def.hair] if _def.has("hair") else [])
 	for hair_path: String in hairs:
 		if skel == null:
@@ -283,14 +386,14 @@ func _dress(model: Node3D) -> void:
 				copy.material_override = hmat
 		hair.free()
 	for p: Dictionary in _def.get("props", []):
-		var bone := skel.find_bone(str(p.bone)) if skel else -1
+		var bone := ArmIK.bone(skel, str(p.bone)) if skel else -1
 		if bone < 0:
 			continue
 		var from := (load(str(p.from)) as PackedScene).instantiate()
 		var found := from.find_child(str(p.node), true, false) as MeshInstance3D
 		if found:
 			var att := BoneAttachment3D.new()
-			att.bone_name = str(p.bone)
+			att.bone_name = skel.get_bone_name(bone)
 			skel.add_child(att)
 			var mesh := MeshInstance3D.new()
 			mesh.name = str(p.node)
@@ -303,19 +406,45 @@ func _dress(model: Node3D) -> void:
 			att.add_child(mesh)
 		from.free()
 	for g: Dictionary in _def.get("gear", []):
-		if skel == null or skel.find_bone(str(g.bone)) < 0:
+		var gb := ArmIK.bone(skel, str(g.bone)) if skel else -1
+		if gb < 0:
 			continue
 		var att := BoneAttachment3D.new()
-		att.bone_name = str(g.bone)
+		att.bone_name = skel.get_bone_name(gb)
 		skel.add_child(att)
 		var gm := MeshInstance3D.new()
 		gm.mesh = _gear_mesh(g)
 		gm.set_meta("gear", true)
 		var pos: Array = g.get("pos", [0, 0, 0])
 		var rot: Array = g.get("rot_deg", [0, 0, 0])
-		gm.position = Vector3(pos[0], pos[1], pos[2])
+		var cm := 1.0  # D-128: Mixamo skeletons can sit in centimetres under a 0.01-scaled node; gear is in metres
+		var k := (model.global_transform.affine_inverse() * skel.global_transform).basis.get_scale().x
+		if k > 0.0 and k < 0.1:
+			cm = 1.0 / k
+		gm.position = Vector3(pos[0], pos[1], pos[2]) * cm
 		gm.rotation_degrees = Vector3(rot[0], rot[1], rot[2])
+		gm.scale = Vector3.ONE * cm
 		att.add_child(gm)
+
+
+# The mesh with smooth normals and tangents rebuilt (skin weights, UVs, materials and LODs kept); cached per source.
+static func _fixed_normals(src: ArrayMesh) -> ArrayMesh:
+	if _fixed_meshes.has(src):
+		return _fixed_meshes[src]
+	var im := ImporterMesh.new()  # through ImporterMesh so the distance LODs the import made are made again
+	for si in src.get_surface_count():
+		var st := SurfaceTool.new()
+		st.create_from(src, si)
+		var eight := src.surface_get_format(si) & Mesh.ARRAY_FLAG_USE_8_BONE_WEIGHTS
+		if eight:
+			st.set_skin_weight_count(SurfaceTool.SKIN_8_WEIGHTS)  # MakeHuman skins use up to 8 bones per vertex
+		st.generate_normals()
+		st.generate_tangents()
+		im.add_surface(Mesh.PRIMITIVE_TRIANGLES, st.commit_to_arrays(), [], {}, src.surface_get_material(si), "", eight)
+	im.generate_lods(60.0, 25.0, [])
+	var out := im.get_mesh()
+	_fixed_meshes[src] = out
+	return out
 
 
 static func _gear_mesh(g: Dictionary) -> Mesh:
@@ -357,12 +486,17 @@ static func _gear_mesh(g: Dictionary) -> Mesh:
 	return mesh
 
 
-# Shows the weapon mesh listed for this slot in weapons_by_slot (or none).
+# Shows the weapon mesh listed for this slot in weapons_by_slot (or none); with weapon_ids_by_slot (D-128) it holds
+# that weapon ID the way set_weapon does.
 func set_weapon_slot(slot: int) -> void:
 	if on_bike or _throw_style != "":
 		slot = -1  # throwing a disc: no gun in the hand
 	var names: Array = _def.get("weapons_by_slot", [])
 	var want := str(names[slot]) if slot >= 0 and slot < names.size() else ""
+	var ids: Array = _def.get("weapon_ids_by_slot", [])  # D-128: held with its real model + hand animations
+	if want != "" and slot < ids.size() and str(ids[slot]) != "":
+		set_weapon(want, str(ids[slot]))
+		return
 	_drop_gun()
 	for mi in _props:
 		mi.visible = str(mi.name) == want
@@ -459,10 +593,17 @@ func _show_gun(mesh: String, id: String) -> void:
 		if _first_person:
 			_held.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		add_child(_held)
-	_held.mesh = _held_src.mesh
-	_held.material_override = _held_src.material_override
-	for i in _held_src.get_surface_override_material_count():
-		_held.set_surface_override_material(i, _held_src.get_surface_override_material(i))
+	_real_mesh = _model_mesh(str(def.get("model", "")))
+	if _real_mesh:
+		_held.mesh = _real_mesh
+		_held.material_override = null
+		for i in _held.get_surface_override_material_count():
+			_held.set_surface_override_material(i, null)
+	else:
+		_held.mesh = _held_src.mesh
+		_held.material_override = _held_src.material_override
+		for i in _held_src.get_surface_override_material_count():
+			_held.set_surface_override_material(i, _held_src.get_surface_override_material(i))
 	_held.visible = true
 	_held_bone = -1
 	_held_att = null
@@ -481,6 +622,25 @@ func _show_gun(mesh: String, id: String) -> void:
 		b = _skeleton.get_bone_parent(b)
 	_axes_ready = false
 	gun_action("draw")
+
+
+# The mesh of a baked realistic weapon model (D-127), loaded once; null for "" or a missing file.
+static func _model_mesh(path: String) -> Mesh:
+	if path == "":
+		return null
+	if not _real_meshes.has(path):
+		var mesh: Mesh = null
+		var scene := load(path) as PackedScene if ResourceLoader.exists(path) else null
+		if scene:
+			var inst := scene.instantiate()
+			var found := inst.find_children("*", "MeshInstance3D", true, false)
+			if inst is MeshInstance3D:
+				found.push_front(inst)
+			if not found.is_empty():
+				mesh = (found[0] as MeshInstance3D).mesh
+			inst.free()
+		_real_meshes[path] = mesh
+	return _real_meshes[path]
 
 
 func _ready_left() -> bool:
@@ -780,6 +940,9 @@ func _apply_gun(delta: float) -> void:
 		var on := _held != null and _held.visible and _throw_style == ""
 		_model.position = _fp_base + (Vector3(0.0, float(GunPose.data().get("fp_lift_m", 0.0)),
 			-float(GunPose.data().get("fp_forward_m", 0.0))) if on else Vector3.ZERO)
+		if _throw_style == "":  # D-127: the cartoon arms dwarf a real-size weapon - first person shows the weapon alone
+			_model.visible = not (on and _real_mesh != null)
+	var arms_hidden := _first_person and _real_mesh != null
 	if _held == null or not _held.visible or _throw_style != "" or not advanced:
 		return
 	var node_to_skel := _skeleton.global_transform.affine_inverse() * global_transform
@@ -789,6 +952,8 @@ func _apply_gun(delta: float) -> void:
 	var w_clip := global_transform.affine_inverse() * _held_src.global_transform
 	if not _axes_ready:
 		_find_axes(w_clip, skel_to_node * (_ik_l if _held_left else _ik).hand_tip(_skeleton))
+	if _real_mesh:
+		w_clip = w_clip * _real_fit
 	var off := Vector3.ZERO
 	var rot := Vector3.ZERO
 	var left := 0.0
@@ -825,7 +990,7 @@ func _apply_gun(delta: float) -> void:
 	# Keep both grips within reach: pull the weapon in toward a shoulder it would leave the hand short of.
 	var d := GunPose.data()
 	var sup: Variant = _gun_def.get("support")
-	var box := _held_src.get_aabb()
+	var box := _held.get_aabb()
 	var sup_local := Vector3.ZERO
 	if sup is Array:
 		var a: Array = sup
@@ -836,7 +1001,7 @@ func _apply_gun(delta: float) -> void:
 	var sh_l := skel_to_node * _ik_l.shoulder(_skeleton)
 	var reach_r := _ik.arm_length(_skeleton) * scale_k * 0.96
 	var reach_l := _ik_l.arm_length(_skeleton) * scale_k * 0.96
-	for k in 2:
+	for k in 0 if arms_hidden else 2:
 		var gr := wd * _grip_local
 		if gr.distance_to(sh_r) > reach_r:
 			wd.origin += sh_r + (gr - sh_r).normalized() * reach_r - gr
@@ -845,6 +1010,10 @@ func _apply_gun(delta: float) -> void:
 			if sp.distance_to(sh_l) > reach_l:
 				wd.origin += (sh_l + (sp - sh_l).normalized() * reach_l - sp) * (1.0 - left * 2.0)
 	_held.transform = wd
+	if arms_hidden:  # no hands on screen to place
+		grip_error_r = 0.0
+		grip_error_l = 0.0
+		return
 	var target_r := wd * _grip_local
 	_ik.reach(_skeleton, node_to_skel * target_r, node_to_skel.basis * GunPose._v3(d.get("pole_right", [0.8, -1, 0.5])))
 	grip_error_r = (skel_to_node * _ik.hand_tip(_skeleton)).distance_to(target_r)
@@ -896,6 +1065,13 @@ func _find_axes(w_clip: Transform3D, hand: Vector3) -> void:
 				ui = i
 		_up_ax = axes[ui] * signf((w_clip.basis * axes[ui]).dot(Vector3.UP) + 0.0001)
 	_side_ax = _barrel_ax.cross(_up_ax).normalized()
+	if _real_mesh:  # D-127: the realistic model on the kit mesh's grip and axes, at its real size
+		_real_fit = Transform3D(Basis(_side_ax, _up_ax, -_barrel_ax) * Basis.from_scale(Vector3.ONE / w_clip.basis.get_scale()),
+			_grip_local)
+		_grip_local = Vector3.ZERO
+		_barrel_ax = Vector3.FORWARD
+		_up_ax = Vector3.UP
+		_side_ax = Vector3.RIGHT
 	_axes_ready = true
 
 
@@ -944,8 +1120,8 @@ func _bounds(node: Node) -> AABB:
 	var first := true
 	for mi: Node in node.find_children("*", "MeshInstance3D", true, false):
 		var m := mi as MeshInstance3D
-		if m.skin == null and (_def.has("weapons_by_slot") or m.has_meta("gear")):
-			continue  # weapons laid out beside the body (and gear) would skew the height
+		if (m.skin == null and (_def.has("weapons_by_slot") or m.has_meta("gear"))) or m.has_meta("no_bounds"):
+			continue  # weapons laid out beside the body (and gear, hair parts) would skew the height
 		var box := _local_xform(m, node) * m.get_aabb()
 		out = box if first else out.merge(box)
 		first = false

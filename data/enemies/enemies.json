@@ -217,7 +217,7 @@
 		"wander_radius": 4.0,
 		"wander_pause": 2.0,
 		"models": [
-			"survivor_shaun"
+			"mx_hunter"
 		],
 		"scale": 1.12,
 		"tint": [

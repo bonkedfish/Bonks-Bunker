@@ -21,3 +21,5 @@
 /assets/characters/mixamo/
 # D-116: the Sketchfab downloads (unpacked into assets/models/vehicles/)
 /assets/vehicles/
+# D-127: the raw Sketchfab weapon downloads (baked into assets/weapons/real/ by tools/weapons/bake_real_weapons.py)
+/assets/weapons/incoming/

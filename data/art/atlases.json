@@ -1,0 +1,13 @@
+{
+	"_comment": "D-130 CC0 leaf / needle atlases from ambientCG, input to tools/assets/fetch_atlases.gd. Per key: ambientcg_id, zip = the download variant, bytes = expected zip size (checked), maps = our map name -> the suffix of the file inside the zip. Files land in out_dir/<key>/<map>.jpg.",
+	"source": "ambientCG (ambientcg.com), CC0",
+	"zip_url": "https://ambientcg.com/get?file=%s_%s.zip",
+	"out_dir": "res://assets/textures",
+	"user_agent": "KearneyRPG-asset-import/0.1 (personal Godot game project)",
+	"atlases": {
+		"leaves_broad": {"ambientcg_id": "LeafSet024", "zip": "1K-JPG", "bytes": 4744373, "use": "leaf cards on leafy trees and bushes (D-130)",
+			"maps": {"albedo": "_Color.jpg", "opacity": "_Opacity.jpg", "normal": "_NormalGL.jpg"}},
+		"leaves_needle": {"ambientcg_id": "LeafSet019", "zip": "1K-JPG", "bytes": 5544781, "use": "needle cards on pines, spruces and cedars (D-130)",
+			"maps": {"albedo": "_Color.jpg", "opacity": "_Opacity.jpg", "normal": "_NormalGL.jpg"}}
+	}
+}

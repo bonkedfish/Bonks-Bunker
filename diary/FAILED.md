@@ -249,3 +249,39 @@ Approach — why it failed — what replaced it.
   forward alone (+37 deg) only got to 0.86 m; the rider now also slides up the seat toward the bars until the hands
   reach (0.000 m error). (3) One bike_test perf sample read 14.5 ms riding; the next three 5.9-6.8 ms with no
   change - the PC was busy.
+- 2026-11-29 D-127 first person with real-size guns: (1) clip hold only (D-125 settings) - the gun pointed 28 deg down
+  0.15 m in front of the chest, entirely below the frame (the kit guns were 1.5 m long, so they reached into view).
+  (2) fp_hold + arms raised 0.45 m - the gun was in view but the chibi survivor's huge hands covered half the
+  screen and hid it. Fixed by hiding the arms while a real weapon is held.
+- 2026-11-29 D-128: (1) glasses guessed in the wrong place twice - the Mixamo head bone's face is ~0.14 m in front of
+  it (0.105 was inside the head); axes are +Y up, +Z forward. (2) "perf 22-28 ms" with five Mixamo friends was the
+  first seconds after loading (shader compiles / texture uploads); measured again later 6.0-6.6 ms - sample perf
+  after a few seconds, not right after set_model. (3) His old "Walking.fbx" is the zombie walk duplicate, so the
+  human walk is "Walking human.fbx".
+- 2026-11-29 D-129 Cottonmill: (1) full-width rebuild of rows 0-2 (120 cells) was stopped after ~19 min by the
+  Godot runner before saving anything - added only_cols so rebuild_cottonmill builds ~25 cells (~10 min). (2) 3D
+  leaves first came out grey: SurfaceTool.generate_normals faced them down; normals now set straight up.
+  (3) editing the generated paint .tres didn't change anything - the cell scenes carry their own copy of the paint
+  material, so paint changes need the cells rebuilt. (4) assets/textures/dirt is orange clay; Cottonmill's paths
+  use gravel_shoulder (grey-brown) instead.
+- 2026-11-29 D-129 soft paint "choppy": (1) alpha-hash dithering + a fade clamped per vertex on the 4 m terrain grid
+  looked speckled and followed the triangles. (2) Subdividing into small triangles (to give the fade vertices) made a
+  checkerboard of missing dirt / leaf pieces - not tracked down; dropped. Fix that worked: store the UNclamped
+  distance to the edge per vertex (UV2) and fade per pixel in shaders/ground_paint.gdshader (alpha-blended, noise
+  breakup), paths split in two at the centre line so the peak has vertices.
+- 2026-11-29 D-130 textured trees: (1) one flat needle card per sprig - edge-on from eye height it vanished, spruces
+  read as a bare pole; fixed with two crossed cards per sprig. (2) StandardMaterial3D double-sided leaf cards - Godot
+  flips the normal on back faces, so half the cards in a crown lit as if facing inward (dark blotches); fixed with
+  shaders/tree_leaves.gdshader keeping the crown normal on both faces. (3) Dividing the leaf atlases per colour
+  channel by their mean turned brown needle tips magenta; the cards are baked as grey luminance instead. (4) Saving
+  the new tree meshes over world/generated/vegetation/tree_*.res did NOT change the map: the built cells embed their
+  MultiMesh meshes (ResourceSaver FLAG_CHANGE_PATH didn't link them - 0 of the builder's meshes had a .res path), so
+  retrofit_tree_lods.gd swaps the mesh inside every cell. (5) Near range 110 m showed low-poly trees ~60 m away -
+  visibility ranges are measured from each 64 m block's centre; 160 m fixed it.
+- 2026-11-29 D-131 MakeHuman bodies: (1) the FBX normals came in speckled (lit / unlit dots on the shaded side,
+  quilted jeans) - not mipmaps or alpha; fixed by rebuilding normals at load (fix_normals). (2) The first rebuild made
+  bodies and clothes vanish: SurfaceTool dropped MakeHuman's 8-bone skin weights - set SKIN_8_WEIGHTS and commit with
+  ARRAY_FLAG_USE_8_BONE_WEIGHTS. (3) The rebuild also dropped the import's LODs (4 bodies = 271k primitives) - built
+  through ImporterMesh.generate_lods (66k). (4) Driving MakeHuman: its scripting / shell plugins can't be switched on
+  for me (refused), the Windows Save As dialog froze under remote input, and a hair / clothes added after typed slider
+  values stays fitted to the old body until a value changes again.

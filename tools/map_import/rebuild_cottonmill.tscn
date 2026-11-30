@@ -1,0 +1,10 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://tools/map_import/rebuild_rows.gd" id="1"]
+
+[node name="RebuildCottonmill" type="Node"]
+script = ExtResource("1")
+first_row = 0
+last_row = 2
+first_col = 0
+last_col = 2

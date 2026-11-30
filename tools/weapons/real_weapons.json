@@ -1,0 +1,16 @@
+{
+	"_comment": "D-127 realistic weapon models, input to tools/weapons/bake_real_weapons.py. Per weapon ID: src = the Sketchfab glTF folder (unzipped assets/weapons/incoming/<src>.zip), length_m = real overall length, forward = source-space direction from the grip toward the muzzle / blade tip (or bore = [rear point, muzzle point] when the model is tilted), up = source-space direction that is up when held (sights / spine / axe pick), grip = source-space point where the right hand holds it, keep = [axis, min, max] keeps only triangles whose centre lies there (drops display extras), drop_materials = material names to leave out. The bake writes assets/weapons/real/<id>.glb: one mesh, grip at the origin, muzzle / blade toward -Z, up +Y, metres, textures at most tex_px.",
+	"tex_px": 1024,
+	"weapons": {
+		"pistol_9mm": {"src": "beretta92fs", "length_m": 0.217, "forward": [0, 0, -1], "up": [0, 1, 0], "grip": [0, 0.05, 0.65]},
+		"revolver_44": {"src": "colt_python_.357_magnum", "length_m": 0.292, "bore": [[42.1, 14.5, -5], [42.1, 11.6, -25]], "up": [0, 1, 0], "grip": [42.1, 7, 19], "keep": [0, 35, 50]},
+		"smg_9mm": {"src": "mp5", "length_m": 0.7, "forward": [0, 0, 1], "up": [0, 1, 0], "grip": [0, 0.14, -0.075]},
+		"shotgun_pump": {"src": "simple_old_shotgun", "length_m": 1.05, "forward": [0, 0, 1], "up": [0, 1, 0], "grip": [0, 70, 15]},
+		"rifle_hunting": {"src": "sniper_rifle", "length_m": 1.1, "forward": [0, 0, 1], "up": [0, 1, 0], "grip": [0, -0.025, -0.07], "drop_materials": ["Sniper_rifle_ammo"]},
+		"rifle_ar": {"src": "ar-15_game_ready", "length_m": 0.86, "forward": [0, 0, -1], "up": [0, 1, 0], "grip": [0, -1.2, 2.3]},
+		"rifle_sniper": {"src": "sniper_riflesvt-38", "length_m": 1.22, "forward": [0, 0, -1], "up": [0, 1, 0], "grip": [-11.9, -17, 33]},
+		"bat_baseball": {"src": "bloody_baseball_bat", "length_m": 0.84, "forward": [0, 1, 0], "up": [1, 0, 0], "grip": [0, -0.33, 0]},
+		"knife_combat": {"src": "combat_knife", "length_m": 0.3, "forward": [0, 1, 0], "up": [1, 0, 0], "grip": [-3.5, -250, 0]},
+		"axe_fire": {"src": "fire_axe", "length_m": 0.9, "forward": [0, 0, 1], "up": [27.8, 9.4, 0], "grip": [1.66, -13.86, -33]}
+	}
+}

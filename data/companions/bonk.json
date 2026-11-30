@@ -17,7 +17,7 @@
 	"aim_spread_degrees": 3.5,
 	"melee_range": 2.0,
 	"melee_interval": 0.9,
-	"model": "survivor_matt",
+	"model": "mx_bonk",
 	"weapon": "pistol_9mm",
 	"melee_weapon": "bat_baseball",
 	"self_revive_seconds": 20.0,

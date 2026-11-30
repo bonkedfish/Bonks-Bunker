@@ -1,5 +1,6 @@
 # Release — one-run GitHub release (run this scene directly). Picks the next version from the repo's tags
-# (alpha2.1 -> alpha2.2 ...; release.json "min_version" lifts it to a bigger jump like alpha3.0), exports Windows + macOS from the same commit, smoke-tests the Windows exe, zips,
+# (alpha2.1 -> alpha2.2 ...; beta outranks alpha, so after beta1.0 come beta1.1 ...; release.json "min_version" lifts
+# it to a bigger jump like alpha3.0 or beta1.0), exports Windows + macOS from the same commit, smoke-tests the Windows exe, zips,
 # splits any file over split_mb (GitHub caps release files at 2 GiB), commits + pushes the source, then publishes
 # ONE prerelease with both platforms. Creates the GitHub repo on first run. Nothing is published if any step fails.
 # The real models (D-112): the Mixamo zombies are gitignored and fall back to CC0 cartoon ones when missing, so a
@@ -54,8 +55,8 @@ func _run() -> bool:
 	if forced == "":
 		var floor_ver := _parse_version(str(cfg.get("min_version", "")))  # a version jump (alpha3.0): never below it
 		var picked := _parse_version(ver)
-		if not floor_ver.is_empty() and (floor_ver[0] > picked[0] or (floor_ver[0] == picked[0] and floor_ver[1] > picked[1])):
-			ver = "alpha%d.%d" % [floor_ver[0], floor_ver[1]]
+		if not floor_ver.is_empty() and _newer(floor_ver, picked):
+			ver = _format_version(floor_ver)
 	_say("version: %s%s" % [ver, "  (force_version: rebuilding it in place)" if forced != "" else ""])
 
 	var out_dir := ProjectSettings.globalize_path(BUILD_DIR) + "/" + ver
@@ -196,7 +197,7 @@ func _ensure_repo(cfg: Dictionary) -> bool:
 	return true
 
 
-# Highest alphaX.Y tag on GitHub + 0.1, or first_version when there is none.
+# Highest alphaX.Y / betaX.Y tag on GitHub + 0.1, or first_version when there is none.
 func _next_version(first: String) -> String:
 	var r := _exec(_git, ["-C", _root, "ls-remote", "--tags", "origin"])
 	if r.code != 0 and r.text.strip_edges() != "":
@@ -205,17 +206,29 @@ func _next_version(first: String) -> String:
 	var best := []
 	for line in r.text.split("\n"):
 		var p := _parse_version(line.get_slice("refs/tags/", 1).trim_suffix("^{}").strip_edges())
-		if not p.is_empty() and (best.is_empty() or p[0] > best[0] or (p[0] == best[0] and p[1] > best[1])):
+		if not p.is_empty() and (best.is_empty() or _newer(p, best)):
 			best = p
 	if best.is_empty():
 		return first
-	return "alpha%d.%d" % [best[0], best[1] + 1]
+	return _format_version([best[0], best[1], best[2] + 1])
 
 
+# "beta1.0" -> [1 (alpha 0, beta 1), 1, 0]; [] if it isn't a version.
 func _parse_version(s: String) -> Array:
-	var re := RegEx.create_from_string("^alpha(\\d+)\\.(\\d+)$")
+	var re := RegEx.create_from_string("^(alpha|beta)(\\d+)\\.(\\d+)$")
 	var m := re.search(s)
-	return [] if m == null else [int(m.get_string(1)), int(m.get_string(2))]
+	return [] if m == null else [0 if m.get_string(1) == "alpha" else 1, int(m.get_string(2)), int(m.get_string(3))]
+
+
+func _format_version(v: Array) -> String:
+	return "%s%d.%d" % ["beta" if int(v[0]) == 1 else "alpha", v[1], v[2]]
+
+
+func _newer(a: Array, b: Array) -> bool:
+	for i in 3:
+		if int(a[i]) != int(b[i]):
+			return int(a[i]) > int(b[i])
+	return false
 
 
 func _export(platform: String, path: String) -> bool:
@@ -320,19 +333,33 @@ func _split(path: String, limit: int) -> PackedStringArray:
 	return parts
 
 
+# Release notes with the exact commands for THIS release's files (user, 2026-11-29: real file names, ready to paste
+# into a terminal - not "file1 file2"). Assumes the downloads are in the Downloads folder.
 func _notes(ver: String, exe: String, assets: PackedStringArray) -> String:
-	var split := false
+	var win: Array = []
+	var mac: Array = []
 	for a in assets:
-		if a.ends_with(".001"):
-			split = true
-	var n := "Alpha build %s.\n\n" % ver
-	n += "**Windows:** unzip and run `%s.exe`.\n\n" % exe
-	n += "**Mac:** unzip, then right-click `%s.app` > Open the first time (the app isn't notarized). " % exe
-	n += "If macOS says it's damaged, run `xattr -cr ` followed by the app's path in Terminal.\n"
-	if split:
-		n += "\n**Split downloads:** download every `.001`, `.002` ... part into one folder and open the `.001` "
-		n += "with 7-Zip (Windows) or The Unarchiver (Mac). Or join them first - Windows: "
-		n += "`copy /b file.zip.001+file.zip.002 file.zip`, Mac: `cat file.zip.0* > file.zip`.\n"
+		(mac if a.get_file().contains("-mac.zip") else win).append(a.get_file())
+	var win_zip := "%s-%s-windows.zip" % [exe, ver]
+	var mac_zip := "%s-%s-mac.zip" % [exe, ver]
+	var n := "%s build %s.\n\n" % ["Beta" if ver.begins_with("beta") else "Alpha", ver]
+	n += "## Windows\n\nDownload every file below whose name has `-windows` in it (%s) into your Downloads folder.\n\n" % \
+		", ".join(win.map(func(f: String) -> String: return "`%s`" % f))
+	n += "Then open **PowerShell** (Start menu > type PowerShell > Enter), paste this and press Enter:\n\n```powershell\ncd $HOME\\Downloads\n"
+	if win.size() > 1:
+		n += "cmd /c copy /b %s %s\n" % ["+".join(win), win_zip]  # no quotes: PowerShell passes a+b through as one word
+	n += "Expand-Archive -Force %s -DestinationPath .\n" % win_zip
+	n += ".\\%s\\%s.exe\n```\n\n" % [exe, exe]
+	n += "Next time, just run `%s.exe` in the `%s` folder in Downloads.\n\n" % [exe, exe]
+	n += "## Mac\n\nDownload every file below whose name has `-mac` in it (%s) into your Downloads folder.\n\n" % \
+		", ".join(mac.map(func(f: String) -> String: return "`%s`" % f))
+	n += "Then open **Terminal** (Cmd+Space > type Terminal > Enter), paste this and press Enter:\n\n```bash\ncd ~/Downloads\n"
+	if mac.size() > 1:
+		n += "cat %s > %s\n" % [" ".join(mac), mac_zip]
+	n += "unzip -oq %s\n" % mac_zip
+	n += "xattr -cr %s.app\nopen %s.app\n```\n\n" % [exe, exe]
+	n += "(`xattr` clears the \"damaged / unidentified developer\" block - the app isn't notarized.) Next time, just open "
+	n += "`%s.app` in Downloads.\n" % exe
 	return n
 
 

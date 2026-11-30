@@ -26,6 +26,7 @@ Sfx="*res://scripts/audio/sfx.gd"
 
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
+window/size/initial_position_type.debug=4
 
 [input]
 

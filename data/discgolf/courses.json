@@ -138,7 +138,7 @@
  "cottonmill": {
   "name": "Cottonmill DGC",
   "landmark": "cottonmill_dgc",
-  "look": {"basket": "modern", "tee": "concrete", "sign": "frame", "ring": "", "wear": 0.5},
+  "look": {"basket": "modern", "tee": "concrete", "sign": "wood_post", "ring": "", "wear": 0.5},
   "box": [
    -3264.0,
    -2554.7

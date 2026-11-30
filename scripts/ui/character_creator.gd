@@ -1,15 +1,16 @@
 # CharacterCreator — "Your survivor" (D-096), opened by the host on the owner's screen every time they load into a
 # world (Player.ask_name), filled in with the character's name and look. Left: a turntable preview of the look
 # (its own small 3D world in a SubViewport, idle animation, drag to spin). Right: the name, and < > pickers for
-# body, skin, hair, hair colour, beard, shirt, pants, shoes, hat, extra and accent colour, Randomize and Play.
+# body, outfit, skin, height, hair, hair colour, hat, extra and accent colour (MakeHuman bodies, D-131), Randomize
+# and Play.
 # Play (or Enter in the name field) sends both to the host (Player.submit_look), which cleans and saves them. A
 # blank name keeps it open. Esc can't skip it. Builds its controls in code; added under $UI by Main as "Creator".
 # Group "name_prompt" (tests call submit("Name")). Depends on: AppearanceRules, CharacterAnimator, NameTag.
 extends Control
 
 const NameTag := preload("res://scripts/player/name_tag.gd")
-const ROWS := [["body", "Body"], ["skin", "Skin"], ["hair", "Hair"], ["hair_color", "Hair colour"], ["beard", "Beard"],
-	["shirt", "Shirt"], ["pants", "Pants"], ["shoes", "Shoes"], ["hat", "Hat"], ["extra", "Extra"], ["accent", "Hat / extra colour"]]
+const ROWS := [["body", "Body"], ["outfit", "Outfit"], ["skin", "Skin"], ["height", "Height"], ["hair", "Hair"],
+	["hair_color", "Hair colour"], ["hat", "Hat"], ["extra", "Extra"], ["accent", "Hat / extra colour"]]
 const SPIN_SPEED := 0.6
 
 var look: Dictionary = {}
@@ -170,12 +171,10 @@ func submit(typed := "") -> void:
 
 
 func _step(key: String, dir: int) -> void:
-	var opts := AppearanceRules.choices(key)
+	var opts := AppearanceRules.choices(key, look)
 	var i := opts.find(look[key])
 	var next := look.duplicate()
 	next[key] = opts[posmod(i + dir, opts.size())]
-	if key == "body" and next.body != "male":
-		next.beard = false
 	_set_look(next)
 
 
@@ -185,7 +184,6 @@ func _set_look(new_look: Dictionary) -> void:
 		(_values[key] as Label).text = AppearanceRules.label(key, look[key]) if not AppearanceRules.COLOR_KEYS.has(key) else ""
 		if _swatches.has(key):
 			(_swatches[key] as ColorRect).color = AppearanceRules.color_of(key, int(look[key]))
-	_values.beard.get_parent().visible = look.body == "male"
 	_preview.set_model(AppearanceRules.model_of(look), false, AppearanceRules.dress(look))
 
 

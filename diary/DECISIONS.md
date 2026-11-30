@@ -665,3 +665,68 @@ Locked unless flagged. Each entry: decision — reason.
   * Co-op: the host's chassis numbers are the truth; net_state grows 10 -> 15 floats (fork, shock, slide, skid,
     throttle) and other players' bikes ease toward them like lean and pitch already do. The owner predicts them with
     the same pure code.
+- **D-125** (2026-11-29) User asks: (1) every game / test window I launch opens on the monitor his mouse is on -
+  project.godot `display/window/size/initial_position_type.debug=4` ("Center of Screen With Mouse Pointer"; the
+  `.debug` override leaves exported builds as they were; 3 would have been "Other Screen"). (2) First-person gun +
+  hands took half the screen (D-123's fp_hold pulled the gun to the camera): first person goes back to the model's
+  own gun-holding clip (no fp_hold), lifted 0.22 m and 0.04 m forward so the gun shows bottom-centre at about a
+  fifth of the screen; the hands sit just below the frame. Third person / other players unchanged.
+- **D-126** (2026-11-29, user pick) MakeHuman NPCs come in as FBX straight from MakeHuman ("Game engine" skeleton);
+  I retarget the game's existing clips onto them in Godot (no Mixamo step). Trade-off accepted: hands / feet may
+  need fixing per model. MakeHuman output is CC0, so these can live in the public repo (unlike Mixamo files).
+- **D-127** (2026-11-29, user pick) Realistic weapons from a free CC0 / CC-BY pack: I find candidates, the user signs
+  in and downloads (account + downloads are his), I wire them in at real sizes; CC-BY ones get a credits entry.
+- **D-127 build** (2026-11-29) The 10 downloads (all CC BY 4.0, credited in CREDITS.md) are baked by
+  tools/weapons/bake_real_weapons.py (settings tools/weapons/real_weapons.json; raw zips gitignored in
+  assets/weapons/incoming/) into assets/weapons/real/<id>.glb: grip at the origin, muzzle -Z, up +Y, real length,
+  1K textures. Mapping: Beretta 92FS = pistol_9mm, Colt Python = revolver_44, MP5 = smg_9mm, "Simple old shotgun"
+  (pump) = shotgun_pump, wooden scoped bolt "Sniper Rifle" = rifle_hunting, AR-15 = rifle_ar, SVT-38 = rifle_sniper,
+  nailed bat = bat_baseball, combat knife, fire axe. weapon_anims.json "model" per weapon; CharacterAnimator fits it
+  onto the kit mesh's grip and axes (support points re-tuned for the real guns). First person: the cartoon arms
+  dwarf real-size guns, so while a real weapon is held the arms are hidden and the gun sits by fp_hold (classic
+  floating viewmodel, fp_lift_m 0.45). NPC guns (no animations) still show the kit meshes.
+- **D-128** (2026-11-29, user pick) Friend NPCs come from MIXAMO characters (over Sketchfab people or staying with
+  MakeHuman; D-126's MakeHuman .mhm files stay on his PC as a fallback). I pick the closest stock character per
+  person; edits are only scale (height), recolours (clothes / hair / skin regions of the texture) and simple gear
+  (e.g. glasses from D-061 primitives) - no face reshaping. Raw files gitignored as D-112. NPC names: Bonk, Micah,
+  Hunter, "Evan Jerkin Jenkins", "John Pork". Shortlist offered: Bonk = Leonard, Micah = Lewis (alt Bryce),
+  Hunter = Adam (grey hoodie + beard -> orange-red hoodie, jeans, ginger), Evan = Remy (blond, shorts),
+  John Pork = Bryce (alt Josh).
+- **D-128 build** (2026-11-29) CharacterAnimator: "recolor" {mesh: rgb} (shaders/recolor.gdshader keeps the texture's
+  shading + cut-out alpha), "alpha_scissor" (a body texture with an alpha channel drew Micah see-through),
+  "weapon_ids_by_slot" (set_weapon_slot holds that weapon ID like set_weapon), gear/props find bones by suffix
+  (ArmIK.bone: Mixamo's mixamorig_ / mixamorig4_ / mixamorig9_ prefixes differ per character) and a Mixamo throw_rigs
+  entry. Micah = Meekachu (assumed from the name; not confirmed by the user).
+- **D-129** (2026-11-29, user picks from his Cottonmill photos) Cottonmill realism: fallen leaves = Poly Haven CC0
+  "Leaves Forest Ground" ground texture (approved 13.1 MB, 2K) under the trees + a light scatter of 3D leaves around
+  tees and baskets; also wooden single-post hole signs with small black boards, worn dirt paths down the fairways,
+  and the tree mix swapped to mostly cedars / pines with bare cottonwoods (paths + trees need the Cottonmill cells
+  re-baked).
+- **D-129 paths** (2026-11-29, user ask "blend the pathways so they look natural") Cottonmill's dirt paths fade into
+  the leaves across their width (GroundPaint soft paths: three bands, alpha from the centre line, edge_m 1.1), wander
+  up to 0.45 m off the straight line, and vary 0.88-1.12x in width per hole (build_cottonmill_ground.py).
+- **D-130** (2026-11-29, user pick "upgrade my code trees" over downloaded tree models / SpeedTree-style packs) Realistic
+  trees keep the procedural TreeMesh shapes (colliders, disc hits, species data unchanged) but draw them with CC0 photo
+  textures: Poly Haven bark_brown_02 (leafy) / pine_bark (conifers) on UV'd bark tubes, and alpha-scissor leaf cards -
+  broadleaf twig clusters baked from ambientCG LeafSet024, needle sprigs from LeafSet019 (approved ~28 MB download;
+  tools/assets/fetch_atlases.tscn, tools/trees/bake_tree_cards.py -> assets/textures/tree_cards/). Card textures are
+  grey and tinted per species by vertex colour, so canopy_colors still decide the look. LOD: textured mesh to
+  cards.near_m (160 m; visibility is measured from 64 m block centres), the old vertex-coloured mesh from there to visible_m, the far shell beyond (unchanged).
+- **D-131** (2026-11-29, user pick "MakeHuman parts" over Mixamo-only presets / a paid creator asset) Realistic
+  character creation: the user exports several MakeHuman (CC0 output) bodies - builds and skin tones - plus hair and
+  clothes as separate meshes on one shared "Game engine" skeleton; the creator (D-096 AppearanceRules) lets players
+  pick body, hair, clothes, colours and height. Files may go in the repo (CC0).
+- **D-131 build** (2026-11-29) The creator now builds players from MakeHuman exports: 4 bodies (male / female x
+  average / heavy) x 2 outfits each, every body + outfit one FBX (the outfit export, whose body already has the faces
+  under the clothes removed), drawn by CharacterAnimator model "mh_human" with the path, skin texture (4: Light,
+  Fair, Olive, Dark), height (1.55-1.95 m in 5 cm steps) and hair (6 styles from their own exports, copied onto the
+  skeleton and recoloured with hair_recolor.gdshader) from AppearanceRules.dress. Looks are now {body, outfit, skin,
+  height, hair, hair_color, hat, extra, accent}; beard and shirt / pants / shoe colours are gone (the MakeHuman
+  clothes are one textured mesh each); hats / extras stay as bone gear (Head pieces 2.5 cm lower). Animations: the
+  CC0 UAL clips already in the repo, put on the MakeHuman skeleton by HumanoidRetarget (bone names match ignoring
+  case; rest-pose difference fixed per bone), so a fresh clone needs no Mixamo files. First-person arms unchanged.
+- **D-132** (2026-11-29, user) This release is **beta1.0**; versions go on beta1.1, beta1.2 ... (tools/release:
+  beta outranks alpha, release.json min_version beta1.0). Standing rule from now on: release notes give the exact,
+  ready-to-paste commands with this release's real file names (PowerShell: join the parts, unzip, run; Terminal: cat
+  the parts, unzip, xattr, open) - never "file1 file2".
+

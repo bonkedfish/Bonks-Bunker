@@ -3,7 +3,7 @@
 	"display_name": "Hunter Conner",
 	"dialogue_tree": "hunter_talk",
 	"bark_prefix": "hunter_",
-	"model": "survivor_shaun",
+	"model": "mx_hunter",
 	"talk_range": 3.0,
 	"subtitle_range": 30.0,
 	"greet_range": 20.0,

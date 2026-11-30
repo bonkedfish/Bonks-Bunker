@@ -3,7 +3,7 @@
 	"display_name": "Meekachu",
 	"dialogue_tree": "meekachu_talk",
 	"bark_prefix": "meekachu_",
-	"model": "survivor_sam",
+	"model": "mx_meekachu",
 	"talk_range": 3.0,
 	"subtitle_range": 18.0,
 	"greet_range": 10.0,

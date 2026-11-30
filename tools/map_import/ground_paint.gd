@@ -3,20 +3,27 @@
 # each is clipped to every terrain triangle it covers and laid on that triangle's plane, a few cm up (one lift per
 # layer so overlapping layers never z-fight; paths go above sidewalk strips). One mesh per paint material per cell,
 # no collision, no shadows. Used only by the offline importer (build_cells).
-# Paint file: {materials {id: {color, roughness?, texture?, tile_m?}}, layers [id, ...] (bottom to top),
+# Paint file: {materials {id: {color, roughness?, texture?, tile_m?, edge_m?}}, layers [id, ...] (bottom to top),
 #   polys [{mat, poly [[x, z], ...]}], paths [{mat, width, line [[x, z], ...]}]}
+# edge_m (D-129): the paint fades out over this far inside each shape's edge (distance to the edge per vertex in UV2 into
+# shaders/ground_paint.gdshader: noise-broken, alpha-blended, layers ordered by render_priority; optional noise_m /
+# breakup), so leaf litter / worn dirt blend into the grass instead of ending in a hard line (paths fade across
+# their width, from the centre line out); a texture's normal.jpg
+# is used too when it has one.
 # Depends on: imported textures (assets/textures/<id>/albedo.jpg).
 extends RefCounted
 
 const LIFT_BASE := 0.03
 const LIFT_STEP := 0.02
 const TEXTURES_DIR := "res://assets/textures"
+const SOFT_SHADER := preload("res://shaders/ground_paint.gdshader")
 
 var _mat_dir := ""
 var _order: Array[String] = []    # material keys, bottom to top
 var _mats: Dictionary = {}        # key -> Material
 var _lift: Dictionary = {}        # key -> metres above the terrain
 var _shapes: Array = []           # [key, PackedVector2Array map-space polygon, Rect2 bounds]
+var _edge: Dictionary = {}        # key -> edge_m (0 = hard edge)
 
 
 func _init(mat_dir: String) -> void:
@@ -31,7 +38,8 @@ func add(paint: Dictionary, prefix: String, pos: Vector2, rot: float) -> void:
 		var key := prefix + "_" + id
 		_order.append(key)
 		_lift[key] = LIFT_BASE + LIFT_STEP * i
-		_mats[key] = _material(key, paint.materials[id])
+		_mats[key] = _material(key, paint.materials[id], i)
+		_edge[key] = float(paint.materials[id].get("edge_m", 0.0))
 	for p: Dictionary in paint.get("polys", []):
 		var poly := PackedVector2Array()
 		for v: Array in p.poly:
@@ -39,6 +47,8 @@ func add(paint: Dictionary, prefix: String, pos: Vector2, rot: float) -> void:
 		_add_shape(prefix + "_" + str(p.mat), poly)
 	for p: Dictionary in paint.get("paths", []):  # each segment a rectangle, run on half a width past both ends
 		var half := float(p.width) * 0.5
+		var key := prefix + "_" + str(p.mat)
+		var edge := minf(float(_edge.get(key, 0.0)), half)
 		var line: Array = p.line
 		for j in range(line.size() - 1):
 			var a := Vector2(line[j][0], line[j][1]).rotated(-rot) + pos
@@ -47,7 +57,13 @@ func add(paint: Dictionary, prefix: String, pos: Vector2, rot: float) -> void:
 				continue
 			var d := (b - a).normalized() * half
 			var s := d.orthogonal()
-			_add_shape(prefix + "_" + str(p.mat), PackedVector2Array([a - d - s, b + d - s, b + d + s, a - d + s]))
+			if edge <= 0.0:
+				_add_shape(key, PackedVector2Array([a - d - s, b + d - s, b + d + s, a - d + s]))
+				continue
+			# soft path (D-129): two halves split at the centre line, so there are vertices where the fade peaks; the
+			# fade follows the distance to the centre line (rounded ends and bends)
+			_add_shape(key, PackedVector2Array([a - d - s, b + d - s, b + d, a - d]), [a, b, half])
+			_add_shape(key, PackedVector2Array([a - d, b + d, b + d + s, a - d + s]), [a, b, half])
 
 
 # Paint meshes for one cell under `root`. ground(x, z) gives the terrain vertex heights on the `step` grid.
@@ -61,7 +77,8 @@ func add_cell(rect: Rect2, root: Node3D, ground: Callable, step: float) -> int:
 			if st == null:
 				st = SurfaceTool.new()
 				st.begin(Mesh.PRIMITIVE_TRIANGLES)
-			tris += _paint_shape(st, sh[1], (sh[2] as Rect2).intersection(rect), rect.position, ground, step, float(_lift[key]))
+			tris += _paint_shape(st, sh[1], (sh[2] as Rect2).intersection(rect), rect.position, ground, step, float(_lift[key]),
+				float(_edge.get(key, 0.0)), sh[3])
 		if st == null:
 			continue
 		var mesh := st.commit()
@@ -76,20 +93,21 @@ func add_cell(rect: Rect2, root: Node3D, ground: Callable, step: float) -> int:
 	return tris
 
 
-func _add_shape(key: String, poly: PackedVector2Array) -> void:
+# line = [a, b, half width] for a soft path band (its fade follows the centre line, not the band's own edges).
+func _add_shape(key: String, poly: PackedVector2Array, line := []) -> void:
 	if not _mats.has(key) or poly.size() < 3:
 		return
 	var r := Rect2(poly[0], Vector2.ZERO)
 	for v in poly:
 		r = r.expand(v)
-	_shapes.append([key, poly, r])
+	_shapes.append([key, poly, r, line])
 
 
 # Clip `poly` (a simple polygon, so no clipped piece has holes) to each terrain triangle of the quads covering
 # `area` (grid anchored at `origin`) and lay the pieces on the triangles' planes. Terrain quads are
 # a(x0,z0) b(x1,z0) c(x1,z1) d(x0,z1), split a-b-c / a-c-d (build_cells).
 func _paint_shape(st: SurfaceTool, poly: PackedVector2Array, area: Rect2, origin: Vector2, ground: Callable, step: float,
-		lift: float) -> int:
+		lift: float, edge := 0.0, line := []) -> int:
 	var count := 0
 	var i0 := floori((area.position.x - origin.x) / step)
 	var i1 := ceili((area.end.x - origin.x) / step)
@@ -103,12 +121,13 @@ func _paint_shape(st: SurfaceTool, poly: PackedVector2Array, area: Rect2, origin
 			var b := Vector3(x0 + step, ground.call(x0 + step, z0), z0)
 			var c := Vector3(x0 + step, ground.call(x0 + step, z0 + step), z0 + step)
 			var d := Vector3(x0, ground.call(x0, z0 + step), z0 + step)
-			count += _clip_tri(st, poly, a, b, c, lift)
-			count += _clip_tri(st, poly, a, c, d, lift)
+			count += _clip_tri(st, poly, a, b, c, lift, edge, line)
+			count += _clip_tri(st, poly, a, c, d, lift, edge, line)
 	return count
 
 
-func _clip_tri(st: SurfaceTool, poly: PackedVector2Array, a: Vector3, b: Vector3, c: Vector3, lift: float) -> int:
+func _clip_tri(st: SurfaceTool, poly: PackedVector2Array, a: Vector3, b: Vector3, c: Vector3, lift: float, edge := 0.0,
+		line := []) -> int:
 	var tri := PackedVector2Array([Vector2(a.x, a.z), Vector2(b.x, b.z), Vector2(c.x, c.z)])
 	var n := (b - a).cross(c - a)
 	if absf(n.y) < 0.000001:
@@ -126,6 +145,11 @@ func _clip_tri(st: SurfaceTool, poly: PackedVector2Array, a: Vector3, b: Vector3
 				p1 = p2
 				p2 = t
 			for p: Vector2 in [p0, p1, p2]:
+				if edge > 0.0:  # metres inside the shape, NOT clamped: it interpolates exactly along straight edges,
+					# the shader turns it into the fade per pixel (clamping here made the fade follow the triangles)
+					var inside := _edge_dist(poly, p) if line.is_empty() \
+						else float(line[2]) - p.distance_to(Geometry2D.get_closest_point_to_segment(p, line[0], line[1]))
+					st.set_uv2(Vector2(inside, 0.0))
 				st.set_normal(up)
 				st.set_uv(p)
 				st.add_vertex(Vector3(p.x, a.y - (n.x * (p.x - a.x) + n.z * (p.y - a.z)) / n.y + lift, p.y))
@@ -133,7 +157,69 @@ func _clip_tri(st: SurfaceTool, poly: PackedVector2Array, a: Vector3, b: Vector3
 	return count
 
 
-func _material(key: String, spec: Dictionary) -> Material:
+# A fading paint layer (edge_m > 0): shaders/ground_paint.gdshader, alpha-blended, noise-broken edge, layers drawn
+# bottom to top by render_priority.
+func _soft_material(key: String, spec: Dictionary, layer: int) -> Material:
+	var m := ShaderMaterial.new()
+	m.shader = SOFT_SHADER
+	m.render_priority = layer
+	var col: Array = spec.get("color", [1, 1, 1])
+	m.set_shader_parameter("tint", Color(col[0], col[1], col[2]))
+	m.set_shader_parameter("tile_m", float(spec.get("tile_m", 2.0)))
+	m.set_shader_parameter("edge_m", float(spec.get("edge_m", 1.0)))
+	m.set_shader_parameter("noise_m", float(spec.get("noise_m", 7.0)))
+	m.set_shader_parameter("breakup", float(spec.get("breakup", 0.9)))
+	if spec.has("texture"):
+		m.set_shader_parameter("albedo_tex", load("%s/%s/albedo.jpg" % [TEXTURES_DIR, spec.texture]))
+		var nrm := "%s/%s/normal.jpg" % [TEXTURES_DIR, spec.texture]
+		if ResourceLoader.exists(nrm):
+			m.set_shader_parameter("normal_tex", load(nrm))
+			m.set_shader_parameter("has_normal", true)
+	m.set_shader_parameter("noise_tex", _noise())
+	var path := "%s/paint_%s.tres" % [_mat_dir, key]
+	ResourceSaver.save(m, path, ResourceSaver.FLAG_CHANGE_PATH)
+	return m
+
+
+# Shared seamless soft noise for the fading edges (saved next to the paint materials).
+func _noise() -> Texture2D:
+	var path := "%s/paint_edge_noise.tres" % _mat_dir
+	if ResourceLoader.exists(path):
+		return load(path)
+	var fn := FastNoiseLite.new()
+	fn.noise_type = FastNoiseLite.TYPE_SIMPLEX_SMOOTH
+	fn.frequency = 0.012
+	fn.fractal_octaves = 3
+	fn.seed = 129
+	var tex := NoiseTexture2D.new()
+	tex.width = 256
+	tex.height = 256
+	tex.seamless = true
+	tex.generate_mipmaps = true
+	tex.noise = fn
+	await_noise(tex)
+	ResourceSaver.save(tex, path, ResourceSaver.FLAG_CHANGE_PATH)
+	return tex
+
+
+# NoiseTexture2D builds its image on a thread; wait for it so the saved resource has the pixels.
+static func await_noise(tex: NoiseTexture2D) -> void:
+	var t0 := Time.get_ticks_msec()
+	while tex.get_image() == null and Time.get_ticks_msec() - t0 < 5000:
+		OS.delay_msec(10)
+
+
+# Distance from p to the nearest edge of poly.
+static func _edge_dist(poly: PackedVector2Array, p: Vector2) -> float:
+	var best := INF
+	for i in poly.size():
+		best = minf(best, p.distance_to(Geometry2D.get_closest_point_to_segment(p, poly[i], poly[(i + 1) % poly.size()])))
+	return best
+
+
+func _material(key: String, spec: Dictionary, layer := 0) -> Material:
+	if float(spec.get("edge_m", 0.0)) > 0.0:
+		return _soft_material(key, spec, layer)
 	var m := StandardMaterial3D.new()
 	var col: Array = spec.get("color", [1, 1, 1])
 	m.albedo_color = Color(col[0], col[1], col[2])
@@ -143,6 +229,10 @@ func _material(key: String, spec: Dictionary) -> Material:
 		m.albedo_texture = load("%s/%s/albedo.jpg" % [TEXTURES_DIR, spec.texture])
 		m.uv1_scale = Vector3.ONE / float(spec.get("tile_m", 2.0))
 		m.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
+		var nrm := "%s/%s/normal.jpg" % [TEXTURES_DIR, spec.texture]
+		if ResourceLoader.exists(nrm):
+			m.normal_enabled = true
+			m.normal_texture = load(nrm)
 	var path := "%s/paint_%s.tres" % [_mat_dir, key]
 	ResourceSaver.save(m, path, ResourceSaver.FLAG_CHANGE_PATH)
 	return m
