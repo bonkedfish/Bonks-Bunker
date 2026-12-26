@@ -1577,3 +1577,8 @@ a release, then gh release view) went to main as 02768d7.
     The dead chase players, not the cable box; if the broadcast is too easy raise jam_m. Lore "tenth station / H" and free falls from the roof wait for the user.
     world/generated/cells_before_trees and cells_before_houses are backups (.gdignore), deletable once the user likes the look.
 
+- 2026-12-25 RELEASED beta2.0 (D-220): https://github.com/bonkedfish/Bonks-Bunker/releases/tag/beta2.0 - Windows + Mac, 2 parts each (Windows
+  zip 2552 MB), uploaded in 610 s; source on main ("Release beta2.0", 11,955 files). Contains D-133..D-220. Fall damage: tests/fall_test.
+  Before the next one: tools/release/push_preview.tscn, notes in data/release/notes/<version>.md (release.gd now puts them on the page itself).
+  Known: yanney_erc floors sink up to 8 cm (solid ones cost headroom in 2 places); coop_test's bike lean check missed once in 4 runs.
+
