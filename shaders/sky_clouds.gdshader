@@ -4,6 +4,11 @@
 // (0 clear .. 1 overcast), storm (darkens and greys everything) and flash (lightning lights the clouds). DayNight
 // (Atmosphere.set_time_of_day) moves `night` (0 day .. 1 full night: the colours go deep blue and stars come out),
 // `dusk` (orange along the horizon at sunrise and sunset) and `disc` (fades the sun/moon disc out at the horizon).
+// D-135: two star layers (many faint + a few bright, warm to blue-white), and a proper moon: a bigger pale disc with
+// darker maria, a darkened rim and a soft blue halo (all only in the visible pass, not the radiance cubemap).
+// D-162: in a storm the clouds roll (drift = extra offset Atmosphere adds while storm > 0) and their bellies darken;
+// dust (a dust storm) browns the whole sky and hides the deck; red_dusk turns the sunset blood red (the rare sky
+// event after a dust storm).
 // Cheap:
 // sky shaders render to a cached radiance map; only the visible sky pass runs the noise each frame.
 shader_type sky;
@@ -30,6 +35,12 @@ uniform float night = 0.0;
 uniform float dusk = 0.0;
 uniform float disc = 1.0;
 uniform float star_strength = 0.75;
+uniform float moon_size = 0.9993;
+uniform vec2 drift = vec2(0.0);       // D-162
+uniform float dust = 0.0;
+uniform vec3 dust_color : source_color = vec3(0.62, 0.45, 0.28);
+uniform float red_dusk = 0.0;
+uniform vec3 red_dusk_color : source_color = vec3(0.95, 0.22, 0.1);  // cos of the moon's angular radius (bigger than the sun's disc)
 
 float hash(vec2 p) {  // Hoskins hash12: no diagonal banding (the old fract(p * k) hash streaked)
 	vec3 p3 = fract(vec3(p.xyx) * 0.1031);
@@ -66,37 +77,54 @@ void sky() {
 	if (h < 0.0) {
 		col = mix(horizon, mix(ground_color, night_top, night), clamp(-h * 4.0, 0.0, 1.0));
 	}
-	if (night > 0.02 && h > 0.0 && !AT_CUBEMAP_PASS) {  // stars: one bright point per cell of a coarse grid
-		vec2 sp = dir.xz / max(h + 0.25, 0.1) * 26.0;
-		vec2 si = floor(sp);
-		float twinkle = 0.75 + 0.25 * sin(TIME * 1.7 + hash(si) * 40.0);
-		float star = pow(hash(si + 7.1), 42.0) * step(0.55, hash(si * 1.7 + 3.3));
-		float d = length(fract(sp) - 0.5 - (vec2(hash(si + 11.0), hash(si + 23.0)) - 0.5) * 0.6);
-		col += vec3(0.85, 0.9, 1.0) * star * smoothstep(0.16, 0.0, d) * night * star_strength * twinkle
-			* smoothstep(0.0, 0.25, h) * (1.0 - cloud_cover * 0.7);
+	if (night > 0.02 && h > 0.0 && !AT_CUBEMAP_PASS) {  // stars: one point per cell of two grids (bright + faint)
+		float vis = night * star_strength * smoothstep(0.0, 0.25, h) * (1.0 - cloud_cover * 0.7);
+		for (int layer = 0; layer < 2; layer++) {
+			float density = layer == 0 ? 26.0 : 61.0;
+			vec2 sp = dir.xz / max(h + 0.25, 0.1) * density + float(layer) * 17.3;
+			vec2 si = floor(sp);
+			float twinkle = 0.7 + 0.3 * sin(TIME * (1.3 + hash(si + 2.0) * 1.5) + hash(si) * 40.0);
+			float star = layer == 0 ? pow(hash(si + 7.1), 42.0) * step(0.55, hash(si * 1.7 + 3.3))
+				: pow(hash(si + 3.9), 9.0) * step(0.45, hash(si * 2.3 + 1.1)) * 0.35;
+			float d = length(fract(sp) - 0.5 - (vec2(hash(si + 11.0), hash(si + 23.0)) - 0.5) * 0.6);
+			vec3 tint = mix(vec3(1.0, 0.82, 0.62), vec3(0.75, 0.85, 1.0), hash(si + 31.0));  // warm .. blue-white
+			col += tint * star * smoothstep(layer == 0 ? 0.16 : 0.09, 0.0, d) * vis * twinkle;
+		}
 	}
 	vec3 sun_dir = LIGHT0_DIRECTION;
 	float sd = dot(dir, sun_dir);
 	if (LIGHT0_ENABLED) {
-		col += LIGHT0_COLOR * pow(max(sd, 0.0), 32.0) * 0.25 * (1.0 - storm) * disc;  // glow around the sun / moon
-		vec3 body = mix(LIGHT0_COLOR * 4.0, vec3(0.86, 0.9, 1.0), night);  // the moon is a pale disc, not a bright one
-		col = mix(col, body, smoothstep(sun_size, sun_size + 0.0003, sd) * (1.0 - cloud_cover * 0.8) * (1.0 - storm) * disc);
+		col += LIGHT0_COLOR * pow(max(sd, 0.0), 32.0) * 0.25 * (1.0 - storm) * disc * (1.0 - night);  // glow round the sun
+		float clear_sky = (1.0 - cloud_cover * 0.8) * (1.0 - storm) * disc;
+		vec3 sun_body = LIGHT0_COLOR * 4.0;
+		col = mix(col, sun_body, smoothstep(sun_size, sun_size + 0.0003, sd) * clear_sky * (1.0 - night));
+		if (night > 0.0) {  // the moon: pale disc, maria, darker rim, soft halo
+			col += vec3(0.5, 0.6, 0.85) * pow(max(sd, 0.0), 900.0) * 0.12 * clear_sky * night;
+			float r = sqrt(max(1.0 - sd * sd, 0.0)) / sqrt(1.0 - moon_size * moon_size);  // 0 centre .. 1 rim
+			vec3 side = normalize(cross(sun_dir, vec3(0.0, 1.0, 0.0)) + vec3(0.0001));
+			vec2 mp = vec2(dot(dir - sun_dir, side), dot(dir - sun_dir, cross(side, sun_dir))) * 60.0;
+			float maria = smoothstep(0.45, 0.75, fbm(mp * 1.3 + 4.0));
+			vec3 moon = vec3(0.88, 0.9, 0.95) * (1.0 - maria * 0.35) * (1.0 - r * r * 0.35);
+			col = mix(col, moon, smoothstep(moon_size, moon_size + 0.00012, sd) * clear_sky * night);
+		}
 	}
 	if (h > 0.0 && !AT_CUBEMAP_PASS) {
 		vec2 uv = dir.xz / max(h, 0.06) * cloud_scale * 0.35;  // a flat cloud deck seen from below
-		vec2 t = wind * TIME;
+		vec2 t = wind * TIME + drift;
 		vec2 warp = vec2(fbm(uv * 0.6 + t), fbm(uv * 0.6 - t + 5.3)) - 0.5;  // bends the noise grid so no straight edges show
 		float n = fbm(uv + warp * 0.9 + t) * 0.65 + fbm(uv * 2.7 + warp - t * 1.6) * 0.35;
 		float edge = mix(0.62, 0.25, clamp(cloud_cover + storm * 0.4, 0.0, 1.0));
 		float c = smoothstep(edge, edge + 0.22, n) * smoothstep(0.0, 0.12, h);
 		vec3 cc = mix(mix(cloud_color, night_cloud, night), mix(cloud_shade, night_cloud_shade, night),
 			smoothstep(edge, edge + 0.5, n));
-		cc = mix(cc, dusk_color * 0.9, dusk * 0.45 * (1.0 - night * 0.6));
-		cc = mix(cc, storm_color, storm);
+		cc = mix(cc, mix(dusk_color, red_dusk_color, red_dusk) * 0.9, dusk * (0.45 + red_dusk * 0.4) * (1.0 - night * 0.6));
+		cc = mix(cc, storm_color * (0.55 + smoothstep(edge, edge + 0.5, n) * 0.45), storm);  // dark bellies
 		cc += vec3(0.9, 0.9, 1.0) * flash * c;
 		col = mix(col, cc, c);
 	}
 	col = mix(col, storm_color * (0.8 + 0.4 * up), storm * 0.75);
+	col = mix(col, red_dusk_color * (0.7 + 0.3 * (1.0 - up)), red_dusk * dusk * 0.55 * (1.0 - up) * (1.0 - night));
+	col = mix(col, dust_color * (0.75 + 0.35 * (1.0 - up)), dust * 0.85);
 	col += vec3(0.6, 0.62, 0.7) * flash * 0.35;
 	COLOR = col;
 }

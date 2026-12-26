@@ -3,7 +3,7 @@
 	"display_name": "Odell",
 	"dialogue_tree": "enc_campfire_talk",
 	"bark_prefix": "enccamp_",
-	"model": "survivor_sam",
+	"model": "ev_campfire",
 	"talk_range": 3.2,
 	"subtitle_range": 18.0,
 	"greet_range": 10.0,

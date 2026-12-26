@@ -28,6 +28,7 @@ const OPTIONAL := {
 	"mesh": TYPE_STRING, "spread_deg": TYPE_FLOAT, "pellets": TYPE_FLOAT, "auto": TYPE_BOOL, "zoom": TYPE_FLOAT,
 	"wear": TYPE_FLOAT, "mod_slots": TYPE_ARRAY,
 	"feel": TYPE_DICTIONARY, "reload_cues": TYPE_ARRAY, "eject": TYPE_STRING, "cycle": TYPE_DICTIONARY,
+	"charge": TYPE_DICTIONARY, "pierce": TYPE_DICTIONARY, "card": TYPE_STRING,  # D-219 ChargeRules, PierceRay, a line on the item card
 }
 
 static var _weapons: Dictionary = {}

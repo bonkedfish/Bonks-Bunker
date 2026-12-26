@@ -2,7 +2,7 @@
 # generated terrain. A landmark's "ground_paint" data file lists polygons and path lines in landmark-local metres;
 # each is clipped to every terrain triangle it covers and laid on that triangle's plane, a few cm up (one lift per
 # layer so overlapping layers never z-fight; paths go above sidewalk strips). One mesh per paint material per cell,
-# no collision, no shadows. Used only by the offline importer (build_cells).
+# no shadows; made solid with the streets by solid_ground.gd (D-214). Used only by the offline importer (build_cells).
 # Paint file: {materials {id: {color, roughness?, texture?, tile_m?, edge_m?}}, layers [id, ...] (bottom to top),
 #   polys [{mat, poly [[x, z], ...]}], paths [{mat, width, line [[x, z], ...]}]}
 # edge_m (D-129): the paint fades out over this far inside each shape's edge (distance to the edge per vertex in UV2 into

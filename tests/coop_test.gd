@@ -36,6 +36,7 @@ func _ready() -> void:
 		get_window().title = "CO-OP TEST CLIENT"
 		_main.code_field.text = _code
 		_main._on_join_pressed()
+		_beat()
 		await get_tree().create_timer(120.0).timeout
 		get_tree().quit()  # safety: the host normally tells us to leave long before this
 		return
@@ -65,7 +66,7 @@ func _host_run() -> void:
 	var drops: WorldDrops = get_tree().get_first_node_in_group("world_drops")
 	drops.host_add("water_bottle", 1, me.global_position + Vector3(1.0, 0.0, 0.0))  # made before the client joins
 	var pid := OS.create_process(OS.get_executable_path(), ["--path", ProjectSettings.globalize_path("res://"),
-		"res://tests/coop_test.tscn", "--", "--role=client", "--code=" + Net.lobby_code])
+		"--log-file", ProjectSettings.globalize_path("res://tests/_look/coop_client_log.txt"), "res://tests/coop_test.tscn", "--", "--role=client", "--code=" + Net.lobby_code])
 	_say("host: started client process %d" % pid)
 	t0 = Time.get_ticks_msec()
 	var client: Node3D = null
@@ -78,6 +79,13 @@ func _host_run() -> void:
 		return
 	var peer: int = client.peer_id
 	await get_tree().create_timer(4.0).timeout
+	# 12-12: a fresh client stalls for 10-15 s while its first world loads (one frame of ~13 s measured); wait for it
+	# to answer before timing the real steps.
+	var r0 := Time.get_ticks_msec()
+	_step.rpc_id(peer, 99, null)
+	while not _reports.has(99) and Time.get_ticks_msec() - r0 < 60000:
+		await get_tree().create_timer(0.25).timeout
+	_say("host: client ready %.1f s after its body appeared + 4 s" % ((Time.get_ticks_msec() - r0) / 1000.0))
 
 	# 1. World sync.
 	await _ask(peer, 1, null)
@@ -113,6 +121,7 @@ func _host_run() -> void:
 	await _ask(peer, 2, me.global_position)
 	_check(client.global_position.distance_to(before) > 2.0, "host saw the client move %.1f m" % client.global_position.distance_to(before))
 	# 10. Bonk: one Bonk, and the client's copy is where the host's is.
+	get_tree().get_first_node_in_group("quests").host_set_flags({"companion_bonk": 1, "with_bonk": 1, "away_bonk": 1})  # D-217 he travels with you
 	var bonk: Node3D = get_tree().get_first_node_in_group("bonk")
 	_teleport(bonk, bench.global_position + Vector3(0, 0.1, -3.0))  # move him off his spawn spot
 	await get_tree().create_timer(0.3).timeout
@@ -169,6 +178,8 @@ func _host_run() -> void:
 var _bike_samples := Vector4.ZERO  # host: max lean, max fork, max skid, max speed of the body being watched
 var _bike_watch := false
 var _bike_lean_speed := 0.0
+var _bike_src_step := 0.0  # D-204: the watched bike's own biggest lean change per 1/60 s (the copy can't be smoother)
+var _bike_last_lean := INF
 
 
 func _bike_coop(peer: int, client: Node3D, me: Node3D) -> void:
@@ -194,6 +205,8 @@ func _bike_coop(peer: int, client: Node3D, me: Node3D) -> void:
 		return
 	# 13: the host rides, the client watches.
 	_bike_samples = Vector4.ZERO
+	_bike_src_step = 0.0
+	_bike_last_lean = INF
 	_bike_watch = true
 	_watch_bike(me)
 	_host_ride()
@@ -203,9 +216,10 @@ func _bike_coop(peer: int, client: Node3D, me: Node3D) -> void:
 	var host_lean := _bike_samples.x
 	var host_fork := _bike_samples.y
 	var seen: Array = _reports.get(13 + 100, [0.0, 0.0, 99.0])
-	_check(float(seen[0]) > host_lean * 0.7 and float(seen[1]) > 0.4 and float(seen[2]) < 3.0,
-		"host: my bike leaned %.0f deg (at %.1f m/s) and dived %.2f; the client's copy leaned %.0f, dived %.2f, biggest frame step %.1f deg" % [
-		rad_to_deg(host_lean), _bike_lean_speed, host_fork, rad_to_deg(float(seen[0])), float(seen[1]), float(seen[2])])
+	# D-204: smooth = no bigger lean step than the host's own bike makes (it was a flat 3 deg, below the bike's own rate)
+	_check(float(seen[0]) > host_lean * 0.7 and float(seen[1]) > 0.4 and float(seen[2]) <= maxf(3.0, _bike_src_step * 1.2),
+		"host: my bike leaned %.0f deg (at %.1f m/s) and dived %.2f, own biggest step %.1f deg per 1/60 s; the client's copy leaned %.0f, dived %.2f, biggest step %.1f" % [
+		rad_to_deg(host_lean), _bike_lean_speed, host_fork, _bike_src_step, rad_to_deg(float(seen[0])), float(seen[1]), float(seen[2])])
 	# 14: the client rides, the host checks.
 	await get_tree().create_timer(1.0).timeout
 	_bike_samples = Vector4.ZERO
@@ -230,6 +244,9 @@ func _watch_bike(p: Node3D) -> void:
 				maxf(_bike_samples.z, float(st.skid)), maxf(_bike_samples.w, float(st.speed)))
 			if absf(float(st.lean)) >= _bike_samples.x - 0.0001:
 				_bike_lean_speed = float(st.speed)
+			if _bike_last_lean != INF:
+				_bike_src_step = maxf(_bike_src_step, rad_to_deg(absf(float(st.lean) - _bike_last_lean)) / (get_physics_process_delta_time() * 60.0))
+			_bike_last_lean = float(st.lean)
 
 
 # Clutch, 1st, gas 2.5 s leaning forward (no wheelie), sit up and lean right on the gas, then brake hard still
@@ -334,10 +351,13 @@ func _report(n: int, ok: bool, text: String) -> void:
 
 @rpc("authority", "call_remote", "reliable")
 func _step(n: int, arg: Variant) -> void:
+	_last_step = "%d got at %.1f s" % [n, Time.get_ticks_msec() / 1000.0]
 	var me: Node3D = get_tree().get_first_node_in_group("local_player")
 	var drops: WorldDrops = get_tree().get_first_node_in_group("world_drops")
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	match n:
+		99:
+			_report.rpc_id(1, n, true, "ready")
 		1:
 			var bonk := get_tree().get_first_node_in_group("bonk")
 			var waters := 0
@@ -426,21 +446,30 @@ func _step(n: int, arg: Variant) -> void:
 			var last := 0.0
 			var shot := false
 			var t0 := Time.get_ticks_msec()
+			var series: PackedStringArray = []  # D-204: per-frame dump for diagnosing steps
+			var skip_until := 0  # D-204: the screenshot stalls this window ~0.6 s; the catch-up after it isn't a snap
 			while Time.get_ticks_msec() - t0 < 6000 and hb:
 				await get_tree().process_frame
 				var l: float = hb.bike._vis_lean
-				if Time.get_ticks_msec() - t0 > 300:
-					step = maxf(step, rad_to_deg(absf(l - last)))
+				var st_n: float = rad_to_deg(absf(l - last)) / maxf(get_process_delta_time() * 60.0, 0.25)
+				if Time.get_ticks_msec() - t0 > 300 and Time.get_ticks_msec() > skip_until:  # 12-12: per 1/60 s
+					step = maxf(step, st_n)
+				series.append("%d %.2f %.4f %.2f %d %.4f" % [Time.get_ticks_usec(), rad_to_deg(l), get_process_delta_time(), st_n,
+					hb.bike._snap_t.size(), (hb.bike._snap_t[-1] if hb.bike._snap_t.size() > 0 else 0.0)])
 				last = l
 				lean = maxf(lean, absf(l))
 				fork = maxf(fork, float(hb.bike._vis_fork))
 				if not shot and absf(l) > deg_to_rad(15.0):
 					shot = true
 					await _shot("coop_client_sees_host_bike.png")
-					last = hb.bike._vis_lean  # the screenshot stalls a frame: don't count that step
+					last = hb.bike._vis_lean  # the screenshot stalls the window: don't count the next 0.5 s
+					skip_until = Time.get_ticks_msec() + 500
+			var sf := FileAccess.open("res://tests/_look/coop_client_bike.txt", FileAccess.WRITE)
+			sf.store_string("usec lean_deg delta step snaps last_stamp\n" + "\n".join(series))
+			sf.close()
 			_bike_report.rpc_id(1, 13, [lean, fork, step])
 			_report.rpc_id(1, n, hb != null and lean > deg_to_rad(12.0),
-				"watched the host ride: lean up to %.0f deg, fork %.2f, biggest frame step %.1f deg" % [rad_to_deg(lean), fork, step])
+				"watched the host ride: lean up to %.0f deg, fork %.2f, biggest step %.1f deg per 1/60 s" % [rad_to_deg(lean), fork, step])
 		14:  # ride myself (I predict, the host decides)
 			_ride_watch = true
 			_ride_max = Vector3.ZERO
@@ -520,3 +549,37 @@ func _check(ok: bool, what: String) -> void:
 func _say(s: String) -> void:
 	print("COOP: " + s)
 	_log.append(s)
+
+
+# 12-12 diagnosis: the client writes how it is doing twice a second (its own log is cut off when the host stops it).
+var _last_step := "none"
+
+var _beat_on := false
+var _frame_t := 0
+
+func _process(_d: float) -> void:
+	if not _beat_on:
+		return
+	var now := Time.get_ticks_msec()
+	if _frame_t > 0 and now - _frame_t > 400:
+		var f := FileAccess.open(OUT + "/coop_client_beat.txt", FileAccess.READ_WRITE if FileAccess.file_exists(OUT + "/coop_client_beat.txt") else FileAccess.WRITE)
+		f.seek_end()
+		f.store_line("  long frame %d ms ending at %.1f s, nodes %d, step %s" % [now - _frame_t, now / 1000.0, get_tree().get_node_count(), _last_step])
+		f.close()
+	_frame_t = now
+
+
+func _beat() -> void:
+	_beat_on = true
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(OUT + "/coop_client_beat.txt"))
+	var t0 := Time.get_ticks_msec()
+	while true:
+		await get_tree().create_timer(0.5).timeout
+		var me := get_tree().get_first_node_in_group("local_player")
+		var peer := multiplayer.multiplayer_peer
+		var f := FileAccess.open(OUT + "/coop_client_beat.txt", FileAccess.READ_WRITE if FileAccess.file_exists(OUT + "/coop_client_beat.txt") else FileAccess.WRITE)
+		f.seek_end()
+		f.store_line("%.1f s fps %d peer %s id %d local_player %s at %s step %s" % [(Time.get_ticks_msec() - t0) / 1000.0,
+			Engine.get_frames_per_second(), peer.get_connection_status() if peer else -1, multiplayer.get_unique_id(),
+			me != null, me.global_position if me else Vector3.ZERO, _last_step])
+		f.close()

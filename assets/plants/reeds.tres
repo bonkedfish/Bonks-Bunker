@@ -1,0 +1,25 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/plant_cards.gdshader" id="1_8tsb0"]
+[ext_resource type="Texture2D" path="res://assets/plants/ground_plants.png" id="2_h6u33"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_8tsb0")
+shader_parameter/atlas = ExtResource("2_h6u33")
+shader_parameter/height_m = 1.8
+shader_parameter/sway_m = 0.16
+shader_parameter/flutter_m = 0.02
+shader_parameter/push_m = 0.8
+shader_parameter/push_most = 1.0
+shader_parameter/breaks = false
+shader_parameter/swap = 0
+shader_parameter/near_m = 0.0
+shader_parameter/season_only = 0
+shader_parameter/ground_mix = 0.2
+shader_parameter/foot_dark = 0.5
+shader_parameter/dark_to = 0.5
+shader_parameter/dark_low = 0.0
+shader_parameter/alpha_cut = 0.4
+shader_parameter/glow = 0.32
+shader_parameter/up_light = 0.65

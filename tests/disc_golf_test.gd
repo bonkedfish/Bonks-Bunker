@@ -253,6 +253,13 @@ func _pure() -> void:
 	var miss := DiscGolfRules.basket_contact(Vector3(0.6, 1.0, 0.0), Vector3(0.8, 1.0, 0.0), 8.0, t)
 	_check("basket: chains catch / fast spits / tray side bounces / wide misses",
 		slow == DiscGolfRules.Basket.CATCH and fast == DiscGolfRules.Basket.SPIT and side == DiscGolfRules.Basket.BOUNCE and miss == DiscGolfRules.Basket.NONE)
+	# D-133: a fast step that jumps right across the chains is still caught by them (spat out), a disc through the
+	# top band bounces, and one dropping onto the lid slides off instead of passing through.
+	var through := DiscGolfRules.basket_contact(Vector3(-0.45, 1.0, 0.0), Vector3(0.45, 1.0, 0.0), 26.0, t)
+	var band := DiscGolfRules.basket_contact(Vector3(0.2, 1.38, 0.0), Vector3(0.7, 1.38, 0.0), 15.0, t)
+	var lid := DiscGolfRules.basket_contact(Vector3(0.1, 1.4, 0.0), Vector3(0.1, 1.8, 0.0), 6.0, t)
+	_check("basket: no tunnelling through the chains at 26 m/s (%d), top band bounces (%d), lid from above slides off (%d)" % [through, band, lid],
+		through == DiscGolfRules.Basket.SPIT and band == DiscGolfRules.Basket.BOUNCE and lid == DiscGolfRules.Basket.TOP)
 	# D-076: throwing order, wind.
 	var order := [11, 22, 33]
 	_check("on the tee: tee order first",

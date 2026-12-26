@@ -164,11 +164,13 @@ func _add_basket(local: Vector3, number: String) -> Node3D:
 	body.add_child(shape)
 	a.add_child(body)
 	_rids.append(body.get_rid())
-	var label := _label(number, 64, Color(0.1, 0.1, 0.1))
-	label.position = Vector3(0, float(style.get("band_bottom", 1.32)) + 0.06, 0.0)
-	label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
-	label.visibility_range_end = 60.0
-	a.add_child(label)
+	for side in 2:  # D-197 the hole number printed on the band, front and back (was a floating billboard)
+		var label := _label(number, 30, Color(0.1, 0.1, 0.1), "oswald")
+		label.outline_size = 0
+		label.rotation.y = PI * side
+		label.position = Vector3(0, float(style.get("band_bottom", 1.32)) + 0.06, 0.0) + label.basis.z * 0.31
+		label.visibility_range_end = 60.0
+		a.add_child(label)
 	return a
 
 
@@ -186,6 +188,14 @@ func _add_tee(local: Vector3, dir: Vector3, number: String, h: Dictionary) -> No
 	pad.position = Vector3(0, float(tee_style.get("top_m", 0.05)) - 0.15, 0) - dir * (length * 0.5 - 1.2)
 	pad.visibility_range_end = 220.0
 	a.add_child(pad)
+	var body := StaticBody3D.new()  # D-214 you stand on the pad, not in it; discs don't notice (_rids)
+	body.name = "PadBody"
+	body.transform = pad.transform
+	var col := CollisionShape3D.new()
+	col.shape = TeeBox.pad_shape(tee_style)
+	body.add_child(col)
+	a.add_child(body)
+	_rids.append(body.get_rid())
 	var sign_style: Dictionary = _looks.get("signs", {}).get(str(_look.get("sign", "post")), {})
 	var pts := PackedVector2Array([Vector2(float(h.tee[0]), float(h.tee[1]))])
 	for v: Variant in h.get("via", []):
@@ -233,9 +243,8 @@ func _add_box(local: Vector3) -> Node3D:
 	body.add_child(shape)
 	a.add_child(body)
 	_rids.append(body.get_rid())
-	var label := _label(str(course.name).to_upper() + "\nE: start a round", 40, Color(1.0, 0.85, 0.4))
-	label.position = Vector3(0, 1.45, 0)
-	label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	var label := _label(str(course.name).to_upper(), 40, Color(1.0, 0.85, 0.4), "bebas")  # D-197 painted on the box front; the HUD gives the E prompt
+	label.position = Vector3(0, 0.62, 0.41)
 	label.visibility_range_end = 30.0
 	a.add_child(label)
 	return a
@@ -253,8 +262,9 @@ func _add_camp(def: Dictionary) -> void:
 	_rids.append_array(camp.build(course_id, course))
 
 
-func _label(text: String, font_size: int, col: Color) -> Label3D:
+func _label(text: String, font_size: int, col: Color, font_id := "oswald") -> Label3D:
 	var l := Label3D.new()
+	l.font = SignMaker.font(font_id)
 	l.text = text
 	l.font_size = font_size
 	l.pixel_size = 0.004

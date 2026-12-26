@@ -1,5 +1,5 @@
 {
-	"note": "Quests (D-054). File order = story order. Shape documented in scripts/rules/quest_rules.gd. Flags are set by dialogue nodes (\"flag\"), boss deaths (boss_<enemy_id>_dead), kill counters (kills_<enemy_id>), and by the host for reach_m / have objectives. Act 1 is playable (finale: Collection Day, D-102); Act 2 chapter 1 (South of the Tracks, D-103) is playable, the rest of Act 2 and Acts 3-4 are story outline (locked_note). All names and numbers are placeholders: edit freely.",
+	"note": "D-156: every quest has \"caps\" (bottle caps the host pays each player in the party on completion, shown in the completion message and the quest book; bigger for harder / later quests); \"reward\" is the item reward. Quests (D-054). File order = story order. Shape documented in scripts/rules/quest_rules.gd. Flags are set by dialogue nodes (\"flag\"), boss deaths (boss_<enemy_id>_dead), kill counters (kills_<enemy_id>), and by the host for reach_m / have objectives. Act 1 is playable (finale: Collection Day, D-102); Act 2 chapter 1 (South of the Tracks, D-103) is playable, the rest of Act 2 and Acts 3-4 are story outline (locked_note). All names and numbers are placeholders: edit freely.",
 	"quests": {
 		"mq1_static": {
 			"name": "Five Years of Static",
@@ -10,7 +10,15 @@
 			"objectives": [
 				{
 					"text": "Ask Bonk what the plan is (and whether there is a step two)",
-					"flag": "mq_bonk_static"
+					"flag": "mq_bonk_static",
+					"at": {
+						"landmark": "bonk_house",
+						"offset": [
+							-4.0,
+							0.05,
+							-3.8
+						]
+					}
 				},
 				{
 					"text": "Follow the static to the biggest antenna in town: the Archway over I-80",
@@ -53,7 +61,8 @@
 			"reward": {
 				"ammo_9mm": 20,
 				"evans_jerky": 2
-			}
+			},
+			"caps": 50
 		},
 		"mq2_collector": {
 			"name": "The Collector",
@@ -115,7 +124,8 @@
 			"reward": {
 				"kush_joint": 2,
 				"bandage": 2
-			}
+			},
+			"caps": 75
 		},
 		"mq3_detention": {
 			"name": "Detention",
@@ -193,7 +203,8 @@
 				"ammo_9mm": 40,
 				"bandage": 3,
 				"painkillers": 2
-			}
+			},
+			"caps": 125
 		},
 		"mq4_acknowledged": {
 			"name": "Acknowledged",
@@ -243,7 +254,8 @@
 				"ammo_9mm": 60,
 				"painkillers": 3,
 				"kush_joint": 3
-			}
+			},
+			"caps": 150
 		},
 		"mq4b_collection": {
 			"name": "Collection Day",
@@ -323,7 +335,8 @@
 				"ammo_shells": 12,
 				"bandage": 4,
 				"painkillers": 2
-			}
+			},
+			"caps": 200
 		},
 		"mq5_south": {
 			"name": "Act 2: South of the Tracks",
@@ -402,7 +415,8 @@
 				"ammo_556": 40,
 				"bandage": 3,
 				"painkillers": 2
-			}
+			},
+			"caps": 250
 		},
 		"mq5b_halvorsen": {
 			"name": "Act 2: Halvorsen's Notebook",
@@ -411,7 +425,8 @@
 			"start": "mq5_south_done",
 			"summary": "The floor opens on storm. Halvorsen walked west along the river with a notebook full of storms. Find her trail before the sky goes green again.",
 			"locked_note": "Story outline only, not playable in this build. Planned: follow Halvorsen's trail west along the river, her notebook and the storm schedule, a way to ride the floor down, first look inside Site Granary, learn that the immune are being used to calibrate the storms.",
-			"objectives": []
+			"objectives": [],
+			"caps": 300
 		},
 		"mq6_soup": {
 			"name": "Act 3: S.O.U.P.",
@@ -420,7 +435,8 @@
 			"start": "mq5b_halvorsen_done",
 			"summary": "Sustained Operational Something. The storms are a machine, the machine has a schedule, and the schedule has an off switch somewhere under Kearney.",
 			"locked_note": "Story outline only. Planned: Halvorsen's notebook, the storm relay network (the Archway is one of several), turning relays off one by one while the Suits hunt the party, Evan's choice.",
-			"objectives": []
+			"objectives": [],
+			"caps": 350
 		},
 		"mq7_clean_shirts": {
 			"name": "Act 4: Clean Shirts",
@@ -429,7 +445,8 @@
 			"start": "mq6_soup_done",
 			"summary": "They went down on a Tuesday in clean shirts. Go down after them.",
 			"locked_note": "Story outline only. Planned: the descent into the Suits' facility, the people they took, the Director, and the decision about what the world heals into. Bonk was going somewhere nobody else had thought of the whole time.",
-			"objectives": []
+			"objectives": [],
+			"caps": 500
 		},
 		"sq_lighter": {
 			"name": "Before the World Ended",
@@ -458,7 +475,8 @@
 			"reward": {
 				"kush_joint": 4,
 				"molly": 1
-			}
+			},
+			"caps": 30
 		},
 		"sq_jerky": {
 			"name": "Forty Jerky and an Apology",
@@ -495,7 +513,8 @@
 			"reward": {
 				"magic_mushrooms": 2,
 				"acid_tab": 1
-			}
+			},
+			"caps": 30
 		},
 		"sq_lab": {
 			"name": "Lab Supplies",
@@ -513,9 +532,7 @@
 					"at": {
 						"landmark": "kearney_high",
 						"offset": [
-							104,
-							0,
-							-78
+							104, 0, -82
 						]
 					}
 				},
@@ -536,7 +553,8 @@
 				"acid_tab": 2,
 				"molly": 2,
 				"painkillers": 2
-			}
+			},
+			"caps": 50
 		},
 		"sq_wren": {
 			"name": "Skyler's Sister",
@@ -574,7 +592,8 @@
 				"kush_joint": 2,
 				"ammo_9mm": 30,
 				"bandage": 2
-			}
+			},
+			"caps": 60
 		},
 		"sq_hall_pass": {
 			"name": "Hall Pass",
@@ -600,7 +619,8 @@
 			"reward": {
 				"ammo_9mm": 30,
 				"painkillers": 1
-			}
+			},
+			"caps": 35
 		},
 		"sq_faculty": {
 			"name": "Faculty Meeting",
@@ -628,9 +648,7 @@
 					"at": {
 						"landmark": "kearney_high",
 						"offset": [
-							-30,
-							0,
-							-95
+							-23, 0, -80
 						]
 					}
 				}
@@ -639,7 +657,8 @@
 				"ammo_9mm": 50,
 				"bandage": 3,
 				"black_tar": 1
-			}
+			},
+			"caps": 60
 		},
 		"sq_last_call": {
 			"name": "Last Call",
@@ -691,7 +710,8 @@
 				"ammo_9mm": 60,
 				"bandage": 3,
 				"molly": 1
-			}
+			},
+			"caps": 80
 		},
 		"sq_cart": {
 			"name": "Where's My Damn Cart?",
@@ -715,9 +735,8 @@
 					"flag": "sq_cart_return"
 				}
 			],
-			"reward": {
-				"bottle_cap": 60
-			}
+			"reward": {},
+			"caps": 60
 		},
 		"sq_cones": {
 			"name": "Cone Wars",
@@ -745,9 +764,9 @@
 				}
 			],
 			"reward": {
-				"bottle_cap": 45,
 				"col_traffic_cone": 1
-			}
+			},
+			"caps": 45
 		},
 		"sq_tp": {
 			"name": "The Great Toilet Paper Heist",
@@ -768,9 +787,8 @@
 					"flag": "sq_tp_return"
 				}
 			],
-			"reward": {
-				"bottle_cap": 50
-			}
+			"reward": {},
+			"caps": 50
 		},
 		"sq_greg": {
 			"name": "Greg's Problem",
@@ -791,9 +809,8 @@
 					"flag": "sq_greg_return"
 				}
 			],
-			"reward": {
-				"bottle_cap": 35
-			}
+			"reward": {},
+			"caps": 35
 		},
 		"sq_door": {
 			"name": "The Wrong Door",
@@ -814,9 +831,8 @@
 					"flag": "sq_door_asked"
 				}
 			],
-			"reward": {
-				"bottle_cap": 40
-			}
+			"reward": {},
+			"caps": 40
 		},
 		"sq_cap37": {
 			"name": "The 37th Bottle Cap",
@@ -843,9 +859,8 @@
 					"flag": "sq_cap37_return"
 				}
 			],
-			"reward": {
-				"bottle_cap": 120
-			}
+			"reward": {},
+			"caps": 120
 		},
 		"sq_parking": {
 			"name": "Unpaid Parking",
@@ -859,9 +874,8 @@
 					"flag": "sq_parking_return"
 				}
 			],
-			"reward": {
-				"bottle_cap": 30
-			}
+			"reward": {},
+			"caps": 30
 		},
 		"sq_chair": {
 			"name": "The Lawn Chair Tournament",
@@ -879,9 +893,8 @@
 					"flag": "sq_chair_return"
 				}
 			],
-			"reward": {
-				"bottle_cap": 55
-			}
+			"reward": {},
+			"caps": 55
 		},
 		"sq_donut": {
 			"name": "The Last Donut",
@@ -895,9 +908,8 @@
 					"flag": "sq_donut_given"
 				}
 			],
-			"reward": {
-				"bottle_cap": 25
-			}
+			"reward": {},
+			"caps": 25
 		},
 		"sq_corn": {
 			"name": "The Corn Debate",
@@ -921,9 +933,9 @@
 				}
 			],
 			"reward": {
-				"bottle_cap": 40,
 				"seed_corn": 2
-			}
+			},
+			"caps": 40
 		},
 		"sq_pool": {
 			"name": "The Unbeatable Pool Player",
@@ -941,9 +953,8 @@
 					"flag": "sq_pool_caught"
 				}
 			],
-			"reward": {
-				"bottle_cap": 75
-			}
+			"reward": {},
+			"caps": 75
 		},
 		"sq_mann": {
 			"name": "The Missing Mannequin",
@@ -969,9 +980,389 @@
 				}
 			],
 			"reward": {
-				"bottle_cap": 45,
 				"col_mannequin_head": 1
-			}
+			},
+			"caps": 45
+		},
+		"sq_dorn": {"name": "Signal from the Top", "act": 1, "main": false, "start": "dorn_rumor", "summary": "A light blinks on top of the Bunge elevator off Grand Avenue, and it corrects people's spelling. Its owner says the static on the radios is a weather order, and that Nebraska ought to be told.", "objectives": [{"text": "Climb the ladders of the Bunge elevator and find out who blinks up there", "flag": "sq_dorn_met", "at": {"landmark": "bunge_elevator", "offset": [5.4, 0, -3.6]}}, {"text": "Hear Dorn out", "flag": "sq_dorn_start", "at": {"landmark": "bunge_elevator", "offset": [12.4, 36.72, -40.6]}}, {"text": "Relay: observation deck of the tower in Yanney Park", "flag": "sq_dorn_r1", "at": {"landmark": "yanney_tower", "offset": [4.93, 18.3, -3.74]}}, {"text": "Relay: top walk of the west stand, Cope Stadium", "flag": "sq_dorn_r2", "at": {"landmark": "cope_stadium", "offset": [-63.8, 8.15, 28.5]}}, {"text": "Relay: by the glass over the interstate, the Archway", "flag": "sq_dorn_r3", "at": {"landmark": "archway", "offset": [4.5, 9.0, 44.0]}}, {"text": "Climb back up to Dorn", "flag": "sq_dorn_ready", "at": {"landmark": "bunge_elevator", "offset": [12.4, 36.72, -40.6]}}, {"text": "Tell Dorn to start the broadcast", "flag": "sq_dorn_on", "at": {"landmark": "bunge_elevator", "offset": [12.4, 36.72, -40.6]}}, {"text": "Keep them away from the cable box at the foot of the elevator", "flag": "sq_dorn_held", "at": {"landmark": "bunge_elevator", "offset": [11.0, 0.05, -12.0]}}, {"text": "Ask Dorn who answered", "flag": "sq_dorn_gun", "at": {"landmark": "bunge_elevator", "offset": [12.4, 36.72, -40.6]}}], "reward": {"scrap_metal": 8, "painkillers": 2}, "caps": 300},
+		"cq_bonk1": {
+			"name": "Gerald Runs Again",
+			"act": 1,
+			"main": false,
+			"start": "cq_bonk1_start",
+			"summary": "Gerald is the bunker's generator. He and Bonk haven't been on speaking terms since the wrench incident. Bonk won't leave his house while Gerald is down there in the dark.",
+			"ordered": true,
+			"objectives": [
+				{
+					"text": "Find a fan belt in Bonk's garage",
+					"flag": "cq_bonk1_belt",
+					"at": {
+						"landmark": "bonk_house",
+						"offset": [
+							4.1,
+							1.0,
+							8.6
+						]
+					}
+				},
+				{
+					"text": "Put the belt on Gerald in the bunker behind the house",
+					"flag": "cq_bonk1_gerald",
+					"at": {
+						"landmark": "bonk_bunker",
+						"offset": [
+							4.5,
+							-3.4,
+							-3.3
+						]
+					}
+				},
+				{
+					"text": "Tell Bonk that Gerald forgives him",
+					"flag": "cq_bonk1_told",
+					"at": {
+						"landmark": "bonk_house",
+						"offset": [
+							-4.0,
+							0.05,
+							-3.8
+						]
+					},
+					"who": "bonk"
+				}
+			],
+			"reward": {
+				"canned_beans": 2,
+				"ammo_9mm": 12
+			},
+			"caps": 20
+		},
+		"cq_bonk2": {
+			"name": "The Good Mailboxes",
+			"act": 1,
+			"main": false,
+			"start": "cq_bonk2_start",
+			"summary": "Bonk rebuilt all of Kearney out of bean cans, down to the good mailboxes. Before he walks out there he wants to know who on his street still has mail.",
+			"ordered": false,
+			"objectives": [
+				{
+					"text": "Check the Petersens' mailbox, up the street",
+					"flag": "cq_bonk2_mail1",
+					"at": {
+						"map": [
+							1.8,
+							-62
+						]
+					}
+				},
+				{
+					"text": "Check the Kowalskis' mailbox, down the street",
+					"flag": "cq_bonk2_mail2",
+					"at": {
+						"map": [
+							-1.2,
+							58
+						]
+					}
+				},
+				{
+					"text": "Check the mailbox with the flag still up",
+					"flag": "cq_bonk2_mail3",
+					"at": {
+						"map": [
+							-1.2,
+							104
+						]
+					}
+				},
+				{
+					"text": "Bring the mail to Bonk",
+					"flag": "cq_bonk2_told",
+					"at": {
+						"landmark": "bonk_house",
+						"offset": [
+							-4.0,
+							0.05,
+							-3.8
+						]
+					},
+					"who": "bonk"
+				}
+			],
+			"reward": {
+				"bandage": 2,
+				"water_bottle": 2
+			},
+			"caps": 30
+		},
+		"cq_bonk3": {
+			"name": "Get Off My Lawn",
+			"act": 1,
+			"main": false,
+			"start": "cq_bonk3_start",
+			"summary": "Turning Gerald back on was loud. Something heard it. Bonk would like his front lawn to be his own again before he leaves it.",
+			"objectives": [
+				{
+					"text": "Hold the front yard",
+					"flag": "cq_bonk3_held",
+					"at": {
+						"landmark": "bonk_house",
+						"offset": [
+							14.0,
+							0,
+							0
+						]
+					}
+				},
+				{
+					"text": "Talk to Bonk",
+					"flag": "companion_bonk",
+					"at": {
+						"landmark": "bonk_house",
+						"offset": [
+							-4.0,
+							0.05,
+							-3.8
+						]
+					},
+					"who": "bonk"
+				}
+			],
+			"reward": {
+				"ammo_9mm": 24,
+				"painkillers": 1
+			},
+			"caps": 50
+		},
+		"cq_evan1": {
+			"name": "Rabbit Ears",
+			"act": 1,
+			"main": false,
+			"start": "cq_evan1_start",
+			"summary": "Evan heard the machine talk. Now he wants to hear who answers. For that he needs an antenna the Suits didn't build, made from parts they never cared about.",
+			"ordered": false,
+			"objectives": [
+				{
+					"text": "A satellite dish from the RV park",
+					"flag": "cq_evan1_dish",
+					"at": {
+						"map": [
+							3041,
+							1160
+						]
+					}
+				},
+				{
+					"text": "The transformer from the Big Apple's sign",
+					"flag": "cq_evan1_coil",
+					"at": {
+						"map": [
+							1219,
+							560
+						]
+					}
+				},
+				{
+					"text": "The copper rod at the Co-op elevator",
+					"flag": "cq_evan1_rod",
+					"at": {
+						"map": [
+							3381,
+							-1262
+						]
+					}
+				},
+				{
+					"text": "Bring all three parts to Evan",
+					"flag": "cq_evan1_told",
+					"at": {
+						"landmark": "archway",
+						"offset": [
+							2,
+							9,
+							47
+						]
+					}
+				}
+			],
+			"reward": {
+				"ammo_shells": 8,
+				"evans_jerky": 2
+			},
+			"caps": 60
+		},
+		"cq_evan2": {
+			"name": "Clean Shirts, Dirty Hands",
+			"act": 1,
+			"main": false,
+			"start": "cq_evan2_start",
+			"summary": "Nobody believes a man in a foil hat. Evan knows that. So he wants paper: a Suit supply drop came down in town, and Suits write everything down.",
+			"objectives": [
+				{
+					"text": "Find the Suits' supply drop west of the Archway",
+					"flag": "cq_evan2_found",
+					"at": {
+						"map": [
+							4579,
+							1351
+						]
+					},
+					"reach_m": 45.0
+				},
+				{
+					"text": "Deal with the Suits guarding it",
+					"flag": "cq_evan2_clear",
+					"at": {
+						"map": [
+							4579,
+							1351
+						]
+					}
+				},
+				{
+					"text": "Take the clipboard from the crate",
+					"flag": "cq_evan2_clip",
+					"at": {
+						"map": [
+							4579,
+							1351
+						]
+					}
+				},
+				{
+					"text": "Show Evan the clipboard",
+					"flag": "cq_evan2_told",
+					"at": {
+						"landmark": "archway",
+						"offset": [
+							2,
+							9,
+							47
+						]
+					}
+				}
+			],
+			"reward": {
+				"ammo_shells": 12,
+				"painkillers": 2
+			},
+			"caps": 90
+		},
+		"cq_evan3": {
+			"name": "3:12",
+			"act": 1,
+			"main": false,
+			"start": "cq_evan3_start",
+			"summary": "Every night at 3:12 the machine under the escalator hums. This time Evan's antenna is listening, and every dead thing along the interstate will hear it too.",
+			"objectives": [
+				{
+					"text": "Set up Evan's antenna in front of the visitor centre",
+					"flag": "cq_evan3_up",
+					"at": {
+						"landmark": "archway",
+						"offset": [
+							4,
+							0,
+							-100
+						]
+					}
+				},
+				{
+					"text": "Hold the antenna until the message is through",
+					"flag": "cq_evan3_held",
+					"at": {
+						"landmark": "archway",
+						"offset": [
+							4,
+							0,
+							-100
+						]
+					}
+				},
+				{
+					"text": "Go up to Evan and hear what came in",
+					"flag": "companion_evan",
+					"at": {
+						"landmark": "archway",
+						"offset": [
+							2,
+							9,
+							47
+						]
+					}
+				}
+			],
+			"reward": {
+				"shotgun_pump": 1,
+				"ammo_shells": 16
+			},
+			"caps": 150
+		},
+		"cq_colin": {
+			"name": "The House Never Bleats",
+			"act": 1,
+			"main": false,
+			"start": "cq_colin_start",
+			"ordered": false,
+			"summary": "Colin \"McGoat\" is the greatest card player of all time. Ask him. Lately he has been losing, which is impossible, so somebody at the Golden Loper is cheating.",
+			"objectives": [
+				{
+					"text": "Look for thrown-away cards by the Slot Hospital",
+					"flag": "cq_colin_cards",
+					"at": {
+						"landmark": "casino",
+						"offset": [
+							-13.1,
+							0.12,
+							-5.2
+						]
+					}
+				},
+				{
+					"text": "Search the floor behind the winning chair at the blackjack pit",
+					"flag": "cq_colin_candy",
+					"at": {
+						"landmark": "casino",
+						"offset": [
+							-6.3,
+							0.12,
+							11.7
+						]
+					}
+				},
+				{
+					"text": "Read the bar tabs at the Watering Hole",
+					"flag": "cq_colin_tab",
+					"at": {
+						"landmark": "casino",
+						"offset": [
+							12.3,
+							0.12,
+							-3.4
+						]
+					}
+				},
+				{
+					"text": "Talk to Slim, Miss Odette and Doc Renner, then call out the cheater",
+					"flag": "cq_colin_caught"
+				},
+				{
+					"text": "Collect your chips from Colin",
+					"flag": "cq_colin_paid",
+					"at": {
+						"landmark": "casino",
+						"offset": [
+							-8.0,
+							0.12,
+							6.5
+						]
+					}
+				}
+			],
+			"reward": {
+				"casino_chip": 500
+			},
+			"caps": 0
 		}
 	}
 }

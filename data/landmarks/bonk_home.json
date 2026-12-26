@@ -1,0 +1,1032 @@
+{
+ "_": "D-218 what dresses Bonk's house and bunker (tools/landmarks/build_bonk_home.tscn). materials: worn looks (data/art/worn_materials.json); rooms: wall skins and trim per room; lamps: [x, y, z, r, g, b, energy, range].",
+ "materials": {
+  "trim": {
+   "worn": "wood_painted",
+   "color": [
+    0.8,
+    0.77,
+    0.69
+   ],
+   "visible_m": 140,
+   "peel": 0.2
+  },
+  "door_red": {
+   "worn": "wood_painted",
+   "color": [
+    0.4,
+    0.07,
+    0.06
+   ],
+   "visible_m": 60.0,
+   "peel": 0.4
+  },
+  "door_cream": {
+   "worn": "wood_painted",
+   "color": [
+    0.66,
+    0.6,
+    0.48
+   ],
+   "visible_m": 60.0,
+   "peel": 0.35
+  },
+  "door_grey": {
+   "worn": "paint_metal",
+   "color": [
+    0.4,
+    0.42,
+    0.41
+   ],
+   "visible_m": 60.0
+  },
+  "garage_white": {
+   "worn": "paint_metal",
+   "color": [
+    0.74,
+    0.72,
+    0.66
+   ],
+   "visible_m": 140,
+   "rust": 0.08,
+   "peel": 0
+  },
+  "vinyl": {
+   "worn": "plastic",
+   "color": [
+    0.78,
+    0.77,
+    0.72
+   ],
+   "visible_m": 140
+  },
+  "shingle": {
+   "worn": "shingles",
+   "color": [
+    0.27,
+    0.26,
+    0.25
+   ],
+   "visible_m": 140
+  },
+  "fieldstone": {
+   "worn": "stone",
+   "color": [
+    0.44,
+    0.38,
+    0.31
+   ],
+   "visible_m": 140,
+   "set": "pavement",
+   "tile_m": 1.4
+  },
+  "cap_stone": {
+   "worn": "stone",
+   "color": [
+    0.58,
+    0.55,
+    0.49
+   ],
+   "visible_m": 140
+  },
+  "iron": {
+   "worn": "steel",
+   "color": [
+    0.12,
+    0.115,
+    0.11
+   ],
+   "visible_m": 60.0,
+   "metallic": 0.4
+  },
+  "steel": {
+   "worn": "steel",
+   "color": [
+    0.5,
+    0.5,
+    0.49
+   ],
+   "visible_m": 60.0,
+   "metallic": 0.75,
+   "roughness": 0.42
+  },
+  "brass": {
+   "worn": "brass",
+   "color": [
+    0.58,
+    0.42,
+    0.18
+   ],
+   "visible_m": 60.0,
+   "metallic": 0.8,
+   "roughness": 0.35
+  },
+  "wood": {
+   "worn": "wood",
+   "color": [
+    0.4,
+    0.26,
+    0.155
+   ],
+   "visible_m": 60.0
+  },
+  "wood_dark": {
+   "worn": "wood",
+   "color": [
+    0.21,
+    0.12,
+    0.07
+   ],
+   "visible_m": 60.0
+  },
+  "cupboard": {
+   "worn": "wood_painted",
+   "color": [
+    0.42,
+    0.5,
+    0.42
+   ],
+   "visible_m": 60.0,
+   "peel": 0.3
+  },
+  "worktop": {
+   "worn": "wood",
+   "color": [
+    0.46,
+    0.31,
+    0.18
+   ],
+   "visible_m": 60.0,
+   "roughness": 0.35
+  },
+  "splash": {
+   "worn": "tile",
+   "color": [
+    0.76,
+    0.74,
+    0.64
+   ],
+   "visible_m": 60.0
+  },
+  "enamel": {
+   "worn": "porcelain",
+   "color": [
+    0.8,
+    0.78,
+    0.7
+   ],
+   "visible_m": 60.0,
+   "roughness": 0.2
+  },
+  "plate": {
+   "worn": "plastic",
+   "color": [
+    0.78,
+    0.75,
+    0.66
+   ],
+   "visible_m": 60.0,
+   "roughness": 0.3
+  },
+  "glass": {
+   "color": [
+    0.16,
+    0.2,
+    0.22
+   ],
+   "alpha": 0.3,
+   "roughness": 0.1,
+   "visible_m": 140.0
+  },
+  "pane": {
+   "worn": "chrome",
+   "color": [
+    0.06,
+    0.075,
+    0.08
+   ],
+   "visible_m": 140,
+   "metallic": 0.2,
+   "roughness": 0.12,
+   "rust": 0
+  },
+  "mirror": {
+   "worn": "chrome",
+   "color": [
+    0.55,
+    0.58,
+    0.58
+   ],
+   "visible_m": 60.0,
+   "metallic": 0.9,
+   "roughness": 0.08,
+   "rust": 0.1
+  },
+  "bulb": {
+   "color": [
+    1,
+    0.8,
+    0.5
+   ],
+   "emission": [
+    1,
+    0.74,
+    0.4,
+    2.6
+   ],
+   "shadows": false,
+   "visible_m": 80.0
+  },
+  "glow_star": {
+   "color": [
+    0.6,
+    0.9,
+    0.6
+   ],
+   "emission": [
+    0.45,
+    0.9,
+    0.45,
+    0.5
+   ],
+   "shadows": false,
+   "visible_m": 20.0
+  },
+  "sofa": {
+   "worn": "fabric",
+   "color": [
+    0.27,
+    0.32,
+    0.28
+   ],
+   "visible_m": 60.0
+  },
+  "quilt": {
+   "worn": "fabric",
+   "color": [
+    0.46,
+    0.3,
+    0.17
+   ],
+   "visible_m": 60.0
+  },
+  "seat_red": {
+   "worn": "leather",
+   "color": [
+    0.4,
+    0.07,
+    0.06
+   ],
+   "visible_m": 60.0
+  },
+  "rug": {
+   "worn": "rug",
+   "color": [
+    0.38,
+    0.13,
+    0.1
+   ],
+   "visible_m": 60.0
+  },
+  "mat": {
+   "worn": "rug",
+   "color": [
+    0.24,
+    0.19,
+    0.13
+   ],
+   "visible_m": 60.0
+  },
+  "curtain": {
+   "worn": "cloth",
+   "color": [
+    0.5,
+    0.42,
+    0.27
+   ],
+   "visible_m": 60.0
+  },
+  "paper": {
+   "worn": "paper",
+   "color": [
+    0.8,
+    0.75,
+    0.62
+   ],
+   "visible_m": 60.0
+  },
+  "map": {
+   "worn": "paper",
+   "color": [
+    0.58,
+    0.52,
+    0.36
+   ],
+   "visible_m": 60.0,
+   "set": "plaster_wall"
+  },
+  "photo": {
+   "worn": "paper",
+   "color": [
+    0.32,
+    0.28,
+    0.22
+   ],
+   "visible_m": 60.0
+  },
+  "label_red": {
+   "worn": "paint_metal",
+   "color": [
+    0.46,
+    0.07,
+    0.05
+   ],
+   "visible_m": 60.0,
+   "scuff": 0
+  },
+  "label_green": {
+   "worn": "paint_metal",
+   "color": [
+    0.13,
+    0.28,
+    0.15
+   ],
+   "visible_m": 60.0,
+   "scuff": 0
+  },
+  "jug": {
+   "worn": "plastic",
+   "color": [
+    0.48,
+    0.6,
+    0.66
+   ],
+   "visible_m": 60.0,
+   "roughness": 0.25
+  },
+  "glass_amber": {
+   "worn": "chrome",
+   "color": [
+    0.28,
+    0.12,
+    0.03
+   ],
+   "visible_m": 60.0,
+   "metallic": 0.1,
+   "roughness": 0.12,
+   "rust": 0
+  },
+  "glass_green": {
+   "worn": "chrome",
+   "color": [
+    0.05,
+    0.17,
+    0.07
+   ],
+   "visible_m": 60.0,
+   "metallic": 0.1,
+   "roughness": 0.12,
+   "rust": 0
+  },
+  "water": {
+   "worn": "chrome",
+   "color": [
+    0.07,
+    0.12,
+    0.11
+   ],
+   "visible_m": 60.0,
+   "metallic": 0,
+   "roughness": 0.06,
+   "rust": 0
+  },
+  "pegboard": {
+   "worn": "cork",
+   "color": [
+    0.46,
+    0.35,
+    0.22
+   ],
+   "visible_m": 60.0
+  },
+  "cardboard": {
+   "worn": "paper",
+   "color": [
+    0.5,
+    0.36,
+    0.22
+   ],
+   "visible_m": 60.0
+  },
+  "tyre": {
+   "worn": "rubber",
+   "color": [
+    0.045,
+    0.045,
+    0.045
+   ],
+   "visible_m": 60.0
+  },
+  "oil": {
+   "worn": "plain_dark",
+   "color": [
+    0.03,
+    0.028,
+    0.025
+   ],
+   "visible_m": 60.0,
+   "roughness": 0.75,
+   "dust": 0
+  },
+  "car": {
+   "worn": "paint_metal",
+   "color": [
+    0.3,
+    0.075,
+    0.06
+   ],
+   "visible_m": 60.0,
+   "rust": 0.5,
+   "roughness": 0.4,
+   "dust": 0.8
+  },
+  "sack": {
+   "worn": "canvas",
+   "color": [
+    0.55,
+    0.46,
+    0.31
+   ],
+   "visible_m": 60.0
+  },
+  "wp_great": {
+   "worn": "wallpaper",
+   "color": [
+    0.5,
+    0.52,
+    0.38
+   ],
+   "visible_m": 60.0
+  },
+  "wp_office": {
+   "worn": "wallpaper",
+   "color": [
+    0.42,
+    0.3,
+    0.21
+   ],
+   "visible_m": 60.0
+  },
+  "wp_master": {
+   "worn": "wallpaper",
+   "color": [
+    0.52,
+    0.42,
+    0.4
+   ],
+   "visible_m": 60.0
+  },
+  "w_entry": {
+   "worn": "plaster",
+   "color": [
+    0.72,
+    0.64,
+    0.48
+   ],
+   "visible_m": 60.0,
+   "color_b": [
+    0.33,
+    0.4,
+    0.36
+   ],
+   "dado": 1.0
+  },
+  "w_hall": {
+   "worn": "plaster",
+   "color": [
+    0.7,
+    0.62,
+    0.48
+   ],
+   "visible_m": 60.0
+  },
+  "w_bath": {
+   "worn": "tile",
+   "color": [
+    0.7,
+    0.74,
+    0.68
+   ],
+   "visible_m": 60.0,
+   "color_b": [
+    0.3,
+    0.46,
+    0.44
+   ],
+   "dado": 1.25
+  },
+  "w_laundry": {
+   "worn": "plaster",
+   "color": [
+    0.6,
+    0.64,
+    0.6
+   ],
+   "visible_m": 60.0
+  },
+  "w_bed2": {
+   "worn": "plaster",
+   "color": [
+    0.3,
+    0.4,
+    0.5
+   ],
+   "visible_m": 60.0,
+   "peel": 0.4
+  },
+  "w_garage": {
+   "worn": "plaster",
+   "color": [
+    0.62,
+    0.59,
+    0.52
+   ],
+   "visible_m": 60.0,
+   "peel": 0.5,
+   "grime": 0.9
+  },
+  "f_kitchen": {
+   "worn": "lino",
+   "color": [
+    0.62,
+    0.56,
+    0.42
+   ],
+   "visible_m": 60.0,
+   "color_b": [
+    0.36,
+    0.17,
+    0.12
+   ],
+   "checker_m": 0.305
+  },
+  "f_laundry": {
+   "worn": "lino",
+   "color": [
+    0.56,
+    0.55,
+    0.48
+   ],
+   "visible_m": 60.0
+  },
+  "ceil": {
+   "worn": "ceiling",
+   "color": [
+    0.7,
+    0.66,
+    0.57
+   ],
+   "visible_m": 60.0
+  },
+  "skirt": {
+   "worn": "wood_painted",
+   "color": [
+    0.7,
+    0.65,
+    0.54
+   ],
+   "visible_m": 60.0,
+   "peel": 0.3
+  },
+  "bunker_steel": {
+   "worn": "paint_metal",
+   "color": [
+    0.22,
+    0.29,
+    0.23
+   ],
+   "visible_m": 60.0,
+   "rust": 0.4
+  },
+  "pipe_red": {
+   "worn": "paint_metal",
+   "color": [
+    0.42,
+    0.08,
+    0.05
+   ],
+   "visible_m": 60.0,
+   "rust": 0.3
+  },
+  "stripe": {
+   "worn": "paint_metal",
+   "color": [
+    0.68,
+    0.5,
+    0.08
+   ],
+   "visible_m": 60.0,
+   "peel": 0.5
+  },
+  "chalk": {
+   "worn": "paper",
+   "color": [
+    0.78,
+    0.76,
+    0.7
+   ],
+   "visible_m": 60.0,
+   "grime": 0
+  }
+ },
+ "rooms": [
+  {
+   "rect": [
+    -10.475,
+    -9.9,
+    0.325,
+    0.1
+   ],
+   "wall": "wp_great",
+   "insets": [
+    0.1,
+    0.06,
+    0.06,
+    0.1
+   ],
+   "skirt": "skirt",
+   "cornice": "skirt",
+   "size": 0.6,
+   "ceil": "ceil"
+  },
+  {
+   "rect": [
+    0.325,
+    -9.9,
+    6.125,
+    -4.9
+   ],
+   "wall": "wp_office",
+   "insets": [
+    0.1,
+    0.1,
+    0.06,
+    0.06
+   ],
+   "skirt": "skirt",
+   "cornice": "skirt",
+   "size": 0.6,
+   "ceil": "ceil"
+  },
+  {
+   "rect": [
+    0.325,
+    -4.9,
+    6.125,
+    0.1
+   ],
+   "wall": "w_entry",
+   "insets": [
+    0.06,
+    0.1,
+    0.06,
+    0.06
+   ],
+   "rail": "skirt",
+   "skirt": "skirt",
+   "cornice": "skirt",
+   "size": 0.6,
+   "ceil": "ceil"
+  },
+  {
+   "rect": [
+    -3.675,
+    0.1,
+    -2.175,
+    9.9
+   ],
+   "wall": "w_hall",
+   "insets": [
+    0.06,
+    0.06,
+    0.1,
+    0.06
+   ],
+   "skirt": "skirt",
+   "cornice": "skirt",
+   "size": 0.6,
+   "ceil": "ceil"
+  },
+  {
+   "rect": [
+    -10.475,
+    0.1,
+    -3.675,
+    9.9
+   ],
+   "wall": "wp_master",
+   "insets": [
+    0.06,
+    0.06,
+    0.1,
+    0.1
+   ],
+   "skirt": "skirt",
+   "cornice": "skirt",
+   "size": 0.6,
+   "ceil": "ceil"
+  },
+  {
+   "rect": [
+    -2.175,
+    0.1,
+    3.325,
+    4.1
+   ],
+   "wall": "w_bath",
+   "insets": [
+    0.06,
+    0.06,
+    0.06,
+    0.06
+   ],
+   "ceil": "ceil",
+   "skirt": "skirt"
+  },
+  {
+   "rect": [
+    -2.175,
+    4.1,
+    3.325,
+    6.6
+   ],
+   "wall": "w_laundry",
+   "floor": "f_laundry",
+   "insets": [
+    0.06,
+    0.06,
+    0.06,
+    0.06
+   ],
+   "skirt": "skirt",
+   "cornice": "skirt",
+   "size": 0.6,
+   "ceil": "ceil"
+  },
+  {
+   "rect": [
+    -2.175,
+    6.6,
+    3.325,
+    9.9
+   ],
+   "wall": "w_bed2",
+   "insets": [
+    0.06,
+    0.06,
+    0.1,
+    0.06
+   ],
+   "skirt": "skirt",
+   "cornice": "skirt",
+   "size": 0.6,
+   "ceil": "ceil"
+  },
+  {
+   "rect": [
+    3.325,
+    0.1,
+    10.525,
+    9.9
+   ],
+   "wall": "w_garage",
+   "insets": [
+    0.1,
+    0.1,
+    0.1,
+    0.06
+   ],
+   "ceil": "ceil"
+  }
+ ],
+ "indoor_house": [
+  {
+   "lo": [
+    -10.37,
+    0.03,
+    -9.8
+   ],
+   "hi": [
+    6.0,
+    2.8,
+    0.0
+   ],
+   "color": [
+    0.4,
+    0.31,
+    0.23
+   ]
+  },
+  {
+   "lo": [
+    -10.37,
+    0.03,
+    0.17
+   ],
+   "hi": [
+    3.25,
+    2.8,
+    9.8
+   ],
+   "color": [
+    0.38,
+    0.31,
+    0.25
+   ]
+  },
+  {
+   "lo": [
+    3.4,
+    0.0,
+    0.2
+   ],
+   "hi": [
+    10.4,
+    2.8,
+    9.8
+   ],
+   "color": [
+    0.3,
+    0.28,
+    0.25
+   ]
+  }
+ ],
+ "lamps": [
+  [
+   -6.575,
+   1.6,
+   -1.7,
+   1,
+   0.74,
+   0.44,
+   1.7,
+   5.5
+  ],
+  [
+   -7.3,
+   1.55,
+   -7.9,
+   1,
+   0.72,
+   0.42,
+   1.6,
+   5.5
+  ],
+  [
+   -1.6,
+   1.5,
+   -8.9,
+   1,
+   0.62,
+   0.34,
+   1.2,
+   4.5
+  ],
+  [
+   3.3,
+   2.3,
+   -7.4,
+   1,
+   0.8,
+   0.55,
+   1.2,
+   5
+  ],
+  [
+   3.4,
+   2.3,
+   -2.2,
+   1,
+   0.78,
+   0.5,
+   1.2,
+   5
+  ],
+  [
+   -7.0,
+   2.2,
+   5.2,
+   1,
+   0.7,
+   0.42,
+   1.5,
+   6
+  ],
+  [
+   0.5,
+   2.2,
+   2.2,
+   0.85,
+   0.94,
+   1,
+   1.2,
+   4.5
+  ],
+  [
+   0.6,
+   2.2,
+   5.4,
+   1,
+   0.85,
+   0.62,
+   0.9,
+   4
+  ],
+  [
+   0.6,
+   2.2,
+   8.2,
+   0.55,
+   0.68,
+   1,
+   1.2,
+   4.5
+  ]
+ ],
+ "indoor_bunker": [
+  {
+   "lo": [
+    -7.0,
+    -4.02,
+    -5.0
+   ],
+   "hi": [
+    1.0,
+    -1.0,
+    5.0
+   ],
+   "color": [
+    0.34,
+    0.28,
+    0.21
+   ]
+  },
+  {
+   "lo": [
+    1.1,
+    -4.02,
+    1.0
+   ],
+   "hi": [
+    7.0,
+    -1.0,
+    5.0
+   ],
+   "color": [
+    0.32,
+    0.28,
+    0.22
+   ]
+  },
+  {
+   "lo": [
+    1.1,
+    -4.02,
+    -5.0
+   ],
+   "hi": [
+    7.0,
+    -1.0,
+    -1.0
+   ],
+   "color": [
+    0.3,
+    0.27,
+    0.22
+   ]
+  }
+ ],
+ "lamps_bunker": [
+  [
+   -1.0,
+   -1.6,
+   3.2,
+   1,
+   0.72,
+   0.42,
+   1.5,
+   5.5
+  ],
+  [
+   -1.0,
+   -1.6,
+   -3.2,
+   1,
+   0.72,
+   0.42,
+   1.5,
+   5.5
+  ]
+ ]
+}

@@ -1,0 +1,53 @@
+{
+	"note": "D-214 falling bodies. parts: one physics body each (sizes in metres for a 1.8 m person, scaled by the body's height and widths[model id]; size = width, height, back_front = how far the trunk reaches behind / in front of its bones, measured per model in trunks: else fat bodies sink into the ground); bones = the names a rig may use (HumanoidRetarget.canon names, then the kit's), between = bones that share the bend to the parent part. Joint cone: swing / twist degrees around neutral = [out to the side, up, forward] of the character; hinge: bends from min to max degrees toward bend; hip: flex = degrees [back, forward], out = [inward, outward]. Limits always open far enough to hold the pose the body died in, so nothing snaps. mass in kg. slots = bodies falling at once by graphics tier; more than that, or farther than far_m from the camera: the death clip. launch: m/s given to the part that was hit, by what hit it, x (floor + gain x share of max health the hit took, at most cap), fading over reach_m to the other parts but at least rest; head = share of that for a headshot (it just drops), lift = share of it upward, run_low / run_high = how much of the running speed the feet / the head keep (feet catch: a runner goes over forwards). settle: frozen when every part is slower than still_mps for still_s, or after max_s; damping rises from damp to damp_late between damp_from_s and damp_to_s; a body that comes to rest propped up on its arms (chest or hips propped_m above its lowest part) is tipped over with nudge_mps, twice at most. topple_mps2: a trunk still sitting or kneeling upright after topple_from_s is pulled over the way it leans, and legs still holding the hips up (hips_up_m above the knees) fold. curled / stretch_mps2: a body down but still folded up (head nearer to its knees than curled x their distance when straight) is eased out flat. knees / knees_in: m/s the knees give forward and toward each other at the start.",
+	"slots": {"low": 4, "medium": 8, "high": 12},
+	"far_m": 45.0,
+	"ref_height_m": 1.8,
+	"gravity": 1.3,
+	"friction": 0.95,
+	"limb_friction": 0.35,
+	"max_mps": 11.0,
+	"max_radps": 14.0,
+	"widths": {"mx_warrok": 1.45, "dead_bloater": 1.5, "dead_runner": 0.8, "dead_trucker": 1.15, "dead_farmer": 1.05, "mx_copzombie": 1.12, "raider_brute_m": 1.2},
+	"trunks": {
+		"mx_ch10": {"chest": [0.09, 0.1], "pelvis": [0.1, 0.07]},
+		"mx_warzombie": {"chest": [0.12, 0.14], "pelvis": [0.12, 0.12]},
+		"mx_warrok": {"chest": [0.3, 0.22], "pelvis": [0.24, 0.22]},
+		"mx_parasite": {"chest": [0.16, 0.11], "pelvis": [0.13, 0.13]},
+		"mx_copzombie": {"chest": [0.15, 0.11], "pelvis": [0.15, 0.15]},
+		"dead_bloater": {"chest": [0.17, 0.26], "pelvis": [0.23, 0.36]},
+		"dead_student": {"chest": [0.08, 0.19], "pelvis": [0.12, 0.17]},
+		"dead_runner": {"chest": [0.08, 0.14], "pelvis": [0.09, 0.11]},
+		"zombie_basic": {"chest": [0.16, 0.16], "pelvis": [0.13, 0.13]}
+	},
+	"parts": {
+		"pelvis": {"bones": ["pelvis", "hips"], "shape": "box", "size": [0.3, 0.2], "back_front": [0.11, 0.14], "mass": 15.0},
+		"chest": {"bones": ["spine_03", "torso"], "parent": "pelvis", "shape": "box", "size": [0.32, 0.34], "back_front": [0.08, 0.16], "mid": ["neck_01", "neck"], "mass": 24.0, "between": ["spine_01", "spine_02", "abdomen"], "joint": "cone", "swing": 38.0, "twist": 28.0, "neutral": [0.0, 1.0, 0.18]},
+		"head": {"bones": ["head"], "parent": "chest", "shape": "sphere", "radius": 0.105, "up_m": 0.09, "mass": 5.5, "between": ["neck_01", "neck"], "joint": "cone", "swing": 48.0, "twist": 45.0, "neutral": [0.0, 1.0, 0.1]},
+		"upperarm_l": {"bones": ["upperarm_l", "upperarm.l"], "parent": "chest", "shape": "capsule", "radius": 0.048, "to": ["lowerarm_l", "lowerarm.l"], "mass": 2.6, "joint": "cone", "swing": 82.0, "twist": 45.0, "neutral": [0.55, -0.7, 0.45]},
+		"lowerarm_l": {"bones": ["lowerarm_l", "lowerarm.l"], "parent": "upperarm_l", "shape": "capsule", "radius": 0.042, "to": ["hand_l", "middle1.l"], "past_m": 0.09, "mass": 1.9, "joint": "hinge", "bend": "forward", "min": 3.0, "max": 140.0},
+		"upperarm_r": {"bones": ["upperarm_r", "upperarm.r"], "parent": "chest", "shape": "capsule", "radius": 0.048, "to": ["lowerarm_r", "lowerarm.r"], "mass": 2.6, "joint": "cone", "swing": 82.0, "twist": 45.0, "neutral": [0.55, -0.7, 0.45]},
+		"lowerarm_r": {"bones": ["lowerarm_r", "lowerarm.r"], "parent": "upperarm_r", "shape": "capsule", "radius": 0.042, "to": ["hand_r", "middle1.r"], "past_m": 0.09, "mass": 1.9, "joint": "hinge", "bend": "forward", "min": 3.0, "max": 140.0},
+		"thigh_l": {"bones": ["thigh_l", "upperleg.l"], "parent": "pelvis", "shape": "capsule", "radius": 0.075, "to": ["calf_l", "lowerleg.l"], "mass": 8.5, "joint": "hip", "flex": [-16.0, 80.0], "out": [-22.0, 36.0], "twist": 25.0},
+		"calf_l": {"bones": ["calf_l", "lowerleg.l"], "parent": "thigh_l", "shape": "capsule", "radius": 0.055, "to": ["foot_l", "foot.l"], "foot": ["foot_l", "foot.l"], "toe": ["ball_l"], "mass": 5.0, "joint": "hinge", "bend": "back", "min": 2.0, "max": 140.0},
+		"thigh_r": {"bones": ["thigh_r", "upperleg.r"], "parent": "pelvis", "shape": "capsule", "radius": 0.075, "to": ["calf_r", "lowerleg.r"], "mass": 8.5, "joint": "hip", "flex": [-16.0, 80.0], "out": [-22.0, 36.0], "twist": 25.0},
+		"calf_r": {"bones": ["calf_r", "lowerleg.r"], "parent": "thigh_r", "shape": "capsule", "radius": 0.055, "to": ["foot_r", "foot.r"], "foot": ["foot_r", "foot.r"], "toe": ["ball_r"], "mass": 5.0, "joint": "hinge", "bend": "back", "min": 2.0, "max": 140.0}
+	},
+	"foot_droop_deg": 38.0,
+	"launch": {"shot": 3.2, "pellets": 5.5, "melee": 4.6, "burst": 6.5, "other": 1.5, "floor": 0.55, "gain": 1.6, "cap": 1.35, "reach_m": 0.42, "rest": 0.22, "head": 0.4, "lift": 0.16, "run_low": 0.3, "run_high": 1.15, "spin": 0.8, "knees": 1.6, "knees_in": 0.8},
+	"settle": {"still_mps": 0.09, "still_radps": 0.5, "still_s": 0.35, "min_s": 0.8, "max_s": 7.0, "damp": 0.15, "damp_ang": 0.5, "damp_late": 1.2, "damp_ang_late": 7.0, "damp_from_s": 1.3, "damp_to_s": 3.5, "propped_m": 0.42, "nudge_mps": 1.8, "topple_mps2": 7.0, "topple_from_s": 0.3, "hips_up_m": 0.22, "give_m": 0.03, "curled": 0.62, "stretch_mps2": 6.0},
+	"sound": {"event": "zombie_fall", "min_drop_mps": 1.4, "hear_m": 30.0, "gap_s": 0.35},
+	"corpses": {
+		"note": "Bodies left lying after the zombie itself has gone back to its pool (zombies.json corpse_seconds, unchanged): each peer keeps the posed body and hands the pool a fresh one. max by tier; a body goes after life_s once nobody can see it (behind the camera or farther than unseen_m), at once beyond gone_m, and only a body still in view after hard_s, or one over the limit with every body in view, sinks away over sink_s. spares = finished bodies kept for reuse.",
+		"max": {"low": 6, "medium": 12, "high": 20},
+		"life_s": 60.0,
+		"hard_s": 150.0,
+		"unseen_m": 40.0,
+		"gone_m": 90.0,
+		"draw_m": 70.0,
+		"shadow_m": 25.0,
+		"sink_s": 4.0,
+		"sink_m": 0.45,
+		"spares": 6
+	}
+}

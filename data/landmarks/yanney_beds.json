@@ -1,0 +1,22 @@
+{
+	"note": "D-219 bedding plants of Yanney Park (tools/landmarks/yanney/bed_planter.gd). tile = place in assets/yanney/flower_atlas.png (0-15, left to right, top to bottom), h / w = metres, top = share of the tile's height the plant fills, cards = crossed cards. A mix lists species: they grow in drifts, a name listed twice covers twice as much. dry_share = plants gone brown. density = plants per square metre.",
+	"drift_m": 9.0, "dry_share": 0.2, "density": 1.9, "border_density": 1.5,
+	"species": {
+		"salvia": {"tile": 0, "h": 0.62, "w": 0.8, "top": 0.68}, "petunia": {"tile": 1, "h": 0.34, "w": 0.85, "top": 0.44}, "phlox": {"tile": 2, "h": 0.6, "w": 0.95, "top": 0.64},
+		"coreopsis": {"tile": 3, "h": 0.55, "w": 0.95, "top": 0.6}, "alyssum": {"tile": 4, "h": 0.28, "w": 0.8, "top": 0.38}, "catmint": {"tile": 5, "h": 0.6, "w": 0.95, "top": 0.66},
+		"coneflower": {"tile": 6, "h": 0.88, "w": 1.0, "top": 0.88}, "susan": {"tile": 7, "h": 0.62, "w": 1.0, "top": 0.64}, "rose_red": {"tile": 8, "h": 1.05, "w": 1.1, "top": 0.95},
+		"rose_pink": {"tile": 9, "h": 1.0, "w": 1.1, "top": 0.95}, "feather_grass": {"tile": 10, "h": 1.3, "w": 1.3, "top": 0.94}, "switchgrass": {"tile": 11, "h": 1.15, "w": 1.2, "top": 0.95},
+		"coral_bells": {"tile": 12, "h": 0.48, "w": 0.8, "top": 0.72}, "hosta": {"tile": 13, "h": 0.7, "w": 0.95, "top": 0.86}, "seedheads": {"tile": 14, "h": 0.8, "w": 1.1, "top": 0.7}
+	},
+	"mixes": {
+		"rose": ["rose_red", "rose_pink", "rose_red", "alyssum", "rose_pink", "catmint", "switchgrass"],
+		"annual": ["petunia", "salvia", "coreopsis", "petunia", "alyssum", "salvia", "seedheads"],
+		"pollinator": ["coneflower", "catmint", "susan", "phlox", "coneflower", "switchgrass"],
+		"native": ["feather_grass", "susan", "switchgrass", "coneflower", "seedheads", "feather_grass"],
+		"lilac": ["hosta", "phlox", "coral_bells", "hosta", "alyssum", "switchgrass"],
+		"xeriscape": ["feather_grass", "catmint", "seedheads", "coreopsis"],
+		"edibles": ["seedheads", "hosta", "switchgrass", "salvia"],
+		"border": ["phlox", "coral_bells", "catmint", "susan", "feather_grass", "petunia", "coreopsis"],
+		"wild": ["switchgrass", "seedheads", "feather_grass", "susan"]
+	}
+}

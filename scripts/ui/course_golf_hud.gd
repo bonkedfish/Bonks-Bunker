@@ -24,6 +24,7 @@ var _pin_power := 2.0
 
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	add_to_group("bottom_prompts")  # D-211 captions move above it
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_font = ThemeDB.fallback_font
 	_bg.bg_color = Color(0, 0, 0, 0.55)
@@ -169,3 +170,7 @@ func _line(top_centre: Vector2, text: String, font_size: int) -> void:
 
 func _text(at: Vector2, text: String, font_size: int, col: Color) -> void:
 	SwingMeterDraw.text(self, _font, at, text, font_size, col)
+
+
+func prompt_rects() -> Array[Rect2]:
+	return [Rect2(size.x * 0.5 - 330.0, size.y - 262.0, 660.0, 160.0)]

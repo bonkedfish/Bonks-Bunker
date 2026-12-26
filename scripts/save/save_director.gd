@@ -16,7 +16,8 @@ const TUNING_PATH := "res://data/tuning/save.json"
 const TUNING_SCHEMA := {"autosave_seconds": TYPE_FLOAT, "toast_seconds": TYPE_FLOAT, "max_worlds_listed": TYPE_FLOAT}
 # World key -> the group of the director that owns it (each has host_save_state / host_load_state).
 const SUB_DIRECTORS := {"encounters": "encounters", "oddities": "oddities", "collectibles": "collectibles",
-	"rare_events": "rare_events", "day_night": "daynight"}
+	"rare_events": "rare_events", "day_night": "daynight", "horde_doors": "horde_motion",  # D-155 slammed doors
+	"season": "season", "discoveries": "discoveries"}  # D-161 the world's season; D-208 places found on the map
 
 var world: Dictionary = {}  # host: the world being played (the save file's contents)
 var world_slug := ""
@@ -83,12 +84,9 @@ func host_start() -> void:
 	if bikes:
 		var saved_bikes: Variant = world.get("bikes", {})
 		bikes.host_load(saved_bikes if typeof(saved_bikes) == TYPE_DICTIONARY else {}, world_slug)
-	var bonk := get_tree().get_first_node_in_group("bonk")
-	if bonk and not world.bonk.is_empty():
-		var pos := SaveFormat.array_to_vec(world.bonk.position)
-		bonk.global_position = pos
-		bonk.net_position = pos
-		bonk.health.current = clampf(float(world.bonk.health), 1.0, bonk.health.max_health)
+	var companions := get_tree().get_first_node_in_group("companion_director")
+	if companions:
+		companions.host_load(world)
 	print("Saves: playing world '%s' (%s), %d characters, %d opened containers" % [
 		world.name, world_slug, world.players.size(), world.containers.size()])
 
@@ -216,10 +214,10 @@ func _capture() -> void:
 	var bikes := get_tree().get_first_node_in_group("bike_director")
 	if bikes:
 		world["bikes"] = bikes.host_save()
-	var bonk := get_tree().get_first_node_in_group("bonk")
-	if bonk:
-		world.bonk = {"position": SaveFormat.vec_to_array(bonk.global_position),
-			"health": maxf(bonk.health.current, float(bonk.def.get("revive_health", 60.0)))}
+	var companions := get_tree().get_first_node_in_group("companion_director")
+	if companions:
+		world.companions = companions.host_save()
+		world.bonk = world.companions.get("bonk", world.bonk)
 	world.saved = _now()
 
 

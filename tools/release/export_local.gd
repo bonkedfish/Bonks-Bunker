@@ -34,12 +34,20 @@ func _ready() -> void:
 				_say("  " + line.strip_edges())
 		_say("FAILED: export")
 		return _done()
+	if FileAccess.file_exists("res://override.cfg"):  # this PC's window placement (which monitor), git-ignored
+		DirAccess.copy_absolute(root + "/override.cfg", dir + "/override.cfg")
 	var smoke := _exec(exe, ["--quit-after", "600"])
 	var bad := PackedStringArray()
 	for n: String in NEEDLES:
 		if smoke.text.contains(n):
 			bad.append(n)
 	_say("smoke test: exit %d%s" % [smoke.code, "" if bad.is_empty() else "  BROKEN: " + ", ".join(bad)])
+	var lines: PackedStringArray = str(smoke.text).split("\n")
+	for i in lines.size():  # the broken lines and the "at:" line after each, so the cause is in the log
+		for n: String in NEEDLES:
+			if lines[i].contains(n):
+				_say("  " + lines[i].strip_edges() + ("  " + lines[i + 1].strip_edges() if i + 1 < lines.size() else ""))
+				break
 	var models := _exec(exe, ["--headless", "--", "--check-models"])
 	var models_ok: bool = models.text.contains("MODELS: OK")
 	_say("models inside the build: %s" % ("OK" if models_ok else "NOT OK"))

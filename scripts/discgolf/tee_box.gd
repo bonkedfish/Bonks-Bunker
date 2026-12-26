@@ -10,6 +10,7 @@ const TEXTURES_DIR := "res://assets/textures"
 
 static var _pads: Dictionary = {}
 static var _rings: Dictionary = {}
+static var _shapes: Dictionary = {}
 
 
 static func pad_mesh(style: Dictionary) -> Mesh:
@@ -21,6 +22,21 @@ static func pad_mesh(style: Dictionary) -> Mesh:
 		box.material = _textured(str(style.texture), float(style.tile_m), style.color)
 		_pads[key] = box
 	return _pads[key]
+
+
+# D-214: the pad's collider: its top, and gentle sides (3 m per m, nobody can step up) down to 0.4 m under it.
+static func pad_shape(style: Dictionary) -> Shape3D:
+	var key := style.hash()
+	if not _shapes.has(key):
+		var half := Vector2(float(style.size[0]), float(style.size[1])) * 0.5
+		var pts := PackedVector3Array()
+		for s: Vector2 in [Vector2(-1, -1), Vector2(1, -1), Vector2(1, 1), Vector2(-1, 1)]:
+			pts.append(Vector3(half.x * s.x, 0.15, half.y * s.y))
+			pts.append(Vector3((half.x + 1.2) * s.x, -0.25, (half.y + 1.2) * s.y))
+		var hull := ConvexPolygonShape3D.new()
+		hull.points = pts
+		_shapes[key] = hull
+	return _shapes[key]
 
 
 # [mulch disc, edging ring] for a basket ring style.

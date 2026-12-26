@@ -3,7 +3,7 @@
 	"display_name": "Lucky",
 	"dialogue_tree": "enc_gambler_talk",
 	"bark_prefix": "encgamb_",
-	"model": "survivor_matt",
+	"model": "ev_gambler",
 	"talk_range": 3.2,
 	"subtitle_range": 18.0,
 	"greet_range": 10.0,

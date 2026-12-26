@@ -1,0 +1,129 @@
+{
+	"note": "The dead of Kearney, made by build_dead.py. people: as cast.json (body sliders, wears, hair, beard, skin) plus dead = how they rotted (lum brightness, sat, pallor [rgb], green / bruise / livid / veins / slip / starved / stretched / dirt 0..1, scalp + hair_color, eye), wounds [{joint, off [m], r, kind bite | gash | ribs | cheek | burst, deep_m, stretch}], hat (kind cap | beanie, color), arm_r / arm_l = where along the forearm that arm can be missing (0 elbow .. 1 wrist), hair fallen / crown = share of strands gone, thin. cloth: garment + dye (cast_textures.garment, then dead_paint.cloth: dead_lum, sat, soaked, mud) + tear {cut [[axis, metres, keep +1 above / -1 below, raggedness m]], slits, long_m, wide, moth, wounds, bleeds, from_y / to_y}. garments, recipes, hair, skins: added to cast.json's. Colours linear except dye color. Which of hair / hat / arms a zombie has is rolled in game (data/art/zombie_look.json parts).",
+	"garments": {
+		"dungarees": {"mhclo": "clothes/male_worksuit01/male_worksuit01.mhclo", "diffuse": "male_worksuit01_diffuse.png", "normal": "male_worksuit01_normal.png", "tris": 5600},
+		"cardigan": {"mhclo": "clothes/mindfront_lusekofta/mindfront_lusekofta.mhclo", "diffuse": "F_Lusekofta.png", "normal": "F_Lusekofta_NRM.png"},
+		"tie_shirt": {"mhclo": "clothes/elvs_male_shirt_tie_tucked1/elvs_male_shirt_tie_tucked1.mhclo", "diffuse": "shirttietex1.png", "tris": 3400},
+		"blouse_skirt": {"mhclo": "clothes/female_elegantsuit01/female_elegantsuit01.mhclo", "diffuse": "female_elegantsuit01_diffuse.png", "normal": "female_elegantsuit01_normal.png"},
+		"tee_jeans_f": {"mhclo": "clothes/female_casualsuit01/female_casualsuit01.mhclo", "diffuse": "female_casualsuit01_diffuse.png", "normal": "female_casualsuit01_normal.png"},
+		"stripe_jeans": {"mhclo": "clothes/male_casualsuit03/male_casualsuit03.mhclo", "diffuse": "male_casualsuit03_diffuse.png", "normal": "male_casualsuit03_normal.png"},
+		"tucked_tee": {"mhclo": "clothes/toigo_basic_tucked_t-shirt/toigo_basic_tucked_t-shirt.mhclo", "diffuse": "T-shirt_basic.png"},
+		"wool_pants": {"mhclo": "clothes/toigo_wool_pants/toigo_wool_pants.mhclo", "diffuse": "Pants_wool.png"},
+		"flats": {"mhclo": "clothes/elvs_flatshoe_plain1/elvs_flatshoe_plain1.mhclo", "diffuse": "flatshoes_basictex2.png", "tris": 900},
+		"loafers": {"mhclo": "clothes/shoes01/shoes01.mhclo", "diffuse": "shoes01_diffuse.png", "normal": "shoes01_normal.png", "tris": 1200},
+		"oxfords": {"mhclo": "clothes/mindfront_shoes_oxford_male/mindfront_shoes_oxford_male.mhclo", "diffuse": "Shoes_Oxford.png", "normal": "Shoes_Oxford_NRM.png", "tris": 1000},
+		"sneakers": {"mhclo": "clothes/punkduck_comfortable_sneakers/punkduck_comfortable_sneakers.mhclo", "diffuse": "sneakers.png", "tris": 1300},
+		"winter_boots": {"mhclo": "clothes/punkduck_winter_boots/punkduck_winter_boots.mhclo", "diffuse": "winterboots.png", "tris": 1400},
+		"jeans_worn_m": {"mhclo": "clothes/mindfront_male_trousers_1/mindfront_male_trousers_1.mhclo", "diffuse": "M_Trousers_01.png", "normal": "M_Trousers_01_NRM.png", "tris": 2600},
+		"biker_boots_m": {"mhclo": "clothes/mindfront_shoes_biker_boots_male/mindfront_shoes_biker_boots_male.mhclo", "diffuse": "Shoes_Biker_Boots.png", "normal": "Shoes_Biker_Boots_NRM.png", "tris": 1300},
+		"hooded_jacket": {"mhclo": "clothes/elvs_hooded_sweat_jacket1/elvs_hooded_sweat_jacket1.mhclo", "diffuse": "hoodietex1.png", "normal": "normalshoodie.png", "tris": 3400},
+		"untucked_shirt": {"mhclo": "clothes/elvs_male_shirt_untucked_bd1/elvs_male_shirt_untucked_bd1.mhclo", "diffuse": "shirttietex1.png", "tris": 3400},
+		"tank_shirt": {"mhclo": "clothes/elvs_male_tankshirt1/elvs_male_tankshirt1.mhclo", "diffuse": "toptex1.png", "tris": 2600}
+	},
+	"skins": {
+		"m_asian": {"sex": "male", "from": "middleage_asian_male/middleage_lightskinned_male_diffuse2.png", "brow": [30, 24, 20], "stubble": 0.2, "wrinkles": 0.15, "dirt": 0.3, "seed": 119}
+	},
+	"hair": {
+		"bob": {"mhclo": "hair/bob02/bob02.mhclo", "diffuse": "hair/bob02/bob02_diffuse.png"}
+	},
+	"recipes": {
+		"burst": {"drape": false, "gap_m": 0.004, "smooth": 4, "cut_under_m": 0.045}
+	},
+	"cloth": {
+		"d_boots_farm": {"garment": "winter_boots", "texels": 0.7, "dye": {"color": [0.26, 0.19, 0.13], "mix": 0.8, "grime": 0.6, "dust": 0.4, "dead_lum": 0.6, "mud": 1.0, "seed": 201}},
+		"d_dungarees": {"garment": "dungarees", "texels": 1.0, "dye": {"grime": 0.6, "dust": 0.3, "fade": 0.6, "dead_lum": 1.0, "sat": 0.62, "seed": 203}, "tear": {"seed": 21, "slits": 9, "long_m": [0.04, 0.10], "wide": [0.18, 0.5], "moth": 0.25, "wounds": 4, "cut": [["y", 0.10, 1, 0.05]]}},
+		"d_oxford": {"garment": "oxfords", "texels": 0.7, "dye": {"grime": 0.6, "dust": 0.5, "dead_lum": 0.45, "seed": 205}},
+		"d_shirt_tie": {"garment": "tie_shirt", "texels": 1.05, "dye": {"color": [0.52, 0.52, 0.50], "contrast": 0.8, "mix": 0.75, "grime": 0.5, "dust": 0.2, "dead_lum": 1.9, "sat": 1.08, "seed": 207}, "tear": {"seed": 23, "slits": 7, "long_m": [0.03, 0.09], "wide": [0.15, 0.5], "moth": 0.2, "wounds": 3, "cut": [["ax", 0.52, -1, 0.05]]}},
+		"d_slacks": {"garment": "trousers_belt", "texels": 0.9, "dye": {"color": [0.20, 0.20, 0.22], "mix": 0.8, "grime": 0.5, "dust": 0.5, "dead_lum": 0.7, "seed": 209}, "tear": {"seed": 25, "slits": 5, "long_m": [0.04, 0.12], "wide": [0.15, 0.4], "wounds": 2, "cut": [["y", 0.09, 1, 0.05]]}},
+		"d_sneakers": {"garment": "sneakers", "texels": 0.7, "dye": {"grime": 0.7, "dust": 0.5, "dead_lum": 1.1, "sat": 0.54, "seed": 211}},
+		"d_scrub_top": {"garment": "tucked_tee", "texels": 1.05, "dye": {"color": [0.22, 0.42, 0.42], "contrast": 0.8, "grime": 0.4, "dust": 0.2, "dead_lum": 1.35, "sat": 0.55, "seed": 213}, "tear": {"seed": 27, "slits": 5, "long_m": [0.03, 0.09], "wide": [0.15, 0.5], "moth": 0.2, "wounds": 3}},
+		"d_scrub_pants": {"garment": "wool_pants", "texels": 0.9, "dye": {"color": [0.22, 0.42, 0.42], "contrast": 0.8, "grime": 0.5, "dust": 0.5, "dead_lum": 1.25, "sat": 0.55, "seed": 215}, "tear": {"seed": 29, "slits": 5, "long_m": [0.04, 0.12], "wide": [0.15, 0.5], "wounds": 2, "cut": [["y", 0.12, 1, 0.07]]}},
+		"d_hoodie": {"garment": "hooded_jacket", "texels": 1.0, "dye": {"color": [0.20, 0.27, 0.42], "contrast": 0.35, "grime": 0.5, "dust": 0.2, "dead_lum": 0.95, "sat": 0.6, "seed": 217}, "tear": {"seed": 31, "slits": 7, "long_m": [0.03, 0.10], "wide": [0.15, 0.5], "moth": 0.25, "wounds": 3, "cut": [["ax", 0.55, -1, 0.05]]}},
+		"d_jeans": {"garment": "jeans_worn_m", "texels": 0.9, "dye": {"color": [0.26, 0.32, 0.42], "mix": 0.7, "grime": 0.6, "dust": 0.6, "dead_lum": 0.95, "seed": 219}, "tear": {"seed": 33, "slits": 6, "long_m": [0.03, 0.10], "wide": [0.2, 0.6], "wounds": 2, "cut": [["y", 0.09, 1, 0.05]]}},
+		"d_flats": {"garment": "flats", "texels": 0.6, "dye": {"color": [0.16, 0.12, 0.10], "mix": 0.8, "dead_lum": 0.6, "grime": 0.5, "seed": 221}},
+		"d_uniform": {"garment": "blouse_skirt", "texels": 1.05, "dye": {"color": [0.60, 0.36, 0.34], "contrast": 0.55, "mix": 0.75, "grime": 0.5, "dust": 0.2, "dead_lum": 1.35, "sat": 0.75, "seed": 223}, "tear": {"seed": 35, "slits": 7, "long_m": [0.03, 0.09], "wide": [0.15, 0.5], "moth": 0.2, "wounds": 3, "cut": [["y", 0.50, 1, 0.06]]}},
+		"d_loafers": {"garment": "loafers", "texels": 0.6, "dye": {"grime": 0.5, "dust": 0.5, "dead_lum": 0.6, "sat": 0.81, "seed": 225}},
+		"d_cardigan": {"garment": "cardigan", "texels": 1.05, "dye": {"color": [0.44, 0.33, 0.19], "contrast": 0.6, "mix": 0.88, "grime": 0.5, "dust": 0.2, "dead_lum": 1.05, "sat": 0.7, "seed": 227}, "tear": {"seed": 37, "slits": 6, "long_m": [0.03, 0.08], "wide": [0.2, 0.6], "moth": 0.55, "wounds": 2, "cut": [["ax", 0.53, -1, 0.05]]}},
+		"d_wool_pants": {"garment": "wool_pants", "texels": 0.85, "dye": {"color": [0.30, 0.27, 0.22], "contrast": 0.8, "grime": 0.5, "dust": 0.5, "dead_lum": 0.75, "seed": 229}, "tear": {"seed": 39, "slits": 5, "long_m": [0.04, 0.10], "wide": [0.15, 0.4], "wounds": 2, "cut": [["y", 0.10, 1, 0.05]]}},
+		"d_plaid": {"garment": "untucked_shirt", "texels": 1.05, "dye": {"color": [0.42, 0.16, 0.13], "contrast": 0.8, "plaid": [0.052, [0.35, 0.33, 0.36], 0.5], "grime": 0.5, "dust": 0.2, "dead_lum": 0.95, "sat": 0.72, "seed": 231}, "tear": {"seed": 41, "slits": 7, "long_m": [0.03, 0.09], "wide": [0.12, 0.35], "bleeds": 0.35, "moth": 0.2, "wounds": 1, "cut": [["ax", 0.45, -1, 0.06]]}},
+		"d_tee_jeans": {"garment": "tee_jeans_f", "texels": 1.0, "dye": {"plain": [[0.710, 0.690, 0.870, 0.850, [40, 84, 142]]], "color": [0.42, 0.40, 0.36], "mix": 0.45, "contrast": 0.8, "grime": 0.5, "dust": 0.4, "dead_lum": 1.1, "sat": 0.81, "seed": 233}, "tear": {"seed": 43, "slits": 8, "long_m": [0.03, 0.09], "wide": [0.2, 0.6], "moth": 0.2, "wounds": 3, "cut": [["y", 0.11, 1, 0.05]]}},
+		"d_undershirt": {"garment": "tank_shirt", "texels": 1.05, "dye": {"color": [0.55, 0.53, 0.47], "contrast": 0.6, "grime": 0.6, "dust": 0.1, "dead_lum": 2.4, "sat": 0.8, "soaked": 1.0, "seed": 235}, "tear": {"seed": 45, "slits": 6, "long_m": [0.04, 0.12], "wide": [0.2, 0.45], "bleeds": 0.35, "moth": 0.3, "wounds": 1, "cut": [["y", 1.17, 1, 0.09]]}},
+		"d_big_trousers": {"garment": "trousers_belt", "texels": 0.85, "dye": {"color": [0.27, 0.25, 0.20], "mix": 0.8, "grime": 0.6, "dust": 0.5, "dead_lum": 0.75, "seed": 237}, "tear": {"seed": 47, "slits": 8, "long_m": [0.05, 0.13], "wide": [0.3, 0.7], "wounds": 3, "cut": [["y", 0.16, 1, 0.09]]}},
+		"d_rag_shorts": {"garment": "jeans_worn_m", "texels": 0.9, "dye": {"color": [0.24, 0.25, 0.26], "mix": 0.8, "grime": 0.7, "dust": 0.5, "dead_lum": 0.7, "seed": 239}, "tear": {"seed": 49, "slits": 7, "long_m": [0.04, 0.12], "wide": [0.3, 0.7], "wounds": 3, "cut": [["y", 0.50, 1, 0.13]]}}
+	},
+	"people": {
+		"dead_farmer": {
+			"body": {"sex": "male", "age": 0.75, "muscle": 0.35, "weight": 0.12, "ancestry": {"caucasian": 1.0}, "targets": {"expression/units/caucasian/mouth-open": 0.51, "head/head-rectangular": 0.5, "cheek/*-cheek-volume-decr": 0.9, "cheek/*-cheek-bones-incr": 0.5, "eyes/*-eye-height2-decr": 0.25, "eyes/*-eye-push2-in": 0.5, "eyes/*-eye-bag-in": 0.6, "forehead/forehead-temple-decr": 0.9, "nose/nose-hump-incr": 0.5, "nose/nose-point-width-decr": 0.4, "neck/neck-scale-horiz-decr": 0.4, "ears/*-ear-scale-incr": 0.4}},
+			"skin": "m_old", "hair": {"style": "short", "fallen": 0.35, "crown": 0.85, "thin": 0.3, "color": [0.12, 0.115, 0.10]},
+			"hat": {"kind": "cap", "color": [0.030, 0.052, 0.030], "front": [0.17, 0.155, 0.115]}, "arm_r": 0.55, "arm_l": 0.45,
+			"dead": {"seed": 11, "gaze": [0.002, -0.001], "pallor": [1.0, 0.98, 0.80], "veins": 0.6, "scalp": 0.35, "hair_color": [0.10, 0.095, 0.085]},
+			"wounds": [{"joint": "neck_01", "off": [0.06, 0.05, 0.02], "r": 0.034, "kind": "bite", "deep_m": 0.012, "seed": 5}, {"joint": "head", "off": [-0.05, -0.024, 0.08], "r": 0.024, "kind": "cheek", "deep_m": 0.005, "seed": 6}],
+			"wears": [{"cloth": "d_boots_farm", "recipe": "shoes"}, {"cloth": "d_dungarees", "recipe": "fixed"}]
+		},
+		"dead_clerk": {
+			"body": {"sex": "male", "age": 0.42, "muscle": 0.25, "weight": 0.22, "ancestry": {"caucasian": 0.35, "asian": 0.65}, "targets": {"expression/units/caucasian/mouth-open": 0.34, "asym/asym-jaw-2-l": 0.8, "head/head-oval": 0.5, "cheek/*-cheek-volume-decr": 0.9, "eyes/*-eye-height2-decr": 0.25, "eyes/*-eye-push2-in": 0.5, "eyes/*-eye-bag-in": 0.6, "forehead/forehead-temple-decr": 0.8, "neck/neck-scale-horiz-decr": 0.3}},
+			"skin": "m_asian", "hair": {"style": "slicked", "fallen": 0.3, "crown": 0.45, "thin": 0.32, "color": [0.028, 0.024, 0.020]}, "arm_r": 0.6, "arm_l": 0.5,
+			"dead": {"seed": 21, "gaze": [-0.002, 0.0015], "pallor": [0.96, 1.0, 0.84], "sat": 0.30, "green": 0.9, "hair_color": [0.022, 0.018, 0.015]},
+			"wounds": [{"joint": "neck_01", "off": [-0.06, 0.04, 0.02], "r": 0.036, "kind": "bite", "deep_m": 0.012, "seed": 7}, {"joint": "lowerarm_l", "off": [0.10, -0.10, 0.02], "r": 0.034, "kind": "bite", "deep_m": 0.010, "seed": 8}],
+			"wears": [{"cloth": "d_oxford", "recipe": "shoes"}, {"cloth": "d_slacks", "recipe": "trousers_over"}, {"cloth": "d_shirt_tie", "recipe": "shirt"}]
+		},
+		"dead_nurse": {
+			"body": {"sex": "female", "age": 0.40, "muscle": 0.25, "weight": 0.30, "cup": 0.4, "firmness": 0.3, "ancestry": {"african": 0.9, "caucasian": 0.1}, "targets": {"expression/units/caucasian/mouth-open": 0.44, "head/head-round": 0.3, "cheek/*-cheek-volume-decr": 0.9, "eyes/*-eye-height2-decr": 0.25, "eyes/*-eye-push2-in": 0.5, "eyes/*-eye-bag-in": 0.6, "forehead/forehead-temple-decr": 0.7}},
+			"skin": "f_dark", "hair": {"style": "messy", "fallen": 0.35, "crown": 0.4, "thin": 0.3, "color": [0.022, 0.018, 0.016]}, "arm_r": 0.5, "arm_l": 0.6,
+			"dead": {"seed": 31, "gaze": [0, 0.002], "lum": 0.62, "sat": 0.28, "pallor": [0.98, 0.97, 0.90], "green": 0.5, "hair_color": [0.018, 0.015, 0.013]},
+			"wounds": [{"joint": "neck_01", "off": [0.05, 0.02, 0.05], "r": 0.038, "kind": "bite", "deep_m": 0.013, "seed": 9}, {"joint": "lowerarm_r", "off": [-0.08, -0.08, 0.03], "r": 0.040, "kind": "burst", "bone": true, "deep_m": 0.011, "stretch": [1.2, 1.2, 0.8], "seed": 10}],
+			"wears": [{"cloth": "d_sneakers", "recipe": "shoes"}, {"cloth": "d_scrub_pants", "recipe": "trousers_over"}, {"cloth": "d_scrub_top", "recipe": "tee"}]
+		},
+		"dead_student": {
+			"body": {"sex": "male", "age": 0.05, "muscle": 0.42, "weight": 0.28, "ancestry": {"caucasian": 0.85, "african": 0.15}, "targets": {"expression/units/caucasian/mouth-open": 0.58, "head/head-diamond": 0.4, "cheek/*-cheek-volume-decr": 0.8, "eyes/*-eye-height2-decr": 0.25, "eyes/*-eye-push2-in": 0.45, "eyes/*-eye-bag-in": 0.6, "forehead/forehead-temple-decr": 0.7}},
+			"skin": "m_clean", "hair": {"style": "messy", "tris": 1500, "fallen": 0.25, "crown": 0.25, "thin": 0.25, "color": [0.085, 0.056, 0.032]},
+			"hat": {"kind": "beanie", "color": [0.055, 0.045, 0.060]}, "arm_r": 0.5, "arm_l": 0.4,
+			"dead": {"seed": 41, "gaze": [0.0025, 0], "pallor": [1.0, 0.99, 0.88], "bruise": 0.9, "hair_color": [0.06, 0.042, 0.026]},
+			"wounds": [{"joint": "head", "off": [0.05, -0.024, 0.08], "r": 0.025, "kind": "cheek", "deep_m": 0.005, "seed": 11}, {"joint": "head", "off": [-0.05, 0.10, 0.09], "r": 0.022, "kind": "burst", "bone": true, "deep_m": 0.003, "seed": 12}],
+			"wears": [{"cloth": "d_sneakers", "recipe": "shoes"}, {"cloth": "d_jeans", "recipe": "trousers_over"}, {"cloth": "d_hoodie", "recipe": "jacket"}]
+		},
+		"dead_waitress": {
+			"body": {"sex": "female", "age": 0.55, "muscle": 0.2, "weight": 0.38, "cup": 0.5, "firmness": 0.2, "ancestry": {"caucasian": 1.0}, "targets": {"expression/units/caucasian/mouth-open": 0.37, "asym/asym-jaw-2-r": 0.9, "head/head-square": 0.3, "cheek/*-cheek-volume-decr": 0.8, "cheek/*-cheek-bones-incr": 0.5, "eyes/*-eye-height2-decr": 0.25, "eyes/*-eye-push2-in": 0.5, "eyes/*-eye-bag-in": 0.7, "forehead/forehead-temple-decr": 0.7, "neck/neck-double-incr": 0.3}},
+			"skin": "f_worn", "hair": {"style": "ponytail", "fallen": 0.2, "crown": 0.35, "thin": 0.28, "color": [0.115, 0.075, 0.036]}, "arm_r": 0.55, "arm_l": 0.5,
+			"dead": {"seed": 51, "gaze": [-0.001, -0.002], "pallor": [0.97, 0.99, 0.90], "livid": 1.0, "hair_color": [0.09, 0.06, 0.03]},
+			"wounds": [{"joint": "neck_01", "off": [-0.05, 0.03, 0.04], "r": 0.034, "kind": "bite", "deep_m": 0.012, "seed": 13}, {"joint": "calf_l", "off": [0.03, -0.12, 0.04], "r": 0.045, "kind": "burst", "bone": true, "deep_m": 0.012, "stretch": [1, 1.6, 1], "seed": 14}, {"joint": "calf_r", "off": [0.0, -0.05, 0.05], "r": 0.030, "kind": "gash", "stretch": [1, 1.8, 1], "seed": 15}],
+			"wears": [{"cloth": "d_flats", "recipe": "shoes"}, {"cloth": "d_uniform", "recipe": "fixed"}]
+		},
+		"dead_grandpa": {
+			"body": {"sex": "male", "age": 1.0, "muscle": 0.15, "weight": 0.30, "ancestry": {"caucasian": 1.0}, "targets": {"expression/units/caucasian/mouth-open": 0.48, "head/head-invertedtriangular": 0.4, "cheek/*-cheek-volume-decr": 1.0, "eyes/*-eye-height2-decr": 0.25, "eyes/*-eye-push2-in": 0.6, "eyes/*-eye-bag-in": 0.8, "forehead/forehead-temple-decr": 1.0, "nose/nose-volume-incr": 0.5, "ears/*-ear-scale-incr": 0.8, "neck/neck-double-incr": 0.4}},
+			"skin": "m_old", "skin_change": {"stubble": 0.7, "stubble_color": [190, 184, 174]}, "hair": {"style": "short", "tris": 1700, "fallen": 0.35, "crown": 1.0, "thin": 0.4, "color": [0.24, 0.23, 0.21]}, "arm_r": 0.5, "arm_l": 0.6,
+			"dead": {"seed": 61, "gaze": [0.001, 0.002], "lum": 1.08, "pallor": [1.0, 0.99, 0.90], "veins": 1.0, "scalp": 0.15, "hair_color": [0.17, 0.16, 0.145]},
+			"wounds": [{"joint": "head", "off": [0.05, 0.12, 0.06], "r": 0.030, "kind": "burst", "bone": true, "deep_m": 0.003, "seed": 16}, {"joint": "neck_01", "off": [0.05, 0.05, 0.03], "r": 0.030, "kind": "bite", "deep_m": 0.010, "seed": 17}],
+			"wears": [{"cloth": "d_loafers", "recipe": "shoes"}, {"cloth": "d_wool_pants", "recipe": "trousers_over"}, {"cloth": "d_cardigan", "recipe": "shirt"}]
+		},
+		"dead_trucker": {
+			"body": {"sex": "male", "age": 0.5, "muscle": 0.6, "weight": 0.78, "ancestry": {"caucasian": 1.0}, "targets": {"expression/units/caucasian/mouth-open": 0.41, "head/head-square": 0.6, "stomach/stomach-pregnant-incr": 0.35, "neck/neck-double-incr": 0.6, "eyes/*-eye-height2-decr": 0.25, "eyes/*-eye-push2-in": 0.4, "eyes/*-eye-bag-incr": 0.6, "nose/nose-width3-incr": 0.4}},
+			"skin": "m_boss", "hair": {"style": "short", "fallen": 0.2, "crown": 0.5, "thin": 0.28, "color": [0.075, 0.040, 0.020]}, "skin_change": {"stubble": 1.0, "brow_thick": 1.3},
+			"hat": {"kind": "cap", "color": [0.060, 0.028, 0.022], "front": [0.20, 0.19, 0.165]}, "arm_r": 0.5, "arm_l": 0.55,
+			"dead": {"seed": 71, "gaze": [-0.0025, -0.0005], "pallor": [1.02, 0.97, 0.84], "bruise": 1.0, "hair_color": [0.05, 0.028, 0.015]},
+			"wounds": [{"joint": "lowerarm_l", "off": [0.10, -0.09, 0.03], "r": 0.045, "kind": "bite", "deep_m": 0.014, "seed": 18}, {"joint": "head", "off": [0.055, 0.055, 0.09], "r": 0.020, "kind": "gash", "stretch": [0.7, 2.0, 1], "seed": 19}],
+			"wears": [{"cloth": "d_boots_farm", "recipe": "shoes"}, {"cloth": "d_jeans", "recipe": "trousers_over"}, {"cloth": "d_plaid", "recipe": "shirt"}]
+		},
+		"dead_coed": {
+			"body": {"sex": "female", "age": 0.05, "muscle": 0.3, "weight": 0.25, "cup": 0.35, "firmness": 0.5, "ancestry": {"caucasian": 0.7, "asian": 0.3}, "targets": {"expression/units/caucasian/mouth-open": 0.54, "head/head-oval": 0.4, "cheek/*-cheek-volume-decr": 0.8, "eyes/*-eye-height2-decr": 0.25, "eyes/*-eye-push2-in": 0.45, "eyes/*-eye-bag-in": 0.6, "forehead/forehead-temple-decr": 0.7}},
+			"skin": "f_fair", "hair": {"style": "bob", "fallen": 0.25, "crown": 0.3, "thin": 0.3, "color": [0.13, 0.095, 0.055]}, "arm_r": 0.6, "arm_l": 0.5,
+			"dead": {"seed": 81, "gaze": [0.0015, 0.0015], "pallor": [0.95, 0.99, 0.93], "sat": 0.28, "hair_color": [0.09, 0.066, 0.04]},
+			"wounds": [{"joint": "head", "off": [-0.05, -0.024, 0.08], "r": 0.022, "kind": "cheek", "deep_m": 0.004, "seed": 20}, {"joint": "lowerarm_r", "off": [-0.09, -0.09, 0.03], "r": 0.032, "kind": "bite", "deep_m": 0.010, "seed": 21}, {"joint": "neck_01", "off": [0.05, 0.0, 0.04], "r": 0.030, "kind": "bite", "deep_m": 0.010, "seed": 22}],
+			"wears": [{"cloth": "d_sneakers", "recipe": "shoes"}, {"cloth": "d_tee_jeans", "recipe": "fixed"}]
+		},
+		"dead_bloater": {
+			"body": {"sex": "male", "age": 0.45, "muscle": 0.25, "weight": 1.0, "ancestry": {"caucasian": 1.0}, "targets": {"expression/units/caucasian/mouth-open": 0.31, "head/head-round": 0.8, "head/head-fat-incr": 1.0, "cheek/*-cheek-volume-incr": 1.0, "neck/neck-double-incr": 1.0, "neck/neck-scale-horiz-incr": 0.8, "neck/neck-scale-depth-incr": 0.6, "stomach/stomach-pregnant-incr": 1.0, "stomach/stomach-tone-decr": 1.0, "torso/torso-scale-depth-incr": 0.8, "torso/torso-scale-horiz-incr": 0.6, "hip/hip-scale-depth-incr": 0.5, "armslegs/*-upperarm-fat-incr": 1.0, "armslegs/*-lowerarm-fat-incr": 0.8, "armslegs/*-upperleg-fat-incr": 0.6, "armslegs/*-hand-fingers-diameter-incr": 1.0, "eyes/*-eye-bag-incr": 0.6, "eyes/*-eye-height2-decr": 0.5, "mouth/mouth-lowerlip-volume-incr": 0.8}},
+			"swell": 0.095, "skin": "m_rough", "hair": {"style": "slicked", "fallen": 0.4, "crown": 0.8, "thin": 0.35, "color": [0.05, 0.036, 0.024]}, "skin_tris": 7600,
+			"dead": {"seed": 91, "gaze": [0, -0.0015], "lum": 1.05, "pallor": [0.95, 1.02, 0.78], "sat": 0.40, "green": 1.0, "veins": 1.0, "livid": 1.0, "stretched": 1.0, "slip": 0.9, "contrast": 0.75, "hair_color": [0.04, 0.03, 0.02]},
+			"wounds": [{"joint": "spine_01", "off": [0.10, 0.02, 0.30], "r": 0.050, "kind": "burst", "deep_m": 0.012, "stretch": [0.55, 1.7, 1], "seed": 23}, {"joint": "upperarm_r", "off": [-0.08, -0.05, 0.08], "r": 0.040, "kind": "burst", "deep_m": 0.010, "seed": 24}],
+			"wears": [{"cloth": "d_boots_farm", "recipe": "shoes"}, {"cloth": "d_big_trousers", "recipe": "trousers_over"}, {"cloth": "d_undershirt", "recipe": "burst"}]
+		},
+		"dead_runner": {
+			"body": {"sex": "male", "age": 0.15, "muscle": 0.62, "weight": 0.0, "ancestry": {"caucasian": 0.8, "african": 0.2}, "targets": {"expression/units/caucasian/mouth-open": 0.68, "head/head-triangular": 0.3, "cheek/*-cheek-volume-decr": 1.0, "cheek/*-cheek-bones-incr": 0.8, "eyes/*-eye-height2-decr": 0.25, "eyes/*-eye-push2-in": 0.6, "eyes/*-eye-bag-in": 0.8, "forehead/forehead-temple-decr": 1.0, "stomach/stomach-pregnant-decr": 1.0, "stomach/stomach-tone-incr": 1.0, "neck/neck-scale-horiz-decr": 0.6, "neck/neck-double-decr": 1.0, "hip/hip-waist-up": 0.3, "torso/torso-vshape-incr": 0.4, "armslegs/*-hand-fingers-length-incr": 0.4}},
+			"skin": "m_rough", "hair": {"style": "messy", "fallen": 0.55, "crown": 0.75, "thin": 0.35, "color": [0.045, 0.036, 0.028]}, "skin_tris": 7600, "arm_l": 0.6,
+			"dead": {"seed": 101, "gaze": [-0.0015, 0.001], "lum": 0.92, "pallor": [0.96, 1.0, 0.84], "sat": 0.22, "starved": 1.0, "veins": 0.9, "slip": 1.0, "bruise": 1.0, "contrast": 0.95, "hair_color": [0.035, 0.028, 0.022]},
+			"wounds": [{"joint": "spine_02", "off": [0.12, 0.06, 0.12], "r": 0.075, "kind": "ribs", "deep_m": 0.014, "stretch": [1, 1.25, 1.2], "seed": 25}, {"joint": "head", "off": [0.05, -0.024, 0.08], "r": 0.030, "kind": "cheek", "deep_m": 0.006, "seed": 26}, {"joint": "upperarm_r", "off": [-0.05, 0.0, 0.05], "r": 0.045, "kind": "burst", "bone": true, "deep_m": 0.012, "seed": 27}, {"joint": "calf_r", "off": [0, -0.10, 0.05], "r": 0.040, "kind": "burst", "bone": true, "deep_m": 0.010, "stretch": [1, 1.8, 1], "seed": 28}, {"joint": "spine_03", "off": [-0.08, 0.0, -0.15], "r": 0.060, "kind": "ribs", "deep_m": 0.010, "seed": 29}],
+			"wears": [{"cloth": "d_rag_shorts", "recipe": "trousers"}]
+		}
+	}
+}

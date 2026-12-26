@@ -24,21 +24,21 @@
 			"below": false,
 			"name": "The Gardens",
 			"size": "minor",
-			"x": -375.0,
-			"z": -190.0
+			"x": -395.0,
+			"z": -66.0
 		},
 		{
 			"below": false,
 			"name": "Gottschalk Tower",
 			"size": "minor",
-			"x": -327.0,
-			"z": 42.0
+			"x": -327.2,
+			"z": 41.7
 		},
 		{
 			"below": false,
 			"name": "Amphitheater",
 			"size": "minor",
-			"x": -280.0,
+			"x": -279.5,
 			"z": 122.0
 		},
 		{

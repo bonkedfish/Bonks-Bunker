@@ -1,0 +1,15 @@
+{
+	"note": "D-219 Dorn, on the roof of the Bunge elevator (quest_sites.json 'dorn_roof'). Lines in data/dialogue/dorn.json.",
+	"display_name": "Dorn",
+	"dialogue_tree": "dorn_talk",
+	"bark_prefix": "dorn_",
+	"model": "dorn",
+	"talk_range": 3.0,
+	"subtitle_range": 14.0,
+	"greet_range": 8.0,
+	"face_range": 7.0,
+	"turn_speed": 3.0,
+	"bark_cooldown": 9.0,
+	"idle_bark_min": 32.0,
+	"idle_bark_max": 75.0
+}

@@ -1,0 +1,12 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/plant_sway.gdshader" id="1_6ci6d"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_6ci6d")
+shader_parameter/sway_m = 0.12
+shader_parameter/sway_height_m = 0.7
+shader_parameter/flutter_m = 0.015
+shader_parameter/season_only = 0
+shader_parameter/push_m = 0.8

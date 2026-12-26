@@ -3,7 +3,7 @@
 	"display_name": "Greg",
 	"dialogue_tree": "enc_greg_talk",
 	"bark_prefix": "encgreg_",
-	"model": "ubc_scavenger_m",
+	"model": "ev_greg",
 	"talk_range": 3.2,
 	"subtitle_range": 18.0,
 	"greet_range": 10.0,

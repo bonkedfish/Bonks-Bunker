@@ -8,7 +8,8 @@
 # to "cost_fail" if they can't pay. Quests (D-054): a node's "flag" / "flags" are set on the party's QuestDirector
 # when reached; a choice with "requires" (flag / "!flag" list) is only offered when it holds; a tree's "starts"
 # [{requires, node}] picks a different opening node by flags. A node's "encounter" names an action on the random
-# encounter the NPC belongs to (D-105), run by EncounterDirector (group "encounters"). The conversation ends on an "end" node, if the talker leaves (Esc), walks
+# encounter the NPC belongs to (D-105), run by EncounterDirector (group "encounters"). A node's "companion" {"join" | "leave": id}
+# asks a companion along or sends him home (D-217). The conversation ends on an "end" node, if the talker leaves (Esc), walks
 # off, goes down, or the NPC goes down.
 # Group "dialogue". Depends on: DialogueDB, QuestRules, QuestDirector (group "quests"), talkable NPCs, Player inventory (InventoryHolder), SubtitleUI (group "subtitles").
 extends Node
@@ -121,6 +122,12 @@ func _send_node(reply: String) -> void:
 		var enc := get_tree().get_first_node_in_group("encounters")
 		if enc:
 			enc.host_dialogue_action(_npc, str(node.encounter), _talker)
+	if node.has("companion"):  # D-217 {"join" | "leave": companion id}
+		var cd := get_tree().get_first_node_in_group("companion_director")
+		if cd and node.companion.has("join"):
+			cd.host_join(str(node.companion.join))
+		elif cd:
+			cd.host_leave(str(node.companion.get("leave", "")))
 	var texts := PackedStringArray()
 	for c: Dictionary in _choices():
 		texts.append(str(c.text))

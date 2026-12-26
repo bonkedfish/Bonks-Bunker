@@ -37,7 +37,8 @@ func _ready() -> void:
 	$Nameplate.text = display_name
 	_dialogue = get_tree().get_first_node_in_group("dialogue")
 	if _body.set_model(str(def.get("model", ""))) and def.has("hat_color"):
-		_add_hat()
+		add_child(FoilHat.build(def))
+	_body.set_weapon_slot(-1)
 	if bool(def.get("smoke", false)):
 		_add_smoke()
 	_idle_timer = randf_range(float(def.get("idle_bark_min", 20.0)), float(def.get("idle_bark_max", 40.0)))
@@ -79,7 +80,8 @@ func _process(delta: float) -> void:
 	var near := _nearest_player(float(def.get("face_range", 8.0)))
 	if near:
 		var to := near.global_position - global_position
-		rotation.y = rotate_toward(rotation.y, atan2(-to.x, -to.z), float(def.get("turn_speed", 4.0)) * delta)
+		# in the world, not in its parent: event sites and landmarks are turned themselves (D-215: they turned away)
+		global_rotation.y = rotate_toward(global_rotation.y, atan2(-to.x, -to.z), float(def.get("turn_speed", 4.0)) * delta)
 
 
 func _physics_process(delta: float) -> void:
@@ -112,27 +114,6 @@ func _nearest_player(within: float) -> Node3D:
 			best_d = d
 			best = p
 	return best
-
-
-# A crumpled foil cone on top of the head (fixed height on the body; the idle sway is small).
-func _add_hat() -> void:
-	var hat := MeshInstance3D.new()
-	var cone := CylinderMesh.new()
-	cone.top_radius = 0.0
-	cone.bottom_radius = 0.19
-	cone.height = 0.34
-	cone.radial_segments = 7
-	cone.rings = 1
-	var c: Array = def.get("hat_color", [0.75, 0.76, 0.78])
-	var mat := StandardMaterial3D.new()
-	mat.albedo_color = Color(c[0], c[1], c[2])
-	mat.metallic = 0.9
-	mat.roughness = 0.35
-	cone.material = mat
-	hat.mesh = cone
-	add_child(hat)
-	hat.position = Vector3(0, float(def.get("hat_y", 1.9)), 0)
-	hat.rotation_degrees.z = 8.0
 
 
 # A thin smoke wisp at hand height (presentation only, a handful of particles).

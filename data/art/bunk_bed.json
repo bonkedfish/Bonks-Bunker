@@ -1,0 +1,15 @@
+{
+	"note": "D-205 the bunker's bunk beds (BunkBedMesh, built in code): a steel military bunk - square-tube posts, side and end rails, spring decks, a foot-end ladder, an upper guard rail - with rounded linen mattresses, olive wool blankets folded over the foot end and cotton pillows. Metres, local frame: length along x (head at -x), width along z, floor at y 0. Fabrics are Poly Haven photo textures (data/art/textures.json), tinted.",
+	"length": 2.0,
+	"width": 0.9,
+	"height": 1.72,
+	"tube": 0.038,
+	"decks": [0.3, 1.24],
+	"mattress": {"thick": 0.15, "inset": 0.05, "round": 0.045, "texture": "mattress_linen", "tile_m": 0.6, "tint": [0.78, 0.76, 0.7]},
+	"blanket": {"cover": 0.62, "thick": 0.025, "hang": 0.11, "texture": "blanket_wool", "tile_m": 0.7, "tint": [0.62, 0.66, 0.44]},
+	"pillow": {"size": [0.36, 0.11, 0.56], "round": 0.05, "texture": "pillow_cotton", "tile_m": 0.5, "tint": [1.0, 1.0, 1.0]},
+	"frame_color": [0.16, 0.19, 0.15],
+	"spring_color": [0.12, 0.12, 0.12],
+	"ladder_rungs": [0.62, 0.9, 1.08],
+	"guard_rail": {"height": 0.24, "length": 1.3}
+}

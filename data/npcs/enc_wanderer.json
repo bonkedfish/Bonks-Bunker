@@ -3,7 +3,7 @@
 	"display_name": "The Wanderer",
 	"dialogue_tree": "enc_wanderer_talk",
 	"bark_prefix": "encwand_",
-	"model": "survivor_shaun",
+	"model": "ev_wanderer",
 	"talk_range": 3.2,
 	"subtitle_range": 18.0,
 	"greet_range": 10.0,

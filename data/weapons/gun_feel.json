@@ -1,7 +1,61 @@
 {
-	"note": "Shared gun feel numbers (D-122). Per-gun numbers are in weapons.json \"feel\" (kick [pitch, yaw] deg, pattern [[pitch mult, yaw mult], ...] repeating per burst, recover deg/s the view kick returns, bloom [deg per shot, max deg, deg/s back], ads_spread multiplier and ads_zoom while aiming, vm_kick [back m, up m, tilt deg] of the first-person gun, flash size) and \"reload_cues\" [[fraction of reload_time, sound], ...], \"eject\" (fire / pump / bolt / reload: when a casing flies out) and \"cycle\" {at s after the shot, sound} for pump and bolt guns. burst_reset_s: a pause this long starts the recoil pattern again, and only then do the view kick and the spread bloom start recovering. ads_offset: where the first-person gun moves while aiming (m, camera space); ads_speed: how fast it gets there. flash_*: pooled muzzle flashes (quad + light); casing_*: pooled ejected casings (no physics bodies), only within casing_max_m of the camera.",
+	"note": "Shared gun feel numbers (D-122). Per-gun numbers are in weapons.json \"feel\" (kick [pitch, yaw] deg, pattern [[pitch mult, yaw mult], ...] repeating per burst, recover deg/s the view kick returns, bloom [deg per shot, max deg, deg/s back], ads_spread multiplier and ads_zoom while aiming, vm_kick [back m, up m, tilt deg] of the first-person gun, flash size) and \"reload_cues\" [[fraction of reload_time, sound], ...], \"eject\" (fire / pump / bolt / reload: when a casing flies out) and \"cycle\" {at s after the shot, sound} for pump and bolt guns. burst_reset_s: a pause this long starts the recoil pattern again, and only then do the view kick and the spread bloom start recovering. ads_speed: how fast aiming down sights blends in. D-199 first-person gun: fp_hip = the gun's sight point at the hip (m, camera space: right, up, back), pointing at the crosshair fp_converge_m away; aimed, the sight point sits on the screen centre fp_ads_eye_m ahead; fp_sight = [m ahead of the grip, m above the gun's top] for that point (per gun: feel fp_hip / ads_eye_m / sight); fp_sway = lag behind the mouse (deg per rad/s, max, follow rate, scale while aiming); fp_bob = walk bob (amp [side, up] m and rot_deg [roll, dip] at ref_speed, cycles per metre, scale while aiming); fp_ads_kick_scale = the shot kick while aiming. D-213: fp_sway follows on a spring (freq_hz, damping < 1 overshoots a little), cants by roll x the yaw lag and shifts shift_m per degree; fp_bob.heel = how much quicker the drop after a footfall is than the rise, back_m / yaw_deg extra parts of the step. D-211 fp_sprint (guns; \"melee\" / \"heavy_melee\" / \"blade\" have their own pose): while sprinting faster than min_speed (not aiming, no shot kick) the gun lowers and cants in - pitch (down), yaw (in), roll deg, offset m [right, up, back], reached on a spring (freq_hz, damping); pump_* = the arms pumping with each stride. D-213 fp_motion: scale = master amount of all the small motion (1 = as tuned, 0 = none); no_bob_scale = what is left of steps, landings and inertia with Settings \"Camera bob\" off; quiet = what is left of everything during a reload or swing, reached at quiet_per_s; breath: hz, metres / degrees, tired_* after a sprint (rises in rise_s, gone in rest_s), ads_m / ads_deg = shares left with the sights up; inertia: metres / degrees per m/s of sudden speed change, strafe_roll_deg while side-stepping; air: lag_* per m/s of climb or fall, land_* = push per m/s of landing speed (min_mps .. max_mps), crouch_* pushes; aim: arc_m / arc_deg = the bow in the path as the sights come up, settle_* = the stock meeting the shoulder; class_of: weapon -> weight class; classes: times the shared amounts; fidget: seconds without input before one plays, fade when you act, clips of weapon_anims.json with their seconds. fp_melee: grip_m [right, up, back] and rot_deg [pitch, yaw, roll] of a melee weapon at rest, jolt_* = the knock of a blow that lands; fists: guard place and turn of each fist, punches = [right clip, left clip] taking turns, stay_s up after a punch, drop_s before that they sink. flash_*: pooled muzzle flashes (quad + light); casing_*: pooled ejected casings (no physics bodies), only within casing_max_m of the camera.",
 	"burst_reset_s": 0.35,
-	"ads_offset": [-0.115, 0.045, 0.05],
+	"fp_hip": [0.15, -0.15, -0.34],
+	"fp_converge_m": 15.0,
+	"fp_ads_eye_m": 0.27,
+	"fp_sight": [0.02, 0.006],
+	"fp_sway": {"deg_per_rad_s": 1.6, "max_deg": 4.0, "ads_scale": 0.25, "freq_hz": 2.3, "damping": 0.55, "roll": 0.4, "shift_m": 0.003},
+	"fp_bob": {"amp_m": [0.018, 0.014], "rot_deg": [1.4, 1.0], "ref_speed": 4.0, "cycles_per_m": 0.55, "ads_scale": 0.12, "heel": 0.45, "back_m": 0.004, "yaw_deg": 0.5},
+	"fp_ads_kick_scale": 0.5,
+	"fp_sprint": {"pitch_deg": -26.0, "yaw_deg": 22.0, "roll_deg": 14.0, "offset_m": [0.0, 0.0, -0.05], "min_speed": 4.6, "freq_hz": 1.8, "damping": 0.72,
+		"pump_m": 0.014, "pump_up_m": 0.012, "pump_pitch_deg": 2.2, "pump_yaw_deg": 2.4, "pump_roll_deg": 2.0,
+		"melee": {"pitch_deg": -14.0, "yaw_deg": 14.0, "roll_deg": 8.0, "offset_m": [0.0, -0.05, 0.02]},
+		"heavy_melee": {"pitch_deg": -10.0, "yaw_deg": 16.0, "roll_deg": 10.0, "offset_m": [0.0, -0.05, 0.02]},
+		"blade": {"pitch_deg": -18.0, "yaw_deg": 10.0, "roll_deg": 6.0, "offset_m": [0.02, -0.04, 0.03]}},
+	"fp_motion": {
+		"scale": 1.0, "no_bob_scale": 0.35, "quiet": 0.15, "quiet_per_s": 8.0,
+		"breath": {"hz": 0.24, "up_m": 0.0014, "side_m": 0.0006, "pitch_deg": 0.18, "yaw_deg": 0.08, "tremor_deg": 0.03,
+			"tired_amp": 1.1, "tired_rate": 0.9, "rise_s": 4.0, "rest_s": 9.0, "ads_m": 0.12, "ads_deg": 0.3},
+		"inertia": {"catch_up_s": 0.18, "freq_hz": 2.4, "damping": 0.55, "shift_m": 0.004, "pitch_deg": 0.5, "yaw_deg": 0.3,
+			"roll_deg": 0.6, "strafe_roll_deg": 0.2, "ads_scale": 0.15},
+		"air": {"freq_hz": 2.2, "damping": 0.5, "lag_m": 0.004, "lag_pitch_deg": 0.4, "min_mps": 1.8, "max_mps": 11.0,
+			"land_m": 0.17, "land_pitch_deg": 12.0, "land_roll_deg": 4.0, "crouch_m": 0.25, "crouch_pitch_deg": 14.0,
+			"crouch_roll_deg": -10.0, "ads_scale": 0.3},
+		"aim": {"arc_m": [0.012, -0.014, 0.008], "arc_deg": [1.2, 0.0, -3.0], "settle_mps": 0.14, "settle_roll_dps": 14.0},
+		"class_of": {"pistol_9mm": "pistol", "revolver_44": "pistol", "smg_9mm": "long", "rifle_ar": "long", "shotgun_pump": "heavy",
+			"rifle_hunting": "heavy", "rifle_sniper": "heavy", "railgun_dorn": "heavy", "bat_baseball": "melee", "axe_fire": "heavy_melee", "knife_combat": "blade",
+			"fists": "fists"},
+		"classes": {
+			"pistol": {"sway": 0.85, "step": 0.9, "breath": 1.0, "freq": 1.25},
+			"long": {"sway": 1.0, "step": 1.0, "breath": 1.0, "freq": 1.0},
+			"heavy": {"sway": 1.15, "step": 1.1, "breath": 1.1, "freq": 0.85},
+			"melee": {"sway": 1.0, "step": 1.0, "breath": 1.1, "freq": 1.0},
+			"heavy_melee": {"sway": 1.2, "step": 1.15, "breath": 1.2, "freq": 0.8},
+			"blade": {"sway": 0.8, "step": 0.9, "breath": 1.0, "freq": 1.35},
+			"fists": {"sway": 0.8, "step": 1.0, "breath": 1.2, "freq": 1.3}
+		},
+		"fidget": {
+			"wait_s": [10.0, 16.0], "cancel_s": 0.16,
+			"by_class": {
+				"pistol": [["fidget_check_side", 2.8], ["fidget_grip", 1.5], ["fidget_shoulders", 2.4]],
+				"long": [["fidget_check_long", 3.4], ["fidget_grip", 1.6], ["fidget_shoulders", 2.6]],
+				"heavy": [["fidget_check_long", 3.8], ["fidget_heft", 2.0], ["fidget_shoulders", 2.8]],
+				"melee": [["fidget_bat_tap", 2.4], ["fidget_bat_twirl", 1.8], ["fidget_shoulders", 2.4]],
+				"heavy_melee": [["fidget_heft", 2.2], ["fidget_axe_edge", 3.0], ["fidget_shoulders", 2.8]],
+				"blade": [["fidget_knife_turn", 2.4], ["fidget_grip", 1.4]]
+			}
+		}
+	},
+	"fp_melee": {
+		"bat_baseball": {"grip_m": [0.22, -0.24, -0.44], "rot_deg": [43.0, -7.0, 0.0], "jolt_mps": [0.0, 0.1, 0.9], "jolt_dps": [90.0, -60.0, 40.0]},
+		"axe_fire": {"grip_m": [0.22, -0.26, -0.44], "rot_deg": [41.0, -4.0, 8.0], "jolt_mps": [0.0, 0.2, 1.1], "jolt_dps": [130.0, -30.0, 40.0]},
+		"knife_combat": {"grip_m": [0.17, -0.19, -0.4], "rot_deg": [40.0, 20.0, -8.0], "jolt_mps": [0.0, 0.05, 0.7], "jolt_dps": [50.0, -40.0, 20.0]},
+		"fists": {"right": [[0.15, -0.2, -0.4], [30.0, 18.0, -52.0]], "left": [[-0.13, -0.18, -0.46], [30.0, -16.0, 52.0]],
+			"jolt_mps": [0.0, 0.05, 0.5], "jolt_dps": [30.0, 0.0, 15.0],
+			"punches": [["punch_cross_r", "punch_cross_l"], ["punch_jab_r", "punch_jab_l"]], "stay_s": 1.1, "drop_s": 0.3, "raise_hz": 4.5,
+			"low_m": -0.26}
+	},
 	"ads_speed": 14.0,
 	"vm_kick_return": 14.0,
 	"flash_pool": 8,

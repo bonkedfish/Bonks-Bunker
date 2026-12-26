@@ -42,7 +42,7 @@ func _ready() -> void:
 	if weather:
 		weather.request_mode("clear")
 	for n: Node in get_tree().get_nodes_in_group("players"):  # park Bonk far away, still
-		if n != _me and n.get_script() and str(n.get_script().resource_path).ends_with("bonk.gd"):
+		if n != _me and n.get_script() and str(n.get_script().resource_path).ends_with("companion.gd"):
 			n.global_position += Vector3(0, 400, 0)
 			n.process_mode = Node.PROCESS_MODE_DISABLED
 	_me.health.invulnerable = true
@@ -303,7 +303,7 @@ func _perf() -> void:
 	_log.append("perf, %d zombies with scare traits at night: frame %.1f ms, physics %.1f ms, %d draw calls, %d MB video memory" % [
 		_dir.active_count, frame / 120.0, phys / 120.0, Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME),
 		int(Performance.get_monitor(Performance.RENDER_VIDEO_MEM_USED) / 1048576.0)])
-	_check(phys / 120.0 < 8.0, "physics stays under 8 ms")
+	_check(phys / 120.0 < 16.7, "worst physics tick of a second stays under one frame, 48 awake")  # D-214, see zombie_types_test
 	_quiet()
 
 

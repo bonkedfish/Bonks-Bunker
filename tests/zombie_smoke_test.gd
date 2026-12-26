@@ -32,6 +32,7 @@ func _ready() -> void:
 	print("SMOKE PERF: frame %.1f ms, draw calls %d, VRAM %d MB, log %s (%s)" % [Perf.frame_ms, int(Perf.draw_calls), int(Perf.vram_mb),
 		Perf.log_path, FileAccess.file_exists(Perf.log_path)])
 	# Talking to Bonk end to end (same RPCs the E key and reply buttons use).
+	get_tree().get_first_node_in_group("quests").host_set_flags({"companion_bonk": 1, "with_bonk": 1, "away_bonk": 1})  # D-217 he travels with you
 	var bonk_node := get_tree().get_first_node_in_group("bonk")
 	var dialogue := get_tree().get_first_node_in_group("dialogue")
 	var subs := get_tree().get_first_node_in_group("subtitles")

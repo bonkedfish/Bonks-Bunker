@@ -55,6 +55,17 @@ func host_noise(pos: Vector3, radius: float) -> void:
 			z.hear(pos)
 
 
+# Host: has the enemy of this marker been killed (this session)? D-217, QuestWaves.
+func host_was_killed(marker: String) -> bool:
+	return _killed.has(marker)
+
+
+# Host: the body of this marker, or null (D-219, QuestWaves).
+func host_body(marker: String) -> Node3D:
+	var b: Variant = _by_spawn.get(marker)
+	return b if is_instance_valid(b) and b.net_active else null
+
+
 # Host: free the bodies of markers named "<prefix>..." (a closing encounter site, D-105).
 func host_release(prefix: String) -> void:
 	if not multiplayer.is_server():
@@ -87,6 +98,7 @@ func _physics_process(delta: float) -> void:
 	active_count = 0
 	for m: Node3D in get_tree().get_nodes_in_group("lair_spawns"):
 		var key := str(m.name)
+		var far := float(m.get_meta("wake_m", 0.0))  # D-219 a marker may wake from farther away (players on a tall roof)
 		var near := INF
 		for pp in players:
 			near = minf(near, pp.distance_to(m.global_position))
@@ -94,13 +106,13 @@ func _physics_process(delta: float) -> void:
 			var body: Node = _by_spawn[key]
 			if not body.net_active:
 				_by_spawn.erase(key)  # died and its corpse is gone
-			elif near > sleep and not body.health.is_dead():
+			elif near > maxf(sleep, far * 1.3) and not body.health.is_dead() and not (body.driver != null and body.driver.host_holds()):  # D-218 F
 				body.deactivate()
 				_by_spawn.erase(key)
 			else:
 				active_count += 1
 			continue
-		if near > wake:
+		if near > maxf(wake, far):
 			continue
 		if safe and safe.contains(m.global_position):
 			continue

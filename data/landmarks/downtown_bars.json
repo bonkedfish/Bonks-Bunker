@@ -1,5 +1,5 @@
 {
-	"note": "Downtown bars (D-059) + raider district (D-062). Built by tools/landmarks/build_downtown_bars.tscn -> world/landmarks/<bar>.scn; each bar is a landmark in data/map/landmarks.json (map_xz/rotation_deg here are copied there). Local frame per bar: origin = footprint middle at street level, front = -z (the street), x across the front. Levels: ground (floor 0.12), basement (-3.3) or upstairs (4.3). Stairs: from = bottom end, to = top end. Spawns: [key, enemy, level, [x, z, extra_y], yaw_deg]. Positions are estimates from the addresses: edit freely, re-run, then build_cells.",
+	"note": "Downtown bars (D-059) + raider district (D-062). Built by tools/landmarks/build_downtown_bars.tscn -> world/landmarks/<bar>.scn; each bar is a landmark in data/map/landmarks.json (map_xz/rotation_deg here are copied there). Local frame per bar: origin = footprint middle at street level, front = -z (the street), x across the front. Levels: ground (floor 0.12), basement (-3.3) or upstairs (4.3). Stairs: from = bottom end, to = top end. Spawns: [key, enemy, level, [x, z, extra_y], yaw_deg]. Positions are estimates from the addresses: edit freely, re-run, then build_cells. D-201: sweet_sensations (2009 Central Ave) is a working gentlemen's club, not raider-held: no spawns; 'club' lists the people ClubFloor puts in it ([x, level, z, yaw_deg, role]: dancer / bartender / bouncer / dj / patron; level ground / stage / upstairs). Brix's last annex block was cut back to make room for it.",
 	"out_dir": "res://world/landmarks",
 	"seed": 2121,
 	"materials": {
@@ -429,3469 +429,783 @@
 			"roughness": 1.0,
 			"shadows": false,
 			"visible_m": 60.0
-		}
+		},
+		"stage_black": {
+			"color": [
+				0.04,
+				0.04,
+				0.05
+			],
+			"roughness": 0.35,
+			"visible_m": 100.0
+		},
+		"stage_top": {
+			"color": [
+				0.08,
+				0.06,
+				0.1
+			],
+			"roughness": 0.15,
+			"metallic": 0.3,
+			"visible_m": 60.0
+		},
+		"chrome": {
+			"color": [
+				0.9,
+				0.9,
+				0.93
+			],
+			"roughness": 0.08,
+			"metallic": 1.0,
+			"visible_m": 80.0
+		},
+		"neon_purple": {
+			"color": [
+				0.6,
+				0.2,
+				1.0
+			],
+			"emission": [
+				0.55,
+				0.15,
+				1.0,
+				1.4
+			],
+			"shadows": false,
+			"visible_m": 80.0
+		},
+		"mirror": {
+			"color": [
+				0.8,
+				0.82,
+				0.85
+			],
+			"roughness": 0.03,
+			"metallic": 1.0,
+			"visible_m": 40.0
+		},
+		"velvet_purple": {
+			"color": [
+				0.25,
+				0.05,
+				0.3
+			],
+			"roughness": 0.9,
+			"visible_m": 100.0
+		},
+		"carpet_dark": {
+			"color": [
+				0.08,
+				0.04,
+				0.09
+			],
+			"roughness": 1.0,
+			"visible_m": 100.0
+		},
+		"neon_rose": {
+			"color": [
+				1.0,
+				0.2,
+				0.6
+			],
+			"emission": [
+				1.0,
+				0.15,
+				0.55,
+				1.4
+			],
+			"shadows": false,
+			"visible_m": 80.0
+		},
+		"club_smoke_mirror": {"color": [0.2, 0.13, 0.12], "roughness": 0.07, "metallic": 1.0, "visible_m": 40.0, "shadows": false},
+		"club_coat_c": {"color": [0.2, 0.16, 0.09], "roughness": 0.95, "metallic": 0.0, "visible_m": 60.0, "shadows": false},
+		"club_coat_b": {"color": [0.06, 0.09, 0.16], "roughness": 0.92, "metallic": 0.0, "visible_m": 60.0, "shadows": false},
+		"club_coat_a": {"color": [0.16, 0.1, 0.06], "roughness": 0.9, "metallic": 0.0, "visible_m": 60.0, "shadows": false},
+		"club_wet": {"color": [0.5, 0.5, 0.55], "alpha": 0.35, "roughness": 0.02, "visible_m": 8.0, "shadows": false},
+		"club_note": {"color": [0.42, 0.5, 0.36], "roughness": 0.9, "metallic": 0.0, "visible_m": 14.0, "shadows": false},
+		"club_foil": {"color": [0.85, 0.3, 0.55], "roughness": 0.22, "metallic": 0.9, "visible_m": 16.0, "shadows": false},
+		"club_paper": {"color": [0.85, 0.82, 0.72], "roughness": 0.9, "metallic": 0.0, "visible_m": 14.0, "shadows": false},
+		"club_carpet_red": {"texture": "carpet_dirty", "tile_m": 1.6, "color": [1.0, 0.12, 0.14], "visible_m": 60.0, "shadows": false},
+		"club_screen_blue": {"color": [0.06, 0.15, 0.3], "emission": [0.2, 0.5, 1.0, 1.2], "shadows": false, "visible_m": 70.0},
+		"club_glow_lamp": {"color": [0.3, 0.096, 0.024], "emission": [1.0, 0.32, 0.08, 1.0], "shadows": false, "visible_m": 70.0},
+		"club_glow_warm": {"color": [0.3, 0.10200000000000001, 0.021], "emission": [1.0, 0.34, 0.07, 0.7], "shadows": false, "visible_m": 70.0},
+		"club_glow_c": {"color": [0.006, 0.12, 0.3], "emission": [0.02, 0.4, 1.0, 0.5], "shadows": false, "visible_m": 70.0},
+		"club_glow_b": {"color": [0.066, 0.012, 0.3], "emission": [0.22, 0.04, 1.0, 0.65], "shadows": false, "visible_m": 70.0},
+		"club_glow_a": {"color": [0.3, 0.009, 0.09], "emission": [1.0, 0.03, 0.3, 0.55], "shadows": false, "visible_m": 70.0},
+		"club_glass_rose": {"color": [0.6, 0.08, 0.2], "roughness": 0.12, "metallic": 0.3, "visible_m": 40.0, "shadows": false},
+		"club_glass_blue": {"color": [0.05, 0.2, 0.5], "roughness": 0.12, "metallic": 0.3, "visible_m": 40.0, "shadows": false},
+		"club_glass_shelf": {"color": [0.6, 0.8, 0.85], "alpha": 0.4, "roughness": 0.05, "visible_m": 40.0, "shadows": false},
+		"club_glass": {"color": [0.7, 0.75, 0.85], "alpha": 0.16, "roughness": 0.05, "metallic": 0.2, "visible_m": 40.0, "shadows": false},
+		"club_grass": {"color": [0.62, 0.47, 0.24], "roughness": 1.0, "metallic": 0.0, "visible_m": 40.0, "shadows": false},
+		"club_ceiling": {"color": [0.07, 0.055, 0.085], "roughness": 0.95, "metallic": 0.0, "visible_m": 60.0, "shadows": false},
+		"club_wall": {"texture": "plaster_wall", "tile_m": 2.0, "color": [0.75, 0.45, 0.8], "visible_m": 60.0, "shadows": false},
+		"club_carpet": {"texture": "carpet_dirty", "tile_m": 1.6, "color": [0.62, 0.2, 0.42], "visible_m": 60.0, "shadows": false},
+		"club_label": {"color": [0.75, 0.7, 0.58], "roughness": 0.8, "metallic": 0.0, "visible_m": 25.0, "shadows": false},
+		"club_stone": {"color": [0.035, 0.03, 0.04], "roughness": 0.1, "metallic": 0.0, "visible_m": 60.0, "shadows": false},
+		"club_brass": {"color": [0.72, 0.45, 0.17], "roughness": 0.3, "metallic": 1.0, "visible_m": 60.0, "shadows": false},
+		"club_velvet_teal": {"color": [0.05, 0.38, 0.44], "roughness": 0.8, "metallic": 0.0, "visible_m": 60.0, "shadows": false},
+		"club_velvet_red": {"color": [0.62, 0.05, 0.09], "roughness": 0.78, "metallic": 0.0, "visible_m": 60.0, "shadows": false},
+		"club_velvet": {"color": [0.42, 0.09, 0.52], "roughness": 0.8, "metallic": 0.0, "visible_m": 60.0, "shadows": false},
+		"club_rubber": {"color": [0.012, 0.012, 0.012], "roughness": 0.6, "metallic": 0.0, "visible_m": 60.0, "shadows": false},
+		"club_cone": {"color": [0.06, 0.06, 0.065], "roughness": 0.45, "metallic": 0.0, "visible_m": 60.0, "shadows": false},
+		"club_cab": {"color": [0.025, 0.025, 0.028], "roughness": 0.75, "metallic": 0.0, "visible_m": 60.0, "shadows": false},
+		"club_channel": {"color": [0.2, 0.05, 0.2], "roughness": 0.3, "metallic": 0.0, "visible_m": 60.0, "shadows": false},
+		"club_black": {"color": [0.045, 0.035, 0.055], "roughness": 0.25, "metallic": 0.0, "visible_m": 60.0, "shadows": false},
+		"club_bulb_b": {"shader": "res://shaders/club_bulb.gdshader", "visible_m": 120.0, "shadows": false},
+		"club_bulb_a": {"shader": "res://shaders/club_bulb.gdshader", "visible_m": 120.0, "shadows": false},
+		"club_stage_top": {"shader": "res://shaders/club_stage_top.gdshader", "visible_m": 60.0, "shadows": false},
+		"club_floor": {"shader": "res://shaders/club_floor.gdshader", "visible_m": 70.0, "shadows": false},
+		"club_facade": {"texture": "concrete_cracked", "tile_m": 3.0, "color": [0.45, 0.47, 0.5], "visible_m": 600.0},
+		"club_trim": {"color": [0.08, 0.08, 0.09], "roughness": 0.7},
+		"club_marks": {"shader": "res://shaders/club_marks.gdshader", "visible_m": 22.0, "shadows": false}
 	},
 	"bars": {
 		"copperfields": {
-			"note": "13 E 21st St. Front (-z) faces 21st St (south); local +x is west (Central Ave side). Raider HQ: Copperhead in the basement 'Pit'.",
-			"map_xz": [
-				1873.0,
-				-1578.0
-			],
+			"note": "13 E 21st St. Front (-z) faces 21st St (south); local +x is west (Central Ave side). Raider HQ: Copperhead in the basement 'Pit'. D-218 the copper bar: stills, copper ceiling, a floor of pennies, the box office of the fights; below the sand pit ringed by bar stools (tools/landmarks/bars/copperfields.gd). rooms: rect = between wall middles; wall bands [from m, to m (null = ceiling), material, tint].",
+			"map_xz": [1873.0, -1578.0],
 			"rotation_deg": 180.0,
 			"w": 24.0,
 			"d": 22.0,
 			"second": "basement",
-			"facade": "brick_red",
-			"trim": "trim_copper",
-			"front": {
-				"door": [
-					0.0,
-					1.0
-				],
-				"windows": [
-					[
-						-11.2,
-						-1.6
-					],
-					[
-						1.6,
-						11.2
-					]
-				]
-			},
-			"upper_windows": [
-				[
-					-10,
-					-7.5
-				],
-				[
-					-5.5,
-					-3
-				],
-				[
-					3,
-					5.5
-				],
-				[
-					7.5,
-					10
-				]
-			],
-			"side_px": [
-				[
-					-9,
-					-3
-				],
-				[
-					1,
-					7
-				]
-			],
+			"front": {"door": [0.0, 1.0], "windows": [[-11.2, -1.6], [1.6, 11.2]]},
+			"upper_windows": [[-10, -7.5], [-5.5, -3], [3, 5.5], [7.5, 10]],
+			"side_px": [[-9, -3], [1, 7]],
 			"back_door": -2.0,
-			"stairs": {
-				"from": [
-					10.0,
-					9.4
-				],
-				"to": [
-					3.0,
-					9.4
-				],
-				"w": 1.6
-			},
+			"stairs": {"from": [10.0, 9.4], "to": [3.0, 9.4], "w": 1.6, "tread": "barnwood", "color": [0.7, 0.54, 0.42]},
 			"partitions": [
-				{
-					"level": "ground",
-					"axis": "x",
-					"at": 5.0,
-					"from": -11.82,
-					"to": 11.82,
-					"doors": [
-						[
-							0.0,
-							1.2
-						]
-					]
-				},
-				{
-					"level": "ground",
-					"axis": "z",
-					"at": -4.0,
-					"from": 5.1,
-					"to": 10.82,
-					"doors": [
-						[
-							8.0,
-							0.9
-						]
-					]
-				},
-				{
-					"level": "basement",
-					"axis": "x",
-					"at": -5.0,
-					"from": -11.82,
-					"to": -6.0
-				},
-				{
-					"level": "basement",
-					"axis": "z",
-					"at": -6.0,
-					"from": -10.82,
-					"to": -5.0,
-					"doors": [
-						[
-							-8.0,
-							0.9
-						]
-					]
-				}
+				{"level": "ground", "axis": "x", "at": 5.0, "from": -11.82, "to": 11.82, "doors": [[0.0, 1.2]]},
+				{"level": "ground", "axis": "z", "at": -4.0, "from": 5.1, "to": 10.82, "doors": [[8.0, 0.9]]},
+				{"level": "basement", "axis": "x", "at": -5.0, "from": -11.82, "to": -6.0},
+				{"level": "basement", "axis": "z", "at": -6.0, "from": -10.82, "to": -5.0, "doors": [[-8.0, 0.9]]}
 			],
-			"furniture": [
-				{
-					"type": "counter",
-					"from": [
-						-8.6,
-						-6
-					],
-					"to": [
-						-8.6,
-						3
-					]
-				},
-				{
-					"type": "back_bar",
-					"from": [
-						-11.4,
-						-6
-					],
-					"to": [
-						-11.4,
-						3
-					]
-				},
-				{
-					"type": "stools",
-					"from": [
-						-7.7,
-						-5.5
-					],
-					"to": [
-						-7.7,
-						2.5
-					],
-					"n": 8
-				},
-				{
-					"type": "booth",
-					"pos": [
-						10.4,
-						-8.5
-					]
-				},
-				{
-					"type": "booth",
-					"pos": [
-						10.4,
-						-4.5
-					]
-				},
-				{
-					"type": "booth",
-					"pos": [
-						10.4,
-						-0.5
-					]
-				},
-				{
-					"type": "booth",
-					"pos": [
-						10.4,
-						3.0
-					]
-				},
-				{
-					"type": "pool_table",
-					"pos": [
-						2.0,
-						-5.0
-					]
-				},
-				{
-					"type": "pool_table",
-					"pos": [
-						2.0,
-						0.5
-					],
-					"yaw": 4
-				},
-				{
-					"type": "table",
-					"pos": [
-						-4.0,
-						-8.0
-					],
-					"chairs": 3
-				},
-				{
-					"type": "table",
-					"pos": [
-						-4.5,
-						-2.0
-					],
-					"chairs": 3
-				},
-				{
-					"type": "table",
-					"pos": [
-						6.0,
-						-8.0
-					],
-					"chairs": 3
-				},
-				{
-					"type": "jukebox",
-					"pos": [
-						6.0,
-						4.4
-					]
-				},
-				{
-					"type": "dartboard",
-					"pos": [
-						11.8,
-						4.0
-					],
-					"yaw": 90
-				},
-				{
-					"type": "tv",
-					"pos": [
-						-11.75,
-						-1.0
-					],
-					"yaw": 90,
-					"y": 2.8
-				},
-				{
-					"type": "debris",
-					"pos": [
-						0,
-						-2
-					],
-					"size": [
-						18,
-						12
-					],
-					"n": 25
-				},
-				{
-					"type": "stalls",
-					"pos": [
-						-10.5,
-						9.5
-					],
-					"n": 3
-				},
-				{
-					"type": "crates",
-					"pos": [
-						-2.0,
-						7.2
-					],
-					"n": 4
-				},
-				{
-					"type": "kegs",
-					"from": [
-						5.5,
-						6.2
-					],
-					"to": [
-						10.5,
-						6.2
-					],
-					"n": 5
-				},
-				{
-					"type": "ring",
-					"level": "basement",
-					"pos": [
-						-2.0,
-						-3.0
-					],
-					"size": [
-						7,
-						7
-					]
-				},
-				{
-					"type": "bunk",
-					"level": "basement",
-					"pos": [
-						10.5,
-						-9.0
-					]
-				},
-				{
-					"type": "bunk",
-					"level": "basement",
-					"pos": [
-						10.5,
-						-6.0
-					]
-				},
-				{
-					"type": "bunk",
-					"level": "basement",
-					"pos": [
-						10.5,
-						-3.0
-					]
-				},
-				{
-					"type": "couch",
-					"level": "basement",
-					"pos": [
-						-9.0,
-						6.0
-					],
-					"mat": "leather_red"
-				},
-				{
-					"type": "crates",
-					"level": "basement",
-					"pos": [
-						-9.0,
-						-8.5
-					],
-					"n": 5
-				},
-				{
-					"type": "crates",
-					"level": "basement",
-					"pos": [
-						4.0,
-						7.0
-					],
-					"n": 4
-				},
-				{
-					"type": "kegs",
-					"level": "basement",
-					"from": [
-						-11.2,
-						0
-					],
-					"to": [
-						-11.2,
-						4
-					],
-					"n": 4
-				},
-				{
-					"type": "shelf",
-					"level": "basement",
-					"pos": [
-						-11.4,
-						-3.0
-					],
-					"yaw": 90,
-					"w": 2.0
-				},
-				{
-					"type": "fire_barrel",
-					"level": "basement",
-					"pos": [
-						6.0,
-						2.0
-					]
-				},
-				{
-					"type": "table",
-					"level": "basement",
-					"pos": [
-						-6.0,
-						6.0
-					],
-					"chairs": 3
-				},
-				{
-					"type": "debris",
-					"level": "basement",
-					"pos": [
-						0,
-						0
-					],
-					"size": [
-						20,
-						18
-					],
-					"n": 30
-				}
+			"rooms": [
+				{"level": "ground", "rect": [-12, -11, 12, 5], "floor": ["floor_oak", [0.92, 0.72, 0.56]], "wall": {"bands": [[0, 1.15, "walnut", [0.6, 0.48, 0.4]], [1.15, null, "wall_ox"]], "panel": [0.2, 1.1, 0.9], "skirt": 0.2, "rails": [1.17, 3.05], "cornice": 0.16, "trim": "walnut", "trim_color": [0.6, 0.48, 0.4]}, "ceiling": ["coffer", "copper", [0.95, 0.88, 0.84], {"step": 2.4}]},
+				{"level": "ground", "rect": [-12, 5, -4, 11], "floor": ["tile", [0.62, 0.7, 0.66]], "wall": {"bands": [[0, 1.5, "wall_tile"], [1.5, null, "wall_cream"]], "skirt": 0.12, "rails": [1.53], "trim": "paint", "trim_color": [0.22, 0.32, 0.28]}, "ceiling": ["plain", "ceil_cream", [1, 1, 1]]},
+				{"level": "ground", "rect": [-4, 5, 12, 11], "floor": ["concrete", [0.8, 0.72, 0.64]], "wall": {"bands": [[0, null, "brick", [0.8, 0.58, 0.48]]], "trim": "oak", "trim_color": [0.6, 0.48, 0.38]}, "ceiling": ["rafters", "oak", [0.55, 0.44, 0.36], {"step": 0.66}]},
+				{"level": "basement", "rect": [-6, -11, 12, -5], "floor": ["concrete", [0.62, 0.56, 0.5]], "wall": {"bands": [[0, 1.3, "cinder", [0.42, 0.2, 0.16]], [1.3, null, "brick", [0.72, 0.5, 0.42]]], "trim": "iron", "trim_color": [1, 1, 1]}, "ceiling": ["rafters", "oak", [0.42, 0.34, 0.28], {"step": 0.7, "color": [0.5, 0.4, 0.32]}]},
+				{"level": "basement", "rect": [-12, -5, 12, 11], "floor": ["concrete", [0.62, 0.56, 0.5]], "wall": {"bands": [[0, 1.3, "cinder", [0.42, 0.2, 0.16]], [1.3, null, "brick", [0.72, 0.5, 0.42]]], "trim": "iron", "trim_color": [1, 1, 1]}, "ceiling": ["rafters", "oak", [0.42, 0.34, 0.28], {"step": 0.7, "color": [0.5, 0.4, 0.32]}]},
+				{"level": "basement", "rect": [-12, -11, -6, -5], "floor": ["concrete", [0.55, 0.55, 0.55]], "wall": {"bands": [[0, null, "cinder", [0.6, 0.58, 0.52]]], "trim": "iron", "trim_color": [1, 1, 1]}, "ceiling": ["pipes", "concrete", [0.6, 0.58, 0.55], {"runs": [[-11.6, -10.6, -6.2, -10.6, 0.08, 0.3, "copper", [1, 1, 1]]]}]}
 			],
+			"front_look": {"brick": ["brick", [1.0, 0.66, 0.52]], "trim": ["copper", [0.95, 0.92, 0.9]], "frame": ["walnut", [0.5, 0.4, 0.34]], "panel": ["copper", [0.8, 0.78, 0.78]], "door": ["walnut", [0.8, 0.5, 0.4]], "cornice": "brackets", "lintel": "stone", "awning": [0.4, 0.1, 0.07]},
 			"loot": [
-				{
-					"id": "register",
-					"name": "Register",
-					"table": "bar_register",
-					"level": "ground",
-					"pos": [
-						-8.6,
-						2.0
-					],
-					"size": [
-						0.45,
-						0.3,
-						0.4
-					],
-					"y": 1.16
-				},
-				{
-					"id": "liquor",
-					"name": "Liquor Shelf",
-					"table": "bar_shelf",
-					"level": "ground",
-					"pos": [
-						-11.3,
-						-2.0
-					],
-					"size": [
-						0.5,
-						1.0,
-						2.0
-					]
-				},
-				{
-					"id": "lost_found",
-					"name": "Lost & Found Box",
-					"table": "porch",
-					"level": "ground",
-					"pos": [
-						-6.0,
-						4.4
-					],
-					"size": [
-						0.6,
-						0.5,
-						0.6
-					]
-				},
-				{
-					"id": "keg_locker",
-					"name": "Keg Room Locker",
-					"table": "raider_stash",
-					"level": "ground",
-					"pos": [
-						11.4,
-						7.6
-					],
-					"size": [
-						0.6,
-						1.8,
-						0.6
-					]
-				},
-				{
-					"id": "medicine",
-					"name": "Medicine Cabinet",
-					"table": "poi_pharmacy",
-					"level": "ground",
-					"pos": [
-						-5.0,
-						10.6
-					],
-					"size": [
-						0.5,
-						0.5,
-						0.2
-					],
-					"y": 1.2
-				},
-				{
-					"id": "strongbox",
-					"name": "Copperhead's Strongbox",
-					"table": "copperhead_stash",
-					"level": "basement",
-					"pos": [
-						-10.5,
-						-9.5
-					],
-					"size": [
-						1.0,
-						0.7,
-						0.6
-					]
-				},
-				{
-					"id": "ammo",
-					"name": "Ammo Crate",
-					"table": "raider_ammo",
-					"level": "basement",
-					"pos": [
-						10.5,
-						1.5
-					],
-					"size": [
-						0.9,
-						0.6,
-						0.6
-					]
-				},
-				{
-					"id": "footlocker_a",
-					"name": "Footlocker",
-					"table": "raider_stash",
-					"level": "basement",
-					"pos": [
-						8.6,
-						-9.0
-					],
-					"size": [
-						0.8,
-						0.5,
-						0.5
-					]
-				},
-				{
-					"id": "footlocker_b",
-					"name": "Footlocker",
-					"table": "raider_stash",
-					"level": "basement",
-					"pos": [
-						8.6,
-						-3.0
-					],
-					"size": [
-						0.8,
-						0.5,
-						0.5
-					]
-				},
-				{
-					"id": "purse",
-					"name": "Fight Purse",
-					"table": "raider_stash",
-					"level": "basement",
-					"pos": [
-						-2.0,
-						1.5
-					],
-					"size": [
-						0.6,
-						0.4,
-						0.5
-					]
-				}
+				{"id": "register", "name": "Register", "table": "bar_register", "level": "ground", "pos": [-8.6, 2.0], "size": [0.45, 0.3, 0.4], "y": 1.16},
+				{"id": "liquor", "name": "Liquor Shelf", "table": "bar_shelf", "level": "ground", "pos": [-11.3, -2.0], "size": [0.5, 1.0, 2.0]},
+				{"id": "lost_found", "name": "Lost & Found Box", "table": "porch", "level": "ground", "pos": [-6.0, 4.4], "size": [0.6, 0.5, 0.6]},
+				{"id": "keg_locker", "name": "Keg Room Locker", "table": "raider_stash", "level": "ground", "pos": [11.4, 7.6], "size": [0.6, 1.8, 0.6]},
+				{"id": "medicine", "name": "Medicine Cabinet", "table": "poi_pharmacy", "level": "ground", "pos": [-5.0, 10.6], "size": [0.5, 0.5, 0.2], "y": 1.2},
+				{"id": "strongbox", "name": "Copperhead's Strongbox", "table": "copperhead_stash", "level": "basement", "pos": [-10.5, -9.5], "size": [1.0, 0.7, 0.6]},
+				{"id": "ammo", "name": "Ammo Crate", "table": "raider_ammo", "level": "basement", "pos": [10.5, 1.5], "size": [0.9, 0.6, 0.6]},
+				{"id": "footlocker_a", "name": "Footlocker", "table": "raider_stash", "level": "basement", "pos": [8.6, -9.0], "size": [0.8, 0.5, 0.5]},
+				{"id": "footlocker_b", "name": "Footlocker", "table": "raider_stash", "level": "basement", "pos": [8.6, -3.0], "size": [0.8, 0.5, 0.5]},
+				{"id": "purse", "name": "Fight Purse", "table": "raider_stash", "level": "basement", "pos": [-2.0, 1.5], "size": [0.6, 0.4, 0.5]}
 			],
 			"spawns": [
-				[
-					"g1",
-					"raider_gunner",
-					"ground",
-					[
-						0.0,
-						-3.0
-					]
-				],
-				[
-					"g2",
-					"raider_brute",
-					"ground",
-					[
-						-6.0,
-						0.0
-					]
-				],
-				[
-					"g3",
-					"raider_gunner",
-					"ground",
-					[
-						7.0,
-						2.0
-					]
-				],
-				[
-					"boss",
-					"copperhead",
-					"basement",
-					[
-						-2.0,
-						-3.0
-					],
-					180
-				],
-				[
-					"b1",
-					"raider_brute",
-					"basement",
-					[
-						5.0,
-						-6.0
-					]
-				],
-				[
-					"b2",
-					"raider_gunner",
-					"basement",
-					[
-						4.0,
-						5.0
-					]
-				],
-				[
-					"b3",
-					"raider_brute",
-					"basement",
-					[
-						-9.0,
-						3.0
-					]
-				],
-				[
-					"t1",
-					"raider_gunner",
-					"ground",
-					[
-						14.0,
-						-142.0,
-						3.98
-					]
-				],
-				[
-					"t2",
-					"raider_gunner",
-					"ground",
-					[
-						14.0,
-						88.0,
-						3.98
-					]
-				],
-				[
-					"c1",
-					"raider_brute",
-					"ground",
-					[
-						2.0,
-						-25.0
-					]
-				],
-				[
-					"c2",
-					"raider_gunner",
-					"ground",
-					[
-						-14.0,
-						-26.0
-					]
-				],
-				[
-					"c3",
-					"raider_gunner",
-					"ground",
-					[
-						22.0,
-						-128.0
-					]
-				],
-				[
-					"c4",
-					"raider_brute",
-					"ground",
-					[
-						22.0,
-						76.0
-					]
-				],
-				[
-					"c5",
-					"raider_gunner",
-					"ground",
-					[
-						-38.0,
-						-24.0
-					]
-				],
-				[
-					"c6",
-					"raider_gunner",
-					"ground",
-					[
-						40.0,
-						-20.0
-					]
-				]
+				["g1", "raider_gunner", "ground", [0.0, -3.0]],
+				["g2", "raider_brute", "ground", [-6.0, 0.0]],
+				["g3", "raider_gunner", "ground", [7.0, 2.0]],
+				["boss", "copperhead", "basement", [-2.0, -3.0], 180],
+				["b1", "raider_brute", "basement", [5.0, -6.0]],
+				["b2", "raider_gunner", "basement", [4.0, 5.0]],
+				["b3", "raider_brute", "basement", [-9.0, 3.0]],
+				["t1", "raider_gunner", "ground", [14.0, -142.0, 3.98]],
+				["t2", "raider_gunner", "ground", [14.0, 88.0, 3.98]],
+				["c1", "raider_brute", "ground", [2.0, -25.0]],
+				["c2", "raider_gunner", "ground", [-14.0, -26.0]],
+				["c3", "raider_gunner", "ground", [22.0, -128.0]],
+				["c4", "raider_brute", "ground", [22.0, 76.0]],
+				["c5", "raider_gunner", "ground", [-38.0, -24.0]],
+				["c6", "raider_gunner", "ground", [40.0, -20.0]]
 			],
 			"lights": [
-				{
-					"level": "ground",
-					"pos": [
-						-7,
-						3.5,
-						-2
-					],
-					"color": [
-						1.0,
-						0.72,
-						0.45
-					],
-					"energy": 1.4,
-					"range": 11
-				},
-				{
-					"level": "ground",
-					"pos": [
-						3,
-						3.5,
-						-5
-					],
-					"color": [
-						1.0,
-						0.72,
-						0.45
-					],
-					"energy": 1.2,
-					"range": 9
-				},
-				{
-					"level": "ground",
-					"pos": [
-						3,
-						3.5,
-						1.5
-					],
-					"color": [
-						1.0,
-						0.72,
-						0.45
-					],
-					"energy": 1.2,
-					"range": 9
-				},
-				{
-					"level": "ground",
-					"pos": [
-						-8,
-						3.3,
-						8
-					],
-					"color": [
-						0.9,
-						0.75,
-						0.55
-					],
-					"energy": 0.8,
-					"range": 6
-				},
-				{
-					"level": "ground",
-					"pos": [
-						5,
-						3.3,
-						8
-					],
-					"color": [
-						0.9,
-						0.75,
-						0.55
-					],
-					"energy": 0.8,
-					"range": 7
-				},
-				{
-					"level": "basement",
-					"pos": [
-						-2,
-						2.5,
-						-3
-					],
-					"color": [
-						1.0,
-						0.35,
-						0.2
-					],
-					"energy": 2.4,
-					"range": 10
-				},
-				{
-					"level": "basement",
-					"pos": [
-						8,
-						2.5,
-						-5
-					],
-					"color": [
-						1.0,
-						0.72,
-						0.45
-					],
-					"energy": 1.0,
-					"range": 8
-				},
-				{
-					"level": "basement",
-					"pos": [
-						-9,
-						2.5,
-						-8
-					],
-					"color": [
-						1.0,
-						0.72,
-						0.45
-					],
-					"energy": 1.0,
-					"range": 6
-				},
-				{
-					"level": "basement",
-					"pos": [
-						5,
-						2.5,
-						5
-					],
-					"color": [
-						1.0,
-						0.55,
-						0.2
-					],
-					"energy": 1.4,
-					"range": 8
-				},
-				{
-					"level": "ground",
-					"pos": [
-						0,
-						1.5,
-						-23
-					],
-					"color": [
-						1.0,
-						0.55,
-						0.2
-					],
-					"energy": 2.0,
-					"range": 9
-				},
-				{
-					"level": "ground",
-					"pos": [
-						-20,
-						1.5,
-						-24
-					],
-					"color": [
-						1.0,
-						0.55,
-						0.2
-					],
-					"energy": 2.0,
-					"range": 9
-				}
+				{"level": "ground", "pos": [-8.0, 2.7, -4.0], "color": [1.0, 0.76, 0.52], "energy": 1.7, "range": 7.5},
+				{"level": "ground", "pos": [-8.0, 2.7, 1.0], "color": [1.0, 0.76, 0.52], "energy": 1.7, "range": 7.5},
+				{"level": "ground", "pos": [1.2, 2.9, -3.6], "color": [1.0, 0.72, 0.48], "energy": 1.7, "range": 8.5},
+				{"level": "ground", "pos": [8.8, 2.3, -6.4], "color": [1.0, 0.76, 0.52], "energy": 1.6, "range": 8},
+				{"level": "ground", "pos": [8.6, 2.4, 1.6], "color": [1.0, 0.76, 0.52], "energy": 1.6, "range": 7.5},
+				{"level": "ground", "pos": [-3.4, 2.4, -8.4], "color": [1.0, 0.76, 0.52], "energy": 1.3, "range": 6},
+				{"level": "ground", "pos": [0.8, 2.7, 2.6], "color": [1.0, 0.76, 0.52], "energy": 1.3, "range": 6.5},
+				{"level": "ground", "pos": [-8, 2.8, 8], "color": [1.0, 0.82, 0.6], "energy": 1.1, "range": 6},
+				{"level": "ground", "pos": [4.6, 2.5, 7.4], "color": [1.0, 0.76, 0.52], "energy": 1.3, "range": 7.5},
+				{"level": "basement", "pos": [-2, 2.2, -3], "color": [1.0, 0.56, 0.34], "energy": 3.0, "range": 9},
+				{"level": "basement", "pos": [-1.4, 2.0, -9.6], "color": [1.0, 0.16, 0.08], "energy": 1.6, "range": 7},
+				{"level": "basement", "pos": [7.0, 2.2, -3.2], "color": [1.0, 0.72, 0.45], "energy": 1.7, "range": 7.5},
+				{"level": "basement", "pos": [-9.4, 2.0, 6.4], "color": [1.0, 0.5, 0.24], "energy": 1.7, "range": 7},
+				{"level": "basement", "pos": [-8.8, 1.9, -7.4], "color": [1.0, 0.78, 0.55], "energy": 1.2, "range": 5.5},
+				{"level": "basement", "pos": [6.0, 1.4, 2.8], "color": [1.0, 0.45, 0.16], "energy": 1.8, "range": 7.5},
+				{"level": "basement", "pos": [-3.0, 2.4, 7.4], "color": [1.0, 0.72, 0.48], "energy": 1.2, "range": 7},
+				{"level": "ground", "pos": [0, 1.5, -23], "color": [1.0, 0.55, 0.2], "energy": 2.0, "range": 9},
+				{"level": "ground", "pos": [-20, 1.5, -24], "color": [1.0, 0.55, 0.2], "energy": 2.0, "range": 9}
 			],
 			"signs": [
-				{
-					"text": "COPPERFIELDS",
-					"pos": [
-						0,
-						4.75,
-						-11.28
-					],
-					"size": 80,
-					"color": [
-						0.9,
-						0.6,
-						0.35
-					]
-				},
-				{
-					"text": "COPPERFIELDS",
-					"pos": [
-						12.28,
-						4.75,
-						0
-					],
-					"yaw_deg": 90,
-					"size": 80,
-					"color": [
-						0.9,
-						0.6,
-						0.35
-					]
-				},
-				{
-					"text": "RAIDER TERRITORY\nTURN BACK",
-					"pos": [
-						0,
-						6.6,
-						-11.28
-					],
-					"size": 60,
-					"color": [
-						0.85,
-						0.12,
-						0.08
-					]
-				},
-				{
-					"text": "THE PIT",
-					"pos": [
-						-2,
-						-1.3,
-						-10.79
-					],
-					"yaw_deg": 0,
-					"size": 90,
-					"color": [
-						1.0,
-						0.25,
-						0.15
-					],
-					"glow": true,
-					"visible_m": 40.0
-				}
+				{"text": "COPPERFIELDS", "pos": [0, 4.75, -11.28], "size": 80, "color": [0.93, 0.86, 0.7], "style": "carved_wood"},
+				{"text": "COPPERFIELDS", "pos": [12.28, 4.75, 0], "yaw_deg": 90, "size": 80, "color": [0.93, 0.86, 0.7], "style": "carved_wood"},
+				{"text": "RAIDER TERRITORY\nTURN BACK", "pos": [0, 6.6, -11.28], "size": 60, "color": [0.85, 0.12, 0.08], "style": "spray"}
 			],
-			"annex": [
-				[
-					-30,
-					-11,
-					-12,
-					11,
-					6.8,
-					"nz"
-				],
-				[
-					-30,
-					14,
-					12,
-					81,
-					7.0,
-					"px"
-				]
+			"annex": [[-30, -11, -12, 11, 6.8, "nz"], [-30, 14, 12, 81, 7.0, "px"]],
+			"annex_names": [
+				["Hazel's Alterations", "faded_shop", 20, [0.9, 0.84, 0.7]],
+				["WATCH REPAIR", "channel_letters", 26, [0.9, 0.86, 0.74]],
+				["The Button Box", "storefront_retro", 22, [0.95, 0.88, 0.7]],
+				["TYPEWRITERS", "channel_letters", 26, [0.88, 0.84, 0.72]],
+				["Lamps & Lamps", "faded_shop", 22, [0.9, 0.84, 0.7]],
+				["SHOE HOSPITAL", "channel_letters", 26, [0.9, 0.8, 0.6]],
+				["Fudge", "storefront_retro", 24, [0.95, 0.88, 0.7]],
+				["TAXES, SLOWLY", "channel_letters", 24, [0.88, 0.84, 0.72]],
+				["Aunt Bev's Yarn", "faded_shop", 20, [0.9, 0.84, 0.7]],
+				["VACUUM WORLD", "channel_letters", 26, [0.9, 0.86, 0.74]],
+				["Used Hymnals", "faded_shop", 20, [0.9, 0.84, 0.7]],
+				["PRAIRIE OPTICAL", "channel_letters", 24, [0.88, 0.84, 0.72]]
 			],
 			"outdoor": [
-				{
-					"type": "sandbags",
-					"from": [
-						41,
-						-138
-					],
-					"to": [
-						29.5,
-						-138
-					]
-				},
-				{
-					"type": "sandbags",
-					"from": [
-						24.5,
-						-138
-					],
-					"to": [
-						13,
-						-138
-					]
-				},
-				{
-					"type": "car_wreck",
-					"pos": [
-						27.0,
-						-142.5
-					],
-					"yaw": 80,
-					"mat": "car_1"
-				},
-				{
-					"type": "tower",
-					"pos": [
-						14.0,
-						-142.0
-					],
-					"h": 4.0
-				},
-				{
-					"type": "scrap_wall",
-					"from": [
-						41,
-						84
-					],
-					"to": [
-						29.5,
-						84
-					]
-				},
-				{
-					"type": "scrap_wall",
-					"from": [
-						24.5,
-						84
-					],
-					"to": [
-						13,
-						84
-					]
-				},
-				{
-					"type": "car_wreck",
-					"pos": [
-						27.0,
-						88.5
-					],
-					"yaw": 100,
-					"mat": "car_0"
-				},
-				{
-					"type": "tower",
-					"pos": [
-						14.0,
-						88.0
-					],
-					"h": 4.0
-				},
-				{
-					"type": "sandbags",
-					"from": [
-						-42,
-						-13
-					],
-					"to": [
-						-42,
-						-22
-					]
-				},
-				{
-					"type": "sandbags",
-					"from": [
-						-42,
-						-27
-					],
-					"to": [
-						-42,
-						-34
-					]
-				},
-				{
-					"type": "car_wreck",
-					"pos": [
-						-45.0,
-						-24.5
-					],
-					"yaw": 0,
-					"mat": "car_2"
-				},
-				{
-					"type": "sandbags",
-					"from": [
-						45,
-						-13
-					],
-					"to": [
-						45,
-						-22
-					]
-				},
-				{
-					"type": "sandbags",
-					"from": [
-						45,
-						-27
-					],
-					"to": [
-						45,
-						-34
-					]
-				},
-				{
-					"type": "fire_barrel",
-					"pos": [
-						0,
-						-23
-					]
-				},
-				{
-					"type": "fire_barrel",
-					"pos": [
-						-20,
-						-24
-					]
-				},
-				{
-					"type": "tent",
-					"pos": [
-						8,
-						-29
-					],
-					"yaw": 0
-				},
-				{
-					"type": "tent",
-					"pos": [
-						-12,
-						-30
-					],
-					"yaw": 15,
-					"mat": "canvas_b"
-				},
-				{
-					"type": "car_wreck",
-					"pos": [
-						18,
-						-19
-					],
-					"yaw": 85,
-					"mat": "car_1"
-				},
-				{
-					"type": "crates",
-					"pos": [
-						-5,
-						-31
-					],
-					"n": 4
-				},
-				{
-					"type": "debris",
-					"pos": [
-						0,
-						-24
-					],
-					"size": [
-						40,
-						12
-					],
-					"n": 30
-				}
+				{"type": "sandbags", "from": [41, -138], "to": [29.5, -138]},
+				{"type": "sandbags", "from": [24.5, -138], "to": [13, -138]},
+				{"type": "car_wreck", "pos": [27.0, -142.5], "yaw": 80, "mat": "car_1"},
+				{"type": "tower", "pos": [14.0, -142.0], "h": 4.0},
+				{"type": "scrap_wall", "from": [41, 84], "to": [29.5, 84]},
+				{"type": "scrap_wall", "from": [24.5, 84], "to": [13, 84]},
+				{"type": "car_wreck", "pos": [27.0, 88.5], "yaw": 100, "mat": "car_0"},
+				{"type": "tower", "pos": [14.0, 88.0], "h": 4.0},
+				{"type": "sandbags", "from": [-42, -13], "to": [-42, -22]},
+				{"type": "sandbags", "from": [-42, -27], "to": [-42, -34]},
+				{"type": "car_wreck", "pos": [-45.0, -24.5], "yaw": 0, "mat": "car_2"},
+				{"type": "sandbags", "from": [45, -13], "to": [45, -22]},
+				{"type": "sandbags", "from": [45, -27], "to": [45, -34]},
+				{"type": "fire_barrel", "pos": [0, -23]},
+				{"type": "fire_barrel", "pos": [-20, -24]},
+				{"type": "tent", "pos": [8, -29], "yaw": 0},
+				{"type": "tent", "pos": [-12, -30], "yaw": 15, "mat": "canvas_b"},
+				{"type": "car_wreck", "pos": [18, -19], "yaw": 85, "mat": "car_1"},
+				{"type": "crates", "pos": [-5, -31], "n": 4},
+				{"type": "debris", "pos": [0, -24], "size": [40, 12], "n": 30}
 			],
-			"landmark": {
-				"replaces_osm_ways": [
-					1339896636
-				],
-				"exclusions": [
-					[
-						-17.1,
-						22.4,
-						3
-					]
-				],
-				"terrain_pad": [
-					-31,
-					-13,
-					13,
-					82
-				],
-				"no_plant_rects": [
-					[
-						-31,
-						-12,
-						13,
-						82
-					]
-				],
-				"ground_holes": [
-					[
-						3.0,
-						8.6,
-						10.0,
-						10.2
-					]
-				]
-			}
+			"landmark": {"replaces_osm_ways": [1339896636], "exclusions": [[-17.1, 22.4, 3]], "terrain_pad": [-31, -13, 13, 82], "no_plant_rects": [[-31, -12, 13, 82]], "ground_holes": [[3.0, 8.6, 10.0, 10.2]]}
 		},
 		"brix": {
-			"note": "Across 21st St from Copperfields (south side). Front (-z) faces 21st St (north); local axes = map axes. Upstairs is the raiders' lookout.",
-			"map_xz": [
-				1878.0,
-				-1532.0
-			],
+			"note": "Across 21st St from Copperfields (south side). Front (-z) faces 21st St (north); local axes = map axes. Upstairs is the raiders' lookout. D-218 the wine bar with a dead vine: an old grapevine grows out of a cask and spreads over a brick-vaulted ceiling, its grapes are lit green bottles; upstairs a sniper loft with a coat check for rifles (tools/landmarks/bars/brix.gd).",
+			"map_xz": [1878.0, -1532.0],
 			"rotation_deg": 0.0,
 			"w": 20.0,
 			"d": 22.0,
 			"second": "upstairs",
-			"facade": "brick_tan",
-			"trim": "trim_black",
-			"front": {
-				"door": [
-					-3.0,
-					1.0
-				],
-				"windows": [
-					[
-						-9.6,
-						-4.6
-					],
-					[
-						-1.4,
-						9.6
-					]
-				]
-			},
-			"upper_windows": [
-				[
-					-9,
-					-6.5
-				],
-				[
-					-4.5,
-					-1.5
-				],
-				[
-					1.5,
-					4.5
-				],
-				[
-					6.5,
-					9
-				]
-			],
+			"front": {"door": [-3.0, 1.0], "windows": [[-9.6, -4.6], [-1.4, 9.6]]},
+			"upper_windows": [[-9, -6.5], [-4.5, -1.5], [1.5, 4.5], [6.5, 9]],
 			"back_door": 2.0,
-			"stairs": {
-				"from": [
-					8.6,
-					-7.5
-				],
-				"to": [
-					8.6,
-					1.0
-				],
-				"w": 1.6
-			},
+			"stairs": {"from": [8.6, -7.5], "to": [8.6, 1.0], "w": 1.6, "tread": "oak", "color": [0.62, 0.48, 0.38], "open": true, "handrail": [-1.0]},
 			"partitions": [
-				{
-					"level": "ground",
-					"axis": "x",
-					"at": 5.0,
-					"from": -9.82,
-					"to": 9.82,
-					"doors": [
-						[
-							4.0,
-							1.2
-						]
-					]
-				},
-				{
-					"level": "ground",
-					"axis": "z",
-					"at": -2.0,
-					"from": 5.1,
-					"to": 10.82,
-					"doors": [
-						[
-							8.0,
-							0.9
-						]
-					]
-				},
-				{
-					"level": "upstairs",
-					"axis": "x",
-					"at": 4.0,
-					"from": -9.82,
-					"to": 9.82,
-					"doors": [
-						[
-							-5.0,
-							1.0
-						],
-						[
-							4.0,
-							1.0
-						]
-					]
-				},
-				{
-					"level": "upstairs",
-					"axis": "z",
-					"at": -1.0,
-					"from": 4.1,
-					"to": 10.82
-				}
+				{"level": "ground", "axis": "x", "at": 5.0, "from": -9.82, "to": 9.82, "doors": [[4.0, 1.2]]},
+				{"level": "ground", "axis": "z", "at": -2.0, "from": 5.1, "to": 10.82, "doors": [[8.0, 0.9]]},
+				{"level": "upstairs", "axis": "x", "at": 4.0, "from": -9.82, "to": 9.82, "doors": [[-5.0, 1.0], [4.0, 1.0]]},
+				{"level": "upstairs", "axis": "z", "at": -1.0, "from": 4.1, "to": 10.82}
 			],
-			"furniture": [
-				{
-					"type": "counter",
-					"from": [
-						-6.6,
-						-6
-					],
-					"to": [
-						-6.6,
-						3
-					]
-				},
-				{
-					"type": "back_bar",
-					"from": [
-						-9.4,
-						-6
-					],
-					"to": [
-						-9.4,
-						3
-					]
-				},
-				{
-					"type": "stools",
-					"from": [
-						-5.7,
-						-5.5
-					],
-					"to": [
-						-5.7,
-						2.5
-					],
-					"n": 7
-				},
-				{
-					"type": "table",
-					"pos": [
-						-1,
-						-7
-					],
-					"chairs": 3
-				},
-				{
-					"type": "table",
-					"pos": [
-						3,
-						-7
-					],
-					"chairs": 3
-				},
-				{
-					"type": "table",
-					"pos": [
-						-1,
-						-2
-					],
-					"chairs": 4
-				},
-				{
-					"type": "table",
-					"pos": [
-						3,
-						-2
-					],
-					"chairs": 3
-				},
-				{
-					"type": "table",
-					"pos": [
-						1,
-						2.5
-					],
-					"chairs": 3
-				},
-				{
-					"type": "couch",
-					"pos": [
-						4.8,
-						-9.9
-					],
-					"yaw": 180,
-					"mat": "leather_red"
-				},
-				{
-					"type": "tv",
-					"pos": [
-						-9.8,
-						-8.0
-					],
-					"yaw": 90,
-					"y": 2.6
-				},
-				{
-					"type": "debris",
-					"pos": [
-						0,
-						-3
-					],
-					"size": [
-						14,
-						12
-					],
-					"n": 20
-				},
-				{
-					"type": "stalls",
-					"pos": [
-						-9.4,
-						9.5
-					],
-					"n": 3
-				},
-				{
-					"type": "shelf",
-					"pos": [
-						4.0,
-						10.5
-					],
-					"w": 2.0
-				},
-				{
-					"type": "crates",
-					"pos": [
-						8.0,
-						8.0
-					],
-					"n": 3
-				},
-				{
-					"type": "sandbags",
-					"level": "upstairs",
-					"from": [
-						-9.2,
-						-10.2
-					],
-					"to": [
-						6.2,
-						-10.2
-					],
-					"rows": 2
-				},
-				{
-					"type": "bunk",
-					"level": "upstairs",
-					"pos": [
-						-8.5,
-						-3.0
-					]
-				},
-				{
-					"type": "bunk",
-					"level": "upstairs",
-					"pos": [
-						-6.5,
-						-3.0
-					]
-				},
-				{
-					"type": "couch",
-					"level": "upstairs",
-					"pos": [
-						2.0,
-						-1.0
-					],
-					"mat": "leather_black"
-				},
-				{
-					"type": "crates",
-					"level": "upstairs",
-					"pos": [
-						5.0,
-						2.5
-					],
-					"n": 3
-				},
-				{
-					"type": "table",
-					"level": "upstairs",
-					"pos": [
-						-3.0,
-						0.0
-					],
-					"chairs": 2
-				},
-				{
-					"type": "debris",
-					"level": "upstairs",
-					"pos": [
-						0,
-						-2
-					],
-					"size": [
-						16,
-						12
-					],
-					"n": 20
-				},
-				{
-					"type": "shelf",
-					"level": "upstairs",
-					"pos": [
-						-5.0,
-						10.5
-					],
-					"w": 2.0
-				},
-				{
-					"type": "crates",
-					"level": "upstairs",
-					"pos": [
-						-8.0,
-						7.0
-					],
-					"n": 4
-				},
-				{
-					"type": "bunk",
-					"level": "upstairs",
-					"pos": [
-						2.0,
-						8.0
-					],
-					"yaw": 90
-				},
-				{
-					"type": "bunk",
-					"level": "upstairs",
-					"pos": [
-						5.0,
-						8.0
-					],
-					"yaw": 90
-				},
-				{
-					"type": "bunk",
-					"level": "upstairs",
-					"pos": [
-						8.0,
-						8.0
-					],
-					"yaw": 90
-				}
+			"rooms": [
+				{"level": "ground", "rect": [-10, -11, 10, 5], "floor": ["herring", [1, 0.96, 0.92]], "wall": {"bands": [[0, 1.05, "walnut", [0.5, 0.38, 0.3]], [1.05, null, "brick_pale"]], "panel": [0.18, 1.0, 0.8], "skirt": 0.18, "rails": [1.07], "trim": "walnut", "trim_color": [0.5, 0.38, 0.3]}, "ceiling": ["vault", "brick", [0.98, 0.74, 0.62], {"step": 2.5, "rise": 0.34}]},
+				{"level": "ground", "rect": [-2, 5, 10, 11], "floor": ["checker", [0.95, 0.92, 0.88]], "wall": {"bands": [[0, 2.0, "wall_tile"], [2.0, null, "wall_cream"]], "skirt": 0.12, "rails": [2.03], "trim": "paint", "trim_color": [0.36, 0.4, 0.33]}, "ceiling": ["plain", "ceil_cream", [1, 1, 1]]},
+				{"level": "ground", "rect": [-10, 5, -2, 11], "floor": ["tile", [0.6, 0.5, 0.5]], "wall": {"bands": [[0, 1.4, "wall_sage"], [1.4, null, "wall_wine"]], "skirt": 0.14, "rails": [1.43], "trim": "paint", "trim_color": [0.36, 0.4, 0.33]}, "ceiling": ["plain", "ceil_cream", [1, 1, 1]]},
+				{"level": "upstairs", "rect": [-10, -11, 10, 4], "floor": ["floor_oak", [0.86, 0.72, 0.6]], "wall": {"bands": [[0, null, "brick_pale"]], "trim": "oak", "trim_color": [0.48, 0.38, 0.3], "skirt": 0.18}, "ceiling": ["rafters", "barnwood", [0.62, 0.5, 0.4], {"step": 0.72, "color": [0.62, 0.48, 0.38]}]},
+				{"level": "upstairs", "rect": [-10, 4, -1, 11], "floor": ["floor_oak", [0.78, 0.68, 0.6]], "wall": {"bands": [[0, 1.0, "wall_sage"], [1.0, null, "wall_wine"]], "rails": [1.02], "skirt": 0.16, "trim": "paint", "trim_color": [0.36, 0.4, 0.33]}, "ceiling": ["plain", "ceil_cream", [1, 1, 1]]},
+				{"level": "upstairs", "rect": [-1, 4, 10, 11], "floor": ["floor_oak", [0.84, 0.72, 0.62]], "wall": {"bands": [[0, null, "wall_osb"]], "board": [0, 3.3, 1.22], "trim": "oak", "trim_color": [0.6, 0.46, 0.34]}, "ceiling": ["rafters", "barnwood", [0.6, 0.48, 0.38], {"step": 0.72, "color": [0.6, 0.46, 0.36]}]}
 			],
+			"front_look": {"brick": ["brick", [1.12, 0.98, 0.8]], "trim": ["iron", [1.6, 1.55, 1.5]], "frame": ["iron", [1.2, 1.2, 1.2]], "panel": ["paint", [0.2, 0.075, 0.1]], "door": ["paint", [0.24, 0.09, 0.12]], "cornice": "steps", "lintel": "arch", "bars": true},
 			"loot": [
-				{
-					"id": "wine",
-					"name": "Wine Rack",
-					"table": "bar_shelf",
-					"level": "ground",
-					"pos": [
-						-9.4,
-						-2.0
-					],
-					"size": [
-						0.5,
-						1.8,
-						2.2
-					]
-				},
-				{
-					"id": "register",
-					"name": "Register",
-					"table": "bar_register",
-					"level": "ground",
-					"pos": [
-						-6.6,
-						1.5
-					],
-					"size": [
-						0.45,
-						0.3,
-						0.4
-					],
-					"y": 1.16
-				},
-				{
-					"id": "fridge",
-					"name": "Kitchen Fridge",
-					"table": "fridge",
-					"level": "ground",
-					"pos": [
-						0.2,
-						10.3
-					],
-					"size": [
-						1.0,
-						1.9,
-						0.8
-					]
-				},
-				{
-					"id": "pantry",
-					"name": "Pantry",
-					"table": "poi_diner",
-					"level": "ground",
-					"pos": [
-						8.6,
-						10.4
-					],
-					"size": [
-						1.6,
-						1.9,
-						0.6
-					]
-				},
-				{
-					"id": "ammo",
-					"name": "Ammo Crate",
-					"table": "raider_ammo",
-					"level": "upstairs",
-					"pos": [
-						2.5,
-						2.6
-					],
-					"size": [
-						0.9,
-						0.6,
-						0.6
-					]
-				},
-				{
-					"id": "stash",
-					"name": "Stash Shelf",
-					"table": "raider_stash",
-					"level": "upstairs",
-					"pos": [
-						-5.0,
-						9.8
-					],
-					"size": [
-						1.8,
-						1.9,
-						0.5
-					]
-				},
-				{
-					"id": "footlocker",
-					"name": "Footlocker",
-					"table": "raider_stash",
-					"level": "upstairs",
-					"pos": [
-						5.0,
-						9.5
-					],
-					"size": [
-						0.8,
-						0.5,
-						0.5
-					]
-				},
-				{
-					"id": "lookout_bag",
-					"name": "Lookout's Bag",
-					"table": "raider_ammo",
-					"level": "upstairs",
-					"pos": [
-						-4.0,
-						-9.3
-					],
-					"size": [
-						0.6,
-						0.4,
-						0.4
-					]
-				}
+				{"id": "wine", "name": "Wine Rack", "table": "bar_shelf", "level": "ground", "pos": [-9.4, -2.0], "size": [0.5, 1.8, 2.2]},
+				{"id": "register", "name": "Register", "table": "bar_register", "level": "ground", "pos": [-6.6, 1.5], "size": [0.45, 0.3, 0.4], "y": 1.16},
+				{"id": "fridge", "name": "Kitchen Fridge", "table": "fridge", "level": "ground", "pos": [0.2, 10.3], "size": [1.0, 1.9, 0.8]},
+				{"id": "pantry", "name": "Pantry", "table": "poi_diner", "level": "ground", "pos": [8.6, 10.4], "size": [1.6, 1.9, 0.6]},
+				{"id": "ammo", "name": "Ammo Crate", "table": "raider_ammo", "level": "upstairs", "pos": [2.2, 3.2], "size": [0.9, 0.6, 0.6]},
+				{"id": "stash", "name": "Stash Shelf", "table": "raider_stash", "level": "upstairs", "pos": [-5.0, 10.5], "size": [1.8, 1.9, 0.5]},
+				{"id": "footlocker", "name": "Footlocker", "table": "raider_stash", "level": "upstairs", "pos": [5.0, 9.9], "size": [0.8, 0.5, 0.5]},
+				{"id": "lookout_bag", "name": "Lookout's Bag", "table": "raider_ammo", "level": "upstairs", "pos": [-4.0, -9.3], "size": [0.6, 0.4, 0.4]}
 			],
 			"spawns": [
-				[
-					"g1",
-					"raider_brute",
-					"ground",
-					[
-						2.0,
-						-4.0
-					]
-				],
-				[
-					"g2",
-					"raider_gunner",
-					"ground",
-					[
-						-3.0,
-						1.0
-					]
-				],
-				[
-					"u1",
-					"raider_gunner",
-					"upstairs",
-					[
-						-6.0,
-						-9.2
-					]
-				],
-				[
-					"u2",
-					"raider_gunner",
-					"upstairs",
-					[
-						3.0,
-						-9.2
-					]
-				],
-				[
-					"u3",
-					"raider_brute",
-					"upstairs",
-					[
-						4.0,
-						6.5
-					]
-				]
+				["g1", "raider_brute", "ground", [2.0, -4.0]],
+				["g2", "raider_gunner", "ground", [-3.0, 1.0]],
+				["u1", "raider_gunner", "upstairs", [-6.0, -9.2]],
+				["u2", "raider_gunner", "upstairs", [3.0, -9.2]],
+				["u3", "raider_brute", "upstairs", [4.0, 6.5]]
 			],
 			"lights": [
-				{
-					"level": "ground",
-					"pos": [
-						-6,
-						3.5,
-						-2
-					],
-					"color": [
-						1.0,
-						0.72,
-						0.45
-					],
-					"energy": 1.3,
-					"range": 10
-				},
-				{
-					"level": "ground",
-					"pos": [
-						1,
-						3.5,
-						-5
-					],
-					"color": [
-						1.0,
-						0.72,
-						0.45
-					],
-					"energy": 1.1,
-					"range": 8
-				},
-				{
-					"level": "ground",
-					"pos": [
-						1,
-						3.5,
-						1
-					],
-					"color": [
-						1.0,
-						0.72,
-						0.45
-					],
-					"energy": 1.1,
-					"range": 8
-				},
-				{
-					"level": "ground",
-					"pos": [
-						-6,
-						3.3,
-						8
-					],
-					"color": [
-						0.9,
-						0.75,
-						0.55
-					],
-					"energy": 0.7,
-					"range": 6
-				},
-				{
-					"level": "ground",
-					"pos": [
-						4,
-						3.3,
-						8
-					],
-					"color": [
-						0.9,
-						0.75,
-						0.55
-					],
-					"energy": 0.8,
-					"range": 7
-				},
-				{
-					"level": "upstairs",
-					"pos": [
-						-4,
-						2.9,
-						-5
-					],
-					"color": [
-						0.9,
-						0.75,
-						0.55
-					],
-					"energy": 0.9,
-					"range": 8
-				},
-				{
-					"level": "upstairs",
-					"pos": [
-						4,
-						2.9,
-						-5
-					],
-					"color": [
-						0.9,
-						0.75,
-						0.55
-					],
-					"energy": 0.9,
-					"range": 8
-				},
-				{
-					"level": "upstairs",
-					"pos": [
-						-5,
-						2.9,
-						8
-					],
-					"color": [
-						0.9,
-						0.75,
-						0.55
-					],
-					"energy": 0.8,
-					"range": 6
-				},
-				{
-					"level": "upstairs",
-					"pos": [
-						5,
-						2.9,
-						8
-					],
-					"color": [
-						0.9,
-						0.75,
-						0.55
-					],
-					"energy": 0.8,
-					"range": 7
-				}
+				{"level": "ground", "pos": [-6.4, 2.7, -4.2], "color": [1.0, 0.76, 0.52], "energy": 1.6, "range": 7},
+				{"level": "ground", "pos": [-6.4, 2.7, 0.8], "color": [1.0, 0.76, 0.52], "energy": 1.6, "range": 7},
+				{"level": "ground", "pos": [1.6, 2.7, -1.4], "color": [0.72, 1.0, 0.58], "energy": 1.7, "range": 6.5},
+				{"level": "ground", "pos": [3.4, 2.4, -7.4], "color": [1.0, 0.76, 0.52], "energy": 1.5, "range": 7},
+				{"level": "ground", "pos": [-1.6, 2.5, -7.6], "color": [1.0, 0.76, 0.52], "energy": 1.4, "range": 6.5},
+				{"level": "ground", "pos": [6.6, 1.2, 3.4], "color": [1.0, 0.42, 0.14], "energy": 1.6, "range": 6},
+				{"level": "ground", "pos": [4.6, 3.0, 8], "color": [1.0, 0.86, 0.66], "energy": 1.4, "range": 7.5},
+				{"level": "ground", "pos": [-6, 2.8, 8], "color": [1.0, 0.66, 0.45], "energy": 1.1, "range": 6},
+				{"level": "upstairs", "pos": [-5.6, 2.2, -7.6], "color": [1.0, 0.78, 0.55], "energy": 1.5, "range": 7},
+				{"level": "upstairs", "pos": [3.4, 2.2, -7.8], "color": [1.0, 0.78, 0.55], "energy": 1.4, "range": 7},
+				{"level": "upstairs", "pos": [-0.6, 2.3, 1.4], "color": [1.0, 0.76, 0.52], "energy": 1.6, "range": 7},
+				{"level": "upstairs", "pos": [-6.8, 2.1, 0.6], "color": [1.0, 0.76, 0.52], "energy": 1.2, "range": 6},
+				{"level": "upstairs", "pos": [-5.4, 2.4, 7.6], "color": [1.0, 0.76, 0.52], "energy": 1.3, "range": 6},
+				{"level": "upstairs", "pos": [4.4, 2.4, 7.4], "color": [1.0, 0.76, 0.52], "energy": 1.3, "range": 7}
 			],
 			"signs": [
-				{
-					"text": "BRIX",
-					"pos": [
-						0,
-						4.75,
-						-11.28
-					],
-					"size": 90,
-					"color": [
-						0.85,
-						0.78,
-						0.65
-					]
-				}
+				{"text": "BRIX", "pos": [0, 4.75, -11.28], "size": 90, "color": [0.97, 0.97, 0.95], "style": "badge_lit", "sub": "BAR & GRILL"}
 			],
 			"annex": [
-				[
-					-18,
-					-11,
-					-10,
-					11,
-					6.5,
-					"nz nx"
-				],
-				[
-					10,
-					-11,
-					21,
-					11,
-					6.0,
-					"nz"
-				],
-				[
-					-18,
-					14,
-					21,
-					110,
-					6.5,
-					"nx"
-				]
+				[-18, -11, -10, 11, 6.5, "nz nx"],
+				[10, -11, 21, 11, 6.0, "nz"],
+				[-18, 14, 21, 88, 6.5, "nx"],
+				[11, 88, 21, 110, 6.0, ""]
+			],
+			"annex_names": [
+				["SEWING MACHINES", "channel_letters", 26, [0.9, 0.86, 0.74]],
+				["Pete's Bait & Bridal", "faded_shop", 18, [0.9, 0.84, 0.7]],
+				["HATS", "channel_letters", 32, [0.9, 0.86, 0.74]],
+				["Second-Best Books", "storefront_retro", 20, [0.95, 0.88, 0.7]],
+				["THE RUG LADY", "channel_letters", 26, [0.9, 0.8, 0.6]],
+				["Insurance", "faded_shop", 22, [0.9, 0.84, 0.7]],
+				["PHOTOS WHILE YOU WEEP", "channel_letters", 20, [0.88, 0.84, 0.72]],
+				["Ferns", "storefront_retro", 26, [0.95, 0.88, 0.7]],
+				["TROPHIES ETC", "channel_letters", 26, [0.9, 0.86, 0.74]],
+				["Notary & Nails", "faded_shop", 20, [0.9, 0.84, 0.7]],
+				["ORGANS (musical)", "channel_letters", 24, [0.9, 0.86, 0.74]],
+				["Clocks", "storefront_retro", 24, [0.95, 0.88, 0.7]]
 			],
 			"outdoor": [],
-			"landmark": {
-				"replaces_osm_ways": [
-					1339896648
-				],
-				"exclusions": [
-					[
-						7.9,
-						12.9,
-						3
-					]
-				],
-				"terrain_pad": [
-					-19,
-					-13,
-					22,
-					111
-				],
-				"no_plant_rects": [
-					[
-						-19,
-						-12,
-						22,
-						111
-					]
-				]
-			}
+			"landmark": {"replaces_osm_ways": [1339896648], "exclusions": [[7.9, 12.9, 3]], "terrain_pad": [-19, -13, 22, 111], "no_plant_rects": [[-19, -12, 22, 111]]}
 		},
 		"the_other_side": {
-			"note": "15 E 24th St, north side of 24th just east of the Museum of Nebraska Art (position estimated from the address). Front (-z) faces 24th St (south); local +x is west. Dive bar, raider armory in the basement.",
-			"map_xz": [
-				1935.0,
-				-1878.0
-			],
+			"note": "15 E 24th St, north side of 24th just east of the Museum of Nebraska Art (position estimated from the address). Front (-z) faces 24th St (south); local +x is west. D-218 the bar that is also on the ceiling, now a gun shop; workshop, racks and a shooting range in the basement (tools/landmarks/bars/the_other_side.gd).",
+			"map_xz": [1935.0, -1878.0],
 			"rotation_deg": 180.0,
 			"w": 18.0,
 			"d": 24.0,
 			"second": "basement",
-			"facade": "plaster_dark",
-			"trim": "trim_black",
-			"floor": "floor_tile",
-			"front": {
-				"door": [
-					3.0,
-					1.0
-				],
-				"windows": [
-					[
-						-8.6,
-						1.6
-					],
-					[
-						4.4,
-						8.6
-					]
-				]
-			},
-			"upper_windows": [
-				[
-					-7,
-					-4.5
-				],
-				[
-					-2,
-					0.5
-				],
-				[
-					4.5,
-					7
-				]
-			],
+			"front": {"door": [3.0, 1.0], "windows": [[-8.6, 1.6], [4.4, 8.6]]},
+			"upper_windows": [[-7, -4.5], [-2, 0.5], [4.5, 7]],
 			"back_door": 0.0,
-			"stairs": {
-				"from": [
-					8.0,
-					10.2
-				],
-				"to": [
-					1.0,
-					10.2
-				],
-				"w": 1.5
-			},
+			"stairs": {"from": [8.0, 10.2], "to": [1.0, 10.2], "w": 1.5, "tread": "oak", "color": [0.36, 0.32, 0.3]},
 			"partitions": [
-				{
-					"level": "ground",
-					"axis": "x",
-					"at": 6.0,
-					"from": -8.82,
-					"to": 8.82,
-					"doors": [
-						[
-							0.0,
-							1.2
-						]
-					]
-				},
-				{
-					"level": "ground",
-					"axis": "z",
-					"at": -2.5,
-					"from": 6.1,
-					"to": 11.82,
-					"doors": [
-						[
-							9.0,
-							0.9
-						]
-					]
-				},
-				{
-					"level": "basement",
-					"axis": "x",
-					"at": 0.0,
-					"from": -8.82,
-					"to": 8.82,
-					"doors": [
-						[
-							-4.0,
-							1.2
-						],
-						[
-							4.5,
-							1.2
-						]
-					]
-				}
+				{"level": "ground", "axis": "x", "at": 6.0, "from": -8.82, "to": 8.82, "doors": [[0.0, 1.2]]},
+				{"level": "ground", "axis": "z", "at": -2.5, "from": 6.1, "to": 11.82, "doors": [[9.0, 0.9]]},
+				{"level": "basement", "axis": "x", "at": 0.0, "from": -8.82, "to": 8.82, "doors": [[-4.0, 1.2], [4.5, 1.2]]}
 			],
-			"furniture": [
-				{
-					"type": "counter",
-					"from": [
-						-6.2,
-						-7
-					],
-					"to": [
-						-6.2,
-						3
-					]
-				},
-				{
-					"type": "back_bar",
-					"from": [
-						-8.6,
-						-7
-					],
-					"to": [
-						-8.6,
-						3
-					]
-				},
-				{
-					"type": "stools",
-					"from": [
-						-5.3,
-						-6.5
-					],
-					"to": [
-						-5.3,
-						2.5
-					],
-					"n": 8
-				},
-				{
-					"type": "booth",
-					"pos": [
-						7.6,
-						-9.5
-					],
-					"mat": "leather_black"
-				},
-				{
-					"type": "booth",
-					"pos": [
-						7.6,
-						-5.5
-					],
-					"mat": "leather_black"
-				},
-				{
-					"type": "booth",
-					"pos": [
-						7.6,
-						-1.5
-					],
-					"mat": "leather_black"
-				},
-				{
-					"type": "booth",
-					"pos": [
-						7.6,
-						2.5
-					],
-					"mat": "leather_black"
-				},
-				{
-					"type": "pool_table",
-					"pos": [
-						1.5,
-						-4.0
-					]
-				},
-				{
-					"type": "table",
-					"pos": [
-						1.5,
-						2.0
-					],
-					"chairs": 3
-				},
-				{
-					"type": "jukebox",
-					"pos": [
-						-1.5,
-						5.4
-					]
-				},
-				{
-					"type": "dartboard",
-					"pos": [
-						8.8,
-						4.6
-					],
-					"yaw": 90
-				},
-				{
-					"type": "tv",
-					"pos": [
-						-8.75,
-						-9.0
-					],
-					"yaw": 90,
-					"y": 2.7
-				},
-				{
-					"type": "debris",
-					"pos": [
-						0,
-						-3
-					],
-					"size": [
-						14,
-						14
-					],
-					"n": 20
-				},
-				{
-					"type": "stalls",
-					"pos": [
-						-8.4,
-						10.0
-					],
-					"n": 2
-				},
-				{
-					"type": "crates",
-					"pos": [
-						5.0,
-						7.3
-					],
-					"n": 3
-				},
-				{
-					"type": "shelf",
-					"level": "basement",
-					"pos": [
-						-8.5,
-						-9.0
-					],
-					"yaw": 90,
-					"w": 2.0
-				},
-				{
-					"type": "shelf",
-					"level": "basement",
-					"pos": [
-						-8.5,
-						-5.0
-					],
-					"yaw": 90,
-					"w": 2.0
-				},
-				{
-					"type": "crates",
-					"level": "basement",
-					"pos": [
-						0.0,
-						-8.0
-					],
-					"n": 5
-				},
-				{
-					"type": "table",
-					"level": "basement",
-					"pos": [
-						3.0,
-						-3.0
-					],
-					"chairs": 2
-				},
-				{
-					"type": "bunk",
-					"level": "basement",
-					"pos": [
-						-7.5,
-						3.0
-					]
-				},
-				{
-					"type": "bunk",
-					"level": "basement",
-					"pos": [
-						-7.5,
-						7.0
-					]
-				},
-				{
-					"type": "couch",
-					"level": "basement",
-					"pos": [
-						-1.5,
-						11.0
-					],
-					"mat": "leather_black"
-				},
-				{
-					"type": "fire_barrel",
-					"level": "basement",
-					"pos": [
-						2.0,
-						5.0
-					]
-				},
-				{
-					"type": "debris",
-					"level": "basement",
-					"pos": [
-						0,
-						0
-					],
-					"size": [
-						16,
-						20
-					],
-					"n": 25
-				}
+			"rooms": [
+				{"level": "ground", "rect": [-9, -12, 9, 6], "floor": ["checker", [1, 1, 1]], "wall": {"bands": [[0, 0.92, "walnut", [0.22, 0.2, 0.2]], [0.92, 2.96, "wall_black"], [2.96, null, "walnut", [0.22, 0.2, 0.2]]], "panel": [0.16, 0.88, 0.75], "skirt": 0.16, "rails": [0.94, 2.98], "cornice": 0.14, "trim": "walnut", "trim_color": [0.24, 0.22, 0.22]}, "ceiling": ["plain", "checker", [1, 1, 1]]},
+				{"level": "ground", "rect": [-2.5, 6, 9, 12], "floor": ["concrete", [0.62, 0.62, 0.6]], "wall": {"bands": [[0, null, "brick", [0.42, 0.4, 0.4]]], "trim": "paint", "trim_color": [0.18, 0.18, 0.18]}, "ceiling": ["rafters", "oak", [0.4, 0.36, 0.33], {"step": 0.7, "color": [0.36, 0.32, 0.3]}]},
+				{"level": "ground", "rect": [-9, 6, -2.5, 12], "floor": ["checker", [1, 1, 1]], "wall": {"bands": [[0, 1.6, "wall_tile_dark"], [1.6, null, "wall_acid"]], "skirt": 0.12, "rails": [1.63], "trim": "paint", "trim_color": [0.12, 0.12, 0.12]}, "ceiling": ["plain", "checker", [1, 1, 1]]},
+				{"level": "basement", "rect": [-9, -12, 9, 0], "floor": ["concrete", [0.6, 0.62, 0.56]], "wall": {"bands": [[0, 1.25, "paint", [0.13, 0.13, 0.13]], [1.25, null, "wall_acid"]], "rails": [1.27], "trim": "iron", "trim_color": [1, 1, 1]}, "ceiling": ["pipes", "concrete", [0.52, 0.52, 0.5], {"runs": [[-8.6, -3.6, 8.6, -3.6, 0.14, 0.28, "tin", [0.9, 0.9, 0.9]], [-8.6, -9.0, 8.6, -9.0, 0.05, 0.2, "copper", [1, 1, 1]], [7.6, -11.6, 7.6, -0.4, 0.07, 0.36, "iron", [1.6, 1.6, 1.6]]]}]},
+				{"level": "basement", "rect": [-9, 0, 9, 12], "floor": ["concrete", [0.6, 0.6, 0.56]], "wall": {"bands": [[0, 1.25, "paint", [0.13, 0.13, 0.13]], [1.25, null, "wall_acid"]], "rails": [1.27], "trim": "iron", "trim_color": [1, 1, 1]}, "ceiling": ["pipes", "concrete", [0.52, 0.52, 0.5], {"runs": [[-8.6, 8.3, 8.6, 8.3, 0.14, 0.28, "tin", [0.9, 0.9, 0.9]], [-8.6, 0.6, 8.6, 0.6, 0.05, 0.2, "copper", [1, 1, 1]]]}]}
 			],
+			"front_look": {"brick": ["brick", [0.34, 0.33, 0.34]], "trim": ["paint", [0.13, 0.13, 0.14]], "frame": ["paint", [0.62, 0.1, 0.07]], "panel": ["paint", [0.1, 0.1, 0.11]], "door": ["paint", [0.62, 0.1, 0.07]], "cornice": "dentils", "lintel": "stone", "bars": true},
 			"loot": [
-				{
-					"id": "register",
-					"name": "Register",
-					"table": "bar_register",
-					"level": "ground",
-					"pos": [
-						-6.2,
-						2.2
-					],
-					"size": [
-						0.45,
-						0.3,
-						0.4
-					],
-					"y": 1.16
-				},
-				{
-					"id": "liquor",
-					"name": "Liquor Shelf",
-					"table": "bar_shelf",
-					"level": "ground",
-					"pos": [
-						-8.5,
-						-2.0
-					],
-					"size": [
-						0.5,
-						1.0,
-						2.0
-					]
-				},
-				{
-					"id": "cooler",
-					"name": "Cooler",
-					"table": "fridge",
-					"level": "ground",
-					"pos": [
-						-1.6,
-						6.6
-					],
-					"size": [
-						1.4,
-						1.0,
-						0.7
-					]
-				},
-				{
-					"id": "cabinet",
-					"name": "Bathroom Cabinet",
-					"table": "poi_pharmacy",
-					"level": "ground",
-					"pos": [
-						-3.2,
-						11.5
-					],
-					"size": [
-						0.5,
-						0.5,
-						0.2
-					],
-					"y": 1.2
-				},
-				{
-					"id": "gun_locker",
-					"name": "Gun Locker",
-					"table": "raider_ammo",
-					"level": "basement",
-					"pos": [
-						8.5,
-						-5.0
-					],
-					"size": [
-						0.6,
-						1.9,
-						1.2
-					]
-				},
-				{
-					"id": "armory",
-					"name": "Armory Shelf",
-					"table": "raider_stash",
-					"level": "basement",
-					"pos": [
-						-8.3,
-						-7.0
-					],
-					"size": [
-						0.6,
-						1.9,
-						1.6
-					]
-				},
-				{
-					"id": "crate",
-					"name": "Locked Crate",
-					"table": "raider_stash",
-					"level": "basement",
-					"pos": [
-						0.0,
-						-10.6
-					],
-					"size": [
-						1.0,
-						0.8,
-						0.8
-					]
-				},
-				{
-					"id": "footlocker",
-					"name": "Footlocker",
-					"table": "raider_stash",
-					"level": "basement",
-					"pos": [
-						-6.2,
-						5.0
-					],
-					"size": [
-						0.8,
-						0.5,
-						0.5
-					]
-				}
+				{"id": "register", "name": "Register", "table": "bar_register", "level": "ground", "pos": [-6.2, 2.2], "size": [0.45, 0.3, 0.4], "y": 1.16},
+				{"id": "liquor", "name": "Liquor Shelf", "table": "bar_shelf", "level": "ground", "pos": [-8.5, -2.0], "size": [0.5, 1.0, 2.0]},
+				{"id": "cooler", "name": "Cooler", "table": "fridge", "level": "ground", "pos": [-1.6, 6.6], "size": [1.4, 1.0, 0.7]},
+				{"id": "cabinet", "name": "Bathroom Cabinet", "table": "poi_pharmacy", "level": "ground", "pos": [-3.2, 11.7], "size": [0.5, 0.5, 0.2], "y": 1.2},
+				{"id": "gun_locker", "name": "Gun Locker", "table": "raider_ammo", "level": "basement", "pos": [8.5, -5.0], "size": [0.6, 1.9, 1.2]},
+				{"id": "armory", "name": "Armory Shelf", "table": "raider_stash", "level": "basement", "pos": [-8.3, -7.0], "size": [0.6, 1.9, 1.6]},
+				{"id": "crate", "name": "Locked Crate", "table": "raider_stash", "level": "basement", "pos": [0.0, -10.6], "size": [1.0, 0.8, 0.8]},
+				{"id": "footlocker", "name": "Footlocker", "table": "raider_stash", "level": "basement", "pos": [-5.2, 11.2], "size": [0.8, 0.5, 0.5]}
 			],
 			"spawns": [
-				[
-					"g1",
-					"raider_gunner",
-					"ground",
-					[
-						0.0,
-						-8.0
-					]
-				],
-				[
-					"g2",
-					"raider_brute",
-					"ground",
-					[
-						-3.0,
-						0.0
-					]
-				],
-				[
-					"b1",
-					"raider_gunner",
-					"basement",
-					[
-						2.0,
-						-6.0
-					]
-				],
-				[
-					"b2",
-					"raider_brute",
-					"basement",
-					[
-						-3.0,
-						6.0
-					]
-				],
-				[
-					"b3",
-					"raider_gunner",
-					"basement",
-					[
-						5.0,
-						3.0
-					]
-				],
-				[
-					"o1",
-					"raider_gunner",
-					"ground",
-					[
-						-4.0,
-						-17.5
-					]
-				]
+				["g1", "raider_gunner", "ground", [0.0, -8.0]],
+				["g2", "raider_brute", "ground", [-3.0, 0.0]],
+				["b1", "raider_gunner", "basement", [2.0, -6.0]],
+				["b2", "raider_brute", "basement", [-3.0, 6.0]],
+				["b3", "raider_gunner", "basement", [5.0, 3.0]],
+				["o1", "raider_gunner", "ground", [-4.0, -17.5]]
 			],
 			"lights": [
-				{
-					"level": "ground",
-					"pos": [
-						-5,
-						3.5,
-						-3
-					],
-					"color": [
-						1.0,
-						0.35,
-						0.2
-					],
-					"energy": 1.2,
-					"range": 9
-				},
-				{
-					"level": "ground",
-					"pos": [
-						2,
-						3.5,
-						-4
-					],
-					"color": [
-						1.0,
-						0.72,
-						0.45
-					],
-					"energy": 1.1,
-					"range": 8
-				},
-				{
-					"level": "ground",
-					"pos": [
-						2,
-						3.5,
-						2
-					],
-					"color": [
-						1.0,
-						0.72,
-						0.45
-					],
-					"energy": 1.0,
-					"range": 8
-				},
-				{
-					"level": "ground",
-					"pos": [
-						-6,
-						3.3,
-						9
-					],
-					"color": [
-						0.9,
-						0.75,
-						0.55
-					],
-					"energy": 0.7,
-					"range": 6
-				},
-				{
-					"level": "ground",
-					"pos": [
-						4,
-						3.3,
-						9
-					],
-					"color": [
-						0.9,
-						0.75,
-						0.55
-					],
-					"energy": 0.7,
-					"range": 6
-				},
-				{
-					"level": "basement",
-					"pos": [
-						0,
-						2.5,
-						-6
-					],
-					"color": [
-						1.0,
-						0.72,
-						0.45
-					],
-					"energy": 1.0,
-					"range": 9
-				},
-				{
-					"level": "basement",
-					"pos": [
-						-4,
-						2.5,
-						6
-					],
-					"color": [
-						0.9,
-						0.75,
-						0.55
-					],
-					"energy": 0.9,
-					"range": 7
-				},
-				{
-					"level": "basement",
-					"pos": [
-						4,
-						2.5,
-						6
-					],
-					"color": [
-						1.0,
-						0.55,
-						0.2
-					],
-					"energy": 1.3,
-					"range": 7
-				},
-				{
-					"level": "ground",
-					"pos": [
-						2,
-						1.5,
-						-18
-					],
-					"color": [
-						1.0,
-						0.55,
-						0.2
-					],
-					"energy": 2.0,
-					"range": 9
-				}
+				{"level": "ground", "pos": [-6.6, 2.5, -4.6], "color": [1.0, 0.8, 0.55], "energy": 1.7, "range": 7.5},
+				{"level": "ground", "pos": [-6.6, 2.5, 1.2], "color": [1.0, 0.8, 0.55], "energy": 1.7, "range": 7},
+				{"level": "ground", "pos": [1.4, 1.7, -3.8], "color": [0.9, 1.0, 0.75], "energy": 2.0, "range": 8},
+				{"level": "ground", "pos": [7.2, 1.9, -7.4], "color": [1.0, 0.36, 0.2], "energy": 1.5, "range": 7},
+				{"level": "ground", "pos": [7.2, 1.9, 0.6], "color": [1.0, 0.36, 0.2], "energy": 1.5, "range": 7},
+				{"level": "ground", "pos": [2.6, 2.4, -9.6], "color": [1.0, 0.76, 0.52], "energy": 1.4, "range": 6.5},
+				{"level": "ground", "pos": [-1.0, 2.0, 3.6], "color": [1.0, 0.36, 0.2], "energy": 1.4, "range": 6},
+				{"level": "ground", "pos": [-7.6, 2.2, 4.6], "color": [0.86, 1.0, 0.72], "energy": 1.0, "range": 4.5},
+				{"level": "ground", "pos": [-5.4, 2.6, 9], "color": [1.0, 0.86, 0.66], "energy": 1.1, "range": 6},
+				{"level": "ground", "pos": [4, 2.5, 8.4], "color": [1.0, 0.76, 0.52], "energy": 1.3, "range": 7.5},
+				{"level": "basement", "pos": [-3.5, 2.4, -6.6], "color": [0.86, 1.0, 0.72], "energy": 1.7, "range": 7.5},
+				{"level": "basement", "pos": [4.9, 2.4, -6.6], "color": [0.86, 1.0, 0.72], "energy": 1.7, "range": 7.5},
+				{"level": "basement", "pos": [0.3, 2.2, -1.6], "color": [0.9, 1.0, 0.75], "energy": 1.4, "range": 6},
+				{"level": "basement", "pos": [-5.8, 2.4, 3.4], "color": [0.86, 1.0, 0.72], "energy": 1.6, "range": 7},
+				{"level": "basement", "pos": [6.0, 2.2, 4.4], "color": [1.0, 0.36, 0.2], "energy": 1.7, "range": 7},
+				{"level": "basement", "pos": [-3.4, 1.3, 9.6], "color": [1.0, 0.45, 0.16], "energy": 1.7, "range": 7},
+				{"level": "ground", "pos": [2, 1.5, -18], "color": [1.0, 0.55, 0.2], "energy": 2.0, "range": 9}
 			],
 			"signs": [
-				{
-					"text": "THE OTHER SIDE",
-					"pos": [
-						0,
-						4.75,
-						-12.28
-					],
-					"size": 70,
-					"color": [
-						0.6,
-						0.8,
-						0.95
-					]
-				}
+				{"text": "OTHERSIDE", "pos": [0, 4.75, -12.28], "size": 70, "color": [0.95, 0.9, 0.75], "style": "otherside", "sub": "Kearney - Nebraska"}
 			],
 			"annex": [],
 			"outdoor": [
-				{
-					"type": "sandbags",
-					"from": [
-						-8,
-						-16
-					],
-					"to": [
-						-1,
-						-16
-					]
-				},
-				{
-					"type": "sandbags",
-					"from": [
-						5,
-						-16
-					],
-					"to": [
-						9,
-						-16
-					]
-				},
-				{
-					"type": "fire_barrel",
-					"pos": [
-						2,
-						-18
-					]
-				},
-				{
-					"type": "car_wreck",
-					"pos": [
-						-12,
-						-19
-					],
-					"yaw": 90,
-					"mat": "car_2"
-				},
-				{
-					"type": "debris",
-					"pos": [
-						0,
-						-17
-					],
-					"size": [
-						16,
-						6
-					],
-					"n": 12
-				}
+				{"type": "sandbags", "from": [-8, -16], "to": [-1, -16]},
+				{"type": "sandbags", "from": [5, -16], "to": [9, -16]},
+				{"type": "fire_barrel", "pos": [2, -18]},
+				{"type": "car_wreck", "pos": [-12, -19], "yaw": 90, "mat": "car_2"},
+				{"type": "debris", "pos": [0, -17], "size": [16, 6], "n": 12}
 			],
-			"landmark": {
-				"terrain_pad": [
-					-10,
-					-14,
-					10,
-					14
-				],
-				"no_plant_rects": [
-					[
-						-10,
-						-13,
-						10,
-						13
-					]
-				],
-				"ground_holes": [
-					[
-						1.0,
-						9.45,
-						8.0,
-						10.95
-					]
-				],
-				"exclusion_radius_m": 13.0
-			}
+			"landmark": {"terrain_pad": [-10, -14, 10, 14], "no_plant_rects": [[-10, -13, 10, 13]], "ground_holes": [[1.0, 9.45, 8.0, 10.95]], "exclusion_radius_m": 13.0}
 		},
 		"gillies": {
-			"note": "1822 Central Ave, west side of Central between 18th and 19th. Front (-z) faces Central Ave (east); local +x is south. Music venue with a stage; raider bunks upstairs.",
-			"map_xz": [
-				1810.0,
-				-1118.5
-			],
+			"note": "1822 Central Ave, west side of Central between 18th and 19th. Front (-z) faces Central Ave (east); local +x is south. D-218 Harold's place: a honky-tonk round a mechanical buffalo, the stage turned barracks with the band's gear still up; loft, green room and instrument store upstairs (tools/landmarks/bars/gillies.gd).",
+			"map_xz": [1810.0, -1118.5],
 			"rotation_deg": -90.0,
 			"w": 23.0,
 			"d": 26.0,
 			"second": "upstairs",
-			"facade": "brick_dark",
-			"trim": "trim_red",
-			"front": {
-				"door": [
-					0.0,
-					1.1
-				],
-				"windows": [
-					[
-						-11.1,
-						-1.8
-					],
-					[
-						1.8,
-						11.1
-					]
-				]
-			},
-			"upper_windows": [
-				[
-					-10,
-					-7.5
-				],
-				[
-					-5.5,
-					-3
-				],
-				[
-					3,
-					5.5
-				],
-				[
-					7.5,
-					10
-				]
-			],
+			"front": {"door": [0.0, 1.1], "windows": [[-11.1, -1.8], [1.8, 11.1]]},
+			"upper_windows": [[-10, -7.5], [-5.5, -3], [3, 5.5], [7.5, 10]],
 			"back_door": -6.2,
-			"stairs": {
-				"from": [
-					-10.4,
-					-8.0
-				],
-				"to": [
-					-10.4,
-					1.0
-				],
-				"w": 1.6
-			},
+			"stairs": {"from": [-10.4, -8.0], "to": [-10.4, 1.0], "w": 1.6, "tread": "barnwood", "color": [0.72, 0.55, 0.42], "open": true, "handrail": [1.0]},
 			"partitions": [
-				{
-					"level": "ground",
-					"axis": "z",
-					"at": 7.5,
-					"from": 8.0,
-					"to": 12.82,
-					"doors": [
-						[
-							9.2,
-							0.8
-						]
-					]
-				},
-				{
-					"level": "ground",
-					"axis": "x",
-					"at": 8.0,
-					"from": 7.5,
-					"to": 11.32
-				},
-				{
-					"level": "upstairs",
-					"axis": "x",
-					"at": 4.0,
-					"from": -11.32,
-					"to": 11.32,
-					"doors": [
-						[
-							-4.0,
-							1.0
-						],
-						[
-							5.0,
-							1.0
-						]
-					]
-				},
-				{
-					"level": "upstairs",
-					"axis": "z",
-					"at": 0.0,
-					"from": 4.1,
-					"to": 12.82
-				}
+				{"level": "ground", "axis": "z", "at": 7.5, "from": 8.0, "to": 12.82, "doors": [[9.2, 0.8]]},
+				{"level": "ground", "axis": "x", "at": 8.0, "from": 7.5, "to": 11.32},
+				{"level": "upstairs", "axis": "x", "at": 4.0, "from": -11.32, "to": 11.32, "doors": [[-4.0, 1.0], [5.0, 1.0]]},
+				{"level": "upstairs", "axis": "z", "at": 0.0, "from": 4.1, "to": 12.82}
 			],
-			"furniture": [
-				{
-					"type": "stage",
-					"pos": [
-						0.0,
-						10.0
-					],
-					"size": [
-						10,
-						4.5
-					]
-				},
-				{
-					"type": "counter",
-					"from": [
-						8.2,
-						-9
-					],
-					"to": [
-						8.2,
-						4
-					]
-				},
-				{
-					"type": "back_bar",
-					"from": [
-						11.1,
-						-9
-					],
-					"to": [
-						11.1,
-						4
-					]
-				},
-				{
-					"type": "stools",
-					"from": [
-						7.3,
-						-8.5
-					],
-					"to": [
-						7.3,
-						3.5
-					],
-					"n": 9
-				},
-				{
-					"type": "table",
-					"pos": [
-						-2,
-						-6
-					],
-					"chairs": 4
-				},
-				{
-					"type": "table",
-					"pos": [
-						2.5,
-						-6
-					],
-					"chairs": 3
-				},
-				{
-					"type": "table",
-					"pos": [
-						-2,
-						-1
-					],
-					"chairs": 3
-				},
-				{
-					"type": "table",
-					"pos": [
-						2.5,
-						-1
-					],
-					"chairs": 4
-				},
-				{
-					"type": "couch",
-					"pos": [
-						-7.0,
-						-11.6
-					],
-					"yaw": 180,
-					"mat": "leather_black"
-				},
-				{
-					"type": "dartboard",
-					"pos": [
-						-11.4,
-						4.0
-					],
-					"yaw": -90
-				},
-				{
-					"type": "debris",
-					"pos": [
-						0,
-						-3
-					],
-					"size": [
-						16,
-						14
-					],
-					"n": 25
-				},
-				{
-					"type": "stalls",
-					"pos": [
-						8.4,
-						11.5
-					],
-					"n": 3
-				},
-				{
-					"type": "sandbags",
-					"level": "upstairs",
-					"from": [
-						-8.5,
-						-12.2
-					],
-					"to": [
-						10.5,
-						-12.2
-					],
-					"rows": 2
-				},
-				{
-					"type": "bunk",
-					"level": "upstairs",
-					"pos": [
-						3,
-						-3
-					]
-				},
-				{
-					"type": "bunk",
-					"level": "upstairs",
-					"pos": [
-						5,
-						-3
-					]
-				},
-				{
-					"type": "bunk",
-					"level": "upstairs",
-					"pos": [
-						7,
-						-3
-					]
-				},
-				{
-					"type": "bunk",
-					"level": "upstairs",
-					"pos": [
-						9,
-						-3
-					]
-				},
-				{
-					"type": "crates",
-					"level": "upstairs",
-					"pos": [
-						-6,
-						-2
-					],
-					"n": 4
-				},
-				{
-					"type": "table",
-					"level": "upstairs",
-					"pos": [
-						0,
-						-6
-					],
-					"chairs": 3
-				},
-				{
-					"type": "couch",
-					"level": "upstairs",
-					"pos": [
-						-6,
-						12.2
-					],
-					"mat": "leather_red"
-				},
-				{
-					"type": "table",
-					"level": "upstairs",
-					"pos": [
-						-6,
-						8
-					],
-					"chairs": 3
-				},
-				{
-					"type": "shelf",
-					"level": "upstairs",
-					"pos": [
-						-11.0,
-						8.0
-					],
-					"yaw": 90,
-					"w": 2.0
-				},
-				{
-					"type": "crates",
-					"level": "upstairs",
-					"pos": [
-						6,
-						8
-					],
-					"n": 5
-				},
-				{
-					"type": "shelf",
-					"level": "upstairs",
-					"pos": [
-						10.8,
-						9.0
-					],
-					"yaw": 90,
-					"w": 1.8
-				},
-				{
-					"type": "kegs",
-					"level": "upstairs",
-					"from": [
-						2,
-						12
-					],
-					"to": [
-						6,
-						12
-					],
-					"n": 3
-				},
-				{
-					"type": "debris",
-					"level": "upstairs",
-					"pos": [
-						0,
-						-3
-					],
-					"size": [
-						18,
-						12
-					],
-					"n": 20
-				}
+			"rooms": [
+				{"level": "ground", "rect": [-11.5, -13, 11.5, 8], "floor": ["floor_barn", [0.95, 0.8, 0.68]], "wall": {"bands": [[0, 1.5, "barnwood", [0.62, 0.48, 0.38]], [1.5, null, "wall_night"]], "board": [0, 1.5, 0.6], "skirt": 0.2, "rails": [1.53], "cornice": 0.14, "trim": "barnwood", "trim_color": [0.6, 0.46, 0.36]}, "ceiling": ["truss", "tin", [0.55, 0.54, 0.52], {"step": 3.4}]},
+				{"level": "ground", "rect": [-11.5, 8, 7.5, 13], "floor": ["floor_barn", [0.95, 0.8, 0.68]], "wall": {"bands": [[0, 1.5, "barnwood", [0.62, 0.48, 0.38]], [1.5, null, "wall_night"]], "board": [0, 1.5, 0.6], "skirt": 0.2, "rails": [1.53], "cornice": 0.14, "trim": "barnwood", "trim_color": [0.6, 0.46, 0.36]}, "ceiling": ["truss", "tin", [0.4, 0.38, 0.38], {"step": 5.0}]},
+				{"level": "ground", "rect": [7.5, 8, 11.5, 13], "floor": ["tile", [0.72, 0.56, 0.44]], "wall": {"bands": [[0, 1.5, "wall_tile"], [1.5, null, "wall_paper"]], "skirt": 0.12, "rails": [1.53], "trim": "barnwood", "trim_color": [0.5, 0.38, 0.3]}, "ceiling": ["plain", "ceil_cream", [1, 1, 1]]},
+				{"level": "upstairs", "rect": [-11.5, -13, 11.5, 4], "floor": ["floor_barn", [0.8, 0.7, 0.62]], "wall": {"bands": [[0, 0.95, "barnwood", [0.55, 0.44, 0.36]], [0.95, null, "wall_paper"]], "skirt": 0.18, "rails": [0.98], "trim": "barnwood", "trim_color": [0.52, 0.4, 0.32]}, "ceiling": ["rafters", "barnwood", [0.62, 0.5, 0.42], {"step": 0.77, "color": [0.6, 0.46, 0.36]}]},
+				{"level": "upstairs", "rect": [-11.5, 4, 0, 13], "floor": ["floor_oak", [0.8, 0.62, 0.52]], "wall": {"bands": [[0, 1.05, "wall_night"], [1.05, null, "wall_ox"]], "skirt": 0.16, "rails": [1.08], "cornice": 0.12, "trim": "paint", "trim_color": [0.62, 0.5, 0.3]}, "ceiling": ["plain", "ceil_cream", [1, 1, 1]]},
+				{"level": "upstairs", "rect": [0, 4, 11.5, 13], "floor": ["floor_barn", [0.72, 0.66, 0.6]], "wall": {"bands": [[0, null, "wall_osb"]], "board": [0, 3.3, 1.22], "trim": "barnwood", "trim_color": [0.6, 0.46, 0.34]}, "ceiling": ["rafters", "barnwood", [0.55, 0.46, 0.38], {"step": 0.77, "color": [0.56, 0.44, 0.34]}]}
 			],
+			"front_look": {"brick": ["brick", [0.72, 0.5, 0.42]], "trim": ["barnwood", [0.62, 0.48, 0.38]], "frame": ["paint", [0.46, 0.12, 0.08]], "panel": ["barnwood", [0.95, 0.72, 0.55]], "door": ["paint", [0.46, 0.12, 0.08]], "cornice": "false_front", "lintel": "steel"},
 			"loot": [
-				{
-					"id": "register",
-					"name": "Register",
-					"table": "bar_register",
-					"level": "ground",
-					"pos": [
-						8.2,
-						3.0
-					],
-					"size": [
-						0.45,
-						0.3,
-						0.4
-					],
-					"y": 1.16
-				},
-				{
-					"id": "liquor",
-					"name": "Liquor Shelf",
-					"table": "bar_shelf",
-					"level": "ground",
-					"pos": [
-						11.0,
-						-3.0
-					],
-					"size": [
-						0.5,
-						1.0,
-						2.2
-					]
-				},
-				{
-					"id": "merch",
-					"name": "Merch Table",
-					"table": "bar_merch",
-					"level": "ground",
-					"pos": [
-						-7.5,
-						-3.0
-					],
-					"size": [
-						1.6,
-						0.8,
-						0.8
-					]
-				},
-				{
-					"id": "road_case",
-					"name": "Amp Road Case",
-					"table": "bar_merch",
-					"level": "ground",
-					"pos": [
-						4.0,
-						10.0
-					],
-					"size": [
-						1.0,
-						0.6,
-						0.6
-					],
-					"y": 0.6
-				},
-				{
-					"id": "stash",
-					"name": "Stash Shelf",
-					"table": "raider_stash",
-					"level": "upstairs",
-					"pos": [
-						10.6,
-						9.0
-					],
-					"size": [
-						0.6,
-						1.9,
-						1.8
-					]
-				},
-				{
-					"id": "fridge",
-					"name": "Green Room Fridge",
-					"table": "fridge",
-					"level": "upstairs",
-					"pos": [
-						-2.0,
-						12.2
-					],
-					"size": [
-						0.9,
-						1.7,
-						0.7
-					]
-				},
-				{
-					"id": "ammo",
-					"name": "Ammo Crate",
-					"table": "raider_ammo",
-					"level": "upstairs",
-					"pos": [
-						-6.0,
-						-0.4
-					],
-					"size": [
-						0.9,
-						0.6,
-						0.6
-					]
-				},
-				{
-					"id": "footlocker",
-					"name": "Footlocker",
-					"table": "raider_stash",
-					"level": "upstairs",
-					"pos": [
-						9.0,
-						-1.4
-					],
-					"size": [
-						0.8,
-						0.5,
-						0.5
-					]
-				}
+				{"id": "register", "name": "Register", "table": "bar_register", "level": "ground", "pos": [8.2, 3.0], "size": [0.45, 0.3, 0.4], "y": 1.16},
+				{"id": "liquor", "name": "Liquor Shelf", "table": "bar_shelf", "level": "ground", "pos": [11.0, -3.0], "size": [0.5, 1.0, 2.2]},
+				{"id": "merch", "name": "Merch Table", "table": "bar_merch", "level": "ground", "pos": [-7.5, -3.0], "size": [1.6, 0.8, 0.8]},
+				{"id": "road_case", "name": "Amp Road Case", "table": "bar_merch", "level": "ground", "pos": [4.0, 10.0], "size": [1.0, 0.6, 0.6], "y": 0.6},
+				{"id": "stash", "name": "Stash Shelf", "table": "raider_stash", "level": "upstairs", "pos": [10.6, 9.0], "size": [0.6, 1.9, 1.8]},
+				{"id": "fridge", "name": "Green Room Fridge", "table": "fridge", "level": "upstairs", "pos": [-2.0, 12.2], "size": [0.9, 1.7, 0.7]},
+				{"id": "ammo", "name": "Ammo Crate", "table": "raider_ammo", "level": "upstairs", "pos": [-6.0, -0.4], "size": [0.9, 0.6, 0.6]},
+				{"id": "footlocker", "name": "Footlocker", "table": "raider_stash", "level": "upstairs", "pos": [9.0, -1.4], "size": [0.8, 0.5, 0.5]}
 			],
 			"spawns": [
-				[
-					"g1",
-					"raider_brute",
-					"ground",
-					[
-						0.0,
-						5.0
-					]
-				],
-				[
-					"g2",
-					"raider_gunner",
-					"ground",
-					[
-						-3.0,
-						-9.0
-					]
-				],
-				[
-					"g3",
-					"raider_gunner",
-					"ground",
-					[
-						2.0,
-						10.5,
-						0.6
-					]
-				],
-				[
-					"u1",
-					"raider_gunner",
-					"upstairs",
-					[
-						-3.0,
-						-11.2
-					]
-				],
-				[
-					"u2",
-					"raider_gunner",
-					"upstairs",
-					[
-						6.0,
-						-11.2
-					]
-				],
-				[
-					"u3",
-					"raider_brute",
-					"upstairs",
-					[
-						6.0,
-						7.0
-					]
-				],
-				[
-					"o1",
-					"raider_gunner",
-					"ground",
-					[
-						-6.0,
-						-18.5
-					]
-				]
+				["g1", "raider_brute", "ground", [0.0, 5.0]],
+				["g2", "raider_gunner", "ground", [-3.0, -9.0]],
+				["g3", "raider_gunner", "ground", [2.0, 10.5, 0.6]],
+				["u1", "raider_gunner", "upstairs", [-3.0, -11.2]],
+				["u2", "raider_gunner", "upstairs", [6.0, -11.2]],
+				["u3", "raider_brute", "upstairs", [6.0, 7.0]],
+				["o1", "raider_gunner", "ground", [-6.0, -18.5]]
 			],
 			"lights": [
-				{
-					"level": "ground",
-					"pos": [
-						0,
-						3.6,
-						9
-					],
-					"color": [
-						1.0,
-						0.25,
-						0.7
-					],
-					"energy": 2.2,
-					"range": 9
-				},
-				{
-					"level": "ground",
-					"pos": [
-						-4,
-						3.5,
-						9
-					],
-					"color": [
-						0.3,
-						0.45,
-						1.0
-					],
-					"energy": 1.6,
-					"range": 8
-				},
-				{
-					"level": "ground",
-					"pos": [
-						8,
-						3.5,
-						-3
-					],
-					"color": [
-						1.0,
-						0.72,
-						0.45
-					],
-					"energy": 1.2,
-					"range": 10
-				},
-				{
-					"level": "ground",
-					"pos": [
-						0,
-						3.5,
-						-4
-					],
-					"color": [
-						1.0,
-						0.72,
-						0.45
-					],
-					"energy": 1.1,
-					"range": 9
-				},
-				{
-					"level": "ground",
-					"pos": [
-						9.5,
-						3.3,
-						10.5
-					],
-					"color": [
-						0.9,
-						0.75,
-						0.55
-					],
-					"energy": 0.6,
-					"range": 5
-				},
-				{
-					"level": "upstairs",
-					"pos": [
-						-3,
-						2.9,
-						-6
-					],
-					"color": [
-						0.9,
-						0.75,
-						0.55
-					],
-					"energy": 0.9,
-					"range": 8
-				},
-				{
-					"level": "upstairs",
-					"pos": [
-						5,
-						2.9,
-						-6
-					],
-					"color": [
-						0.9,
-						0.75,
-						0.55
-					],
-					"energy": 0.9,
-					"range": 8
-				},
-				{
-					"level": "upstairs",
-					"pos": [
-						-6,
-						2.9,
-						8
-					],
-					"color": [
-						1.0,
-						0.72,
-						0.45
-					],
-					"energy": 0.9,
-					"range": 7
-				},
-				{
-					"level": "upstairs",
-					"pos": [
-						6,
-						2.9,
-						8
-					],
-					"color": [
-						0.9,
-						0.75,
-						0.55
-					],
-					"energy": 0.8,
-					"range": 7
-				},
-				{
-					"level": "ground",
-					"pos": [
-						0,
-						1.5,
-						-19.5
-					],
-					"color": [
-						1.0,
-						0.55,
-						0.2
-					],
-					"energy": 2.0,
-					"range": 9
-				}
+				{"level": "ground", "pos": [-1.0, 2.9, -3.2], "color": [1.0, 0.74, 0.46], "energy": 2.4, "range": 8.5},
+				{"level": "ground", "pos": [7.8, 2.3, -6.4], "color": [1.0, 0.76, 0.52], "energy": 2.0, "range": 8},
+				{"level": "ground", "pos": [7.8, 2.3, 0.4], "color": [1.0, 0.76, 0.52], "energy": 2.0, "range": 8},
+				{"level": "ground", "pos": [2.6, 2.6, -10.2], "color": [1.0, 0.76, 0.52], "energy": 1.9, "range": 7.5},
+				{"level": "ground", "pos": [-7.2, 2.6, -9.0], "color": [1.0, 0.76, 0.52], "energy": 1.9, "range": 7.5},
+				{"level": "ground", "pos": [-8.6, 2.5, 3.6], "color": [1.0, 0.76, 0.52], "energy": 1.9, "range": 7.5},
+				{"level": "ground", "pos": [2.4, 2.6, 4.2], "color": [1.0, 0.5, 0.3], "energy": 1.3, "range": 7},
+				{"level": "ground", "pos": [-2.6, 2.9, 8.6], "color": [1.0, 0.25, 0.6], "energy": 2.2, "range": 7},
+				{"level": "ground", "pos": [2.8, 2.9, 8.8], "color": [0.32, 0.45, 1.0], "energy": 2.2, "range": 7},
+				{"level": "ground", "pos": [0.2, 2.6, 11.0], "color": [1.0, 0.42, 0.16], "energy": 1.6, "range": 6},
+				{"level": "ground", "pos": [9.4, 2.8, 10.2], "color": [1.0, 0.82, 0.6], "energy": 1.0, "range": 5},
+				{"level": "upstairs", "pos": [-0.4, 2.3, -6.8], "color": [1.0, 0.76, 0.52], "energy": 1.6, "range": 8},
+				{"level": "upstairs", "pos": [7.0, 2.5, -5.4], "color": [1.0, 0.76, 0.52], "energy": 1.5, "range": 7.5},
+				{"level": "upstairs", "pos": [-7.2, 2.5, -7.4], "color": [1.0, 0.76, 0.52], "energy": 1.9, "range": 7.5},
+				{"level": "upstairs", "pos": [-4.6, 2.4, 1.0], "color": [1.0, 0.76, 0.52], "energy": 1.9, "range": 7.5},
+				{"level": "upstairs", "pos": [6.4, 2.4, 1.0], "color": [1.0, 0.76, 0.52], "energy": 1.2, "range": 7},
+				{"level": "upstairs", "pos": [-9.4, 1.8, 7.9], "color": [1.0, 0.76, 0.5], "energy": 1.7, "range": 6},
+				{"level": "upstairs", "pos": [-4.6, 2.2, 10.2], "color": [1.0, 0.4, 0.36], "energy": 1.6, "range": 7},
+				{"level": "upstairs", "pos": [5.8, 2.3, 8.6], "color": [1.0, 0.76, 0.52], "energy": 2.0, "range": 8},
+				{"level": "ground", "pos": [0, 1.5, -19.5], "color": [1.0, 0.55, 0.2], "energy": 2.0, "range": 9}
 			],
 			"signs": [
-				{
-					"text": "GILLIE'S",
-					"pos": [
-						0,
-						4.75,
-						-13.28
-					],
-					"size": 90,
-					"color": [
-						0.9,
-						0.3,
-						0.25
-					]
-				},
-				{
-					"text": "LIVE MUSIC  -  ALL AGES",
-					"pos": [
-						0,
-						3.0,
-						12.79
-					],
-					"yaw_deg": 180,
-					"size": 60,
-					"color": [
-						1.0,
-						0.3,
-						0.7
-					],
-					"glow": true,
-					"visible_m": 50.0
-				}
+				{"text": "Gillies", "pos": [0, 4.75, -13.28], "size": 90, "color": [0.85, 0.12, 0.1], "style": "gillies_script"},
+				{"text": "HAROLD RIDES NIGHTLY", "pos": [0, 7.9, -13.27], "size": 44, "color": [0.94, 0.86, 0.66], "style": "western", "mount": "painted", "visible_m": 120.0},
+				{"text": "HAROLD RIDES NIGHTLY", "pos": [0, 7.9, -13.27], "size": 44, "color": [0.94, 0.86, 0.66], "style": "western", "mount": "painted", "visible_m": 120.0},
+				{"text": "HAROLD RIDES NIGHTLY", "pos": [0, 7.9, -13.27], "size": 44, "color": [0.94, 0.86, 0.66], "style": "western", "mount": "painted", "visible_m": 120.0}
 			],
-			"annex": [
-				[
-					-26.5,
-					-13,
-					-11.5,
-					25,
-					6.0,
-					"nz"
-				],
-				[
-					-11.5,
-					16,
-					11.5,
-					25,
-					5.5,
-					""
-				]
+			"annex": [[-26.5, -13, -11.5, 25, 6.0, "nz"], [-11.5, 16, 11.5, 25, 5.5, ""]],
+			"annex_names": [
+				["BOOT RESOLING", "channel_letters", 26, [0.9, 0.86, 0.74]],
+				["Belts & Buckles", "storefront_retro", 20, [0.95, 0.88, 0.7]],
+				["PAWN  (chess also)", "channel_letters", 24, [0.9, 0.8, 0.6]]
 			],
 			"outdoor": [
-				{
-					"type": "sandbags",
-					"from": [
-						-10,
-						-17
-					],
-					"to": [
-						-2,
-						-17
-					]
-				},
-				{
-					"type": "sandbags",
-					"from": [
-						2,
-						-17
-					],
-					"to": [
-						10,
-						-17
-					]
-				},
-				{
-					"type": "car_wreck",
-					"pos": [
-						14,
-						-19
-					],
-					"yaw": 10,
-					"mat": "car_0"
-				},
-				{
-					"type": "fire_barrel",
-					"pos": [
-						0,
-						-19.5
-					]
-				},
-				{
-					"type": "debris",
-					"pos": [
-						0,
-						-18
-					],
-					"size": [
-						20,
-						6
-					],
-					"n": 12
-				}
+				{"type": "sandbags", "from": [-10, -17], "to": [-2, -17]},
+				{"type": "sandbags", "from": [2, -17], "to": [10, -17]},
+				{"type": "car_wreck", "pos": [14, -19], "yaw": 10, "mat": "car_0"},
+				{"type": "fire_barrel", "pos": [0, -19.5]},
+				{"type": "debris", "pos": [0, -18], "size": [20, 6], "n": 12}
 			],
-			"landmark": {
-				"replaces_osm_ways": [
-					1157525746,
-					1157525747,
-					1157525748,
-					1157525749
-				],
-				"exclusions": [
-					[
-						-10.0,
-						9.3,
-						3
-					]
-				],
-				"terrain_pad": [
-					-27.5,
-					-15,
-					12.5,
-					26
-				],
-				"no_plant_rects": [
-					[
-						-27.5,
-						-14,
-						12.5,
-						26
-					]
-				]
-			}
+			"landmark": {"replaces_osm_ways": [1157525746, 1157525747, 1157525748, 1157525749], "exclusions": [[-10.0, 9.3, 3]], "terrain_pad": [-27.5, -15, 12.5, 26], "no_plant_rects": [[-27.5, -14, 12.5, 26]]}
+		},
+		"sweet_sensations": {
+			"note": "2009 Central Ave, east side of Central between 20th and 21st (the south end of the block). In real life an adult novelty / lingerie shop; here (D-201, user's call) a gentlemen's club with dancers (adults, lingerie / swimwear, never more). Rebuilt in D-216: front (-z) faces Central Ave (west); local +x is north. Vestibule with coat check -> main room two storeys high (atrium): LED dance floor, runway stage with three poles, raised DJ desk before the LED wall, the long bar at -x, booths at +x; stairs up to the VIP balcony round the opening, with its own small stage. Lights, music and people: data/club/sweet_sensations.json, scripts/club.",
+			"map_xz": [1874.0, -1433.0],
+			"rotation_deg": 90.0,
+			"w": 22.0,
+			"d": 30.0,
+			"second": "upstairs",
+			"facade": "club_facade",
+			"trim": "club_trim",
+			"floor": "club_floor",
+			"front": {"door": [0.0, 1.0], "windows": []},
+			"upper_windows": [],
+			"back_door": -7.0,
+			"stairs": {"from": [9.6, 1.6], "to": [9.6, 8.8], "w": 1.6},
+			"partitions": [
+				{"level": "ground", "axis": "x", "at": 10.5, "from": -10.82, "to": 8.7, "doors": [[6.5, 0.8]], "mat": "club_wall"},
+				{"level": "ground", "axis": "x", "at": -11.0, "from": -10.82, "to": 10.82, "doors": [[0.0, 1.6]], "mat": "club_wall"},
+				{"level": "upstairs", "axis": "x", "at": 10.5, "from": -10.82, "to": 8.7, "doors": [[-7.5, 0.9]], "mat": "club_wall"}
+			],
+			"furniture": [
+				{"type": "club_marks", "note": "D-217 light wear: [picture, x, y, z, side it lies on, width, height, turn]. Pictures: tools/landmarks/club_wear.gd", "marks": [
+					["tape_x", 9.59, 0.567, -4.735, "up", 0.34, 0.34, 20],
+					["tape", -10.092, 0.567, 7.814, "up", 0.3, 0.3, 75],
+					["tape", 7.89, 0.569, 2.95, "up", 0.3, 0.3, 95],
+					["tape_x", 2.05, 0.583, 2.35, "up", 0.2, 0.2, 40],
+					["tape", -7.65, 0.882, -6.867, "up", 0.2, 0.2, 35],
+					["tape_x", -7.65, 0.882, -2.244, "up", 0.2, 0.2, 175],
+					["tape", -10.183, 4.759, -12.2, "up", 0.3, 0.3, 20],
+					["tape_x", -10.09, 4.761, -1.4, "up", 0.3, 0.3, 15],
+					["burns", 9.931, 0.567, -9.989, "up", 0.13, 0.13, 0],
+					["burns", 10.131, 0.567, -1.857, "up", 0.12, 0.12, 60],
+					["rings", -8.36, 1.231, -8.1, "up", 0.3, 0.3, -405.0],
+					["ring", -8.36, 1.231, -6.2, "up", 0.12, 0.12, -310.0],
+					["rings", -8.36, 1.231, -4.9, "up", 0.28, 0.28, -245.00000000000003],
+					["rings", -8.36, 1.231, -3.4, "up", 0.32, 0.32, -170.0],
+					["ring", -8.36, 1.231, -1.3, "up", 0.12, 0.12, -65.0],
+					["rings", -8.36, 1.231, 0.4, "up", 0.27, 0.27, 20.0],
+					["scratches", -8.4, 1.231, -7.2, "up", 0.4, 0.4, 80],
+					["scratches", -8.4, 1.231, -2.4, "up", 0.4, 0.4, 80],
+					["rings", 9.07, 0.841, -9.35, "up", 0.27, 0.27, 358.0],
+					["rings", 9.07, 0.841, -5.85, "up", 0.27, 0.27, 358.0],
+					["rings", 9.07, 0.841, -2.35, "up", 0.27, 0.27, 358.0],
+					["rings", -8.83, 0.841, 4.65, "up", 0.27, 0.27, -358.0],
+					["rings", -8.83, 0.841, 8.2, "up", 0.27, 0.27, -358.0],
+					["rings", 6.87, 0.621, 3.25, "up", 0.27, 0.27, 270.0],
+					["rings", 6.87, 0.621, 6.1, "up", 0.27, 0.27, 270.0],
+					["rings", -5.63, 1.181, -4.5, "up", 0.27, 0.27, -230.0],
+					["rings", 6.17, 1.181, -5.7, "up", 0.27, 0.27, 242.0],
+					["rings", 3.42, 1.181, -9.85, "up", 0.27, 0.27, 132.0],
+					["rings", -5.48, 1.181, -7.7, "up", 0.27, 0.27, -224.0],
+					["burns", -5.63, 1.181, -4.25, "up", 0.1, 0.1, 30],
+					["burns", 7.95, 1.231, -12.56, "up", 0.1, 0.1, 0],
+					["rings", 5.6, 1.231, -12.5, "up", 0.3, 0.3, 0],
+					["crack_fork", 10.788, 3.1, 0.7, "nx", 1.0, 1.2, 0],
+					["peel", -10.402, 3.51, 10.398, "nz", 0.75, 0.7, 0],
+					["crack_long", 3.9, 2.1, 10.398, "nz", 1.1, 1.1, 0],
+					["crack_long", -9.0, 2.75, -10.898, "pz", 1.3, 1.2, 10],
+					["peel", 10.44, 3.53, -10.898, "pz", 0.7, 0.66, 0],
+					["crack_fork", 5.2, 2.9, -10.898, "pz", -1.1, 1.3, 0],
+					["smudge", 1.75, 1.25, -10.898, "pz", 0.55, 0.8, 0],
+					["smudge", -1.78, 1.2, -10.898, "pz", 0.5, 0.8, 0],
+					["peel", 10.788, 3.5, -11.46, "nx", 0.72, 0.72, 0],
+					["crack_long", 2.9, 2.55, -11.102, "nz", 1.1, 1.0, 0],
+					["poster_rest", 2.65, 1.75, -11.102, "nz", 0.55, 0.75, 2],
+					["smudge", -10.788, 1.2, -12.9, "px", 0.7, 0.8, 0],
+					["crack_fork", -6.4, 2.7, -14.778, "pz", 1.2, 1.3, 0],
+					["peel", -10.788, 7.2, -14.4, "px", 0.76, 0.74, 0],
+					["crack_long", -10.788, 6.9, 3.6, "px", 1.3, 1.1, 0],
+					["crack_fork", 10.788, 6.6, -5.0, "nx", 1.1, 1.4, 0],
+					["smudge", -7.5, 5.6, 10.398, "nz", 1.3, 0.9, 0],
+					["tide", -7.6, 3.859, 4.0, "down", 1.5, 1.5, 0],
+					["tide", 8.0, 3.859, -6.2, "down", 1.7, 1.7, 70],
+					["tide", -8.2, 7.569, -3.5, "down", 2.0, 1.8, 40],
+					["heels", -4.3, 0.121, -7.4, "up", 0.8, 0.8, 0],
+					["heels", 4.25, 0.121, -4.2, "up", 0.8, 0.8, 60],
+					["heels", -2.6, 0.121, -1.9, "up", 0.8, 0.8, 120],
+					["heels", 5.6, 0.121, -9.0, "up", 0.8, 0.8, 200],
+					["heels", -7.0, 0.121, -9.6, "up", 0.8, 0.8, 40],
+					["heels", 2.2, 0.121, -13.4, "up", 0.8, 0.8, 90],
+					["chips", -1.62, 0.55, -10.898, "pz", 0.9, 0.16, -90],
+					["chips", 1.62, 0.7, -10.898, "pz", 0.9, 0.16, 90],
+					["chips", -1.08, 0.75, -15.178, "nz", 1.1, 0.16, -90],
+					["chips", 1.08, 1.35, -15.178, "nz", 0.9, 0.14, 90],
+					["poster_rest", 5.6, 1.75, -15.178, "nz", 0.6, 0.8, -3],
+					["crack_long", -8.7, 3.0, -15.178, "nz", 1.6, 1.5, 0],
+					["smudge", 1.35, 1.2, -15.178, "nz", 0.5, 0.8, 0]
+				]},
+				{"type": "club_lining", "level": "ground", "from": [-10.83, -10.9], "to": [-10.79, 10.4], "y0": 0, "y1": 3.88, "mat": "club_wall"},
+				{"type": "club_lining", "level": "upstairs", "from": [-10.83, -14.8], "to": [-10.79, 10.4], "y0": 0, "y1": 3.3, "mat": "club_wall"},
+				{"type": "club_lining", "level": "ground", "from": [-10.83, -14.8], "to": [-10.79, -11.1], "y0": 0, "y1": 3.88, "mat": "club_wall"},
+				{"type": "club_lining", "level": "ground", "from": [10.79, -10.9], "to": [10.83, 10.4], "y0": 0, "y1": 3.88, "mat": "club_wall"},
+				{"type": "club_lining", "level": "upstairs", "from": [10.79, -14.8], "to": [10.83, 10.4], "y0": 0, "y1": 3.3, "mat": "club_wall"},
+				{"type": "club_lining", "level": "ground", "from": [10.79, -14.8], "to": [10.83, -11.1], "y0": 0, "y1": 3.88, "mat": "club_wall"},
+				{"type": "club_lining", "level": "ground", "from": [-10.8, -14.82], "to": [-1.05, -14.78], "y0": 0, "y1": 3.88, "mat": "club_wall"},
+				{"type": "club_lining", "level": "ground", "from": [1.05, -14.82], "to": [10.8, -14.78], "y0": 0, "y1": 3.88, "mat": "club_wall"},
+				{"type": "club_lining", "level": "upstairs", "from": [-10.8, -14.82], "to": [10.8, -14.78], "y0": 0, "y1": 3.3, "mat": "club_wall"},
+				{"type": "club_lining", "level": "ground", "from": [-10.8, -8.2], "to": [-5.2, 10.4], "y0": 3.86, "y1": 3.885, "mat": "club_ceiling"},
+				{"type": "club_lining", "level": "ground", "from": [5.4, -8.2], "to": [10.8, 1.6], "y0": 3.86, "y1": 3.885, "mat": "club_ceiling"},
+				{"type": "club_lining", "level": "ground", "from": [5.4, 1.6], "to": [8.8, 10.4], "y0": 3.86, "y1": 3.885, "mat": "club_ceiling"},
+				{"type": "club_lining", "level": "ground", "from": [-10.8, -14.8], "to": [10.8, -8.2], "y0": 3.86, "y1": 3.885, "mat": "club_ceiling"},
+				{"type": "club_lining", "level": "upstairs", "from": [-10.8, -14.8], "to": [10.8, 10.4], "y0": 3.27, "y1": 3.295, "mat": "club_ceiling"},
+				{"type": "club_lining", "level": "ground", "from": [-5.2, -8.2], "to": [-5.15, 10.4], "y0": 3.72, "y1": 4.2, "mat": "club_black"},
+				{"type": "club_lining", "level": "ground", "from": [5.35, -8.2], "to": [5.4, 10.4], "y0": 3.72, "y1": 4.2, "mat": "club_black"},
+				{"type": "club_lining", "level": "ground", "from": [-5.2, -8.2], "to": [5.4, -8.15], "y0": 3.72, "y1": 4.2, "mat": "club_black"},
+				{"type": "club_strip", "level": "ground", "from": [-5.13, -8.1], "to": [-5.13, 10.3], "y": 3.72, "mat": "club_glow_b"},
+				{"type": "club_strip", "level": "ground", "from": [5.33, -8.1], "to": [5.33, 10.3], "y": 3.72, "mat": "club_glow_b"},
+				{"type": "club_strip", "level": "ground", "from": [-5.1, -8.13], "to": [5.3, -8.13], "y": 3.72, "mat": "club_glow_a"},
+				{"type": "club_strip", "level": "ground", "from": [-5.13, -8.1], "to": [-5.13, 10.3], "y": 4.12, "mat": "club_glow_a"},
+				{"type": "club_strip", "level": "ground", "from": [5.33, -8.1], "to": [5.33, 10.3], "y": 4.12, "mat": "club_glow_a"},
+				{"type": "club_floor_frame", "level": "ground", "pos": [0, -5.6], "size": [7.2, 5.2]},
+				{"type": "club_stage", "level": "ground", "pos": [0, 6.5], "size": [8.0, 3.4], "runway": [5.7, 1.7], "tip": 1.25, "pole_h": 5.75, "poles": [[-2.4, 0.4], [2.4, 0.4], [0, -7.4]]},
+				{"type": "club_dj", "level": "ground", "pos": [0, 9.25]},
+				{"type": "club_speakers", "level": "ground", "pos": [-3.0, 9.45], "subs": 2},
+				{"type": "club_speakers", "level": "ground", "pos": [-4.35, 3.6], "subs": 0, "fly": 5.8, "yaw": 6},
+				{"type": "club_speakers", "level": "ground", "pos": [3.0, 9.45], "subs": 2},
+				{"type": "club_speakers", "level": "ground", "pos": [4.35, 3.6], "subs": 0, "fly": 5.8, "yaw": -6},
+				{"type": "club_truss", "level": "ground", "from": [-5.1, -5.6], "to": [5.3, -5.6], "y": 5.95},
+				{"type": "club_truss", "level": "ground", "from": [-5.1, 1.2], "to": [5.3, 1.2], "y": 5.95},
+				{"type": "club_truss", "level": "ground", "from": [-5.1, 7.6], "to": [5.3, 7.6], "y": 5.95},
+				{"type": "club_screen_frame", "level": "ground", "from": [-5.0, 10.33], "to": [5.0, 10.33], "y0": 1.3, "h": 5.0},
+				{"type": "club_bar", "level": "ground", "from": [-8.6, -9.0], "to": [-8.6, 2.2], "side": 1.0},
+				{"type": "club_backbar", "level": "ground", "from": [-10.45, -8.8], "to": [-10.45, 2.0], "h": 2.2},
+				{"type": "club_stools", "level": "ground", "from": [-7.65, -8.6], "to": [-7.65, 1.8], "n": 9},
+				{"type": "club_pendants", "level": "ground", "from": [-8.4, -8.9], "to": [-8.4, 2.1], "n": 6, "y": 2.35, "top": 3.86},
+				{"type": "club_booth", "level": "ground", "pos": [9.05, -9.25], "yaw": 90, "r": 1.25, "mat": "club_velvet"},
+				{"type": "club_table", "level": "ground", "pos": [8.95, -9.25], "r": 0.42, "h": 0.72},
+				{"type": "club_booth", "level": "ground", "pos": [9.05, -5.75], "yaw": 90, "r": 1.25, "mat": "club_velvet"},
+				{"type": "club_table", "level": "ground", "pos": [8.95, -5.75], "r": 0.42, "h": 0.72},
+				{"type": "club_booth", "level": "ground", "pos": [9.05, -2.25], "yaw": 90, "r": 1.25, "mat": "club_velvet"},
+				{"type": "club_table", "level": "ground", "pos": [8.95, -2.25], "r": 0.42, "h": 0.72},
+				{"type": "club_booth", "level": "ground", "pos": [-9.05, 4.75], "yaw": -90, "r": 1.25, "mat": "club_velvet_teal"},
+				{"type": "club_table", "level": "ground", "pos": [-8.95, 4.75], "r": 0.42, "h": 0.72},
+				{"type": "club_booth", "level": "ground", "pos": [-9.05, 8.3], "yaw": -90, "r": 1.25, "mat": "club_velvet_teal"},
+				{"type": "club_table", "level": "ground", "pos": [-8.95, 8.3], "r": 0.42, "h": 0.72},
+				{"type": "club_panel", "level": "ground", "from": [10.78, -10.8], "to": [10.78, -0.4], "y0": 1.05, "h": 1.7, "mat": "club_velvet"},
+				{"type": "club_panel", "level": "ground", "from": [-10.78, 10.2], "to": [-10.78, 2.8], "y0": 1.05, "h": 1.7, "mat": "club_velvet_teal"},
+				{"type": "club_strip", "level": "ground", "from": [10.72, -10.8], "to": [10.72, -0.4], "y": 2.8, "mat": "club_glow_b"},
+				{"type": "club_strip", "level": "ground", "from": [-10.72, 2.8], "to": [-10.72, 10.2], "y": 2.8, "mat": "club_glow_b"},
+				{"type": "club_sofa", "level": "ground", "pos": [8.0, 3.35], "yaw": 90, "w": 2.1, "mat": "club_velvet_red"},
+				{"type": "club_table", "level": "ground", "pos": [6.75, 3.35], "r": 0.34, "h": 0.5},
+				{"type": "club_sofa", "level": "ground", "pos": [8.0, 6.2], "yaw": 90, "w": 2.1, "mat": "club_velvet_red"},
+				{"type": "club_table", "level": "ground", "pos": [6.75, 6.2], "r": 0.34, "h": 0.5},
+				{"type": "club_chair", "level": "ground", "pos": [-2.05, 0.75], "yaw": -90},
+				{"type": "club_chair", "level": "ground", "pos": [-2.05, 2.35], "yaw": -90},
+				{"type": "club_table", "level": "ground", "pos": [-2.15, 1.55], "r": 0.27, "h": 0.68},
+				{"type": "club_chair", "level": "ground", "pos": [-2.15, 3.55], "yaw": 180, "mat": "club_velvet"},
+				{"type": "club_chair", "level": "ground", "pos": [-3.55, 3.55], "yaw": 180, "mat": "club_velvet"},
+				{"type": "club_table", "level": "ground", "pos": [-2.85, 3.7], "r": 0.27, "h": 0.68},
+				{"type": "club_chair", "level": "ground", "pos": [2.05, 0.75], "yaw": 90},
+				{"type": "club_chair", "level": "ground", "pos": [2.05, 2.35], "yaw": 90},
+				{"type": "club_table", "level": "ground", "pos": [2.15, 1.55], "r": 0.27, "h": 0.68},
+				{"type": "club_chair", "level": "ground", "pos": [2.15, 3.55], "yaw": 180, "mat": "club_velvet"},
+				{"type": "club_chair", "level": "ground", "pos": [3.55, 3.55], "yaw": 180, "mat": "club_velvet"},
+				{"type": "club_table", "level": "ground", "pos": [2.85, 3.7], "r": 0.27, "h": 0.68},
+				{"type": "club_table", "level": "ground", "pos": [-3.1, -9.75], "r": 0.32, "h": 1.06},
+				{"type": "club_table", "level": "ground", "pos": [3.3, -9.75], "r": 0.32, "h": 1.06},
+				{"type": "club_table", "level": "ground", "pos": [-5.75, -4.4], "r": 0.32, "h": 1.06},
+				{"type": "club_table", "level": "ground", "pos": [6.05, -5.6], "r": 0.32, "h": 1.06},
+				{"type": "club_table", "level": "ground", "pos": [6.05, -1.6], "r": 0.32, "h": 1.06},
+				{"type": "club_table", "level": "ground", "pos": [-5.6, -7.6], "r": 0.32, "h": 1.06},
+				{"type": "club_drape", "level": "ground", "from": [-1.62, -10.86], "to": [-2.7, -10.86], "h": 2.75},
+				{"type": "club_drape", "level": "ground", "from": [2.7, -10.86], "to": [1.62, -10.86], "h": 2.75},
+				{"type": "club_carpet", "level": "ground", "from": [-10.6, 2.7], "to": [-6.6, 10.3]},
+				{"type": "club_carpet", "level": "ground", "from": [7.0, -10.8], "to": [10.7, -0.3]},
+				{"type": "club_carpet", "level": "ground", "from": [5.9, 1.9], "to": [8.6, 7.2]},
+				{"type": "club_bar", "level": "ground", "from": [4.4, -12.75], "to": [9.0, -12.75], "side": 1.0},
+				{"type": "club_drape", "level": "ground", "from": [10.4, -11.2], "to": [3.8, -11.2], "h": 2.7, "mat": "club_velvet"},
+				{"type": "club_sofa", "level": "ground", "pos": [-6.6, -11.75], "yaw": 0, "w": 2.2, "mat": "club_velvet"},
+				{"type": "club_carpet", "level": "ground", "from": [-1.0, -14.7], "to": [1.0, -8.4], "mat": "club_carpet_red"},
+				{"type": "club_ropes", "level": "ground", "points": [[-1.45, -14.3], [-1.45, -12.6], [-1.45, -11.4]]},
+				{"type": "club_ropes", "level": "ground", "points": [[1.45, -12.6], [1.45, -11.4]]},
+				{"type": "club_plinth", "level": "ground", "pos": [-8.6, -11.7]},
+				{"type": "club_plinth", "level": "ground", "pos": [-4.4, -11.7]},
+				{"type": "club_strip", "level": "ground", "from": [-10.7, -11.12], "to": [-1.7, -11.12], "y": 2.95, "mat": "club_glow_a"},
+				{"type": "club_strip", "level": "ground", "from": [1.7, -11.12], "to": [10.7, -11.12], "y": 2.95, "mat": "club_glow_a"},
+				{"type": "club_canopy", "level": "ground", "pos": [0, -15.2], "size": [4.6, 1.7], "y": 2.98},
+				{"type": "club_ropes", "level": "ground", "points": [[-1.7, -16.2], [-1.7, -17.6], [-1.7, -19.0]], "dy": -0.1},
+				{"type": "club_ropes", "level": "ground", "points": [[1.7, -16.2], [1.7, -17.6]], "dy": -0.1},
+				{"type": "club_tube", "level": "ground", "from3": [-10.4, 0.5, -15.2], "to3": [-10.4, 3.55, -15.2], "mat": "club_glow_a"},
+				{"type": "club_tube", "level": "ground", "from3": [-7.4, 0.5, -15.2], "to3": [-7.4, 3.55, -15.2], "mat": "club_glow_b"},
+				{"type": "club_tube", "level": "ground", "from3": [-4.4, 0.5, -15.2], "to3": [-4.4, 3.55, -15.2], "mat": "club_glow_a"},
+				{"type": "club_tube", "level": "ground", "from3": [4.4, 0.5, -15.2], "to3": [4.4, 3.55, -15.2], "mat": "club_glow_a"},
+				{"type": "club_tube", "level": "ground", "from3": [7.4, 0.5, -15.2], "to3": [7.4, 3.55, -15.2], "mat": "club_glow_b"},
+				{"type": "club_tube", "level": "ground", "from3": [10.4, 0.5, -15.2], "to3": [10.4, 3.55, -15.2], "mat": "club_glow_a"},
+				{"type": "club_tube", "level": "ground", "from3": [-10.4, 4.5, -15.2], "to3": [10.4, 4.5, -15.2], "mat": "club_glow_b"},
+				{"type": "club_tube", "level": "ground", "from3": [-10.4, 7.65, -15.2], "to3": [10.4, 7.65, -15.2], "mat": "club_glow_a"},
+				{"type": "club_tube", "level": "ground", "from3": [-10.4, 4.5, -15.2], "to3": [-10.4, 7.65, -15.2], "mat": "club_glow_b"},
+				{"type": "club_tube", "level": "ground", "from3": [10.4, 4.5, -15.2], "to3": [10.4, 7.65, -15.2], "mat": "club_glow_a"},
+				{"type": "club_rail", "level": "upstairs", "from": [-5.3, -8.3], "to": [-5.3, 10.3]},
+				{"type": "club_rail", "level": "upstairs", "from": [5.5, -8.3], "to": [5.5, 10.3]},
+				{"type": "club_rail", "level": "upstairs", "from": [-5.3, -8.3], "to": [5.5, -8.3]},
+				{"type": "club_carpet", "level": "upstairs", "from": [-10.75, -14.75], "to": [-5.35, 10.35]},
+				{"type": "club_carpet", "level": "upstairs", "from": [-5.35, -14.75], "to": [5.55, -8.35]},
+				{"type": "club_carpet", "level": "upstairs", "from": [5.55, -14.75], "to": [10.75, 1.4]},
+				{"type": "club_carpet", "level": "upstairs", "from": [5.55, 1.4], "to": [8.7, 10.35]},
+				{"type": "club_stage", "level": "upstairs", "pos": [0, -12.4], "size": [3.0, 3.0], "h": 0.35, "pole_h": 3.25, "poles": [[0, 0]], "steps": false},
+				{"type": "club_booth", "level": "upstairs", "pos": [-4.3, -12.9], "yaw": -90, "r": 1.25, "mat": "club_velvet_red"},
+				{"type": "club_table", "level": "upstairs", "pos": [-4.2, -12.9], "r": 0.4, "h": 0.6},
+				{"type": "club_booth", "level": "upstairs", "pos": [-9.05, -12.0], "yaw": -90, "r": 1.25, "mat": "club_velvet"},
+				{"type": "club_table", "level": "upstairs", "pos": [-8.95, -12.0], "r": 0.4, "h": 0.6},
+				{"type": "club_booth", "level": "upstairs", "pos": [4.3, -12.9], "yaw": 90, "r": 1.25, "mat": "club_velvet_red"},
+				{"type": "club_table", "level": "upstairs", "pos": [4.2, -12.9], "r": 0.4, "h": 0.6},
+				{"type": "club_booth", "level": "upstairs", "pos": [9.05, -12.0], "yaw": 90, "r": 1.25, "mat": "club_velvet"},
+				{"type": "club_table", "level": "upstairs", "pos": [8.95, -12.0], "r": 0.4, "h": 0.6},
+				{"type": "club_sofa", "level": "upstairs", "pos": [-10.2, -6.0], "yaw": -90, "w": 2.2, "mat": "club_velvet"},
+				{"type": "club_table", "level": "upstairs", "pos": [-8.9, -6.0], "r": 0.36, "h": 0.5},
+				{"type": "club_sofa", "level": "upstairs", "pos": [-10.2, -1.8], "yaw": -90, "w": 2.2, "mat": "club_velvet"},
+				{"type": "club_table", "level": "upstairs", "pos": [-8.9, -1.8], "r": 0.36, "h": 0.5},
+				{"type": "club_sofa", "level": "upstairs", "pos": [-10.2, 2.4], "yaw": -90, "w": 2.2, "mat": "club_velvet"},
+				{"type": "club_table", "level": "upstairs", "pos": [-8.9, 2.4], "r": 0.36, "h": 0.5},
+				{"type": "club_sofa", "level": "upstairs", "pos": [-10.2, 6.6], "yaw": -90, "w": 2.2, "mat": "club_velvet"},
+				{"type": "club_table", "level": "upstairs", "pos": [-8.9, 6.6], "r": 0.36, "h": 0.5},
+				{"type": "club_sofa", "level": "upstairs", "pos": [10.2, -5.6], "yaw": 90, "w": 2.2, "mat": "club_velvet_teal"},
+				{"type": "club_table", "level": "upstairs", "pos": [8.9, -5.6], "r": 0.36, "h": 0.5},
+				{"type": "club_sofa", "level": "upstairs", "pos": [10.2, -1.4], "yaw": 90, "w": 2.2, "mat": "club_velvet_teal"},
+				{"type": "club_table", "level": "upstairs", "pos": [8.9, -1.4], "r": 0.36, "h": 0.5},
+				{"type": "club_table", "level": "upstairs", "pos": [-5.9, -2.0], "r": 0.27, "h": 1.04},
+				{"type": "club_table", "level": "upstairs", "pos": [-5.9, 4.4], "r": 0.27, "h": 1.04},
+				{"type": "club_table", "level": "upstairs", "pos": [6.1, -3.6], "r": 0.27, "h": 1.04},
+				{"type": "club_table", "level": "upstairs", "pos": [6.1, 3.0], "r": 0.27, "h": 1.04},
+				{"type": "club_strip", "level": "upstairs", "from": [-10.72, -14.7], "to": [-10.72, 10.3], "y": 2.7, "mat": "club_glow_a"},
+				{"type": "club_strip", "level": "upstairs", "from": [10.72, -14.7], "to": [10.72, 1.4], "y": 2.7, "mat": "club_glow_b"},
+				{"type": "club_panel", "level": "upstairs", "from": [-10.78, 10.2], "to": [-10.78, -14.6], "y0": 0.9, "h": 1.6, "mat": "club_velvet"},
+				{"type": "club_panel", "level": "upstairs", "from": [10.78, -14.6], "to": [10.78, 1.2], "y0": 0.9, "h": 1.6, "mat": "club_velvet_teal"},
+				{"type": "club_drape", "level": "upstairs", "from": [-2.4, -14.72], "to": [2.4, -14.72], "h": 2.9},
+				{"type": "club_plinth", "level": "upstairs", "pos": [-6.2, -9.2]},
+				{"type": "club_plinth", "level": "upstairs", "pos": [6.4, -9.2]},
+				{"type": "club_plinth", "level": "upstairs", "pos": [6.3, 9.6]},
+				{"type": "mirror", "from": [-10.8, 11.5], "to": [-10.8, 14.5], "y": 0.9, "h": 1.3},
+				{"type": "shelf", "pos": [-6.0, 14.6]},
+				{"type": "club_sofa", "level": "ground", "pos": [4.0, 14.2], "yaw": 0, "w": 2.0, "mat": "club_velvet"},
+				{"type": "club_strip", "level": "ground", "from": [-10.7, 11.5], "to": [-10.7, 14.5], "y": 2.3, "mat": "club_glow_warm"},
+				{"type": "club_drape", "level": "ground", "from": [7.4, 10.66], "to": [5.7, 10.66], "h": 2.35},
+				{"type": "club_confetti", "level": "ground", "from": [-4.6, -9.9], "to": [4.6, -2.2], "n": 420},
+				{"type": "club_confetti", "level": "ground", "from": [-4.6, -2.2], "to": [4.8, 4.5], "n": 260},
+				{"type": "club_confetti", "level": "ground", "from": [-6.6, -10.6], "to": [7.6, 4.0], "n": 220},
+				{"type": "club_confetti", "level": "upstairs", "from": [-4.8, -14.4], "to": [4.8, -8.6], "n": 140},
+				{
+					"type": "club_glasses",
+					"level": "ground",
+					"at": [[-8.3, 1.112, -8.35, 1], [-8.35, 1.112, -6.35, 2], [-8.2, 1.112, -5.2, 0], [-8.42, 1.112, -4.0, 3], [-8.3, 1.112, -2.8, 2], [-8.25, 1.112, 0.55, 1], [-8.4, 1.112, 0.85, 0], [-8.35, 1.112, 1.6, 2]]
+				},
+				{
+					"type": "club_glasses",
+					"level": "ground",
+					"at": [[-3.0, 1.062, -9.85, 1], [-3.2, 1.062, -9.62, 3], [3.35, 1.062, -9.7, 2], [3.2, 1.062, -9.9, 2], [6.1, 1.062, -5.5, 0], [5.95, 1.062, -1.7, 1], [-5.8, 1.062, -4.3, 2]]
+				},
+				{"type": "club_bucket", "level": "ground", "pos": [8.8, -9.4], "y": 0.72},
+				{"type": "club_bucket", "level": "ground", "pos": [-8.8, 8.15], "y": 0.72},
+				{"type": "club_bucket", "level": "upstairs", "pos": [4.05, -12.8], "y": 0.6},
+				{"type": "club_coats", "level": "ground", "from": [4.6, -11.55], "to": [9.6, -11.55], "n": 16, "y": 1.72},
+				{"type": "club_cashbox", "level": "ground", "pos": [5.3, -12.6], "yaw": 10, "y": 1.112},
+				{"type": "club_coat", "level": "ground", "pos": [10.55, -3.0], "yaw": 90, "y": 0.99, "mat": "club_coat_b"},
+				{"type": "club_coat", "level": "ground", "pos": [8.45, 6.75], "yaw": -90, "y": 0.98, "mat": "club_coat_a"},
+				{"type": "club_coat", "level": "ground", "pos": [-10.55, 4.5], "yaw": 90, "y": 0.99, "mat": "club_coat_c"},
+				{"type": "club_coat", "level": "upstairs", "pos": [10.65, -1.7], "yaw": 90, "y": 0.98, "mat": "club_coat_a"},
+				{"type": "club_shoe", "level": "ground", "pos": [4.05, -3.35], "yaw": 130},
+				{"type": "club_ashbin", "level": "ground", "pos": [6.75, -15.75], "dy": -0.12}
+			],
+			"loot": [{"id": "register", "name": "Register", "table": "bar_register", "level": "ground", "pos": [-8.6, -3.0], "size": [0.45, 0.3, 0.4], "y": 1.16}],
+			"spawns": [],
+			"lights": [{"level": "ground", "pos": [0, 3.3, 12.6], "color": [1.0, 0.85, 0.7], "energy": 0.8, "range": 6}, {"level": "ground", "pos": [0, 2.6, -16.6], "color": [1.0, 0.35, 0.55], "energy": 2.2, "range": 8}],
+			"signs": [
+				{"text": "Sweet Sensations", "pos": [0, 5.95, -15.28], "size": 120, "color": [1.0, 0.3, 0.75], "glow": true, "visible_m": 120.0, "style": "neon"},
+				{"text": "GENTLEMEN'S CLUB", "pos": [0, 7.12, -15.28], "size": 46, "color": [0.95, 0.9, 1.0], "glow": true, "visible_m": 60.0, "style": "neon"},
+				{"text": "OPEN.   STILL.", "pos": [0, 3.0, -17.0], "size": 30, "color": [1.0, 0.85, 0.6], "glow": true, "visible_m": 45.0, "style": "neon"},
+				{"text": "COATS + WEAPONS", "pos": [6.7, 2.55, -11.35], "size": 30, "color": [1.0, 0.7, 0.3], "glow": true, "visible_m": 18.0, "style": "led"},
+				{"text": "COLDISH DRINKS", "pos": [-10.1, 3.5, -3.4], "yaw_deg": 90, "size": 44, "color": [0.25, 0.75, 1.0], "glow": true, "visible_m": 30.0, "style": "led"},
+				{"text": "VIP UPSTAIRS", "pos": [9.6, 3.0, 1.45], "size": 30, "color": [1.0, 0.7, 0.3], "style": "led", "glow": true, "visible_m": 22.0},
+				{"text": "TONIGHT", "sub": "EVERYBODY WHO IS LEFT", "pos": [-3.1, 1.75, -15.2], "size": 34, "style": "marquee", "visible_m": 40.0},
+				{"text": "NO COVER", "sub": "ALSO NO ROOF GUARANTEE", "pos": [-6.0, 1.7, -15.2], "size": 26, "style": "banner", "visible_m": 30.0},
+				{"text": "DJ STATIC", "sub": "one laptop. six songs. every night.", "pos": [-3.6, 1.75, -11.12], "size": 26, "style": "storefront_retro", "visible_m": 20.0},
+				{"text": "HANDS OFF THE DANCERS.", "sub": "She has a brother. The brother has a bat.", "pos": [3.0, 1.75, -10.88], "yaw_deg": 0, "size": 15, "style": "warning", "visible_m": 14.0},
+				{"text": "WINGS", "sub": "SOON", "pos": [-10.12, 2.0, -9.75], "yaw_deg": 90, "size": 26, "style": "chalk", "visible_m": 18.0},
+				{"text": "LOST + FOUND: 11 left gloves, 1 accordion", "pos": [9.9, 1.5, -11.12], "size": 9, "style": "paper", "visible_m": 10.0}
+			],
+			"club": "sweet_sensations",
+			"landmark": {"replaces_osm_ways": [], "exclusions": [], "terrain_pad": [-12, -17, 12, 16], "no_plant_rects": [[-12, -16, 12, 16]]},
+			"atrium": [-5.2, -8.2, 5.4, 10.4]
 		}
 	}
 }

@@ -2,7 +2,7 @@
 # Respawn at Bunker (D-091: back to your spawn if you're stuck; asks the host, closes the menu),
 # Save & Quit (host / singleplayer saves the world first, then everyone in this game goes back to the start screen)
 # and Quit to Desktop (saves first when you're the host); the host also gets "Weather: ..." (cycles Auto / Clear / Fog
-# / Rain / Storm, D-099). Singleplayer freezes the game while it's open; in co-op the
+# / Rain / Storm, D-099) and "Season: ..." (cycles Summer / Autumn / Winter, D-161). Singleplayer freezes the game while it's open; in co-op the
 # world keeps running. Leaves Esc to any other open window (inventory, loot, map, quest book, dialogue choice).
 # Builds its controls in code; added under $UI by Main. Group "pause_menu". Depends on: Net autoload,
 # SaveDirector (group "save_director"), SettingsMenu (group "settings_menu"), ControlsList.
@@ -14,6 +14,7 @@ const OTHER_UIS := ["inventory_ui", "loot_ui", "crafting_ui", "world_map_ui", "q
 var _controls: Control
 var _note: Label
 var _weather: Button
+var _season: Button
 
 
 func _ready() -> void:
@@ -56,7 +57,17 @@ func _ready() -> void:
 	_weather.custom_minimum_size = Vector2(0, 34)
 	_weather.pressed.connect(_cycle_weather)
 	box.add_child(_weather)
-	_controls = ControlsList.build()
+	_season = Button.new()  # host only: cycles Summer / Autumn / Winter (D-161)
+	_season.custom_minimum_size = Vector2(0, 34)
+	_season.pressed.connect(_cycle_season)
+	box.add_child(_season)
+	_controls = VBoxContainer.new()  # the keybind list + its own Back button; the menu buttons hide while it shows
+	_controls.add_child(ControlsList.build())
+	var back := Button.new()
+	back.text = "Back"
+	back.custom_minimum_size = Vector2(0, 34)
+	back.pressed.connect(_toggle_controls)
+	_controls.add_child(back)
 	_controls.hide()
 	box.add_child(_controls)
 	hide()
@@ -68,6 +79,10 @@ func _unhandled_input(event: InputEvent) -> void:
 	var settings := get_tree().get_first_node_in_group("settings_menu") as CanvasItem
 	if settings and settings.visible:
 		return  # Esc closes Settings first, back to this menu
+	if visible and _controls.visible:
+		_toggle_controls()
+		get_viewport().set_input_as_handled()
+		return
 	if visible:
 		close()
 		get_viewport().set_input_as_handled()
@@ -97,9 +112,11 @@ func is_solo() -> bool:
 
 
 func open() -> void:
-	_controls.hide()
+	if _controls.visible:
+		_toggle_controls()
 	_note.text = "Singleplayer: the game is paused" if is_solo() else "Co-op: the world keeps running"
 	_show_weather()
+	_show_season()
 	show()
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	if is_solo():
@@ -114,7 +131,7 @@ func close() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 
-const WEATHER_MODES := ["auto", "clear", "fog", "rain", "storm"]
+const WEATHER_MODES := ["auto", "clear", "fog", "rain", "storm", "dust"]  # D-162 dust storm
 
 
 func _show_weather() -> void:
@@ -132,6 +149,22 @@ func _cycle_weather() -> void:
 	var i := WEATHER_MODES.find(str(w.mode))
 	w.request_mode(WEATHER_MODES[(i + 1) % WEATHER_MODES.size()])
 	_show_weather()
+
+
+func _show_season() -> void:
+	var s := get_tree().get_first_node_in_group("season")
+	_season.visible = s != null and multiplayer.is_server()
+	if s:
+		_season.text = "Season: %s" % str(s.season).capitalize()
+
+
+# Host: next season (D-161; the change is sent to everyone and saved with the world).
+func _cycle_season() -> void:
+	var s := get_tree().get_first_node_in_group("season")
+	if s == null:
+		return
+	s.request_season(s.next_season())
+	_show_season.call_deferred()
 
 
 func _respawn_bunker() -> void:
@@ -168,3 +201,9 @@ func _settings() -> void:
 
 func _toggle_controls() -> void:
 	_controls.visible = not _controls.visible
+	for c in _controls.get_parent().get_children():
+		if c is Button:
+			(c as Button).visible = not _controls.visible
+	if not _controls.visible:
+		_show_weather()  # host-only buttons decide their own visibility
+		_show_season()

@@ -2,15 +2,15 @@
 # definition in data/encounters/encounters.json plus the site's seed, so no per-node replication is needed: the host
 # only broadcasts (slot, encounter id, position, yaw, seed) and everyone builds the identical scene.
 # Builds, in the site's own frame (x east, y up, z south before the site's yaw):
-#   props   {box [cx,cy,cz,sx,sy,sz]} | {cyl [x,y,z,r,h]} | {car [x,y,z], body, paint, burned?} | {sign ...}
-#           | {fire [x,y,z]} | {kit "<PropKits kind>", at [x,y,z], yaw} , each with mat (a colour name from
+#   props   {box [cx,cy,cz,sx,sy,sz]} | {cyl [x,y,z,r,h]} | {car [x,y,z], body, paint, burned?} | {sign, at, style?, mount?} (SignMaker)
+#           | {mesh "res://....glb", at, yaw, roll, glow 0..1, solid?} | {fire [x,y,z]} | {kit "<PropKits kind>", at [x,y,z], yaw} , each with mat (a colour name from
 #           COLORS or [r,g,b]), yaw?, collide?, emit?
 #   npc     {id, at [x,y,z], yaw}                         a scenes/resident_npc.tscn named "Npc" (talkable)
 #   loot    [{id, name, table, at [x,y,z], size, yaw?}]   real LootContainers, named "Loot_<id>"
 #   uses    [{label, at [x,y,z], size?}]                  E-spots (group "sport_spots") routed to the director
 #   pool    {at [x,y,z], yaw}                             a real playable pool table (D-084)
 # Enemies are not built here: the host springs them through EncounterDirector, which adds lair_spawns markers.
-# Depends on: CarMesh, scenes/resident_npc.tscn, scenes/loot_container.tscn, EncounterDirector (the use target).
+# Depends on: SignMaker, CarMesh, scenes/resident_npc.tscn, scenes/loot_container.tscn, EncounterDirector (the use target).
 class_name EncounterSite
 extends Node3D
 
@@ -32,6 +32,10 @@ var encounter_id := ""
 var def: Dictionary = {}
 
 var _mats: Dictionary = {}
+var _npc: Dictionary = {}  # the person still to come
+var _model := ""
+var _files: AheadLoader
+static var _last_npc_ms := 0
 
 
 # Builds the whole site. `director` is the node E-spots send their request_use to (same path on every peer).
@@ -45,12 +49,12 @@ func build(a_slot: int, id: String, definition: Dictionary, site_seed: int, dire
 		_prop(p, rng)
 	var npc: Dictionary = def.get("npc", {})
 	if not npc.is_empty():
-		var n := NPC_SCENE.instantiate()
-		n.name = "Npc"
-		n.npc_id = str(npc.id)
-		n.position = _v3(npc.get("at", [0, 0, 0]))
-		n.rotation.y = deg_to_rad(float(npc.get("yaw", 0.0)))
-		add_child(n)
+		_npc = npc
+		_model = str(DataLoader.load_json("res://data/npcs/%s.json" % str(npc.id)).get("model", ""))
+		_files = AheadLoader.new(CharacterAnimator.files_of(_model))
+		CharacterAnimator.warm_clips([_model], false)  # D-217 quest people (Colin) aren't in the list prepared at the start
+		CharacterAnimator.warm_next(_model)
+	set_process(not _npc.is_empty())
 	var i := 0
 	for l: Dictionary in def.get("loot", []):
 		var c := LOOT_SCENE.instantiate()
@@ -75,6 +79,33 @@ func build(a_slot: int, id: String, definition: Dictionary, site_seed: int, dire
 	for s: Dictionary in def.get("uses", []):
 		add_child(_use_spot(s, u, director))
 		u += 1
+
+
+# D-216 the person comes once its files are in memory and its clips fitted: the site opens 70 m or more away, and reading them on the spot froze the game (109 ms).
+func _process(_delta: float) -> void:
+	if not _npc.is_empty() and not (_files.is_ready() and CharacterAnimator.is_warm(_model)):
+		return
+	if not _npc.is_empty() and Time.get_ticks_msec() - _last_npc_ms < 250:  # D-217 one person at a time, four came at once
+		return
+	set_process(false)
+	if _npc.is_empty():
+		return
+	_last_npc_ms = Time.get_ticks_msec()
+	var n := NPC_SCENE.instantiate()
+	n.name = "Npc"
+	n.npc_id = str(_npc.id)
+	n.position = _v3(_npc.get("at", [0, 0, 0]))
+	n.rotation.y = deg_to_rad(float(_npc.get("yaw", 0.0)))
+	_npc = {}
+	add_child(n)
+
+
+# Takes the person away, also one that is still on its way.
+func hide_npc() -> void:
+	_npc = {}
+	var n := get_node_or_null("Npc")
+	if n:
+		n.queue_free()
 
 
 # Host: the enemy markers for this site's ambush, added on every peer when it springs.
@@ -144,17 +175,30 @@ func _prop(p: Dictionary, rng: RandomNumberGenerator) -> void:
 		add_child(mi)
 		_collider(mi.position, Vector3(2.0, 1.5, 4.6), mi.rotation.y, 0.75)
 		return
-	if p.has("sign"):
-		var l := Label3D.new()
-		l.text = str(p.sign)
-		l.font_size = int(p.get("size", 42))
-		l.pixel_size = 0.01
-		l.outline_size = 8
-		l.modulate = _color(p.get("mat", "white"))
-		l.position = _v3(p.get("at", [0, 1.5, 0]))
-		l.rotation.y = deg_to_rad(float(p.get("yaw", 0.0)))
-		l.visibility_range_end = float(p.get("visible_m", 40.0))
-		add_child(l)
+	if p.has("mesh"):  # D-219 {mesh: a .glb, at, yaw, roll, solid: [x, y, z] a box standing on "at"}
+		var scene := load(str(p.mesh)) as PackedScene if ResourceLoader.exists(str(p.mesh)) else null
+		if scene:
+			var m := scene.instantiate() as Node3D
+			m.position = _v3(p.get("at", [0, 0, 0]))
+			m.rotation = Vector3(0.0, deg_to_rad(float(p.get("yaw", 0.0))), deg_to_rad(float(p.get("roll", 0.0))))
+			for g: GeometryInstance3D in m.find_children("*", "GeometryInstance3D", true, false):
+				g.visibility_range_end = 90.0
+				if p.has("glow") and g is MeshInstance3D:
+					CharacterAnimator.rail_glow(g, float(p.glow))
+			add_child(m)
+		if p.has("solid"):
+			var sz := _v3(p.solid)
+			_collider(_v3(p.get("at", [0, 0, 0])) + Vector3.UP * sz.y * 0.5, sz, deg_to_rad(float(p.get("yaw", 0.0))), 1.0)
+		return
+	if p.has("sign"):  # D-197: a real sign (font + board / paper / paint, mounted) via SignMaker
+		var c := _color(p.get("mat", "white"))
+		var at := _v3(p.get("at", [0, 1.5, 0]))
+		var sd := {"text": str(p.sign), "pos": [at.x, at.y, at.z], "yaw_deg": float(p.get("yaw", 0.0)),
+			"size": int(p.get("size", 42)), "color": [c.r, c.g, c.b], "visible_m": float(p.get("visible_m", 40.0))}
+		for key: String in ["style", "mount", "sub"]:
+			if p.has(key):
+				sd[key] = p[key]
+		SignMaker.make(self, sd, "Sign_%d" % get_child_count(), "scrawl_plank")
 		return
 	if p.has("fire"):
 		var at := _v3(p.fire)

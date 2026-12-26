@@ -49,13 +49,19 @@ func _init(src: Dictionary, proj: MapProjection, field: HeightField, drivable_ha
 			_carve_river(_points(el.get("geometry", []), proj), str(tags.waterway), str(tags.get("name", "")))
 	for o: Dictionary in data.get("overrides", []):  # traced shorelines where OSM is off (D-073)
 		_override(o)
-	var s: Dictionary = data.shader
-	material = ShaderMaterial.new()
-	material.shader = load(SHADER_PATH)
-	material.set_shader_parameter("shallow", _color(s.shallow))
-	material.set_shader_parameter("deep", _color(s.deep))
-	material.set_shader_parameter("depth_fade_m", float(s.depth_fade_m))
-	material.set_shader_parameter("wave_scale", float(s.wave_scale))
+	material = make_material(data.shader)
+
+
+# The shared water material from water.json "shader" (also used by refresh_street_materials, D-143).
+static func make_material(s: Dictionary) -> ShaderMaterial:
+	var m := ShaderMaterial.new()
+	m.shader = load(SHADER_PATH)
+	for k: String in s:
+		if k == "note":
+			continue
+		var v: Variant = s[k]
+		m.set_shader_parameter(k, _color(v) if v is Array else float(v))
+	return m
 
 
 # Terrain height at a lattice vertex (or anywhere): the carved bed under water, else the plain field.
@@ -253,5 +259,5 @@ func _points(geom: Array, proj: MapProjection) -> PackedVector2Array:
 	return out
 
 
-func _color(c: Array) -> Color:
+static func _color(c: Array) -> Color:
 	return Color(float(c[0]), float(c[1]), float(c[2]))

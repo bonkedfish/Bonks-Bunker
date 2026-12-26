@@ -1,17 +1,23 @@
 {
-	"note": "Weather (D-099). The host rolls the next state from weights (never the same one twice) and holds it for a random number of minutes; everyone blends to it over blend_seconds. Balanced: some weather most sessions, a storm about once an hour. The host can force a state from the pause menu (Auto puts the schedule back). Storm lightning every interval_s: near_chance of the time it targets a player standing outside (no roof within roof_check_m above): a warning on their screen and a glow on the ground, warn_s later it strikes offset_m from where they stood - damage within radius_m falls off from the centre, players under a roof are safe. Other strikes hit far_dist_m away (flash + thunder only; thunder arrives at sound_speed_mps). hearing: zombies' noise radius is multiplied by this in rain / storm / fog. storm_wind_add_mps: added to disc golf wind in a storm (capped at storm_wind_max_mps). rain: particles around the camera (none indoors).",
+	"note": "Weather (D-099). D-162: a rare dust state (brown sky and fog, strong wind, zombies hear as in fog). The host rolls the next state from weights (never the same one twice) and holds it for a random number of minutes; everyone blends to it over blend_seconds. Balanced: some weather most sessions, a storm about once an hour. The host can force a state from the pause menu (Auto puts the schedule back). Storm lightning every interval_s: near_chance of the time it targets a player standing outside (no roof within roof_check_m above): a warning on their screen and a glow on the ground, warn_s later it strikes offset_m from where they stood - damage within radius_m falls off from the centre, players under a roof are safe. Other strikes hit far_dist_m away (flash + thunder only; thunder arrives at sound_speed_mps). hearing: zombies' noise radius is multiplied by this in rain / storm / fog. storm_wind_add_mps: added to disc golf wind in a storm (capped at storm_wind_max_mps). rain: particles around the camera (none indoors).",
 	"start": "clear",
 	"blend_seconds": 25.0,
 	"states": {
 		"clear": {"weight": 5.0, "minutes": [8.0, 18.0], "rain": 0.0, "storm": 0.0, "fog": 0.0},
 		"fog": {"weight": 1.2, "minutes": [3.0, 6.0], "rain": 0.0, "storm": 0.0, "fog": 1.0},
 		"rain": {"weight": 2.0, "minutes": [4.0, 9.0], "rain": 0.7, "storm": 0.0, "fog": 0.2},
-		"storm": {"weight": 1.5, "minutes": [3.0, 6.0], "rain": 1.0, "storm": 1.0, "fog": 0.1}
+		"storm": {"weight": 1.5, "minutes": [3.0, 6.0], "rain": 1.0, "storm": 1.0, "fog": 0.1},
+		"dust": {"weight": 0.5, "minutes": [3.0, 6.0], "rain": 0.0, "storm": 0.0, "fog": 0.55, "dust": 1.0}
 	},
 	"lightning": {"interval_s": [5.0, 14.0], "near_chance": 0.3, "warn_s": 1.6, "radius_m": 4.5, "damage": 70.0,
 		"offset_m": [0.5, 2.5], "far_dist_m": [150.0, 900.0], "roof_check_m": 40.0, "sound_speed_mps": 343.0},
 	"hearing": {"rain": 0.75, "storm": 0.55, "fog": 0.9},
 	"storm_wind_add_mps": 4.0,
 	"storm_wind_max_mps": 9.0,
-	"rain": {"max_particles": 3000, "area_m": 28.0, "height_m": 14.0, "fall_mps": 18.0}
+	"wet": {"note": "D-136: surfaces get wet in rain and dry after it (WeatherRules.wet_step -> global shader uniforms wetness / puddles). wet_in_s = seconds of full rain from dry to soaked; dry_s = seconds from soaked to dry in daylight (night_dry_mult slows it after dark); puddles start once wetness passes puddle_start and fill in puddle_in_s, then take puddle_dry_s to go; surfaces stay damp while puddles last.", "wet_in_s": 75.0, "dry_s": 540.0, "puddle_start": 0.5, "puddle_in_s": 240.0, "puddle_dry_s": 1080.0, "night_dry_mult": 0.35},
+	"wind": {"note": "D-137: foliage wind by weather (global shader uniforms wind_strength 0..1 and wind_gust 0..1, blended with the weather levels); the direction turns slowly through dir_turn_deg over dir_period_s.", "clear": [0.22, 0.3], "fog": [0.08, 0.1], "rain": [0.55, 0.55], "storm": [1.0, 1.0], "dir_deg": 200.0, "dir_turn_deg": 35.0, "dir_period_s": 300.0},
+	"rain": {"max_particles": 3000, "area_m": 28.0, "height_m": 14.0, "fall_mps": 18.0},
+	"dust": {"note": "D-162 dust storm: wind (strength, gust) while it blows; afterwards red_sunset_chance of a blood-red sky for red_sunset_s (the host decides and tells everyone; the red shows only at dusk).", "wind": [0.85, 0.9], "red_sunset_chance": 0.7, "red_sunset_s": 1500.0},
+	"screen_rain": {"note": "D-162 drops running down the screen while you stand outside in rain (graphics tier screen_rain): amount = rain x (0.35 + 0.65 x how far you look up); a lightning flash or turning your face up brings a burst.", "max": 0.9},
+	"characters": {"note": "D-162 soaked / dusty people (presentation, every peer works it out from what it sees): wet rises over wet_in_s of full rain while outside, dries over dry_s; dust builds over dust_in_s outside in clear or dust weather with wind >= dust_wind_min, rain washes it off. Hair drips while wet >= drip_wet (graphics fx_drips > 0).", "wet_in_s": 60.0, "dry_s": 300.0, "dust_in_s": 240.0, "dust_wind_min": 0.4, "drip_wet": 0.4, "roof_check_s": 0.5, "max_dust": 0.7}
 }

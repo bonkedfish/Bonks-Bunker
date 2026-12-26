@@ -123,8 +123,5 @@ static func _fence(k: LandmarkKit, line: Array) -> void:
 
 static func _cart(k: LandmarkKit, c: Array) -> void:
 	var xf := Transform3D(Basis(Vector3.UP, deg_to_rad(float(c[2]))), Vector3(c[0], 0.12, c[1]))
-	k.box_xf(xf.translated_local(Vector3(0, 0.45, 0)), Vector3(1.2, 0.5, 2.4), "cart_white")
-	k.box_xf(xf.translated_local(Vector3(0, 1.85, 0.1)), Vector3(1.25, 0.06, 2.0), "cart_roof", false)
-	for z: float in [-0.8, 0.9]:
-		for s: float in [-0.55, 0.55]:
-			k.box_xf(xf.translated_local(Vector3(s, 1.15, z)), Vector3(0.05, 1.4, 0.05), "steel", false)
+	# D-194: one box the size of the whole cart, standing on the ground, so LandmarkKit swaps it for the golf cart model
+	k.box_xf(xf.translated_local(Vector3(0, 0.94, 0)), Vector3(1.25, 1.88, 2.4), "cart_white")

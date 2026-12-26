@@ -1,5 +1,5 @@
 {
-	"note": "Kearney High School landmark (D-055): Hunter Conner's holding pen. Local metres: origin = map (-1500, -90), x east, z south. Rectilinear version of the real curved building (OSM way 1024257250): north classroom wing A, hub B (cafeteria + lobby), west wing C (auditorium, gym, weight room). One walkable storey; walls go up to roof_y, ceilings at ceiling_y except the auditorium and gym. Enemy spawn markers, NPCs, loot, lights and signs are data. Built by tools/landmarks/build_kearney_high.tscn -> world/landmarks/kearney_high.scn.",
+	"note": "Kearney High School landmark (D-055, rebuilt D-218): Hunter Conner's holding pen. Local metres: origin = map (-1500, -90), x east, z south. Floor plan with two storeys: kearney_high_plan.json; how the rooms look: kearney_high_looks.json; what is in them: tools/landmarks/khs/. Here: signs, loot, NPCs, enemy markers ([name, enemy, [x, z] or [x, z, floor height], requires]). Lamps are part of the rooms. Built by tools/landmarks/build_kearney_high.tscn -> world/landmarks/kearney_high.scn.",
 	"out_path": "res://world/landmarks/kearney_high.scn",
 	"seed": 2702,
 	"materials": {
@@ -237,312 +237,76 @@
 		{
 			"text": "KEARNEY HIGH SCHOOL",
 			"pos": [
-				0.25,
-				6.4,
+				0.34,
+				6.1,
 				-25
 			],
 			"yaw_deg": 90,
 			"size": 150,
 			"color": [
 				0.9,
-				0.8,
-				0.4
-			]
+				0.86,
+				0.72
+			],
+			"style": "institution_brick"
 		},
 		{
 			"text": "HOME OF THE BEARCATS",
 			"pos": [
-				-13,
-				3.2,
-				-39.8
+				-23,
+				5.6,
+				-41.8
 			],
 			"yaw_deg": 0,
-			"size": 60,
+			"size": 70,
 			"color": [
 				0.9,
 				0.75,
 				0.2
-			]
+			],
+			"style": "banner"
 		},
 		{
 			"text": "DETENTION",
 			"pos": [
 				6,
-				3.2,
-				-94.8
+				2.8,
+				-94.3
 			],
 			"yaw_deg": 0,
-			"size": 50,
+			"size": 38,
 			"color": [
 				0.75,
 				0.1,
 				0.1
-			]
-		},
-		{
-			"text": "QUOTA\nIIII  IIII  IIII  IIII  II",
-			"pos": [
-				-96.8,
-				5.0,
-				81
 			],
-			"yaw_deg": 90,
-			"size": 110,
-			"color": [
-				0.75,
-				0.1,
-				0.1
-			]
+			"style": "plaque_small"
 		},
 		{
 			"text": "NO RUNNING IN THE HALLS",
 			"pos": [
-				60,
-				3.3,
-				-94.8
+				53,
+				2.85,
+				-94.3
 			],
 			"yaw_deg": 0,
-			"size": 40,
+			"size": 26,
 			"color": [
 				0.85,
 				0.8,
 				0.7
-			]
+			],
+			"style": "plaque_small"
 		}
 	],
-	"lights": [
-		{
-			"pos": [
-				20,
-				3.5,
-				-92
-			],
-			"color": [
-				0.9,
-				0.9,
-				0.8
-			],
-			"range": 14,
-			"energy": 1.2
-		},
-		{
-			"pos": [
-				60,
-				3.5,
-				-92
-			],
-			"color": [
-				0.9,
-				0.9,
-				0.8
-			],
-			"range": 14,
-			"energy": 1.2
-		},
-		{
-			"pos": [
-				100,
-				3.5,
-				-92
-			],
-			"color": [
-				0.9,
-				0.9,
-				0.8
-			],
-			"range": 14,
-			"energy": 1.2
-		},
-		{
-			"pos": [
-				6,
-				3.4,
-				-104
-			],
-			"color": [
-				1.0,
-				0.5,
-				0.4
-			],
-			"range": 10,
-			"energy": 1.4
-		},
-		{
-			"pos": [
-				60,
-				3.4,
-				-80
-			],
-			"color": [
-				1.0,
-				0.8,
-				0.55
-			],
-			"range": 12,
-			"energy": 1.2
-		},
-		{
-			"pos": [
-				102,
-				3.4,
-				-80
-			],
-			"color": [
-				0.6,
-				1.0,
-				0.7
-			],
-			"range": 10,
-			"energy": 1.2
-		},
-		{
-			"pos": [
-				-30,
-				3.5,
-				-25
-			],
-			"color": [
-				1.0,
-				0.85,
-				0.6
-			],
-			"range": 16,
-			"energy": 1.4
-		},
-		{
-			"pos": [
-				-42,
-				3.5,
-				-60
-			],
-			"color": [
-				0.7,
-				1.0,
-				0.6
-			],
-			"range": 18,
-			"energy": 1.3
-		},
-		{
-			"pos": [
-				-16,
-				3.5,
-				-88
-			],
-			"color": [
-				0.7,
-				1.0,
-				0.6
-			],
-			"range": 18,
-			"energy": 1.3
-		},
-		{
-			"pos": [
-				-48.5,
-				3.5,
-				25
-			],
-			"color": [
-				0.9,
-				0.9,
-				0.8
-			],
-			"range": 14,
-			"energy": 1.1
-		},
-		{
-			"pos": [
-				-48.5,
-				3.5,
-				75
-			],
-			"color": [
-				0.9,
-				0.9,
-				0.8
-			],
-			"range": 14,
-			"energy": 1.1
-		},
-		{
-			"pos": [
-				-48.5,
-				3.5,
-				125
-			],
-			"color": [
-				0.9,
-				0.9,
-				0.8
-			],
-			"range": 14,
-			"energy": 1.1
-		},
-		{
-			"pos": [
-				-80,
-				7.0,
-				15
-			],
-			"color": [
-				1.0,
-				0.75,
-				0.3
-			],
-			"range": 26,
-			"energy": 1.8
-		},
-		{
-			"pos": [
-				-74,
-				7.5,
-				60
-			],
-			"color": [
-				1.0,
-				0.35,
-				0.3
-			],
-			"range": 28,
-			"energy": 2.0
-		},
-		{
-			"pos": [
-				-74,
-				7.5,
-				100
-			],
-			"color": [
-				1.0,
-				0.35,
-				0.3
-			],
-			"range": 28,
-			"energy": 2.0
-		},
-		{
-			"pos": [
-				-74,
-				3.4,
-				135
-			],
-			"color": [
-				0.8,
-				0.85,
-				1.0
-			],
-			"range": 14,
-			"energy": 1.2
-		}
-	],
+	"lights": [],
 	"npcs": [
 		{
 			"npc_id": "wren",
 			"pos": [
 				6,
 				0.12,
-				-106
+				-103.4
 			],
 			"yaw_deg": 180,
 			"name": "Wren"
@@ -571,8 +335,9 @@
 			"hall_a2",
 			"hall_monitor",
 			[
-				44,
-				-92
+				12.5,
+				-83.6,
+				4.32
 			]
 		],
 		[
@@ -603,72 +368,74 @@
 			"hall_a6",
 			"hall_monitor",
 			[
-				30,
-				-100
+				36,
+				-96.2
 			]
 		],
 		[
 			"class_n2",
 			"zombie_shambler",
 			[
-				30,
-				-104
+				86,
+				-95.8,
+				4.32
 			]
 		],
 		[
 			"class_n4",
 			"zombie_shambler",
 			[
-				54,
-				-103
+				52,
+				-96.5
 			]
 		],
 		[
 			"class_n6",
 			"hall_monitor",
 			[
-				78,
-				-104
+				48.6,
+				-96,
+				4.32
 			]
 		],
 		[
 			"class_n8",
 			"zombie_shambler",
 			[
-				102,
-				-104
+				98,
+				-97
 			]
 		],
 		[
 			"class_s1",
 			"zombie_shambler",
 			[
-				18,
-				-80
+				22,
+				-87.5
 			]
 		],
 		[
 			"class_s3",
 			"zombie_shambler",
 			[
-				42,
-				-80
+				35,
+				-86.5
 			]
 		],
 		[
 			"library_1",
 			"zombie_shambler",
 			[
-				56,
-				-78
+				60,
+				-75
 			]
 		],
 		[
 			"library_2",
 			"hall_monitor",
 			[
-				64,
-				-86
+				66,
+				-87.6
 			]
 		],
 		[
@@ -676,7 +443,7 @@
 			"lunch_lady",
 			[
 				100,
-				-82
+				-87.6
 			]
 		],
 		[
@@ -700,22 +467,22 @@
 			"lunch_lady",
 			[
 				-12,
-				-55
+				-51.8
 			]
 		],
 		[
 			"cafe_2",
 			"lunch_lady",
 			[
-				-48,
-				-52
+				-38,
+				-50
 			]
 		],
 		[
 			"cafe_3",
 			"lunch_lady",
 			[
-				-20,
+				-10,
 				-84
 			]
 		],
@@ -723,16 +490,16 @@
 			"cafe_4",
 			"lunch_lady",
 			[
-				-46,
-				-81
+				-36,
+				-70
 			]
 		],
 		[
 			"cafe_boss",
 			"big_darlene",
 			[
-				-30,
-				-104
+				-23,
+				-80
 			]
 		],
 		[
@@ -803,8 +570,8 @@
 			"weights_3",
 			"linebacker",
 			[
-				-90,
-				142
+				-72,
+				138
 			]
 		],
 		[
@@ -836,7 +603,8 @@
 			"bearcat",
 			[
 				-90,
-				15
+				15,
+				1.12
 			]
 		],
 		[
@@ -865,6 +633,33 @@
 				103
 			],
 			"hunter_fight"
+		],
+		[
+			"up_greenhouse",
+			"zombie_shambler",
+			[
+				80,
+				-87.8,
+				4.32
+			]
+		],
+		[
+			"up_choir",
+			"zombie_shambler",
+			[
+				-43,
+				8,
+				4.32
+			]
+		],
+		[
+			"up_planetarium",
+			"zombie_shambler",
+			[
+				-54,
+				126,
+				4.32
+			]
 		]
 	],
 	"loot": [
@@ -873,9 +668,9 @@
 			"name": "Trophy Case",
 			"table": "archway_gift_shop",
 			"pos": [
-				-58.8,
+				-50.5,
 				0.12,
-				-25
+				-18
 			],
 			"size": [
 				0.6,
@@ -903,9 +698,9 @@
 			"name": "Principal's Safe",
 			"table": "ammo_cache",
 			"pos": [
-				10.8,
+				29.2,
 				0.12,
-				-110.8
+				-105.3
 			],
 			"size": [
 				0.8,
@@ -918,9 +713,9 @@
 			"name": "Confiscated Items",
 			"table": "chiller_stash",
 			"pos": [
-				1.2,
+				1.0,
 				0.12,
-				-110.8
+				-105.4
 			],
 			"size": [
 				1.2,
@@ -933,9 +728,9 @@
 			"name": "Student Lockers",
 			"table": "house_cabinet",
 			"pos": [
-				12,
+				10.5,
 				0.12,
-				-94.6
+				-94.13
 			],
 			"size": [
 				2.4,
@@ -948,9 +743,9 @@
 			"name": "Student Lockers",
 			"table": "archway_exhibit",
 			"pos": [
-				60,
+				66,
 				0.12,
-				-89.4
+				-89.87
 			],
 			"size": [
 				2.4,
@@ -963,9 +758,9 @@
 			"name": "Student Lockers",
 			"table": "house_cabinet",
 			"pos": [
-				96,
+				100,
 				0.12,
-				-94.6
+				-94.13
 			],
 			"size": [
 				2.4,
@@ -978,39 +773,41 @@
 			"name": "Teacher's Desk",
 			"table": "house_cabinet",
 			"pos": [
-				42,
+				76.4,
 				0.12,
-				-110
+				-99.6
 			],
 			"size": [
 				1.6,
 				0.8,
 				0.8
-			]
+			],
+			"yaw_deg": 90
 		},
 		{
 			"id": "teacher_desk_s2",
 			"name": "Teacher's Desk",
 			"table": "archway_exhibit",
 			"pos": [
-				30,
+				105.6,
 				0.12,
-				-74
+				-101
 			],
 			"size": [
 				1.6,
 				0.8,
 				0.8
-			]
+			],
+			"yaw_deg": 90
 		},
 		{
 			"id": "library_desk",
 			"name": "Librarian's Desk",
 			"table": "archway_gift_shop",
 			"pos": [
-				70,
+				52.2,
 				0.12,
-				-74
+				-86.6
 			],
 			"size": [
 				1.8,
@@ -1023,9 +820,9 @@
 			"name": "Science Lab Cabinet",
 			"table": "khs_science_kit",
 			"pos": [
-				106.8,
+				107.4,
 				0.12,
-				-78
+				-81
 			],
 			"size": [
 				0.7,
@@ -1040,7 +837,7 @@
 			"pos": [
 				98,
 				0.12,
-				-73.4
+				-78.55
 			],
 			"size": [
 				1.6,
@@ -1053,9 +850,9 @@
 			"name": "Walk-in Fridge",
 			"table": "fridge",
 			"pos": [
-				-56,
+				-44.9,
 				0.12,
-				-107
+				-88.4
 			],
 			"size": [
 				1.4,
@@ -1068,9 +865,9 @@
 			"name": "Cafeteria Pantry",
 			"table": "archway_diner",
 			"pos": [
-				-4,
+				-1.1,
 				0.12,
-				-107
+				-88.4
 			],
 			"size": [
 				1.4,
@@ -1083,9 +880,9 @@
 			"name": "Vending Machine",
 			"table": "archway_diner",
 			"pos": [
-				-1,
+				-0.8,
 				0.12,
-				-48
+				-43
 			],
 			"size": [
 				1.0,
@@ -1098,9 +895,9 @@
 			"name": "Nurse's Cabinet",
 			"table": "khs_nurse",
 			"pos": [
-				-39.8,
+				-35.05,
 				0.12,
-				5
+				3.2
 			],
 			"size": [
 				0.6,
@@ -1113,9 +910,9 @@
 			"name": "Locker Room Lockers",
 			"table": "house_cabinet",
 			"pos": [
-				-39.8,
+				-35.0,
 				0.12,
-				65
+				60
 			],
 			"size": [
 				0.5,
@@ -1128,7 +925,7 @@
 			"name": "Janitor's Closet",
 			"table": "toolbox",
 			"pos": [
-				-39.9,
+				-35.05,
 				0.12,
 				128
 			],
@@ -1144,7 +941,7 @@
 			"table": "junk_pile",
 			"pos": [
 				-94,
-				1.1,
+				1.12,
 				28
 			],
 			"size": [
@@ -1158,9 +955,9 @@
 			"name": "Team Lockers",
 			"table": "archway_exhibit",
 			"pos": [
-				-74,
+				-70,
 				0.12,
-				147.2
+				122.45
 			],
 			"size": [
 				3.0,
@@ -1190,12 +987,87 @@
 			"pos": [
 				-95.5,
 				0.12,
-				118
+				112
 			],
 			"size": [
 				1.2,
 				1.0,
 				1.0
+			]
+		},
+		{
+			"id": "shelter_rations",
+			"name": "Shelter Rations",
+			"table": "archway_diner",
+			"pos": [
+				119.2,
+				0.12,
+				-105.2
+			],
+			"size": [
+				0.9,
+				1.0,
+				0.8
+			]
+		},
+		{
+			"id": "dorm_footlocker",
+			"name": "Monitor's Footlocker",
+			"table": "house_cabinet",
+			"pos": [
+				71.2,
+				4.32,
+				-104.6
+			],
+			"size": [
+				0.6,
+				0.6,
+				1.1
+			]
+		},
+		{
+			"id": "tv_case",
+			"name": "Camera Case",
+			"table": "archway_exhibit",
+			"pos": [
+				43.2,
+				4.32,
+				-105.3
+			],
+			"size": [
+				1.0,
+				0.6,
+				0.6
+			]
+		},
+		{
+			"id": "greenhouse_tools",
+			"name": "Garden Tools",
+			"table": "toolbox",
+			"pos": [
+				91.3,
+				4.32,
+				-84
+			],
+			"size": [
+				0.6,
+				1.2,
+				1.0
+			]
+		},
+		{
+			"id": "lookout_cache",
+			"name": "Lookout's Cache",
+			"table": "ammo_cache",
+			"pos": [
+				119.2,
+				4.32,
+				-96
+			],
+			"size": [
+				0.8,
+				0.6,
+				0.8
 			]
 		}
 	]

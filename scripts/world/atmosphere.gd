@@ -7,7 +7,12 @@
 # passes. set_time_of_day() (DayNight, every frame) swings the sun across the sky, mirrors it into a moon after
 # dark, and blends the whole look toward night: deep blue sky with stars, low blue light, dim ambient, drained
 # colour. Weather and time of day are kept separately and re-combined, so either can change at any time.
-# Quality-tier switches (SSAO, shadows) stay with the Graphics autoload. Depends on: DataLoader.
+# D-135: soft morning fog (DayNight passes the morning curve), golden low sun, and light shafts at low sun by
+# tier (Graphics.setting("light_shafts")): "volumetric" switches Godot's volumetric fog on only while the sun is
+# low and the sky clear, "scatter" brightens the fog toward the sun instead, "none" does neither. Shadows follow
+# the tier too (weather can only turn them off, never on).
+# Quality-tier switches (SSAO, shadows) stay with the Graphics autoload. Depends on: DataLoader, DayNightRules,
+# Graphics.
 extends Node
 
 const DATA_PATH := "res://data/art/atmosphere.json"
@@ -22,6 +27,16 @@ var _night := 0.0
 var _dusk := 0.0
 var _day: Dictionary = {}      # the day/night tuning, once DayNight has handed it over
 var _sun_height := 1.0         # 0 at the horizon, 1 overhead: dims the light morning and evening
+var _morning := 0.0            # D-135 morning fog curve 0..1
+var _low_sun := 0.0            # D-135 light shafts curve 0..1
+var _golden := 0.0             # D-135 golden-hour warmth 0..1
+var _shafts := "none"          # D-135 the tier's light_shafts
+var _drift := Vector2.ZERO     # D-162 extra cloud drift while a storm rolls in
+var _dust := 0.0               # D-162 dust storm 0..1
+var exposure_mult := 1.0       # D-165 InteriorFade: brighter while the eye is adjusted to a dim interior
+var fog_mult := 1.0            # D-171 InteriorFade: little of the outdoor haze indoors
+var eye_adapt := false         # D-172 tier: auto exposure on (InteriorFade then leaves exposure alone)
+var _we: WorldEnvironment
 
 
 func _ready() -> void:
@@ -29,7 +44,12 @@ func _ready() -> void:
 	if _a.is_empty():
 		push_error("Atmosphere: %s missing or invalid, keeping scene defaults" % DATA_PATH)
 		return
+	if _a.has("interior_fade"):  # D-165
+		var fade := InteriorFade.new()
+		fade.name = "InteriorFade"
+		add_child(fade)
 	var we := get_parent().get_node_or_null("WorldEnvironment") as WorldEnvironment
+	_we = we
 	if we and we.environment:
 		_env = we.environment
 		_apply_env(_env, _a)
@@ -39,7 +59,38 @@ func _ready() -> void:
 		_sun.light_color = _c(_a.sun_color)
 		_sun.light_energy = float(_a.sun_energy)
 		_sun.shadow_blur = float(_a.shadow_blur)
+	Graphics.tier_changed.connect(func(_t: String) -> void: _on_tier())
+	_on_tier()
 	set_weather(0.0, 0.0, 0.0, 0.0)
+
+
+func _on_tier() -> void:
+	_shafts = str(Graphics.setting("light_shafts", "none"))
+	eye_adapt = bool(Graphics.setting("eye_adapt", false)) and _a.has("eye_adapt")
+	if _we:  # D-172 the eye adjusts to how bright the view is, slowly (indoors / outdoors, night / day)
+		if eye_adapt:
+			var ea: Dictionary = _a.eye_adapt
+			var ca := CameraAttributesPractical.new()
+			ca.auto_exposure_enabled = true
+			ca.auto_exposure_min_sensitivity = float(ea.min_sensitivity)
+			ca.auto_exposure_max_sensitivity = float(ea.max_sensitivity)
+			ca.auto_exposure_speed = float(ea.speed)
+			ca.auto_exposure_scale = float(ea.scale)
+			_we.camera_attributes = ca
+		else:
+			_we.camera_attributes = null
+	var ls: Dictionary = _a.get("light_shafts", {})
+	if _env and not ls.is_empty():
+		_env.volumetric_fog_enabled = false
+		_env.volumetric_fog_anisotropy = float(ls.anisotropy)
+		_env.volumetric_fog_albedo = _c(ls.albedo)
+		_env.volumetric_fog_length = float(ls.length_m)
+		_env.volumetric_fog_detail_spread = float(ls.detail_spread)
+		_env.volumetric_fog_gi_inject = 0.0
+		_env.volumetric_fog_ambient_inject = 0.0
+		_env.volumetric_fog_sky_affect = 0.0
+		_env.volumetric_fog_temporal_reprojection_enabled = true
+	set_weather(_weather.x, _weather.y, _weather.z, _weather.w)
 
 
 # rain / storm / fog 0..1 (blended by the caller), flash 0..1 (a lightning strike, fading).
@@ -52,39 +103,63 @@ func set_weather(rain: float, storm: float, fog: float, flash: float) -> void:
 		_sky.set_shader_parameter("cloud_cover", clampf(float(_a.cloud_cover) + rain * 0.45 + storm * 0.6 + fog * 0.3, 0.0, 1.0))
 		_sky.set_shader_parameter("storm", storm * 0.85 + fog * 0.25)
 		_sky.set_shader_parameter("flash", flash)
+		if storm > 0.001:  # D-162 rolling clouds: extra drift, accumulated so nothing jumps when it stops
+			_drift += Vector2(_a.cloud_wind[0], _a.cloud_wind[1]) * storm * float(_a.get("storm_roll", 0.0)) * get_process_delta_time()
+			_sky.set_shader_parameter("drift", _drift)
 		_sky.set_shader_parameter("night", _night)
 		_sky.set_shader_parameter("dusk", _dusk)
 	if _env:
-		_env.fog_density = float(_a.fog_density) * (1.0 + rain * 1.5 + storm * 2.0) + float(_a.weather_fog_density) * fog
+		var mf: Dictionary = _day.get("morning_fog", {})
+		var morning := _morning * (1.0 - gloom * 0.6) * (1.0 - _night * 0.5)
+		_env.fog_density = float(_a.fog_density) * (1.0 + rain * 1.5 + storm * 2.0) + float(_a.weather_fog_density) * fog \
+			+ float(mf.get("density", 0.0)) * morning
+		_env.fog_height_density = (float(_a.fog_height_density) + float(mf.get("height_density", 0.0)) * morning) * fog_mult
+		var ls: Dictionary = _a.get("light_shafts", {})
+		var shafts := _low_sun * (1.0 - gloom) * (1.0 - fog * 0.5) * (1.0 - _night)
+		_env.fog_sun_scatter = float(_a.fog_sun_scatter) + (float(ls.get("scatter_add", 0.0)) * shafts if _shafts != "none" else 0.0)
+		var vol := _shafts == "volumetric" and shafts > 0.02 and not ls.is_empty()
+		_env.volumetric_fog_enabled = vol
+		if vol:
+			_env.volumetric_fog_density = float(ls.density) * shafts
 		var fog_col := _c(_a.fog_color).lerp(_c(_a.storm_fog_color), maxf(gloom, fog * 0.7))
+		if _dust > 0.001:  # D-162 dust storm: brown, thick
+			fog_col = fog_col.lerp(_c(_a.dust_fog_color), _dust)
+			_env.fog_density += float(_a.dust_fog_density) * _dust
+		_env.fog_density *= fog_mult
 		_env.fog_light_color = fog_col.lerp(_c(_day.get("night_fog_color", [0.09, 0.12, 0.2])), _night)
 		_env.ambient_light_energy = lerpf(float(_a.ambient_energy) * (1.0 - gloom * 0.35),
 			float(_day.get("night_ambient_energy", 0.17)), _night) + flash * 1.5
 		_env.adjustment_saturation = lerpf(float(_a.saturation) * (1.0 - gloom * 0.3),
 			float(_day.get("night_saturation", 0.62)), _night)
-		_env.tonemap_exposure = lerpf(float(_a.exposure), float(_day.get("night_exposure", 1.15)), _night)
+		_env.tonemap_exposure = lerpf(float(_a.exposure), float(_day.get("night_exposure", 1.15)), _night) * exposure_mult
 	if _sun:
 		var day_energy := float(_a.sun_energy) * _sun_height
 		var night_energy := float(_day.get("moon_energy", 0.22))
 		_sun.light_energy = lerpf(day_energy, night_energy, _night) * (1.0 - gloom * 0.7 - fog * 0.35) + flash * 2.0
-		_sun.light_color = _c(_a.sun_color).lerp(_c(_day.get("moon_color", [0.6, 0.7, 1.0])), _night)
-		_sun.shadow_enabled = gloom < 0.85  # overcast: no hard shadows (and fewer shadow passes)
+		var sun_col := _c(_a.sun_color).lerp(_c(_day.get("low_sun", {}).get("color", _a.sun_color)), _golden)
+		_sun.light_color = sun_col.lerp(_c(_day.get("moon_color", [0.6, 0.7, 1.0])), _night)
+		# overcast: no hard shadows (and fewer shadow passes); never on where the tier has them off (D-135)
+		_sun.shadow_enabled = gloom < 0.85 and bool(Graphics.setting("shadows", true))
 
 
 # DayNight, every frame. elevation_deg is NEGATIVE at night; below the horizon the light is mirrored to the other
 # side of the sky and recoloured, which is the moon. night 0..1, dusk 0..1 (orange at the horizon).
-func set_time_of_day(elevation_deg: float, night: float, dusk: float, day: Dictionary) -> void:
+func set_time_of_day(elevation_deg: float, night: float, dusk: float, day: Dictionary, morning := 0.0) -> void:
 	if _a.is_empty():
 		return
 	_day = day
 	_night = night
 	_dusk = dusk
+	_morning = morning
+	_low_sun = DayNightRules.low_sun(elevation_deg, day)
+	_golden = DayNightRules.golden(elevation_deg, day)
 	var azimuth := float(day.get("sun_azimuth_deg", _a.sun_azimuth_deg))
 	var elev := elevation_deg
 	if elev < 0.0:  # the moon: the same arc, mirrored across the horizon and half a turn round the sky
 		elev = -elev
 		azimuth += 180.0
-	_sun_height = clampf(sin(deg_to_rad(maxf(elev, 0.0))) * 1.15, 0.0, 1.0)
+	# D-135: sqrt - a low sun still lights the street gold instead of fading out (the old curve was ~0.1 at 5 deg)
+	_sun_height = sqrt(clampf(sin(deg_to_rad(maxf(elev, 0.0))) * 1.15, 0.0, 1.0))
 	if _sun:
 		_sun.rotation = Vector3(deg_to_rad(-maxf(elev, 1.5)), deg_to_rad(azimuth), 0.0)
 	if _sky:
@@ -107,6 +182,9 @@ func _apply_env(env: Environment, a: Dictionary) -> void:
 	_sky.set_shader_parameter("curve", float(a.sky_curve))
 	_sky.set_shader_parameter("wind", Vector2(a.cloud_wind[0], a.cloud_wind[1]))
 	_sky.set_shader_parameter("cloud_scale", float(a.cloud_scale))
+	if a.has("dust_color"):  # D-162
+		_sky.set_shader_parameter("dust_color", _c(a.dust_color))
+		_sky.set_shader_parameter("red_dusk_color", _c(a.red_dusk_color))
 	if env.sky == null:
 		env.sky = Sky.new()
 	env.sky.sky_material = _sky
@@ -122,7 +200,7 @@ func _apply_env(env: Environment, a: Dictionary) -> void:
 	env.fog_sky_affect = float(a.fog_sky_affect)
 	env.fog_height = float(a.fog_height)
 	env.fog_height_density = float(a.fog_height_density)
-	env.tonemap_mode = Environment.TONE_MAPPER_FILMIC
+	env.tonemap_mode = Environment.TONE_MAPPER_AGX if str(a.get("tonemapper", "filmic")) == "agx" else Environment.TONE_MAPPER_FILMIC  # D-172
 	env.tonemap_white = float(a.tonemap_white)
 	env.tonemap_exposure = float(a.exposure)
 	env.adjustment_enabled = true
@@ -132,3 +210,18 @@ func _apply_env(env: Environment, a: Dictionary) -> void:
 
 func _c(v: Array) -> Color:
 	return Color(float(v[0]), float(v[1]), float(v[2]))
+
+
+# D-162 dust storm level 0..1 (WeatherDirector, blended): browns the sky and thickens the fog with it.
+func set_dust(d: float) -> void:
+	if is_equal_approx(d, _dust):
+		return
+	_dust = d
+	if _sky:
+		_sky.set_shader_parameter("dust", d)
+
+
+# D-162 the rare blood-red sunset after a dust storm, 0..1 (only shows while the sky has its dusk colour).
+func set_red_sky(r: float) -> void:
+	if _sky:
+		_sky.set_shader_parameter("red_dusk", r)

@@ -53,6 +53,13 @@
 		"weight": 6.0,
 		"value": 380.0
 	},
+	"railgun_dorn": {
+		"name": "Q.E.D.",
+		"category": "weapon",
+		"weight": 9.0,
+		"value": 5000.0,
+		"fixed_rarity": "unique"
+	},
 	"knife_combat": {
 		"name": "Combat Knife",
 		"category": "weapon",
@@ -234,7 +241,13 @@
 	"bottle_cap": {
 		"name": "Bottle Cap",
 		"category": "junk",
-		"weight": 0.01,
+		"weight": 0.0,
+		"value": 1.0
+	},
+	"casino_chip": {
+		"name": "Golden Loper Casino Chip",
+		"category": "junk",
+		"weight": 0.0,
 		"value": 1.0
 	},
 	"fake_map": {

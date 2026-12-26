@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://tools/landmarks/build_bunge_elevator.gd" id="1_bunge"]
+
+[node name="BuildBungeElevator" type="Node"]
+script = ExtResource("1_bunge")

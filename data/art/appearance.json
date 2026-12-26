@@ -1,5 +1,5 @@
 {
-	"note": "Character creator options (D-096, MakeHuman bodies D-131). A look is saved per character: {body, outfit, skin, height, hair, hair_color, hat, extra, accent} - body / outfit / hair / hat / extra are keys below (outfit must be one of the body's), skin and height are indexes into skins / heights_m, hair_color and accent into the colour lists. Every body + outfit is one MakeHuman export (assets/characters/makehuman_parts, Game engine skeleton) drawn as the CharacterAnimator model in model; hair is copied onto it from its own export (meshes matching hair_mesh_re) and recoloured; skin swaps the body texture. hats / extras: pieces built from simple shapes on a bone (CharacterAnimator gear: shape box / cylinder / cone / sphere, size, pos, rot_deg on that bone, metres), colour \"accent\" = the look's accent colour, \"dark\" = glass / strap black, or [r, g, b]; Head pieces sit 2.5 cm lower than on the old Quaternius heads. Add an option by adding a key; old saves with a removed key fall back to the default.",
+	"note": "Character creator options (D-096, MakeHuman bodies D-131). A look is saved per character: {body, outfit, skin, height, hair, hair_color, hat, extra, accent} - body / outfit / hair / hat / extra are keys below (outfit must be one of the body's), skin and height are indexes into skins / heights_m, hair_color and accent into the colour lists. Every body + outfit is one MakeHuman export (assets/characters/makehuman_parts, Game engine skeleton) drawn as the CharacterAnimator model in model; hair is copied onto it from its own export (meshes matching hair_mesh_re) and recoloured; skin swaps the body texture. hats / extras (D-169): \"build\" names a CharacterFit wearable, shaped by wear_shapes[build] (bone it rides on; for head wear band_deg = where its lower edge sits, degrees down from the top of the head [front, side, back], clear_m = clearance over the skull, press = the hair under it pressed flat to that thickness; body wear sizes in metres) and coloured in the look's accent colour. D-168: hair_styles \"skull\" = the head the hair was made on, in the head bone's space [centre x, top, centre z, width, share of the vertical move taken by hair hanging below the skull (default 1), m it is pushed out there (off the shoulders, default 0)] (m) - the hair is moved / scaled from it onto each body's own skull (the female exports came out ~10 cm high and male-sized). Skins are the MakeHuman textures with eyebrows painted in (tools/characters/paint_brows.py, which also turns the shorts' pink button brass); skin_look = the skin material (softer, less plastic). D-169 bodies \"hem_drop\" {outfit: {mesh_re, m, band_m}}: that clothing mesh's leg hems let down m metres (the heavy body's shorts stopped above the skin cut away under them - a see-through gap; unused since D-212 fits the outfits offline). Add an option by adding a key; old saves with a removed key fall back to the default.",
 	"model": "mh_human",
 	"bodies": {
 		"male_avg": {"name": "Male", "outfits": {"casual": "res://assets/characters/makehuman_parts/outfit_casual_male_avg.fbx", "work": "res://assets/characters/makehuman_parts/outfit_work_male_avg.fbx"}},
@@ -13,55 +13,62 @@
 		"shorts": {"name": "Tee and shorts"}
 	},
 	"skins": [
-		{"name": "Light", "texture": "res://assets/characters/makehuman_parts/textures/young_lightskinned_male_diffuse.png"},
-		{"name": "Fair", "texture": "res://assets/characters/makehuman_parts/textures/young_lightskinned_female_diffuse.png"},
-		{"name": "Olive", "texture": "res://assets/characters/makehuman_parts/textures/young_lightskinned_female_diffuse3.png"},
-		{"name": "Dark", "texture": "res://assets/characters/makehuman_parts/textures/young_darkskinned_male_diffuse.png"}
+		{"name": "Light", "texture": "res://assets/characters/makehuman_parts/textures/young_lightskinned_male_diffuse_brows.png"},
+		{"name": "Fair", "texture": "res://assets/characters/makehuman_parts/textures/young_lightskinned_female_diffuse_brows.png"},
+		{"name": "Olive", "texture": "res://assets/characters/makehuman_parts/textures/young_lightskinned_female_diffuse3_brows.png"},
+		{"name": "Dark", "texture": "res://assets/characters/makehuman_parts/textures/young_darkskinned_male_diffuse_brows.png"}
 	],
 	"skin_mesh_re": "^(outfit|body)_",
+	"skin_look": {"pore_tile": 40.0, "pore_rough": 0.15},
 	"heights_m": [1.55, 1.6, 1.65, 1.7, 1.75, 1.8, 1.85, 1.9, 1.95],
 	"hair_mesh_re": "^(short|afro|bob|long|ponytail|braid)\\d",
 	"hair_styles": {
 		"none": {"name": "Bald"},
-		"short": {"name": "Short", "from": "res://assets/characters/makehuman_parts/hair_short_male.fbx"},
-		"slicked": {"name": "Slicked back", "from": "res://assets/characters/makehuman_parts/hair_messy_male.fbx"},
-		"afro": {"name": "Short afro", "from": "res://assets/characters/makehuman_parts/hair_afro_male.fbx"},
-		"bob": {"name": "Bob", "from": "res://assets/characters/makehuman_parts/hair_bob_female.fbx"},
-		"ponytail": {"name": "Ponytail", "from": "res://assets/characters/makehuman_parts/hair_ponytail_female.fbx"},
-		"long": {"name": "Long", "from": "res://assets/characters/makehuman_parts/hair_long_female.fbx"}
+		"short": {"name": "Short", "from": "res://assets/characters/makehuman_parts/hair_short_male.fbx", "skull": [0.0, 0.158, 0.015, 0.181]},
+		"slicked": {"name": "Slicked back", "from": "res://assets/characters/makehuman_parts/hair_messy_male.fbx", "skull": [0.0, 0.158, 0.015, 0.181]},
+		"afro": {"name": "Short afro", "from": "res://assets/characters/makehuman_parts/hair_afro_male.fbx", "skull": [0.0, 0.172, 0.016, 0.182]},
+		"bob": {"name": "Bob", "from": "res://assets/characters/makehuman_parts/hair_bob_female.fbx", "skull": [0.0, 0.228, 0.013, 0.181]},
+		"ponytail": {"name": "Ponytail", "from": "res://assets/characters/makehuman_parts/hair_ponytail_female.fbx", "skull": [0.0, 0.234, 0.013, 0.181, 0.6], "glb": {"path": "res://assets/characters/hair_cards/ponytail/ponytail_hair_for_character.glb", "src_head": {"top": [0.45, 170.6, -6.2], "size": [16.5, 23.0, 19.5]}, "hair": true, "clear": 0.002, "alpha_cut": 0.3}},
+		"long": {"name": "Long", "from": "res://assets/characters/makehuman_parts/hair_long_female.fbx", "skull": [0.0, 0.235, 0.013, 0.181, 0.2, 0.02], "glb": {"path": "res://assets/characters/hair_cards/long/long_reddish_hair_for_game.glb", "parts_re": "^Object_[345]$", "ref_re": "^Object_2$", "hair": true, "clear": 0.008, "alpha_cut": 0.3, "with_part": true}}
 	},
 	"hair_colors": [[0.06, 0.05, 0.04], [0.2, 0.14, 0.08], [0.35, 0.22, 0.12], [0.55, 0.36, 0.18], [0.82, 0.66, 0.4], [0.55, 0.22, 0.08], [0.6, 0.6, 0.6], [0.2, 0.45, 0.75]],
 	"cloth_colors": [[0.3, 0.33, 0.2], [0.22, 0.26, 0.36], [0.14, 0.1, 0.07], [0.55, 0.12, 0.1], [0.45, 0.4, 0.28], [0.35, 0.3, 0.2], [0.08, 0.07, 0.07], [0.7, 0.7, 0.68], [0.15, 0.3, 0.55], [0.2, 0.42, 0.25], [0.75, 0.55, 0.15], [0.45, 0.2, 0.45], [0.85, 0.4, 0.12], [0.5, 0.5, 0.52]],
 	"hats": {
-		"none": {"name": "None", "parts": []},
-		"cap": {"name": "Ball cap", "parts": [
-			{"shape": "cylinder", "bone": "Head", "pos": [0, 0.15, -0.005], "size": [0.108, 0.07, 0], "color": "accent"},
-			{"shape": "box", "bone": "Head", "pos": [0, 0.12, 0.1], "size": [0.17, 0.012, 0.1], "color": "accent"}]},
-		"beanie": {"name": "Beanie", "parts": [
-			{"shape": "sphere", "bone": "Head", "pos": [0, 0.145, -0.01], "size": [0.112, 0, 0], "color": "accent"}]},
-		"hard_hat": {"name": "Hard hat", "parts": [
-			{"shape": "sphere", "bone": "Head", "pos": [0, 0.145, -0.005], "size": [0.118, 0, 0], "color": "accent", "metal": 0.2},
-			{"shape": "cylinder", "bone": "Head", "pos": [0, 0.13, -0.005], "size": [0.15, 0.012, 0], "color": "accent", "metal": 0.2}]},
-		"cowboy": {"name": "Cowboy hat", "parts": [
-			{"shape": "cylinder", "bone": "Head", "pos": [0, 0.145, -0.005], "size": [0.2, 0.012, 0], "color": "accent"},
-			{"shape": "cylinder", "bone": "Head", "pos": [0, 0.2, -0.005], "size": [0.095, 0.11, 0], "color": "accent"}]},
-		"bandana": {"name": "Bandana", "parts": [
-			{"shape": "cylinder", "bone": "Head", "pos": [0, 0.14, -0.005], "size": [0.107, 0.045, 0], "color": "accent"}]}
+		"none": {"name": "None"},
+		"cap": {"name": "Ball cap", "build": "cap"},
+		"beanie": {"name": "Beanie", "build": "beanie"},
+		"hard_hat": {"name": "Hard hat", "build": "hard_hat"},
+		"cowboy": {"name": "Cowboy hat", "build": "cowboy"},
+		"bandana": {"name": "Bandana", "build": "bandana"}
 	},
 	"extras": {
-		"none": {"name": "None", "parts": []},
-		"backpack": {"name": "Backpack", "parts": [
-			{"shape": "box", "bone": "spine_03", "pos": [0, -0.02, -0.18], "size": [0.28, 0.36, 0.13], "color": "accent"},
-			{"shape": "box", "bone": "spine_03", "pos": [0, 0.15, -0.18], "size": [0.26, 0.08, 0.14], "color": "dark"}]},
-		"bandolier": {"name": "Bandolier", "parts": [
-			{"shape": "box", "bone": "spine_03", "pos": [0, -0.03, 0.105], "size": [0.05, 0.46, 0.025], "rot_deg": [0, 0, 38], "color": "accent"},
-			{"shape": "box", "bone": "spine_03", "pos": [0, -0.03, -0.1], "size": [0.05, 0.46, 0.025], "rot_deg": [0, 0, -38], "color": "accent"}]},
-		"goggles": {"name": "Goggles", "parts": [
-			{"shape": "cylinder", "bone": "Head", "pos": [0, 0.065, -0.005], "size": [0.106, 0.025, 0], "color": "dark"},
-			{"shape": "cylinder", "bone": "Head", "pos": [0.035, 0.063, 0.1], "size": [0.026, 0.02, 0], "rot_deg": [90, 0, 0], "color": "accent", "metal": 0.6},
-			{"shape": "cylinder", "bone": "Head", "pos": [-0.035, 0.063, 0.1], "size": [0.026, 0.02, 0], "rot_deg": [90, 0, 0], "color": "accent", "metal": 0.6}]},
-		"scarf": {"name": "Scarf", "parts": [
-			{"shape": "cylinder", "bone": "neck_01", "pos": [0, 0.03, 0.0], "size": [0.075, 0.07, 0], "color": "accent"}]}
+		"none": {"name": "None"},
+		"backpack": {"name": "Backpack", "build": "backpack"},
+		"bandolier": {"name": "Bandolier", "build": "bandolier"},
+		"goggles": {"name": "Goggles", "build": "goggles"},
+		"scarf": {"name": "Scarf", "build": "scarf"}
 	},
-	"dark": [0.06, 0.06, 0.07]
+	"wear_fit": {
+		"note": "session 12-11: per wear build, per body (or * for all): offset (m, in the bone's space: the head bone for hats / goggles, spine_03 for packs / sash / scarf), turn (deg) and scale, applied on top of the fitted shape. tests/wear_fit measures every item on every body.",
+		"cap": {"*": {"offset_m": [0, 0, 0], "rot_deg": [0, 0, 0], "scale": 1.0}},
+		"beanie": {"*": {"offset_m": [0, 0, 0], "rot_deg": [0, 0, 0], "scale": 1.0}},
+		"hard_hat": {"*": {"offset_m": [0, 0, 0], "rot_deg": [0, 0, 0], "scale": 1.0}},
+		"cowboy": {"*": {"offset_m": [0, 0, 0], "rot_deg": [0, 0, 0], "scale": 1.0}},
+		"bandana": {"*": {"offset_m": [0, 0, 0], "rot_deg": [0, 0, 0], "scale": 1.0}},
+		"goggles": {"*": {"offset_m": [0, 0, 0], "rot_deg": [0, 0, 0], "scale": 1.0}},
+		"backpack": {"*": {"offset_m": [0, 0, 0], "rot_deg": [0, 0, 0], "scale": 1.0}},
+		"bandolier": {"*": {"offset_m": [0, 0, 0], "rot_deg": [0, 0, 0], "scale": 1.0}},
+		"scarf": {"*": {"offset_m": [0, 0, 0], "rot_deg": [0, 0, 0], "scale": 1.0}}
+	},
+	"wear_shapes": {
+		"cap": {"bone": "Head", "band_deg": [72, 86, 102], "clear_m": 0.012, "lift_m": 0.012, "visor_m": 0.075, "visor_span_deg": 75, "visor_droop_m": 0.02, "press": {"deg": [72, 86, 102], "flat_m": 0.006}, "glb": {"path": "res://assets/characters/wear/cap/simple_baseball_cap.glb", "yaw_deg": 180.0, "src_head": {"top": [1.1245, 0.115, -2.795], "size": [0.3, 0.39, 0.31]}, "clear": 0.009, "tint_re": "Cap_blue"}},
+		"beanie": {"bone": "Head", "band_deg": [78, 90, 104], "clear_m": 0.01, "lift_m": 0.022, "cuff_deg": 14, "cuff_m": 0.008, "press": {"deg": [78, 90, 104], "flat_m": 0.006}, "glb": {"path": "res://assets/characters/wear/beanie/knit_hat_grey_beanie.glb", "parts_re": "^Object_1[01]$", "ref_re": "^Object_6$", "clear": 0.009, "tint_re": "FABRIC|band"}},
+		"hard_hat": {"bone": "Head", "band_deg": [76, 84, 94], "clear_m": 0.03, "lift_m": 0.015, "brim_m": [0.05, 0.028, 0.035], "press": {"deg": [76, 84, 94], "flat_m": 0.01}, "glb": {"path": "res://assets/characters/wear/hard_hat/hard_hat_scan_medpoly.glb", "yaw_deg": 180.0, "src_head": {"top": [2.57, 2.02, -1.15], "size": [1.6, 2.8, 1.85]}, "clear": 0.014, "lift": 0.04, "tip_back_deg": 10.0}},
+		"cowboy": {"bone": "Head", "band_deg": [80, 86, 98], "clear_m": 0.014, "crown_m": 0.035, "taper": 0.14, "pinch_m": 0.03, "crease_m": 0.028, "brim_m": [0.075, 0.07, 0.075], "curl_m": 0.035, "droop_m": 0.012, "press": {"deg": [80, 86, 98], "flat_m": 0.008}, "glb": {"path": "res://assets/characters/wear/cowboy_hat/leather_cowboy_hat.glb", "fix_axis": [-0.9128, 0.0, -0.4084], "fix_deg": 12.83, "src_head": {"top": [0.03, 0.138, -0.005], "size": [0.245, 0.45, 0.3]}, "clear": 0.012, "lift": 0.035, "tip_back_deg": 9.0}},
+		"bandana": {"bone": "Head", "band_deg": [70, 90, 104], "clear_m": 0.006, "press": {"deg": [70, 90, 104], "flat_m": 0.004}},
+		"goggles": {"bone": "Head", "band_deg": [62, 82, 96], "strap_deg": 7, "clear_m": 0.01, "lens_r_m": 0.022, "lens_apart_rad": 0.33, "press": {"deg": [65.5, 85.5, 99.5], "lo_deg": [58.5, 78.5, 92.5], "flat_m": 0.006}, "glb": {"path": "res://assets/characters/wear/goggles/aviation_goggles_revised.glb", "src_head": {"top": [0.0, 1.8, -0.019], "size": [0.168, 0.24, 0.2]}, "clear": 0.002}},
+		"backpack": {"bone": "spine_03", "size_m": [0.3, 0.42, 0.15], "below_neck_m": 0.06, "strap_x_m": 0.085, "strap_front_m": 0.24, "strap_w_m": 0.045},
+		"bandolier": {"bone": "spine_03", "shoulder_x_m": 0.1, "hip_x_m": 0.16, "hip_up_m": 0.06, "width_m": 0.05},
+		"scarf": {"bone": "spine_03", "thick_m": 0.022, "low_m": 0.0, "ends_m": 0.22}
+	}
 }

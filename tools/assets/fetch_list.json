@@ -1,0 +1,137 @@
+[
+ {
+  "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/cotton_jersey/cotton_jersey_diff_1k.jpg",
+  "path": "res://assets/characters/cloth/cotton_jersey/cotton_jersey_diff_1k.jpg",
+  "size": -1
+ },
+ {
+  "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/cotton_jersey/cotton_jersey_nor_gl_1k.jpg",
+  "path": "res://assets/characters/cloth/cotton_jersey/cotton_jersey_nor_gl_1k.jpg",
+  "size": -1
+ },
+ {
+  "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/cotton_jersey/cotton_jersey_rough_1k.jpg",
+  "path": "res://assets/characters/cloth/cotton_jersey/cotton_jersey_rough_1k.jpg",
+  "size": -1
+ },
+ {
+  "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/jersey_melange/jersey_melange_diff_1k.jpg",
+  "path": "res://assets/characters/cloth/jersey_melange/jersey_melange_diff_1k.jpg",
+  "size": -1
+ },
+ {
+  "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/jersey_melange/jersey_melange_nor_gl_1k.jpg",
+  "path": "res://assets/characters/cloth/jersey_melange/jersey_melange_nor_gl_1k.jpg",
+  "size": -1
+ },
+ {
+  "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/jersey_melange/jersey_melange_rough_1k.jpg",
+  "path": "res://assets/characters/cloth/jersey_melange/jersey_melange_rough_1k.jpg",
+  "size": -1
+ },
+ {
+  "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/denim_fabric/denim_fabric_diff_1k.jpg",
+  "path": "res://assets/characters/cloth/denim_fabric/denim_fabric_diff_1k.jpg",
+  "size": -1
+ },
+ {
+  "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/denim_fabric/denim_fabric_nor_gl_1k.jpg",
+  "path": "res://assets/characters/cloth/denim_fabric/denim_fabric_nor_gl_1k.jpg",
+  "size": -1
+ },
+ {
+  "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/denim_fabric/denim_fabric_rough_1k.jpg",
+  "path": "res://assets/characters/cloth/denim_fabric/denim_fabric_rough_1k.jpg",
+  "size": -1
+ },
+ {
+  "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/stretch_poplin/stretch_poplin_diff_1k.jpg",
+  "path": "res://assets/characters/cloth/stretch_poplin/stretch_poplin_diff_1k.jpg",
+  "size": -1
+ },
+ {
+  "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/stretch_poplin/stretch_poplin_nor_gl_1k.jpg",
+  "path": "res://assets/characters/cloth/stretch_poplin/stretch_poplin_nor_gl_1k.jpg",
+  "size": -1
+ },
+ {
+  "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/stretch_poplin/stretch_poplin_rough_1k.jpg",
+  "path": "res://assets/characters/cloth/stretch_poplin/stretch_poplin_rough_1k.jpg",
+  "size": -1
+ },
+ {
+  "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rough_linen/rough_linen_diff_1k.jpg",
+  "path": "res://assets/characters/cloth/rough_linen/rough_linen_diff_1k.jpg",
+  "size": -1
+ },
+ {
+  "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rough_linen/rough_linen_nor_gl_1k.jpg",
+  "path": "res://assets/characters/cloth/rough_linen/rough_linen_nor_gl_1k.jpg",
+  "size": -1
+ },
+ {
+  "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rough_linen/rough_linen_rough_1k.jpg",
+  "path": "res://assets/characters/cloth/rough_linen/rough_linen_rough_1k.jpg",
+  "size": -1
+ },
+ {
+  "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/knitted_fleece/knitted_fleece_diff_1k.jpg",
+  "path": "res://assets/characters/cloth/knitted_fleece/knitted_fleece_diff_1k.jpg",
+  "size": -1
+ },
+ {
+  "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/knitted_fleece/knitted_fleece_nor_gl_1k.jpg",
+  "path": "res://assets/characters/cloth/knitted_fleece/knitted_fleece_nor_gl_1k.jpg",
+  "size": -1
+ },
+ {
+  "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/knitted_fleece/knitted_fleece_rough_1k.jpg",
+  "path": "res://assets/characters/cloth/knitted_fleece/knitted_fleece_rough_1k.jpg",
+  "size": -1
+ },
+ {
+  "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/brown_leather/brown_leather_albedo_1k.jpg",
+  "path": "res://assets/characters/cloth/brown_leather/brown_leather_diff_1k.jpg",
+  "size": -1
+ },
+ {
+  "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/brown_leather/brown_leather_nor_gl_1k.jpg",
+  "path": "res://assets/characters/cloth/brown_leather/brown_leather_nor_gl_1k.jpg",
+  "size": -1
+ },
+ {
+  "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/brown_leather/brown_leather_rough_1k.jpg",
+  "path": "res://assets/characters/cloth/brown_leather/brown_leather_rough_1k.jpg",
+  "size": -1
+ },
+ {
+  "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/fabric_leather_02/fabric_leather_02_diff_1k.jpg",
+  "path": "res://assets/characters/cloth/fabric_leather_02/fabric_leather_02_diff_1k.jpg",
+  "size": -1
+ },
+ {
+  "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/fabric_leather_02/fabric_leather_02_nor_gl_1k.jpg",
+  "path": "res://assets/characters/cloth/fabric_leather_02/fabric_leather_02_nor_gl_1k.jpg",
+  "size": -1
+ },
+ {
+  "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/fabric_leather_02/fabric_leather_02_rough_1k.jpg",
+  "path": "res://assets/characters/cloth/fabric_leather_02/fabric_leather_02_rough_1k.jpg",
+  "size": -1
+ },
+ {
+  "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/hessian_230/hessian_230_diff_1k.jpg",
+  "path": "res://assets/characters/cloth/hessian_230/hessian_230_diff_1k.jpg",
+  "size": -1
+ },
+ {
+  "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/hessian_230/hessian_230_nor_gl_1k.jpg",
+  "path": "res://assets/characters/cloth/hessian_230/hessian_230_nor_gl_1k.jpg",
+  "size": -1
+ },
+ {
+  "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/hessian_230/hessian_230_rough_1k.jpg",
+  "path": "res://assets/characters/cloth/hessian_230/hessian_230_rough_1k.jpg",
+  "size": -1
+ }
+]

@@ -112,7 +112,8 @@ func _ready() -> void:
 		var mats: Dictionary = d.materials.duplicate(true)
 		mats.accent.color = style.accent
 		var k := LandmarkKit.new("Poi%02d" % i, mats)
-		var sign_text := str(p.name).to_upper() if str(p.name) != "" else str(style.sign)
+		var real_name := str(d.get("name_fixes", {}).get(str(p.name), p.name))  # D-197 OSM spelling slips
+		var sign_text := real_name.to_upper() if real_name != "" else str(style.sign)
 		var loot := PoiBuilding.build(k, key, p.style, style, width, depth, sign_text, rng)
 		var msg := k.save("%s/%s.scn" % [d.out_dir, key])
 		var ll := proj.to_lat_lon(float(rect.centre.x), float(rect.centre.y))
@@ -123,7 +124,7 @@ func _ready() -> void:
 			"exclusion_radius_m": snappedf(maxf(width, depth) * 0.5 + 2.0 + canopy, 0.1),
 			"terrain_pad": [-width * 0.5 - 2.0, -depth * 0.5 - 2.0 - canopy, width * 0.5 + 2.0, depth * 0.5 + 2.0],
 			"no_plant_rects": [[-width * 0.5 - 1.0, -depth * 0.5 - 1.0 - canopy, width * 0.5 + 1.0, depth * 0.5 + 1.0]],
-			"terrain_pad_blend_m": 6.0, "style": p.style, "name": p.name}
+			"terrain_pad_blend_m": 6.0, "style": p.style, "name": real_name}
 		_say("%s: %s '%s' (%s) %.0f x %.0f m at (%.0f, %.0f), %d loot  | %s" % [key, p.style, p.name, p.tag, width, depth,
 			rect.centre.x, rect.centre.y, loot, msg])
 	var f := FileAccess.open(str(d.out_list), FileAccess.WRITE)

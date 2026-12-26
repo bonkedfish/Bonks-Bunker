@@ -27,10 +27,12 @@ var _near := false           # local player at (or near) the round's course
 var _scored := -1            # holes scored on the local card, to pop the scorecard when it changes
 var _dg: Node
 var _me: Node
+var _prompts: Array[Rect2] = []  # D-211 what the last draw put at the bottom centre
 
 
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	add_to_group("bottom_prompts")  # D-211 captions move above it
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_font = ThemeDB.fallback_font
 	_bg.bg_color = Color(0, 0, 0, 0.55)
@@ -73,6 +75,7 @@ func _process(delta: float) -> void:
 
 
 func _draw() -> void:
+	_prompts.clear()
 	if _dg == null or _me == null:
 		return
 	var e: Dictionary = _dg.my_entry()
@@ -117,6 +120,7 @@ func _hole_line(e: Dictionary, c: DiscCourse, to_basket: float) -> void:
 		hint = ("Go to the tee  (%d ft)" if int(e.throws) == 0 else "Walk to your disc  (%d ft)") % roundi(away * FT)
 	elif not _me.disc.active:
 		hint = "Press 3 to take out a disc"
+	_prompts.append(Rect2(size.x * 0.5 - 330.0, size.y - 262.0, 660.0, 62.0))
 	_panel_text(Vector2(size.x * 0.5, size.y - 262.0), [text, hint], 17, [Color(1.0, 0.92, 0.7), Color(0.6, 0.9, 1.0)])
 
 
@@ -187,9 +191,8 @@ func _bag(to_basket: float) -> void:
 	var th: Node = _me.disc
 	var have: PackedStringArray = th.carried()
 	var w := 640.0
-	var subs := get_tree().get_first_node_in_group("subtitles")
-	var top: float = subs.caption_top() - get_global_rect().position.y if subs else INF  # NPC lines below it (D-120)
-	var r := Rect2(size.x * 0.5 - w * 0.5, minf(size.y - 190.0, top - 112.0), w, 86.0)
+	var r := Rect2(size.x * 0.5 - w * 0.5, size.y - 190.0, w, 86.0)
+	_prompts.append(r.grow_side(SIDE_TOP, 20.0))
 	draw_style_box(_bg, r)
 	var x := r.get_center().x - have.size() * 7.0 + 7.0  # one dot per carried disc above the panel (D-119)
 	for id: String in have:
@@ -307,3 +310,7 @@ func _panel_text(top_centre: Vector2, lines: Array, font_size: int, colors: Arra
 func _text(at: Vector2, text: String, font_size: int, col: Color) -> void:
 	draw_string_outline(_font, at, text, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size, 4, Color(0, 0, 0, 0.85))
 	draw_string(_font, at, text, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size, col)
+
+
+func prompt_rects() -> Array[Rect2]:
+	return _prompts

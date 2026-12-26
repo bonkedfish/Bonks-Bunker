@@ -1,15 +1,17 @@
 # YanneyLookTest — checks the Yanney Park landmarks (D-047): hosts a throwaway world, screenshots the tower, gardens,
 # pavilion, amphitheater, ERC/marina and splashground into res://tests/_look/yanney_*.png, then walks the local
-# player up the Gottschalk Tower stair cage (scripted move_forward input) and screenshots the view from the deck.
+# player up the Gottschalk Tower's stair (scripted move_forward input) and screenshots the view from the deck.
 # Results also go to tests/_look/yanney_result.txt. Depends on: scenes/main.tscn, SaveStore, LandmarkLoader nodes.
 extends Node
 
 const OUT_DIR := "res://tests/_look"
 const SHOTS := [
 	["yanney_tower.png", Vector3(-348, 1.7, 18), Vector3(-327, 12, 42)],
-	["yanney_gardens_air.png", Vector3(-290, 70, -95), Vector3(-375, 0, -190)],
-	["yanney_gardens_ground.png", Vector3(-392, 1.7, -140), Vector3(-430, 1, -150)],
-	["yanney_pavilion.png", Vector3(-335, 1.7, -168), Vector3(-299, 3, -180)],
+	["yanney_gardens_air.png", Vector3(-400, 45, 35), Vector3(-395, 0, -50)],
+	["yanney_gardens_ground.png", Vector3(-428, 1.7, -28), Vector3(-405, 1, -52)],
+	["yanney_pavilion.png", Vector3(-386, 1.9, -62), Vector3(-372, 2, -92)],
+	["yanney_labyrinth.png", Vector3(-352, 4.0, 24), Vector3(-366, 0, 10)],
+	["yanney_ship.png", Vector3(-342, 2.2, 293), Vector3(-330, 2, 307)],
 	["yanney_amphitheater.png", Vector3(-310, 4.0, 78), Vector3(-280, 4, 122)],
 	["yanney_erc.png", Vector3(-306, 3.0, 228), Vector3(-340, 2, 205)],
 	["yanney_splashground.png", Vector3(-362, 9.0, 232), Vector3(-383, 0, 257)],
@@ -61,23 +63,22 @@ func _climb() -> void:
 		_say("climb: no yanney_tower node")
 		return
 	var o := tower.global_position
-	_player.global_position = o + Vector3(-4.5, 0.3, 3.0)
+	var f := Transform3D(Basis(Vector3.UP, deg_to_rad(-13.7)), o)
+	_player.global_position = f * Vector3(0.2, 0.3, -7.6)
 	_player.velocity = Vector3.ZERO
 	var pc: Camera3D = _player.get_node("Head/Camera3D") if _player.has_node("Head/Camera3D") else null
 	if pc:
 		pc.make_current()
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	await get_tree().create_timer(1.0).timeout
-	var path: Array[Vector2] = [Vector2(-1.0, 3.0)]
-	for i in 16:
-		if i % 2 == 0:
-			path.append_array([Vector2(-1.0, 6.2), Vector2(1.0, 6.2)])
-		else:
-			path.append_array([Vector2(1.0, 3.0), Vector2(-1.0, 3.0)])
-	path.append(Vector2(3.0, -2.5))
+	var path: Array[Vector2] = [Vector2(1.0, -3.9)]  # D-219: eight flights, south in the lane at x 1.09, north in the one at -0.09
+	for i in 8:
+		path.append(Vector2(1.09 if i % 2 == 0 else -0.09, -2.6 if i % 2 == 0 else 2.6))
+		path.append(Vector2(1.09 if i % 2 == 0 else -0.09, 2.6 if i % 2 == 0 else -2.6))
+	path.append(Vector2(0.0, -4.6))
 	var t0 := Time.get_ticks_msec()
 	for wp: Vector2 in path:
-		var target := Vector3(o.x + wp.x, 0, o.z + wp.y)
+		var target := f * Vector3(wp.x, 0, wp.y)
 		var start := Time.get_ticks_msec()
 		while Time.get_ticks_msec() - start < 6000:
 			var to := target - _player.global_position
@@ -90,7 +91,7 @@ func _climb() -> void:
 		Input.action_release("move_forward")
 	await get_tree().create_timer(0.5).timeout
 	var h := _player.global_position.y - o.y
-	_say("climb: %.1f s, ended %.2f m above the tower base at local %s (deck is 21 m)" % [
+	_say("climb: %.1f s, ended %.2f m above the tower base at local %s (deck is 18.3 m)" % [
 		(Time.get_ticks_msec() - t0) / 1000.0, h, (_player.global_position - o).snapped(Vector3.ONE * 0.1)])
 	_player.yaw = atan2(-(-48.0), -(-232.0))  # toward the gardens (NNW)
 	_player.pitch = -0.25

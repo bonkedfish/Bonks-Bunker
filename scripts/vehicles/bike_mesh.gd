@@ -226,6 +226,22 @@ static func _grips_of(sh: Dictionary) -> Array[Vector3]:
 	return [head + Vector3(-0.36, 0.2, 0.06), head + Vector3(0.36, 0.2, 0.06)]
 
 
+# D-204: where the rider's backside goes - the top of the seat, a little behind the tank (bike frame). Same numbers
+# as body() uses for the tank and seat boxes.
+static func seat_point(id: String) -> Vector3:
+	var sh: Dictionary = BikeRules.bike(id).shape
+	var tank: Array = sh.tank
+	var head_z := -float(sh.wheelbase) * 0.5 + 0.3
+	var seat_z0 := head_z + float(tank[0]) * 0.5 + 0.08 + float(tank[0]) * 0.5 - 0.02
+	var along := 0.17
+	match str(sh.fenders):
+		"dirt", "moto":
+			along = 0.22
+		"cruiser":
+			along = 0.1  # against the seat's back rest
+	return Vector3(0, float(sh.seat_h) + 0.025, seat_z0 + along)
+
+
 # D-124: left and right foot peg points, bike frame (rearsets on the street bikes, forward controls on the cruiser).
 static func pegs(id: String) -> Array[Vector3]:
 	return _pegs_of(BikeRules.bike(id).shape)

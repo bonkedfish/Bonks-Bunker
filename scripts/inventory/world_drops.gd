@@ -12,6 +12,7 @@
 class_name WorldDrops
 extends Node3D
 
+const GroundSnap := preload("res://scripts/world/ground_snap.gd")
 const LAYER := 8  # layer 4 = interactables (bit value 8)
 const GROUND_MASK := 17  # world + water bed
 
@@ -42,6 +43,7 @@ func _ready() -> void:
 		mesh.material = mat
 		_meshes[cat] = mesh
 	multiplayer.peer_connected.connect(_on_peer_connected)
+	_watch_cells.call_deferred()
 
 
 func display_name(id: int) -> String:
@@ -140,6 +142,8 @@ func _enforce_cap(pos: Vector3) -> void:
 	var cell: Vector2i = streamer.grid.cell_of(pos)
 	var ids: Array = []
 	for id: int in drops:
+		if str((drops[id][3] as Dictionary).get("rarity", "")) == "unique":
+			continue  # D-219 one of a kind: the cap never takes it
 		if streamer.grid.cell_of(drops[id][2]) == cell:
 			ids.append(id)
 	for id: int in DropRules.over_cap(ids, int(DropRules.tuning().per_cell_cap)):
@@ -150,6 +154,25 @@ func _ground(p: Vector3) -> Vector3:
 	var q := PhysicsRayQueryParameters3D.create(p + Vector3.UP * 1.5, p + Vector3.DOWN * 4.0, GROUND_MASK)
 	var hit := get_world_3d().direct_space_state.intersect_ray(q)
 	return hit.position if not hit.is_empty() else p
+
+
+func _watch_cells() -> void:
+	var streamer := get_tree().get_first_node_in_group("world_streamer")
+	if streamer and streamer.has_signal("cell_loaded"):
+		streamer.cell_loaded.connect(_lift_out.bind(streamer))
+
+
+# D-214, every peer: things dropped before the roads were solid lie inside them; on top once their cell is there.
+func _lift_out(c: Vector2i, streamer: Node) -> void:
+	for i in 2:  # the cell's colliders count from the next physics frame
+		await get_tree().physics_frame
+	for id: int in drops:
+		var d: Array = drops[id]
+		if streamer.grid.cell_of(d[2]) != c or not _bodies.has(id):
+			continue
+		var on_top := GroundSnap.up(get_world_3d().direct_space_state, d[2])
+		_bodies[id].position.y += on_top.y - (d[2] as Vector3).y
+		d[2] = on_top
 
 
 func _sender_player() -> Node:

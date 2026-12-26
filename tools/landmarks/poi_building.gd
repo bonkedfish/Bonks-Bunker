@@ -21,7 +21,7 @@ static func build(k: LandmarkKit, key: String, kind: String, style: Dictionary, 
 	var hw := width * 0.5
 	var hd := depth * 0.5
 	_shell(k, str(style.wall), hw, hd)
-	_sign(k, sign_text, hw, hd)
+	_sign(k, sign_text, hw, hd, kind)
 	var light := OmniLight3D.new()
 	light.name = "Light"
 	light.position = Vector3(0, WALL_H - 0.6, 0)
@@ -91,20 +91,11 @@ static func _shell(k: LandmarkKit, wall: String, hw: float, hd: float) -> void:
 	k.block(Vector3(-hw, WALL_H - 0.9, -hd - 0.25), Vector3(hw, WALL_H + 1.3, -hd), "accent", false)  # sign band
 
 
-static func _sign(k: LandmarkKit, text: String, hw: float, hd: float) -> void:
-	var l := Label3D.new()
-	l.name = "Sign"
-	l.text = text
-	l.font_size = 140 if text.length() <= 12 else 90
-	l.pixel_size = 0.01
-	l.outline_size = 10
-	l.modulate = Color(0.95, 0.92, 0.85)
-	l.shaded = true
-	l.double_sided = false
-	l.position = Vector3(0, WALL_H + 0.2, -hd - 0.27)
-	l.rotation.y = PI  # Label3D reads from +Z; the front is -Z
-	l.visibility_range_end = 250.0
-	k.root.add_child(l)
+# D-197 channel letters on the accent sign band (front = -Z, so turned round), in the style's font.
+static func _sign(k: LandmarkKit, text: String, hw: float, hd: float, kind := "store") -> void:
+	var style := "channel_retro" if kind == "diner" or kind == "gas_station" else "channel_letters"
+	SignMaker.make(k.root, {"text": text, "pos": [0, WALL_H + 0.2, -hd - 0.26], "yaw_deg": 180.0,
+		"size": 140 if text.length() <= 12 else 90, "visible_m": 250.0}, "Sign", style)
 
 
 # Two or three shelf rows running front-to-back, each a loot container.

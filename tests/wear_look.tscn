@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://tests/wear_look.gd" id="1_wl"]
+
+[node name="WearLook" type="Node"]
+script = ExtResource("1_wl")

@@ -1,0 +1,99 @@
+{
+	"note": "D-212 what bake_zombie_look.py bakes per zombie model. Islands are 'surface.island' (UV islands numbered by the baker; --islands draws them). skin / cloth: which islands are which (the rest - hair, metal, teeth, eyes - gets no tint). skin_rects: bare skin inside a cloth island (u0,v0,u1,v1). dyed: red there is dyed cloth or paint, not blood - faded instead of dried. alpha: the texture has cut-outs. rotten: the far-gone variant (bones painted by the baker). cloth_sat: colour kept in the cloth (default 0.55); cloth_light: x its brightness.",
+	"models": {
+		"mx_warzombie": {
+			"fbx": "res://assets/characters/mixamo/characters/Warzombie F Pedroso.fbx",
+			"eye_islands": ["0.107"],
+			"atlases": {
+				"mx_warzombie": {
+					"source": "Warzombie F Pedroso_0.png",
+					"normal": "Warzombie F Pedroso_2.png",
+					"skin": ["0.0", "0.4", "0.29", "0.14", "0.8", "0.30", "0.47", "0.60", "0.2", "0.3", "0.7", "0.9", "0.91"],
+					"cloth": ["0.61", "0.59", "0.95", "0.1", "0.26", "0.32", "0.38", "0.52", "0.55", "0.89", "0.82", "0.90", "0.33", "0.54", "0.35", "0.53", "0.5"]
+				}
+			}
+		},
+		"mx_zombiegirl": {
+			"fbx": "res://assets/characters/mixamo/characters/Zombiegirl W Kurniawan.fbx",
+			"eye_islands": ["0.10"],
+			"atlases": {
+				"mx_zombiegirl": {
+					"source": "Zombiegirl W Kurniawan_1.png",
+					"normal": "Zombiegirl W Kurniawan_3.png",
+					"skin": ["0.0", "0.7", "0.8", "0.12", "0.13", "0.14", "0.15", "0.16", "0.11", "0.17", "0.18", "0.21"],
+					"cloth": ["3.*", "4.*", "5.*", "6.*"],
+					"alpha": true
+				}
+			}
+		},
+		"mx_parasite": {
+			"fbx": "res://assets/characters/mixamo/characters/Parasite L Starkie.fbx",
+			"eye_islands": ["0.14"],
+			"atlases": {
+				"mx_parasite": {
+					"source": "Parasite L Starkie_1.png",
+					"normal": "Parasite L Starkie_3.png",
+					"skin": ["0.2", "0.23", "0.24", "0.5", "0.12", "0.18", "0.16", "0.9", "0.11", "0.13", "0.8", "0.0", "0.7", "0.6", "0.17", "0.15", "0.34"],
+					"cloth": ["0.3", "0.1", "1.*"],
+					"alpha": true
+				}
+			}
+		},
+		"mx_copzombie": {
+			"fbx": "res://assets/characters/mixamo/characters/copzombie_l_actisdato.fbx",
+			"eye_islands": ["2.0"],
+			"atlases": {
+				"mx_copzombie": {
+					"source": "copzombie_l_actisdato_0.png",
+					"normal": "copzombie_l_actisdato_2.png",
+					"skin": ["4.4", "4.41", "4.48"],
+					"cloth": ["4.32", "4.1", "4.33", "4.42", "3.3", "4.0", "4.19", "4.26", "4.30"],
+					"alpha": true,
+					"skin_rects": [
+						[0.0, 0.79, 0.19, 0.965]
+					]
+				}
+			}
+		},
+		"mx_warrok": {
+			"fbx": "res://assets/characters/mixamo/characters/Warrok W Kurniawan.fbx",
+			"eye_islands": ["0.43"],
+			"atlases": {
+				"mx_warrok": {
+					"source": "Warrok W Kurniawan_0.png",
+					"normal": "Warrok W Kurniawan_2.png",
+					"skin": ["0.3", "0.33", "0.11", "0.23", "0.0", "0.39", "0.19", "0.15", "0.6"],
+					"cloth": ["0.36", "0.37", "0.38", "0.44", "0.2", "0.5", "0.12", "0.13", "0.18", "0.8", "0.9", "0.14", "0.29", "0.40", "0.10", "0.41", "0.42"],
+					"dyed": true,
+					"cloth_sat": 0.2,
+					"cloth_light": 0.5
+				}
+			}
+		},
+		"mx_ch10": {
+			"fbx": "res://assets/characters/mixamo/characters/Ch10_nonPBR.fbx",
+			"eye_islands": ["0.3"],
+			"atlases": {
+				"mx_ch10_skin": {
+					"source": "Ch10_nonPBR_0.png",
+					"normal": "Ch10_nonPBR_6.png",
+					"skin": ["0.0", "0.1", "0.2", "0.4", "0.62", "0.63"],
+					"cloth": []
+				},
+				"mx_ch10_cloth": {
+					"source": "Ch10_nonPBR_1.png",
+					"normal": "Ch10_nonPBR_7.png",
+					"skin": [],
+					"cloth": ["1.*"]
+				},
+				"mx_ch10_rot": {
+					"source": "Ch10_nonPBR_0.png",
+					"normal": "Ch10_nonPBR_6.png",
+					"skin": ["0.0", "0.1", "0.2", "0.4", "0.62", "0.63"],
+					"cloth": [],
+					"rotten": true
+				}
+			}
+		}
+	}
+}

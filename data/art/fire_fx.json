@@ -1,0 +1,8 @@
+{
+	"note": "D-154 fire, steam and water, presentation only (every peer, never synced). Spots: baked FxSpots in the cells (house_details, chances in building_looks.json details.street_life fx_*: 'burn' inside some burned houses, 'drip' under house eaves and off big buildings' pipes) plus the existing barrel and manhole clutter (a seeded share of barrels burn, of manholes steam). Only the nearest few within reach_m get a pooled emitter, the counts from the graphics tier (fx_fires / fx_lights / fx_smoke / fx_steam / fx_drips); fire lights flicker (no shadows). Drips come faster the wetter it is (global wetness). Sounds: one crackle loop on the nearest fire, one hiss on the nearest vent, drips as one-shots near the camera.",
+	"barrel_lit_chance": 0.3,
+	"manhole_steam_chance": 0.25,
+	"fire": {"reach_m": 90.0, "barrel": {"lift_m": 0.95, "size": 0.35, "amount": 24, "light_energy": 1.6, "light_range": 7.0}, "burn": {"lift_m": 0.0, "size": 1.4, "amount": 40, "light_energy": 3.0, "light_range": 12.0}, "colors": [[1.0, 0.85, 0.4], [1.0, 0.45, 0.1], [0.4, 0.12, 0.05]], "smoke_amount": 16, "smoke_color": [0.18, 0.17, 0.16, 0.5], "light_color": [1.0, 0.6, 0.3]},
+	"steam": {"reach_m": 45.0, "amount": 18, "color": [0.88, 0.88, 0.88, 0.5], "rise_mps": 1.2},
+	"drip": {"reach_m": 25.0, "amount": 6, "dry_rate": 0.15, "color": [0.7, 0.78, 0.85, 0.8], "sound_m": 8.0}
+}

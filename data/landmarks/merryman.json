@@ -30,55 +30,52 @@
    "roughness": 0.9
   },
   "floor": {
-   "texture": "concrete_slab",
-   "tile_m": 2.0,
+   "worn": "lino",
    "color": [
-    1.1,
-    1.08,
-    1.0
+    0.44,
+    0.4,
+    0.34
    ]
   },
   "tile": {
+   "worn": "terrazzo",
    "color": [
-    0.78,
-    0.78,
-    0.76
-   ],
-   "roughness": 0.4
+    0.56,
+    0.53,
+    0.47
+   ]
   },
   "wood_floor": {
-   "texture": "planks_weathered",
-   "tile_m": 1.5,
+   "worn": "strip_floor",
    "color": [
-    1.1,
-    0.9,
-    0.7
+    0.46,
+    0.29,
+    0.17
    ]
   },
   "stage_wood": {
-   "texture": "planks_weathered",
-   "tile_m": 1.2,
+   "worn": "strip_floor",
    "color": [
-    0.55,
-    0.45,
-    0.38
+    0.27,
+    0.19,
+    0.13
    ]
   },
   "carpet": {
-   "color": [
-    0.42,
-    0.1,
-    0.12
-   ],
-   "roughness": 1.0
-  },
-  "house_floor": {
+   "worn": "carpet",
    "color": [
     0.28,
-    0.08,
-    0.09
-   ],
-   "roughness": 1.0
+    0.07,
+    0.075
+   ]
+  },
+  "house_floor": {
+   "worn": "carpet",
+   "color": [
+    0.25,
+    0.075,
+    0.08
+   ]
   },
   "plaster": {
    "color": [
@@ -107,37 +104,38 @@
    "alpha": 0.6
   },
   "seat": {
+   "worn": "fabric",
    "color": [
-    0.55,
-    0.07,
-    0.09
-   ],
-   "roughness": 0.9,
-   "visible_m": 70.0
-  },
-  "curtain_red": {
-   "color": [
-    0.5,
-    0.04,
+    0.4,
+    0.055,
     0.06
    ],
-   "roughness": 1.0
+   "visible_m": 100.0,
+   "tone": 0.3
+  },
+  "curtain_red": {
+   "worn": "cloth",
+   "color": [
+    0.42,
+    0.035,
+    0.05
+   ]
   },
   "curtain_black": {
+   "worn": "cloth",
    "color": [
-    0.04,
-    0.04,
-    0.05
-   ],
-   "roughness": 1.0
+    0.045,
+    0.045,
+    0.055
+   ]
   },
   "cyc": {
+   "worn": "cloth",
    "color": [
-    0.85,
-    0.86,
-    0.9
-   ],
-   "roughness": 1.0
+    0.6,
+    0.63,
+    0.68
+   ]
   },
   "steel": {
    "color": [
@@ -150,13 +148,13 @@
    "visible_m": 90.0
   },
   "counter": {
+   "worn": "wood",
    "color": [
-    0.72,
-    0.68,
-    0.6
+    0.29,
+    0.16,
+    0.09
    ],
-   "roughness": 0.5,
-   "visible_m": 80.0
+   "visible_m": 120.0
   },
   "linen": {
    "color": [
@@ -280,14 +278,13 @@
    "visible_m": 40.0
   },
   "piano": {
+   "worn": "wood",
    "color": [
+    0.035,
     0.03,
-    0.03,
-    0.035
+    0.03
    ],
-   "metallic": 0.2,
-   "roughness": 0.15,
-   "visible_m": 70.0
+   "roughness": 0.2
   },
   "paper": {
    "color": [
@@ -307,6 +304,312 @@
    ],
    "roughness": 0.6,
    "visible_m": 150.0
+  },
+  "gilt": {
+   "worn": "brass",
+   "color": [
+    0.58,
+    0.41,
+    0.16
+   ],
+   "visible_m": 120.0,
+   "metallic": 0.75,
+   "roughness": 0.42
+  },
+  "trim_wood": {
+   "worn": "wood",
+   "color": [
+    0.25,
+    0.13,
+    0.075
+   ],
+   "visible_m": 120.0
+  },
+  "wood_dark": {
+   "worn": "wood",
+   "color": [
+    0.19,
+    0.1,
+    0.06
+   ],
+   "visible_m": 120.0
+  },
+  "trim_cream": {
+   "worn": "wood_painted",
+   "color": [
+    0.66,
+    0.6,
+    0.47
+   ],
+   "visible_m": 120.0,
+   "peel": 0.4
+  },
+  "door_leaf": {
+   "worn": "wood",
+   "color": [
+    0.31,
+    0.17,
+    0.09
+   ],
+   "visible_m": 120.0
+  },
+  "damask": {
+   "worn": "wallpaper",
+   "color": [
+    0.4,
+    0.075,
+    0.08
+   ],
+   "visible_m": 120.0
+  },
+  "house_wall": {
+   "worn": "plaster",
+   "color": [
+    0.62,
+    0.5,
+    0.34
+   ],
+   "visible_m": 120.0,
+   "peel": 0.45
+  },
+  "house_dado": {
+   "worn": "wood",
+   "color": [
+    0.24,
+    0.13,
+    0.075
+   ],
+   "visible_m": 120.0
+  },
+  "ceil_house": {
+   "worn": "ceiling",
+   "color": [
+    0.52,
+    0.43,
+    0.32
+   ],
+   "visible_m": 120.0
+  },
+  "ceil_blue": {
+   "worn": "ceiling",
+   "color": [
+    0.13,
+    0.19,
+    0.3
+   ],
+   "visible_m": 120.0,
+   "peel": 0.4
+  },
+  "ceil_tile": {
+   "worn": "ceiling_tile",
+   "color": [
+    0.66,
+    0.63,
+    0.56
+   ],
+   "visible_m": 120.0
+  },
+  "w_lobby": {
+   "worn": "plaster",
+   "color": [
+    0.7,
+    0.6,
+    0.42
+   ],
+   "visible_m": 120.0,
+   "color_b": [
+    0.36,
+    0.07,
+    0.07
+   ],
+   "dado": 1.15,
+   "peel": 0.45
+  },
+  "w_recep": {
+   "worn": "wallpaper",
+   "color": [
+    0.3,
+    0.4,
+    0.36
+   ],
+   "visible_m": 120.0
+  },
+  "w_dress": {
+   "worn": "plaster",
+   "color": [
+    0.7,
+    0.62,
+    0.5
+   ],
+   "visible_m": 120.0,
+   "color_b": [
+    0.38,
+    0.2,
+    0.22
+   ],
+   "dado": 1.0,
+   "peel": 0.5
+  },
+  "w_dress2": {
+   "worn": "wallpaper",
+   "color": [
+    0.52,
+    0.4,
+    0.3
+   ],
+   "visible_m": 120.0
+  },
+  "w_back": {
+   "worn": "cinder_block",
+   "color": [
+    0.62,
+    0.6,
+    0.54
+   ],
+   "visible_m": 120.0,
+   "color_b": [
+    0.22,
+    0.26,
+    0.28
+   ],
+   "dado": 1.4
+  },
+  "w_shop": {
+   "worn": "osb",
+   "color": [
+    0.62,
+    0.47,
+    0.28
+   ],
+   "visible_m": 120.0
+  },
+  "w_office": {
+   "worn": "plaster",
+   "color": [
+    0.54,
+    0.58,
+    0.48
+   ],
+   "visible_m": 120.0,
+   "peel": 0.5
+  },
+  "w_green": {
+   "worn": "plaster",
+   "color": [
+    0.3,
+    0.42,
+    0.3
+   ],
+   "visible_m": 120.0,
+   "peel": 0.5
+  },
+  "f_terra": {
+   "worn": "terrazzo",
+   "color": [
+    0.58,
+    0.54,
+    0.47
+   ],
+   "visible_m": 120.0
+  },
+  "f_shop": {
+   "worn": "concrete",
+   "color": [
+    0.42,
+    0.4,
+    0.37
+   ],
+   "visible_m": 120.0
+  },
+  "f_dress": {
+   "worn": "lino",
+   "color": [
+    0.48,
+    0.42,
+    0.34
+   ],
+   "visible_m": 120.0
+  },
+  "f_office": {
+   "worn": "carpet",
+   "color": [
+    0.24,
+    0.26,
+    0.3
+   ],
+   "visible_m": 120.0
+  },
+  "glass_green": {
+   "worn": "chrome",
+   "color": [
+    0.05,
+    0.17,
+    0.07
+   ],
+   "visible_m": 120.0,
+   "metallic": 0.1,
+   "roughness": 0.12,
+   "rust": 0
+  },
+  "glass_amber": {
+   "worn": "chrome",
+   "color": [
+    0.28,
+    0.12,
+    0.03
+   ],
+   "visible_m": 120.0,
+   "metallic": 0.1,
+   "roughness": 0.12,
+   "rust": 0
+  },
+  "bulb_warm": {
+   "color": [
+    1.0,
+    0.76,
+    0.44
+   ],
+   "emission": [
+    1.0,
+    0.76,
+    0.44,
+    2.4
+   ],
+   "shadows": false,
+   "visible_m": 90.0
+  },
+  "ghost": {
+   "color": [
+    1.0,
+    0.86,
+    0.62
+   ],
+   "emission": [
+    1.0,
+    0.86,
+    0.62,
+    5.0
+   ],
+   "shadows": false,
+   "visible_m": 140.0
+  },
+  "rope": {
+   "worn": "fabric",
+   "color": [
+    0.42,
+    0.33,
+    0.22
+   ],
+   "visible_m": 120.0
+  },
+  "cove": {
+   "worn": "rubber",
+   "color": [
+    0.08,
+    0.07,
+    0.07
+   ],
+   "visible_m": 120.0
   }
  },
  "dims": {
@@ -3045,7 +3348,8 @@
     0.88,
     0.65
    ],
-   "visible_m": 140.0
+   "visible_m": 140.0,
+   "style": "elegant"
   },
   {
    "text": "BOX OFFICE",
@@ -3060,7 +3364,8 @@
     0.95,
     0.9,
     0.8
-   ]
+   ],
+   "style": "plaque_small"
   },
   {
    "text": "CONCESSIONS",
@@ -3075,7 +3380,8 @@
     0.95,
     0.9,
     0.8
-   ]
+   ],
+   "style": "plaque_small"
   },
   {
    "text": "STAGE DOOR",
@@ -3090,7 +3396,8 @@
     0.9,
     0.9,
     0.85
-   ]
+   ],
+   "style": "plaque_small"
   },
   {
    "text": "SEASON SUSPENDED\nTHANK YOU, KEARNEY",
@@ -3106,7 +3413,8 @@
     0.3,
     0.25
    ],
-   "visible_m": 90.0
+   "visible_m": 90.0,
+   "style": "marquee"
   },
   {
    "text": "RECEPTION HALL",
@@ -3121,107 +3429,514 @@
     0.9,
     0.9,
     0.85
-   ]
+   ],
+   "style": "plaque_small"
   }
  ],
  "lights": [
   {
    "pos": [
     -17,
-    9.0,
+    2.35,
     -2
    ],
    "color": [
-    1.0,
-    0.85,
-    0.6
+    1,
+    0.8,
+    0.52
    ],
-   "energy": 1.2,
-   "range": 14.0
+   "energy": 3.0,
+   "range": 11
   },
   {
    "pos": [
-    3,
-    8.0,
+    -20,
+    7,
+    -8
+   ],
+   "color": [
+    0.4,
+    0.5,
+    1
+   ],
+   "energy": 1.5,
+   "range": 11
+  },
+  {
+   "pos": [
+    -13,
+    7,
+    6
+   ],
+   "color": [
+    0.8,
+    0.35,
+    0.5
+   ],
+   "energy": 1.3,
+   "range": 10
+  },
+  {
+   "pos": [
+    -4,
+    9.5,
     -2
    ],
    "color": [
-    0.9,
-    0.8,
-    0.7
+    1,
+    0.72,
+    0.42
    ],
-   "energy": 0.6,
-   "range": 16.0
+   "energy": 2.2,
+   "range": 13
+  },
+  {
+   "pos": [
+    6,
+    9.5,
+    -2
+   ],
+   "color": [
+    1,
+    0.72,
+    0.42
+   ],
+   "energy": 2.4,
+   "range": 13
+  },
+  {
+   "pos": [
+    -5,
+    4.6,
+    -14.4
+   ],
+   "color": [
+    1,
+    0.62,
+    0.32
+   ],
+   "energy": 1.5,
+   "range": 6.5
+  },
+  {
+   "pos": [
+    -5,
+    4.6,
+    10.4
+   ],
+   "color": [
+    1,
+    0.62,
+    0.32
+   ],
+   "energy": 1.5,
+   "range": 6.5
+  },
+  {
+   "pos": [
+    4,
+    4.6,
+    -14.4
+   ],
+   "color": [
+    1,
+    0.62,
+    0.32
+   ],
+   "energy": 1.5,
+   "range": 6.5
+  },
+  {
+   "pos": [
+    4,
+    4.6,
+    10.4
+   ],
+   "color": [
+    1,
+    0.62,
+    0.32
+   ],
+   "energy": 1.5,
+   "range": 6.5
   },
   {
    "pos": [
     12,
-    3.3,
-    16
+    4.6,
+    -14.4
    ],
    "color": [
-    1.0,
-    0.9,
-    0.7
+    1,
+    0.62,
+    0.32
    ],
-   "energy": 0.7,
-   "range": 12.0
+   "energy": 1.5,
+   "range": 6.5
   },
   {
    "pos": [
-    -16,
-    3.3,
-    16
+    12,
+    4.6,
+    10.4
    ],
    "color": [
-    1.0,
-    0.9,
-    0.7
+    1,
+    0.62,
+    0.32
    ],
-   "energy": 0.5,
-   "range": 11.0
+   "energy": 1.5,
+   "range": 6.5
   },
   {
    "pos": [
-    8,
-    3.3,
-    -21.5
+    18,
+    3.2,
+    -2
    ],
    "color": [
-    1.0,
-    0.9,
-    0.75
+    1,
+    0.7,
+    0.42
    ],
-   "energy": 0.6,
-   "range": 14.0
-  },
-  {
-   "pos": [
-    -36,
-    3.4,
-    12
-   ],
-   "color": [
-    0.9,
-    0.95,
-    1.0
-   ],
-   "energy": 0.5,
-   "range": 10.0
+   "energy": 1.2,
+   "range": 8
   },
   {
    "pos": [
     27,
-    3.3,
+    8.6,
+    -2
+   ],
+   "color": [
+    1,
+    0.68,
+    0.4
+   ],
+   "energy": 1.6,
+   "range": 11
+  },
+  {
+   "pos": [
+    28,
+    3.0,
+    -2
+   ],
+   "color": [
+    1,
+    0.72,
+    0.45
+   ],
+   "energy": 1.3,
+   "range": 8
+  },
+  {
+   "pos": [
+    1,
+    3.1,
+    16.5
+   ],
+   "color": [
+    1,
+    0.78,
+    0.5
+   ],
+   "energy": 1.7,
+   "range": 8
+  },
+  {
+   "pos": [
+    9,
+    3.1,
+    16.5
+   ],
+   "color": [
+    1,
+    0.78,
+    0.5
+   ],
+   "energy": 1.7,
+   "range": 8
+  },
+  {
+   "pos": [
+    16.5,
+    3.1,
+    16.5
+   ],
+   "color": [
+    1,
+    0.78,
+    0.5
+   ],
+   "energy": 1.7,
+   "range": 8
+  },
+  {
+   "pos": [
+    25,
+    3.1,
+    14
+   ],
+   "color": [
+    1,
+    0.7,
+    0.4
+   ],
+   "energy": 1.5,
+   "range": 7
+  },
+  {
+   "pos": [
+    27,
+    3.1,
     21
    ],
    "color": [
-    0.3,
-    1.0,
-    0.4
+    1,
+    0.78,
+    0.5
    ],
-   "energy": 0.4,
-   "range": 5.0
+   "energy": 1.5,
+   "range": 7
+  },
+  {
+   "pos": [
+    -10,
+    3.1,
+    16
+   ],
+   "color": [
+    1,
+    0.75,
+    0.48
+   ],
+   "energy": 1.7,
+   "range": 8
+  },
+  {
+   "pos": [
+    -21,
+    3.1,
+    16
+   ],
+   "color": [
+    1,
+    0.75,
+    0.48
+   ],
+   "energy": 1.7,
+   "range": 8
+  },
+  {
+   "pos": [
+    -8,
+    2.3,
+    -23.2
+   ],
+   "color": [
+    1,
+    0.84,
+    0.62
+   ],
+   "energy": 1.5,
+   "range": 6
+  },
+  {
+   "pos": [
+    0,
+    2.3,
+    -23.2
+   ],
+   "color": [
+    1,
+    0.84,
+    0.62
+   ],
+   "energy": 1.5,
+   "range": 6
+  },
+  {
+   "pos": [
+    18,
+    2.3,
+    -23.2
+   ],
+   "color": [
+    1,
+    0.84,
+    0.62
+   ],
+   "energy": 1.5,
+   "range": 6
+  },
+  {
+   "pos": [
+    26,
+    2.3,
+    -23.2
+   ],
+   "color": [
+    1,
+    0.84,
+    0.62
+   ],
+   "energy": 1.5,
+   "range": 6
+  },
+  {
+   "pos": [
+    -20,
+    3.2,
+    -22
+   ],
+   "color": [
+    0.85,
+    0.93,
+    1
+   ],
+   "energy": 1.3,
+   "range": 8
+  },
+  {
+   "pos": [
+    37,
+    3.1,
+    -21.5
+   ],
+   "color": [
+    1,
+    0.75,
+    0.48
+   ],
+   "energy": 1.4,
+   "range": 8
+  },
+  {
+   "pos": [
+    -14,
+    3.2,
+    -17.2
+   ],
+   "color": [
+    0.85,
+    0.93,
+    1
+   ],
+   "energy": 1.1,
+   "range": 7
+  },
+  {
+   "pos": [
+    10,
+    3.2,
+    -17.2
+   ],
+   "color": [
+    1,
+    0.8,
+    0.55
+   ],
+   "energy": 1.2,
+   "range": 8
+  },
+  {
+   "pos": [
+    28,
+    3.2,
+    -17.2
+   ],
+   "color": [
+    0.85,
+    0.93,
+    1
+   ],
+   "energy": 1.0,
+   "range": 7
+  },
+  {
+   "pos": [
+    39,
+    3.1,
+    -9
+   ],
+   "color": [
+    1,
+    0.78,
+    0.52
+   ],
+   "energy": 1.4,
+   "range": 8
+  },
+  {
+   "pos": [
+    36,
+    3.1,
+    1
+   ],
+   "color": [
+    0.85,
+    0.93,
+    1
+   ],
+   "energy": 1.2,
+   "range": 6.5
+  },
+  {
+   "pos": [
+    42.5,
+    3.1,
+    1
+   ],
+   "color": [
+    0.85,
+    0.93,
+    1
+   ],
+   "energy": 1.2,
+   "range": 6.5
+  },
+  {
+   "pos": [
+    39,
+    3.1,
+    11
+   ],
+   "color": [
+    1,
+    0.78,
+    0.52
+   ],
+   "energy": 1.5,
+   "range": 8
+  },
+  {
+   "pos": [
+    -36,
+    3.6,
+    12
+   ],
+   "color": [
+    1,
+    0.82,
+    0.58
+   ],
+   "energy": 1.7,
+   "range": 10
+  },
+  {
+   "pos": [
+    9,
+    3.0,
+    -26.5
+   ],
+   "color": [
+    1,
+    0.8,
+    0.55
+   ],
+   "energy": 1.1,
+   "range": 6
   }
  ],
  "loot": [
@@ -3572,5 +4287,664 @@
     12
    ]
   ]
+ ],
+ "dress": true,
+ "trim": {
+  "floor": 0.15,
+  "ceil": 3.8,
+  "skirt": "trim_wood",
+  "frame": "trim_wood",
+  "leaf": "door_leaf",
+  "metal": "gilt",
+  "leaves": 0.6,
+  "smashed": 0.2,
+  "pane": 0.8
+ },
+ "room_middles": [
+  [
+   -8,
+   -21.5
+  ],
+  [
+   0,
+   -21.5
+  ],
+  [
+   18,
+   -21.5
+  ],
+  [
+   26,
+   -21.5
+  ],
+  [
+   -20,
+   -22.2
+  ],
+  [
+   38,
+   -21
+  ],
+  [
+   39,
+   -10
+  ],
+  [
+   7,
+   16
+  ],
+  [
+   -16,
+   16
+  ],
+  [
+   -36,
+   12
+  ],
+  [
+   26,
+   14
+  ]
+ ],
+ "finish": [
+  {
+   "rect": [
+    -28,
+    -24.5,
+    -12,
+    -18.5
+   ],
+   "ceil_y": 3.75,
+   "wall": "w_back",
+   "floor": "f_shop",
+   "ceil": "ceil_tile",
+   "insets": [
+    0.35,
+    0.1,
+    0.1,
+    0.35
+   ]
+  },
+  {
+   "rect": [
+    -12,
+    -24.5,
+    -4,
+    -18.5
+   ],
+   "ceil_y": 3.75,
+   "wall": "w_dress",
+   "floor": "f_dress",
+   "ceil": "ceil_tile",
+   "insets": [
+    0.35,
+    0.1,
+    0.1,
+    0.1
+   ]
+  },
+  {
+   "rect": [
+    -4,
+    -24.5,
+    4,
+    -18.5
+   ],
+   "ceil_y": 3.75,
+   "wall": "w_dress2",
+   "floor": "f_dress",
+   "ceil": "ceil_tile",
+   "insets": [
+    0.35,
+    0.1,
+    0.1,
+    0.1
+   ]
+  },
+  {
+   "rect": [
+    14,
+    -24.5,
+    22,
+    -18.5
+   ],
+   "ceil_y": 3.75,
+   "wall": "w_dress",
+   "floor": "f_dress",
+   "ceil": "ceil_tile",
+   "insets": [
+    0.35,
+    0.1,
+    0.1,
+    0.1
+   ]
+  },
+  {
+   "rect": [
+    22,
+    -24.5,
+    30,
+    -18.5
+   ],
+   "ceil_y": 3.75,
+   "wall": "w_dress2",
+   "floor": "f_dress",
+   "ceil": "ceil_tile",
+   "insets": [
+    0.35,
+    0.1,
+    0.1,
+    0.1
+   ]
+  },
+  {
+   "rect": [
+    30,
+    -24.5,
+    45.5,
+    -18.5
+   ],
+   "ceil_y": 3.75,
+   "wall": "w_green",
+   "floor": "f_office",
+   "ceil": "ceil_tile",
+   "insets": [
+    0.35,
+    0.35,
+    0.1,
+    0.1
+   ]
+  },
+  {
+   "rect": [
+    -28,
+    -18.5,
+    33,
+    -16
+   ],
+   "ceil_y": 3.75,
+   "wall": "w_back",
+   "floor": "f_shop",
+   "ceil": "ceil_tile",
+   "insets": [
+    0.1,
+    0.1,
+    0.0,
+    0.35
+   ]
+  },
+  {
+   "rect": [
+    33,
+    -18.5,
+    45.5,
+    -4
+   ],
+   "ceil_y": 3.75,
+   "wall": "w_office",
+   "floor": "f_office",
+   "ceil": "ceil_tile",
+   "insets": [
+    0.1,
+    0.35,
+    0.1,
+    0.0
+   ]
+  },
+  {
+   "rect": [
+    -28,
+    12,
+    -5,
+    20.5
+   ],
+   "ceil_y": 3.75,
+   "wall": "w_recep",
+   "ceil": "ceil_house",
+   "insets": [
+    0,
+    0.1,
+    0.35,
+    0.1
+   ],
+   "cornice": "trim_cream",
+   "rail": "trim_wood"
+  },
+  {
+   "rect": [
+    33,
+    6,
+    45.5,
+    17
+   ],
+   "ceil_y": 3.75,
+   "wall": "w_lobby",
+   "floor": "f_terra",
+   "ceil": "ceil_tile",
+   "insets": [
+    0.1,
+    0.35,
+    0.35,
+    0
+   ],
+   "open": [
+    "w"
+   ]
+  },
+  {
+   "rect": [
+    -45,
+    4,
+    -28,
+    20.5
+   ],
+   "ceil_y": 3.75,
+   "wall": "w_shop",
+   "floor": "f_shop",
+   "insets": [
+    0.35,
+    0.1,
+    0.35,
+    0.35
+   ]
+  },
+  {
+   "rect": [
+    -5,
+    12,
+    -0.5,
+    20.5
+   ],
+   "insets": [
+    0,
+    0,
+    0.35,
+    0.1
+   ],
+   "open": [
+    "e"
+   ],
+   "ceil_y": 3.75,
+   "wall": "w_lobby",
+   "ceil": "ceil_house",
+   "cornice": "trim_cream"
+  },
+  {
+   "rect": [
+    -0.5,
+    12,
+    17,
+    22.5
+   ],
+   "insets": [
+    0,
+    0,
+    0.35,
+    0
+   ],
+   "open": [
+    "w",
+    "e"
+   ],
+   "ceil_y": 3.75,
+   "wall": "w_lobby",
+   "ceil": "ceil_house",
+   "cornice": "trim_cream"
+  },
+  {
+   "rect": [
+    17,
+    12,
+    29.5,
+    25
+   ],
+   "insets": [
+    0,
+    0.35,
+    0.35,
+    0
+   ],
+   "open": [
+    "w",
+    "e"
+   ],
+   "ceil_y": 3.75,
+   "wall": "w_lobby",
+   "ceil": "ceil_house",
+   "cornice": "trim_cream"
+  },
+  {
+   "rect": [
+    29.5,
+    12,
+    33,
+    17
+   ],
+   "insets": [
+    0,
+    0,
+    0.35,
+    0
+   ],
+   "open": [
+    "w",
+    "e"
+   ],
+   "ceil_y": 3.75,
+   "wall": "w_lobby",
+   "ceil": "ceil_house",
+   "cornice": "trim_cream"
+  }
+ ],
+ "indoor": [
+  {
+   "lo": [
+    -24.8,
+    -1.2,
+    -15.8
+   ],
+   "hi": [
+    -10.2,
+    18,
+    11.8
+   ],
+   "energy": 1.0,
+   "color": [
+    0.26,
+    0.21,
+    0.19
+   ]
+  },
+  {
+   "lo": [
+    -10.2,
+    -1.2,
+    -15.8
+   ],
+   "hi": [
+    32.8,
+    13.3,
+    11.8
+   ],
+   "energy": 1.0,
+   "color": [
+    0.4,
+    0.29,
+    0.21
+   ]
+  },
+  {
+   "lo": [
+    -27.8,
+    0,
+    -28
+   ],
+   "hi": [
+    45.2,
+    3.8,
+    -16.2
+   ],
+   "energy": 1.0,
+   "color": [
+    0.36,
+    0.31,
+    0.25
+   ]
+  },
+  {
+   "lo": [
+    33.2,
+    0,
+    -16
+   ],
+   "hi": [
+    45.2,
+    3.8,
+    16.8
+   ],
+   "energy": 1.0,
+   "color": [
+    0.36,
+    0.31,
+    0.25
+   ]
+  },
+  {
+   "lo": [
+    -27.8,
+    0,
+    11.95
+   ],
+   "hi": [
+    33,
+    3.8,
+    24.8
+   ],
+   "energy": 1.0,
+   "color": [
+    0.4,
+    0.3,
+    0.22
+   ]
+  },
+  {
+   "lo": [
+    -44.7,
+    0,
+    4.3
+   ],
+   "hi": [
+    -28.2,
+    7.2,
+    20.2
+   ],
+   "energy": 1.0,
+   "color": [
+    0.32,
+    0.29,
+    0.26
+   ]
+  }
+ ],
+ "fill_mats": {
+  "top": "wood",
+  "leg": "trim_wood",
+  "legs": "turned",
+  "chair": "slat",
+  "wood": "lumber",
+  "seats": [
+   "seat"
+  ],
+  "cloths": [
+   "seat",
+   "costume",
+   "curtain_red",
+   "w_recep"
+  ],
+  "metal": "steel",
+  "paper": "paper",
+  "rubble": [
+   "trim_cream",
+   "ceil_house"
+  ],
+  "rug": [
+   "house_floor"
+  ],
+  "glass": [
+   "glass_green",
+   "glass_amber"
+  ],
+  "box": [
+   "crate",
+   "paper"
+  ],
+  "mattress": "linen",
+  "plate": "linen",
+  "drum": [
+   "steel"
+  ]
+ },
+ "fill": [
+  {
+   "rect": [
+    -27,
+    12.6,
+    -5.6,
+    20
+   ],
+   "kinds": [
+    "round",
+    "round",
+    "chairs",
+    "tables"
+   ],
+   "step": 2.55,
+   "lanes": [
+    [
+     -27.5,
+     16,
+     -5,
+     16.2,
+     1.7
+    ]
+   ]
+  },
+  {
+   "rect": [
+    -4.6,
+    17,
+    16.6,
+    22
+   ],
+   "kinds": [
+    "bench",
+    "sofa",
+    "round",
+    "boxes"
+   ],
+   "step": 2.89,
+   "lanes": [
+    [
+     -5,
+     16.2,
+     23,
+     17.5,
+     1.8
+    ]
+   ]
+  },
+  {
+   "rect": [
+    -24,
+    -13,
+    -11,
+    10.5
+   ],
+   "kinds": [
+    "crates",
+    "chairs",
+    "boxes",
+    "rug"
+   ],
+   "step": 3.4,
+   "lanes": [
+    [
+     -18,
+     -16,
+     -18,
+     12,
+     2.2
+    ]
+   ],
+   "keep": [
+    [
+     -15.2,
+     -2,
+     2.2
+    ]
+   ]
+  },
+  {
+   "rect": [
+    -44,
+    5,
+    -28.6,
+    19.6
+   ],
+   "kinds": [
+    "crates",
+    "boxes",
+    "cart",
+    "drums"
+   ],
+   "step": 2.8,
+   "lanes": [
+    [
+     -45,
+     12,
+     -28,
+     8,
+     2.0
+    ],
+    [
+     -36,
+     8,
+     -28,
+     16,
+     2.0
+    ]
+   ],
+   "mats": {
+    "rubble": [
+     "w_shop"
+    ]
+   }
+  },
+  {
+   "rect": [
+    30.6,
+    -24,
+    45,
+    -18.8
+   ],
+   "kinds": [
+    "sofa",
+    "round",
+    "chairs"
+   ],
+   "step": 2.46,
+   "lanes": [
+    [
+     34,
+     -18.5,
+     36,
+     -24,
+     1.8
+    ]
+   ]
+  },
+  {
+   "rect": [
+    33.6,
+    -15.8,
+    45,
+    -4.4
+   ],
+   "kinds": [
+    "boxes",
+    "cart",
+    "chairs"
+   ],
+   "step": 2.72,
+   "lanes": [
+    [
+     33,
+     -14,
+     36,
+     -4,
+     2
+    ]
+   ]
+  }
  ]
 }

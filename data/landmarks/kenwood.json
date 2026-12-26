@@ -38,21 +38,19 @@
    ]
   },
   "floor": {
-   "texture": "concrete_slab",
-   "tile_m": 2.0,
+   "worn": "terrazzo",
    "color": [
-    1.15,
-    1.12,
-    1.04
+    0.55,
+    0.52,
+    0.46
    ]
   },
   "court": {
-   "texture": "planks_weathered",
-   "tile_m": 2.5,
+   "worn": "gym_floor",
    "color": [
-    1.15,
-    0.9,
-    0.6
+    0.62,
+    0.42,
+    0.24
    ]
   },
   "carpet": {
@@ -80,12 +78,12 @@
    "roughness": 0.95
   },
   "ceiling": {
+   "worn": "ceiling_tile",
    "color": [
-    0.6,
-    0.6,
-    0.58
-   ],
-   "roughness": 1.0
+    0.68,
+    0.66,
+    0.6
+   ]
   },
   "roof": {
    "color": [
@@ -125,23 +123,23 @@
    "visible_m": 60.0
   },
   "desk": {
-   "texture": "planks_weathered",
-   "tile_m": 1.0,
+   "worn": "wood",
    "color": [
-    0.85,
-    0.7,
-    0.5
+    0.52,
+    0.36,
+    0.21
    ],
-   "visible_m": 90.0
+   "visible_m": 120.0
   },
   "table": {
+   "worn": "plastic",
    "color": [
-    0.82,
-    0.8,
-    0.74
+    0.56,
+    0.48,
+    0.36
    ],
-   "roughness": 0.6,
-   "visible_m": 90.0
+   "roughness": 0.45,
+   "visible_m": 120.0
   },
   "steel": {
    "color": [
@@ -199,7 +197,8 @@
     0.1
    ],
    "roughness": 0.5,
-   "visible_m": 80.0
+   "visible_m": 80.0,
+   "worn": "plastic"
   },
   "plastic_blue": {
    "color": [
@@ -208,7 +207,8 @@
     0.75
    ],
    "roughness": 0.5,
-   "visible_m": 80.0
+   "visible_m": 80.0,
+   "worn": "plastic"
   },
   "plastic_green": {
    "color": [
@@ -217,7 +217,8 @@
     0.2
    ],
    "roughness": 0.5,
-   "visible_m": 80.0
+   "visible_m": 80.0,
+   "worn": "plastic"
   },
   "plastic_yellow": {
    "color": [
@@ -226,7 +227,8 @@
     0.1
    ],
    "roughness": 0.5,
-   "visible_m": 80.0
+   "visible_m": 80.0,
+   "worn": "plastic"
   },
   "paint_yellow": {
    "color": [
@@ -295,23 +297,22 @@
    "visible_m": 80.0
   },
   "ball_orange": {
+   "worn": "rubber",
    "color": [
-    0.9,
-    0.4,
-    0.1
+    0.72,
+    0.32,
+    0.09
    ],
-   "roughness": 0.7,
-   "visible_m": 80.0
+   "visible_m": 120.0,
+   "dust": 0.2
   },
   "stage": {
-   "texture": "planks_weathered",
-   "tile_m": 2.0,
+   "worn": "strip_floor",
    "color": [
-    0.75,
-    0.55,
-    0.35
-   ],
-   "visible_m": 150.0
+    0.38,
+    0.24,
+    0.14
+   ]
   },
   "curtain": {
    "color": [
@@ -331,6 +332,378 @@
    "roughness": 1.0,
    "shadows": false,
    "visible_m": 150.0
+  },
+  "door_trim": {
+   "worn": "wood_painted",
+   "color": [
+    0.3,
+    0.2,
+    0.13
+   ],
+   "visible_m": 120.0,
+   "peel": 0.2
+  },
+  "door_leaf": {
+   "worn": "wood",
+   "color": [
+    0.5,
+    0.33,
+    0.19
+   ],
+   "visible_m": 120.0
+  },
+  "window_frame": {
+   "worn": "paint_metal",
+   "color": [
+    0.58,
+    0.57,
+    0.53
+   ],
+   "visible_m": 120.0
+  },
+  "pane_out": {
+   "worn": "chrome",
+   "color": [
+    0.05,
+    0.065,
+    0.075
+   ],
+   "visible_m": 120.0,
+   "metallic": 0.2,
+   "roughness": 0.12,
+   "rust": 0
+  },
+  "pane_in": {
+   "color": [
+    0.62,
+    0.66,
+    0.66
+   ],
+   "emission": [
+    0.55,
+    0.6,
+    0.62,
+    0.55
+   ],
+   "shadows": false,
+   "visible_m": 70.0
+  },
+  "tube_glow": {
+   "color": [
+    1,
+    0.95,
+    0.85
+   ],
+   "emission": [
+    1,
+    0.92,
+    0.78,
+    2.2
+   ],
+   "shadows": false,
+   "visible_m": 90.0
+  },
+  "ball_red": {
+   "worn": "rubber",
+   "color": [
+    0.6,
+    0.09,
+    0.07
+   ],
+   "visible_m": 120.0,
+   "roughness": 0.6,
+   "dust": 0.2
+  },
+  "bean_red": {
+   "worn": "leather",
+   "color": [
+    0.52,
+    0.1,
+    0.09
+   ],
+   "visible_m": 120.0
+  },
+  "bean_green": {
+   "worn": "leather",
+   "color": [
+    0.16,
+    0.4,
+    0.18
+   ],
+   "visible_m": 120.0
+  },
+  "piano": {
+   "worn": "wood",
+   "color": [
+    0.13,
+    0.075,
+    0.05
+   ],
+   "visible_m": 120.0
+  },
+  "cove": {
+   "worn": "rubber",
+   "color": [
+    0.09,
+    0.085,
+    0.08
+   ],
+   "visible_m": 120.0
+  },
+  "w_hall": {
+   "worn": "plaster",
+   "color": [
+    0.76,
+    0.7,
+    0.55
+   ],
+   "color_b": [
+    0.18,
+    0.36,
+    0.42
+   ],
+   "dado": 1.0,
+   "peel": 0.5,
+   "visible_m": 120.0
+  },
+  "w_sun": {
+   "worn": "plaster",
+   "color": [
+    0.8,
+    0.68,
+    0.4
+   ],
+   "color_b": [
+    0.62,
+    0.42,
+    0.16
+   ],
+   "dado": 1.0,
+   "peel": 0.5,
+   "visible_m": 120.0
+  },
+  "w_sky": {
+   "worn": "plaster",
+   "color": [
+    0.52,
+    0.66,
+    0.7
+   ],
+   "color_b": [
+    0.2,
+    0.36,
+    0.48
+   ],
+   "dado": 1.0,
+   "peel": 0.5,
+   "visible_m": 120.0
+  },
+  "w_leaf": {
+   "worn": "plaster",
+   "color": [
+    0.6,
+    0.68,
+    0.48
+   ],
+   "color_b": [
+    0.26,
+    0.42,
+    0.24
+   ],
+   "dado": 1.0,
+   "peel": 0.5,
+   "visible_m": 120.0
+  },
+  "w_brick": {
+   "worn": "plaster",
+   "color": [
+    0.72,
+    0.52,
+    0.42
+   ],
+   "color_b": [
+    0.46,
+    0.2,
+    0.14
+   ],
+   "dado": 1.0,
+   "peel": 0.5,
+   "visible_m": 120.0
+  },
+  "w_plum": {
+   "worn": "plaster",
+   "color": [
+    0.62,
+    0.52,
+    0.62
+   ],
+   "color_b": [
+    0.32,
+    0.2,
+    0.38
+   ],
+   "dado": 1.0,
+   "peel": 0.5,
+   "visible_m": 120.0
+  },
+  "w_cream": {
+   "worn": "plaster",
+   "color": [
+    0.78,
+    0.73,
+    0.6
+   ],
+   "color_b": [
+    0.44,
+    0.34,
+    0.24
+   ],
+   "dado": 1.0,
+   "peel": 0.5,
+   "visible_m": 120.0
+  },
+  "w_block": {
+   "worn": "cinder_block",
+   "color": [
+    0.74,
+    0.7,
+    0.6
+   ],
+   "visible_m": 120.0,
+   "color_b": [
+    0.16,
+    0.28,
+    0.46
+   ],
+   "dado": 1.6
+  },
+  "w_tile": {
+   "worn": "tile",
+   "color": [
+    0.72,
+    0.76,
+    0.72
+   ],
+   "visible_m": 120.0,
+   "color_b": [
+    0.22,
+    0.4,
+    0.44
+   ],
+   "dado": 1.4
+  },
+  "f_lino_a": {
+   "worn": "lino",
+   "color": [
+    0.62,
+    0.57,
+    0.46
+   ],
+   "visible_m": 120.0,
+   "color_b": [
+    0.36,
+    0.44,
+    0.42
+   ],
+   "checker_m": 0.61
+  },
+  "f_lino_b": {
+   "worn": "lino",
+   "color": [
+    0.6,
+    0.53,
+    0.42
+   ],
+   "visible_m": 120.0
+  },
+  "f_lino_c": {
+   "worn": "lino",
+   "color": [
+    0.52,
+    0.56,
+    0.54
+   ],
+   "visible_m": 120.0,
+   "color_b": [
+    0.58,
+    0.52,
+    0.4
+   ],
+   "checker_m": 1.22
+  },
+  "f_terra": {
+   "worn": "terrazzo",
+   "color": [
+    0.58,
+    0.55,
+    0.49
+   ],
+   "visible_m": 120.0
+  },
+  "f_carpet": {
+   "worn": "carpet",
+   "color": [
+    0.2,
+    0.28,
+    0.4
+   ],
+   "visible_m": 120.0
+  },
+  "f_carpet_r": {
+   "worn": "carpet",
+   "color": [
+    0.42,
+    0.16,
+    0.13
+   ],
+   "visible_m": 120.0
+  },
+  "f_tile": {
+   "worn": "tile",
+   "color": [
+    0.55,
+    0.57,
+    0.54
+   ],
+   "visible_m": 120.0
+  },
+  "f_quarry": {
+   "worn": "tile",
+   "color": [
+    0.42,
+    0.2,
+    0.14
+   ],
+   "visible_m": 120.0,
+   "tile_m": 1.2
+  },
+  "frieze": {
+   "worn": "paper",
+   "color": [
+    0.8,
+    0.74,
+    0.56
+   ],
+   "visible_m": 120.0
+  },
+  "steps_paint": {
+   "worn": "paint_metal",
+   "color": [
+    0.7,
+    0.52,
+    0.14
+   ],
+   "visible_m": 120.0,
+   "peel": 0.6
+  },
+  "cork": {
+   "worn": "cork",
+   "color": [
+    0.5,
+    0.35,
+    0.21
+   ],
+   "visible_m": 120.0
   }
  },
  "dims": {
@@ -1614,7 +1987,8 @@
     0.86,
     0.68
    ],
-   "visible_m": 140.0
+   "visible_m": 140.0,
+   "style": "institution_brick"
   },
   {
    "text": "OFFICE",
@@ -1629,7 +2003,8 @@
     0.9,
     0.9,
     0.9
-   ]
+   ],
+   "style": "plaque_small"
   },
   {
    "text": "GYM",
@@ -1644,7 +2019,8 @@
     0.95,
     0.75,
     0.2
-   ]
+   ],
+   "style": "plaque_small"
   },
   {
    "text": "LIBRARY",
@@ -1659,7 +2035,8 @@
     0.9,
     0.9,
     0.9
-   ]
+   ],
+   "style": "plaque_small"
   },
   {
    "text": "MUSIC",
@@ -1674,7 +2051,8 @@
     0.9,
     0.9,
     0.9
-   ]
+   ],
+   "style": "plaque_small"
   },
   {
    "text": "ART",
@@ -1689,7 +2067,8 @@
     0.9,
     0.9,
     0.9
-   ]
+   ],
+   "style": "plaque_small"
   },
   {
    "text": "CAFETERIA",
@@ -1704,7 +2083,8 @@
     0.9,
     0.9,
     0.9
-   ]
+   ],
+   "style": "plaque_small"
   },
   {
    "text": "NURSE",
@@ -1719,7 +2099,8 @@
     0.95,
     0.3,
     0.3
-   ]
+   ],
+   "style": "plaque_small"
   },
   {
    "text": "WE WAITED FOR\nTHE BUSES",
@@ -1734,52 +2115,11 @@
     0.6,
     0.05,
     0.05
-   ]
+   ],
+   "style": "spray"
   }
  ],
  "lights": [
-  {
-   "pos": [
-    -3.5,
-    2.9,
-    -62
-   ],
-   "color": [
-    1.0,
-    0.85,
-    0.6
-   ],
-   "energy": 0.7,
-   "range": 12.0
-  },
-  {
-   "pos": [
-    -15,
-    2.9,
-    -20.75
-   ],
-   "color": [
-    1.0,
-    0.85,
-    0.6
-   ],
-   "energy": 0.7,
-   "range": 12.0
-  },
-  {
-   "pos": [
-    4.5,
-    2.9,
-    -29
-   ],
-   "color": [
-    1.0,
-    0.85,
-    0.6
-   ],
-   "energy": 0.6,
-   "range": 9.0
-  },
   {
    "pos": [
     -5,
@@ -1791,7 +2131,7 @@
     0.85,
     0.6
    ],
-   "energy": 0.9,
+   "energy": 2.2,
    "range": 16.0
   },
   {
@@ -1805,50 +2145,8 @@
     0.85,
     0.6
    ],
-   "energy": 0.9,
+   "energy": 2.2,
    "range": 18.0
-  },
-  {
-   "pos": [
-    1,
-    2.9,
-    25
-   ],
-   "color": [
-    1.0,
-    0.85,
-    0.6
-   ],
-   "energy": 0.7,
-   "range": 10.0
-  },
-  {
-   "pos": [
-    -12,
-    2.9,
-    31
-   ],
-   "color": [
-    1.0,
-    0.85,
-    0.6
-   ],
-   "energy": 0.6,
-   "range": 9.0
-  },
-  {
-   "pos": [
-    13,
-    2.9,
-    8
-   ],
-   "color": [
-    0.9,
-    0.95,
-    1.0
-   ],
-   "energy": 0.6,
-   "range": 10.0
   },
   {
    "pos": [
@@ -1863,6 +2161,496 @@
    ],
    "energy": 0.8,
    "range": 6.0
+  },
+  {
+   "pos": [
+    -3.5,
+    2.95,
+    -84
+   ],
+   "color": [
+    1,
+    0.8,
+    0.55
+   ],
+   "energy": 1.6,
+   "range": 8.5
+  },
+  {
+   "pos": [
+    -3.5,
+    2.95,
+    -62
+   ],
+   "color": [
+    1,
+    0.8,
+    0.55
+   ],
+   "energy": 1.6,
+   "range": 8.5
+  },
+  {
+   "pos": [
+    -3.5,
+    2.95,
+    -41
+   ],
+   "color": [
+    1,
+    0.8,
+    0.55
+   ],
+   "energy": 1.6,
+   "range": 8.5
+  },
+  {
+   "pos": [
+    -3.5,
+    2.95,
+    -28
+   ],
+   "color": [
+    1,
+    0.8,
+    0.55
+   ],
+   "energy": 1.6,
+   "range": 8.5
+  },
+  {
+   "pos": [
+    -3.5,
+    2.95,
+    -13
+   ],
+   "color": [
+    0.8,
+    0.9,
+    1.0
+   ],
+   "energy": 1.3,
+   "range": 8.5
+  },
+  {
+   "pos": [
+    -28,
+    2.95,
+    -20.75
+   ],
+   "color": [
+    1,
+    0.8,
+    0.55
+   ],
+   "energy": 1.6,
+   "range": 8.5
+  },
+  {
+   "pos": [
+    -15,
+    2.95,
+    -20.75
+   ],
+   "color": [
+    0.8,
+    0.9,
+    1.0
+   ],
+   "energy": 1.6,
+   "range": 8.5
+  },
+  {
+   "pos": [
+    4,
+    2.95,
+    -20.75
+   ],
+   "color": [
+    1,
+    0.8,
+    0.55
+   ],
+   "energy": 1.6,
+   "range": 8.5
+  },
+  {
+   "pos": [
+    4.5,
+    2.95,
+    -84
+   ],
+   "color": [
+    1,
+    0.8,
+    0.55
+   ],
+   "energy": 1.5,
+   "range": 8
+  },
+  {
+   "pos": [
+    -11.4,
+    2.95,
+    -73.3
+   ],
+   "color": [
+    0.8,
+    0.9,
+    1.0
+   ],
+   "energy": 1.5,
+   "range": 8
+  },
+  {
+   "pos": [
+    4.5,
+    2.95,
+    -62.5
+   ],
+   "color": [
+    1,
+    0.8,
+    0.55
+   ],
+   "energy": 1.5,
+   "range": 8
+  },
+  {
+   "pos": [
+    -11.4,
+    2.95,
+    -51.7
+   ],
+   "color": [
+    0.8,
+    0.9,
+    1.0
+   ],
+   "energy": 1.5,
+   "range": 8
+  },
+  {
+   "pos": [
+    4.5,
+    2.95,
+    -41
+   ],
+   "color": [
+    1,
+    0.8,
+    0.55
+   ],
+   "energy": 1.5,
+   "range": 8
+  },
+  {
+   "pos": [
+    -26,
+    2.95,
+    -29
+   ],
+   "color": [
+    1,
+    0.7,
+    0.5
+   ],
+   "energy": 1.6,
+   "range": 8.5
+  },
+  {
+   "pos": [
+    4.5,
+    2.95,
+    -29
+   ],
+   "color": [
+    1,
+    0.8,
+    0.55
+   ],
+   "energy": 1.8,
+   "range": 8.5
+  },
+  {
+   "pos": [
+    -14.5,
+    2.95,
+    -28
+   ],
+   "color": [
+    0.8,
+    0.9,
+    1.0
+   ],
+   "energy": 1.2,
+   "range": 7
+  },
+  {
+   "pos": [
+    -27,
+    2.95,
+    -13
+   ],
+   "color": [
+    0.8,
+    0.9,
+    1.0
+   ],
+   "energy": 1.5,
+   "range": 8.5
+  },
+  {
+   "pos": [
+    -12.5,
+    2.95,
+    -13
+   ],
+   "color": [
+    1,
+    0.8,
+    0.55
+   ],
+   "energy": 1.5,
+   "range": 8.5
+  },
+  {
+   "pos": [
+    4.5,
+    2.95,
+    -13
+   ],
+   "color": [
+    0.8,
+    0.9,
+    1.0
+   ],
+   "energy": 1.3,
+   "range": 8.5
+  },
+  {
+   "pos": [
+    -24,
+    2.95,
+    14
+   ],
+   "color": [
+    1,
+    0.8,
+    0.55
+   ],
+   "energy": 1.6,
+   "range": 8.5
+  },
+  {
+   "pos": [
+    13,
+    2.95,
+    14
+   ],
+   "color": [
+    0.8,
+    0.9,
+    1.0
+   ],
+   "energy": 1.6,
+   "range": 8.5
+  },
+  {
+   "pos": [
+    13,
+    2.95,
+    3
+   ],
+   "color": [
+    0.8,
+    0.9,
+    1.0
+   ],
+   "energy": 1.5,
+   "range": 8.5
+  },
+  {
+   "pos": [
+    1,
+    2.95,
+    25
+   ],
+   "color": [
+    1,
+    0.8,
+    0.55
+   ],
+   "energy": 1.8,
+   "range": 8.5
+  },
+  {
+   "pos": [
+    -12.5,
+    2.95,
+    31
+   ],
+   "color": [
+    1,
+    0.8,
+    0.55
+   ],
+   "energy": 1.6,
+   "range": 8.5
+  },
+  {
+   "pos": [
+    13.2,
+    2.95,
+    23
+   ],
+   "color": [
+    1,
+    0.8,
+    0.55
+   ],
+   "energy": 1.3,
+   "range": 7
+  },
+  {
+   "pos": [
+    13.2,
+    2.95,
+    29
+   ],
+   "color": [
+    0.55,
+    0.6,
+    1
+   ],
+   "energy": 1.2,
+   "range": 6
+  },
+  {
+   "pos": [
+    4.4,
+    2.95,
+    33.5
+   ],
+   "color": [
+    0.8,
+    0.9,
+    1.0
+   ],
+   "energy": 1.3,
+   "range": 6
+  },
+  {
+   "pos": [
+    -14,
+    2.95,
+    -5.3
+   ],
+   "color": [
+    1,
+    0.8,
+    0.55
+   ],
+   "energy": 1.4,
+   "range": 8.5
+  },
+  {
+   "pos": [
+    8,
+    2.95,
+    -5.3
+   ],
+   "color": [
+    0.8,
+    0.9,
+    1.0
+   ],
+   "energy": 1.2,
+   "range": 8.5
+  },
+  {
+   "pos": [
+    20,
+    7.2,
+    -14
+   ],
+   "color": [
+    1,
+    0.86,
+    0.66
+   ],
+   "energy": 2.0,
+   "range": 13.0
+  },
+  {
+   "pos": [
+    40,
+    7.2,
+    -28
+   ],
+   "color": [
+    1,
+    0.86,
+    0.66
+   ],
+   "energy": 2.0,
+   "range": 13.0
+  },
+  {
+   "pos": [
+    40,
+    7.2,
+    -14
+   ],
+   "color": [
+    1,
+    0.86,
+    0.66
+   ],
+   "energy": 2.0,
+   "range": 13.0
+  },
+  {
+   "pos": [
+    20,
+    7.2,
+    -28
+   ],
+   "color": [
+    1,
+    0.86,
+    0.66
+   ],
+   "energy": 2.0,
+   "range": 13.0
+  },
+  {
+   "pos": [
+    -13,
+    6.0,
+    1
+   ],
+   "color": [
+    1,
+    0.82,
+    0.58
+   ],
+   "energy": 1.9,
+   "range": 12.0
+  },
+  {
+   "pos": [
+    4,
+    6.0,
+    15
+   ],
+   "color": [
+    1,
+    0.82,
+    0.58
+   ],
+   "energy": 1.9,
+   "range": 12.0
   }
  ],
  "loot": [
@@ -2264,5 +3052,192 @@
     31.5
    ]
   ]
+ ],
+ "styles": {
+  "_": "D-218 looks of the rooms by type; a classroom takes the next one of its list. Ids are materials.",
+  "classroom": [
+   {
+    "wall": "w_sun",
+    "floor": "f_lino_a"
+   },
+   {
+    "wall": "w_sky",
+    "floor": "f_lino_b"
+   },
+   {
+    "wall": "w_leaf",
+    "floor": "f_lino_c"
+   },
+   {
+    "wall": "w_brick",
+    "floor": "f_lino_b"
+   },
+   {
+    "wall": "w_plum",
+    "floor": "f_lino_a"
+   },
+   {
+    "wall": "w_cream",
+    "floor": "f_lino_c"
+   }
+  ],
+  "corridor": {
+   "wall": "w_hall",
+   "floor": "f_terra"
+  },
+  "music": {
+   "wall": "w_plum",
+   "floor": "f_carpet_r"
+  },
+  "library": {
+   "wall": "w_leaf",
+   "floor": "f_carpet"
+  },
+  "art": {
+   "wall": "w_cream",
+   "floor": "f_lino_b"
+  },
+  "restroom": {
+   "wall": "w_tile",
+   "floor": "f_tile"
+  },
+  "gym": {
+   "wall": "w_block"
+  },
+  "cafeteria": {
+   "wall": "w_block",
+   "floor": "f_lino_a"
+  },
+  "kitchen": {
+   "wall": "w_tile",
+   "floor": "f_quarry"
+  },
+  "office": {
+   "wall": "w_cream",
+   "floor": "f_carpet"
+  },
+  "nurse": {
+   "wall": "w_sky",
+   "floor": "f_lino_b"
+  },
+  "conference": {
+   "wall": "w_cream",
+   "floor": "f_carpet"
+  },
+  "sensory": {
+   "wall": "w_plum",
+   "floor": "f_carpet"
+  },
+  "prek": {
+   "wall": "w_sun",
+   "floor": "f_lino_c"
+  },
+  "lobby": {
+   "wall": "w_hall",
+   "floor": "f_terra"
+  }
+ },
+ "indoor": [
+  {
+   "lo": [
+    -17.3,
+    0,
+    -89.3
+   ],
+   "hi": [
+    10.4,
+    3.3,
+    -35.7
+   ],
+   "energy": 1.0
+  },
+  {
+   "lo": [
+    -34.3,
+    0,
+    -35.3
+   ],
+   "hi": [
+    10.55,
+    3.3,
+    -3.6
+   ],
+   "energy": 1.0
+  },
+  {
+   "lo": [
+    10.75,
+    0,
+    -35.3
+   ],
+   "hi": [
+    49.2,
+    8.5,
+    -7.2
+   ],
+   "energy": 1.0,
+   "color": [
+    0.36,
+    0.31,
+    0.26
+   ]
+  },
+  {
+   "lo": [
+    -18.4,
+    0,
+    -3.4
+   ],
+   "hi": [
+    8.9,
+    7.2,
+    20.4
+   ],
+   "energy": 1.0,
+   "color": [
+    0.36,
+    0.3,
+    0.24
+   ]
+  },
+  {
+   "lo": [
+    -31,
+    0,
+    7.6
+   ],
+   "hi": [
+    -18.6,
+    3.3,
+    20.3
+   ],
+   "energy": 1.0
+  },
+  {
+   "lo": [
+    9.1,
+    0,
+    -3.4
+   ],
+   "hi": [
+    24,
+    3.3,
+    31.8
+   ],
+   "energy": 1.0
+  },
+  {
+   "lo": [
+    -18.3,
+    0,
+    20.6
+   ],
+   "hi": [
+    9.0,
+    3.3,
+    35.8
+   ],
+   "energy": 1.0
+  }
  ]
 }

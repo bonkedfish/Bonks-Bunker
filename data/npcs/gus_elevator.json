@@ -3,7 +3,7 @@
 	"display_name": "Gus",
 	"dialogue_tree": "gus_elevator",
 	"bark_prefix": "gus_elev_",
-	"model": "survivor_sam",
+	"model": "ev_gus",
 	"talk_range": 3.0,
 	"subtitle_range": 16.0,
 	"greet_range": 9.0,

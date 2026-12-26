@@ -1,0 +1,751 @@
+{
+	"note": "D-197 sign styles for SignMaker (scripts/world/sign_maker.gd): font (assets/fonts/<id>.ttf, data/art/fonts.json), text colour, outline, lit (unshaded + small light), backing {kind board|box|badge|plank|banner|blade|none, colour, frame, pad [x, y] m, depth m, glow}, mount auto (pressed onto the wall behind, or on posts) | painted (text on the surface, no board) | free. Sign data may override size, colour and mount.",
+	"styles": {
+		"plain": {
+			"font": "oswald",
+			"color": [
+				0.95,
+				0.95,
+				0.92
+			],
+			"backing": {
+				"kind": "board",
+				"color": [
+					0.12,
+					0.13,
+					0.15
+				],
+				"frame": [
+					0.3,
+					0.3,
+					0.32
+				],
+				"pad": [
+					0.25,
+					0.12
+				]
+			}
+		},
+		"institution": {
+			"font": "oswald",
+			"upper": true,
+			"color": [
+				0.97,
+				0.97,
+				0.95
+			],
+			"backing": {
+				"kind": "board",
+				"color": [
+					0.08,
+					0.15,
+					0.32
+				],
+				"frame": [
+					0.75,
+					0.75,
+					0.78
+				],
+				"pad": [
+					0.3,
+					0.14
+				]
+			}
+		},
+		"institution_brick": {
+			"font": "oswald",
+			"upper": true,
+			"color": [
+				0.92,
+				0.9,
+				0.86
+			],
+			"mount": "painted",
+			"note": "raised metal letters straight on the wall (Kearney High, Kenwood, Kearney Co-op)"
+		},
+		"park_plaque": {
+			"font": "playfair",
+			"color": [
+				0.98,
+				0.97,
+				0.94
+			],
+			"sub_font": "playfair",
+			"sub_scale": 0.5,
+			"backing": {
+				"kind": "board",
+				"color": [
+					0.42,
+					0.07,
+					0.1
+				],
+				"frame": [
+					0.12,
+					0.1,
+					0.1
+				],
+				"pad": [
+					0.3,
+					0.18
+				]
+			},
+			"note": "Kearney parks maroon signs with white serif lettering (Gottschalk Tower, Ron & Carol Cope Amphitheater)"
+		},
+		"marquee": {
+			"font": "oswald",
+			"upper": true,
+			"color": [
+				0.06,
+				0.06,
+				0.06
+			],
+			"lit": true,
+			"light": [
+				1,
+				0.95,
+				0.85
+			],
+			"backing": {
+				"kind": "box",
+				"color": [
+					0.95,
+					0.93,
+					0.86
+				],
+				"frame": [
+					0.55,
+					0.1,
+					0.12
+				],
+				"glow": 0.35,
+				"pad": [
+					0.4,
+					0.25
+				],
+				"depth": 0.3
+			}
+		},
+		"elegant": {
+			"font": "playfair",
+			"color": [
+				0.86,
+				0.74,
+				0.42
+			],
+			"backing": {
+				"kind": "board",
+				"color": [
+					0.08,
+					0.2,
+					0.13
+				],
+				"frame": [
+					0.65,
+					0.55,
+					0.3
+				],
+				"pad": [
+					0.35,
+					0.18
+				]
+			}
+		},
+		"storefront": {
+			"font": "bebas",
+			"upper": true,
+			"color": [
+				0.98,
+				0.97,
+				0.94
+			],
+			"backing": {
+				"kind": "box",
+				"color": [
+					0.6,
+					0.08,
+					0.08
+				],
+				"pad": [
+					0.35,
+					0.15
+				],
+				"depth": 0.2
+			}
+		},
+		"storefront_retro": {
+			"font": "righteous",
+			"color": [
+				0.98,
+				0.92,
+				0.55
+			],
+			"backing": {
+				"kind": "box",
+				"color": [
+					0.12,
+					0.12,
+					0.14
+				],
+				"frame": [
+					0.85,
+					0.2,
+					0.15
+				],
+				"pad": [
+					0.35,
+					0.18
+				],
+				"depth": 0.2
+			}
+		},
+		"carved_wood": {
+			"font": "alfa_slab",
+			"upper": true,
+			"color": [
+				0.93,
+				0.88,
+				0.76
+			],
+			"outline": 6,
+			"outline_color": [
+				0.18,
+				0.12,
+				0.08
+			],
+			"backing": {
+				"kind": "plank",
+				"color": [
+					0.36,
+					0.26,
+					0.17
+				],
+				"frame": [
+					0.2,
+					0.14,
+					0.09
+				],
+				"rough": 0.95,
+				"pad": [
+					0.4,
+					0.18
+				],
+				"depth": 0.08
+			},
+			"note": "Copperfields: weathered wood plank, carved slab letters"
+		},
+		"badge_lit": {
+			"font": "bebas",
+			"upper": true,
+			"color": [
+				1,
+				1,
+				1
+			],
+			"lit": true,
+			"light": [
+				1,
+				1,
+				1
+			],
+			"sub_font": "bebas",
+			"sub_scale": 0.3,
+			"backing": {
+				"kind": "badge",
+				"color": [
+					0.04,
+					0.04,
+					0.05
+				],
+				"glow": 0.0,
+				"pad": [
+					0.25,
+					0.25
+				],
+				"depth": 0.18
+			},
+			"note": "Brix: round black badge, white bold letters, back-lit"
+		},
+		"otherside": {
+			"font": "staatliches",
+			"upper": true,
+			"color": [
+				0.94,
+				0.89,
+				0.72
+			],
+			"sub_font": "lobster",
+			"sub_scale": 0.45,
+			"sub_color": [
+				0.95,
+				0.78,
+				0.2
+			],
+			"lit": true,
+			"light": [
+				1,
+				0.9,
+				0.7
+			],
+			"backing": {
+				"kind": "box",
+				"color": [
+					0.05,
+					0.05,
+					0.05
+				],
+				"frame": [
+					0.94,
+					0.89,
+					0.72
+				],
+				"pad": [
+					0.35,
+					0.2
+				],
+				"depth": 0.22
+			},
+			"note": "The Other Side: black box, tall cream retro caps, yellow script"
+		},
+		"gillies_script": {
+			"font": "lobster",
+			"color": [
+				0.86,
+				0.08,
+				0.1
+			],
+			"outline": 14,
+			"outline_color": [
+				1,
+				1,
+				1
+			],
+			"lit": true,
+			"light": [
+				1,
+				0.4,
+				0.4
+			],
+			"backing": {
+				"kind": "box",
+				"color": [
+					0.96,
+					0.95,
+					0.92
+				],
+				"frame": [
+					0.1,
+					0.18,
+					0.55
+				],
+				"glow": 0.25,
+				"pad": [
+					0.3,
+					0.15
+				],
+				"depth": 0.25
+			},
+			"note": "Gillies: red retro script, white outline, light box on the blue wall"
+		},
+		"big_apple": {
+			"font": "lilita",
+			"upper": true,
+			"color": [
+				0.2,
+				0.62,
+				0.18
+			],
+			"outline": 16,
+			"outline_color": [
+				0.98,
+				0.85,
+				0.2
+			],
+			"backing": {
+				"kind": "board",
+				"color": [
+					0.94,
+					0.91,
+					0.82
+				],
+				"pad": [
+					0.5,
+					0.25
+				],
+				"depth": 0.3
+			},
+			"note": "Big Apple: chunky green letters, yellow outline, cream sign box"
+		},
+		"fun_zone": {
+			"font": "righteous",
+			"upper": true,
+			"color": [
+				0.3,
+				0.95,
+				0.95
+			],
+			"lit": true,
+			"light": [
+				0.4,
+				0.9,
+				1
+			],
+			"backing": {
+				"kind": "box",
+				"color": [
+					0.07,
+					0.05,
+					0.12
+				],
+				"frame": [
+					0.95,
+					0.3,
+					0.8
+				],
+				"glow": 0.0,
+				"pad": [
+					0.3,
+					0.15
+				],
+				"depth": 0.15
+			},
+			"note": "indoor attraction signs (game room, arena, mini golf)"
+		},
+		"neon": {
+			"font": "monoton",
+			"upper": true,
+			"color": [
+				1,
+				0.35,
+				0.75
+			],
+			"lit": true,
+			"light": [
+				1,
+				0.4,
+				0.8
+			],
+			"mount": "painted"
+		},
+		"spray": {
+			"font": "marker",
+			"upper": true,
+			"color": [
+				0.85,
+				0.12,
+				0.08
+			],
+			"mount": "painted",
+			"note": "spray paint straight on the wall"
+		},
+		"banner": {
+			"font": "marker",
+			"upper": true,
+			"color": [
+				0.1,
+				0.1,
+				0.1
+			],
+			"backing": {
+				"kind": "banner",
+				"color": [
+					0.9,
+					0.88,
+					0.82
+				],
+				"rough": 1.0,
+				"pad": [
+					0.4,
+					0.25
+				],
+				"depth": 0.02
+			},
+			"note": "bedsheet / cloth banner"
+		},
+		"stencil": {
+			"font": "stencil",
+			"upper": true,
+			"color": [
+				0.92,
+				0.9,
+				0.85
+			],
+			"mount": "painted"
+		},
+		"led": {
+			"font": "anton",
+			"upper": true,
+			"color": [
+				1,
+				0.65,
+				0.15
+			],
+			"lit": true,
+			"mount": "painted"
+		},
+		"deck_paint": {
+			"font": "oswald",
+			"upper": true,
+			"color": [
+				0.08,
+				0.12,
+				0.3
+			],
+			"mount": "painted"
+		},
+		"field_paint": {
+			"font": "anton",
+			"upper": true,
+			"color": [
+				0.95,
+				0.95,
+				0.95
+			],
+			"mount": "painted"
+		},
+		"western": {
+			"font": "rye",
+			"upper": true,
+			"color": [
+				0.95,
+				0.9,
+				0.78
+			],
+			"backing": {
+				"kind": "plank",
+				"color": [
+					0.33,
+					0.22,
+					0.13
+				],
+				"frame": [
+					0.18,
+					0.12,
+					0.07
+				],
+				"rough": 0.95,
+				"pad": [
+					0.35,
+					0.18
+				],
+				"depth": 0.08
+			}
+		},
+		"warning": {
+			"font": "oswald",
+			"upper": true,
+			"color": [
+				0.06,
+				0.06,
+				0.06
+			],
+			"backing": {
+				"kind": "board",
+				"color": [
+					0.95,
+					0.8,
+					0.1
+				],
+				"frame": [
+					0.06,
+					0.06,
+					0.06
+				],
+				"pad": [
+					0.25,
+					0.12
+				],
+				"depth": 0.03
+			}
+		},
+		"stop_red": {
+			"font": "oswald",
+			"upper": true,
+			"color": [
+				1,
+				1,
+				1
+			],
+			"backing": {
+				"kind": "board",
+				"color": [
+					0.75,
+					0.06,
+					0.06
+				],
+				"frame": [
+					1,
+					1,
+					1
+				],
+				"pad": [
+					0.25,
+					0.12
+				],
+				"depth": 0.03
+			}
+		},
+		"plaque_small": {
+			"font": "oswald",
+			"upper": true,
+			"color": [
+				0.1,
+				0.1,
+				0.1
+			],
+			"backing": {
+				"kind": "board",
+				"color": [
+					0.82,
+					0.82,
+					0.78
+				],
+				"frame": [
+					0.3,
+					0.3,
+					0.32
+				],
+				"pad": [
+					0.12,
+					0.06
+				],
+				"depth": 0.02
+			}
+		},
+		"faded_shop": {
+			"font": "bebas",
+			"upper": true,
+			"color": [
+				0.85,
+				0.8,
+				0.7
+			],
+			"backing": {
+				"kind": "board",
+				"color": [
+					0.22,
+					0.2,
+					0.18
+				],
+				"frame": [
+					0.4,
+					0.36,
+					0.3
+				],
+				"pad": [
+					0.3,
+					0.12
+				],
+				"depth": 0.05
+			}
+		},
+		"chalk": {
+			"font": "marker",
+			"color": [
+				0.95,
+				0.95,
+				0.92
+			],
+			"backing": {
+				"kind": "board",
+				"color": [
+					0.08,
+					0.1,
+					0.09
+				],
+				"frame": [
+					0.4,
+					0.28,
+					0.16
+				],
+				"pad": [
+					0.15,
+					0.12
+				],
+				"depth": 0.03
+			},
+			"note": "chalkboard menus"
+		},
+		"paper": {
+			"font": "typewriter",
+			"color": [
+				0.12,
+				0.12,
+				0.15
+			],
+			"backing": {
+				"kind": "board",
+				"color": [
+					0.92,
+					0.9,
+					0.84
+				],
+				"pad": [
+					0.06,
+					0.06
+				],
+				"depth": 0.004
+			},
+			"note": "notes taped up"
+		},
+		"channel_letters": {
+			"font": "bebas",
+			"upper": true,
+			"color": [
+				0.98,
+				0.97,
+				0.94
+			],
+			"outline": 8,
+			"outline_color": [
+				0.1,
+				0.1,
+				0.1
+			],
+			"mount": "painted",
+			"note": "raised channel letters on a sign band"
+		},
+		"channel_retro": {
+			"font": "righteous",
+			"color": [
+				0.98,
+				0.95,
+				0.7
+			],
+			"outline": 8,
+			"outline_color": [
+				0.35,
+				0.06,
+				0.04
+			],
+			"mount": "painted"
+		},
+		"scrawl_plank": {
+			"font": "marker",
+			"upper": true,
+			"color": [
+				0.95,
+				0.9,
+				0.78
+			],
+			"backing": {
+				"kind": "plank",
+				"color": [
+					0.33,
+					0.22,
+					0.13
+				],
+				"frame": [
+					0.18,
+					0.12,
+					0.07
+				],
+				"rough": 0.95,
+				"pad": [
+					0.35,
+					0.18
+				],
+				"depth": 0.08
+			}
+		}
+	}
+}

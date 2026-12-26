@@ -1,7 +1,7 @@
 # HitchTest — hunts frame spikes (D-047 follow-up): hosts a throwaway world, runs the local player at sprint speed
 # along a route (house -> gardens -> tower), puts it on the tower deck and turns it 360 deg in steps, then runs on
 # past the lake; logs every frame over 25 ms with where it happened, plus WorldStreamer.slow_events (cell adds /
-# blocking loads over slow_ms). Results to tests/_look/hitch_result.txt. Depends on: scenes/main.tscn, SaveStore.
+# blocking loads over slow_ms); D-214 for frames over 40 ms also what was new in the world. Results to tests/_look/hitch_result.txt. Depends on: scenes/main.tscn, SaveStore.
 extends Node
 
 const ROUTE := [Vector2(0, 0), Vector2(-250, -120), Vector2(-375, -190), Vector2(-327, 30)]
@@ -27,6 +27,7 @@ func _ready() -> void:
 	var w: Node = main.get_node("World")
 	w.slow_events.clear()
 	_t0 = Time.get_ticks_msec()
+	get_tree().node_added.connect(_note)
 	_stage = "run to tower"
 	await _run(ROUTE)
 	var tower: Node3D = get_tree().root.find_child("yanney_tower", true, false)
@@ -50,7 +51,51 @@ func _ready() -> void:
 	get_tree().quit()
 
 
+# What is new in the tree this frame and the one before (over 40 ms), and what kind of zombie woke.
+var _new := {}
+var _old := {}
+var _awake := {}
+
+
+# D-216 [body being prepared, how many wait, pipelines compiled so far, video memory MB, ms the last frame's draw list took]
+var _was := ["", 0, 0, 0.0, 0.0]
+
+
+func _state() -> Array:
+	var a: Variant = CharacterAnimator._warm_nodes[1] if CharacterAnimator._warm_nodes.size() > 1 else null
+	var built := 0
+	for m in [Performance.PIPELINE_COMPILATIONS_MESH, Performance.PIPELINE_COMPILATIONS_SURFACE, Performance.PIPELINE_COMPILATIONS_DRAW,
+			Performance.PIPELINE_COMPILATIONS_SPECIALIZATION]:
+		built += int(Performance.get_monitor(m))
+	return [str(a.get("_model_id")) if is_instance_valid(a) else ("files" if CharacterAnimator.warming() else "nothing"),
+		CharacterAnimator._warm_queue.size(), built, Performance.get_monitor(Performance.RENDER_VIDEO_MEM_USED) / 1048576.0,
+		RenderingServer.get_frame_setup_time_cpu()]
+
+
+func _note(n: Node) -> void:
+	var sc: Script = n.get_script()
+	var by := n.get_parent()
+	var k := "%s in %s" % [sc.resource_path.get_file() if sc else n.get_class(), str(by.name) if by else ""]
+	if sc or n is Skeleton3D or n is PhysicsBody3D:
+		_new[k] = int(_new.get(k, 0)) + 1
+
+
 func _process(delta: float) -> void:
+	var zd := get_tree().get_first_node_in_group("zombie_director")
+	if zd:
+		for z: Node in zd.get("_pool"):
+			if z.net_active != bool(_awake.get(z, false)):
+				_awake[z] = z.net_active
+				_new["%s %s %s" % ["woke" if z.net_active else "slept", z.net_enemy, z.body.get("_model_id") if z.body else ""]] = 1
+	var state := _state()
+	if _stage != "" and delta > 0.04:
+		_say("   being prepared: %s, %d waiting; compiled %d pipelines, video memory %+.1f MB, draw set-up %.1f ms" % [state[0], state[1],
+			state[2] - _was[2], state[3] - _was[3], state[4]])
+		_say("   scripts %.1f, physics %.1f, before: %s, now: %s" % [Performance.get_monitor(Performance.TIME_PROCESS) * 1000.0,
+			Performance.get_monitor(Performance.TIME_PHYSICS_PROCESS) * 1000.0, _old, _new])
+	_was = state
+	_old = _new
+	_new = {}
 	if _stage != "" and delta > 0.025:
 		var p := _player.global_position if _player else Vector3.ZERO
 		_say("%.1f s: %.1f ms frame during '%s' at (%d, %d, %d) yaw %d" % [Time.get_ticks_msec() / 1000.0, delta * 1000.0,

@@ -10,6 +10,7 @@
 class_name BikeDirector
 extends Node3D
 
+const GroundSnap := preload("res://scripts/world/ground_snap.gd")
 const MOUNT_RANGE := 4.0
 
 var _seed := 0
@@ -172,6 +173,18 @@ func _show(id: String, model: String, scheme: int, fuel: float, pos: Vector3, ya
 	add_child(pb)
 	pb.global_transform = Transform3D(Basis(Vector3.UP, yaw), pos)
 	_shown[id] = pb
+	_stand_up(id, pb)
+
+
+# D-214: a bike whose spot is inside a road or sidewalk (older saves, spots beside a spawn marker) stands on top of it.
+func _stand_up(id: String, pb: Node3D) -> void:
+	for i in 2:  # the cell it stands in has just been added: its colliders count from the next physics frame
+		await get_tree().physics_frame
+	if not is_instance_valid(pb) or not pb.is_inside_tree() or _shown.get(id) != pb:
+		return
+	pb.global_position = GroundSnap.up(pb.get_world_3d().direct_space_state, pb.global_position)
+	if multiplayer.is_server() and _parked.has(id):
+		_parked[id].pos[1] = pb.global_position.y
 
 
 @rpc("authority", "call_local", "reliable")

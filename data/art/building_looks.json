@@ -2,34 +2,663 @@
 	"_comment": "Generated-building looks (D-041 phase 1). Read by tools/map_import/build_cells.gd via BuildingLooks; re-run build_cells after editing.",
 	"textures_dir": "res://assets/textures",
 	"looks": {
-		"siding": {"texture": "siding_painted", "tile_m": 1.6, "lap_spacing_m": 0.2, "windows": true, "tint": [1.0, 1.0, 1.0], "tint_variation": 0.2, "recolor": 0.8, "paint": [[0.85, 0.83, 0.77], [0.6, 0.66, 0.7]]},
-		"brick": {"texture": "brick_red", "tile_m": 2.5, "lap_spacing_m": 0.0, "windows": true, "tint": [1.0, 1.0, 1.0], "tint_variation": 0.15},
-		"planks": {"texture": "planks_weathered", "tile_m": 1.8, "lap_spacing_m": 0.0, "windows": false, "tint": [1.0, 1.0, 1.0], "tint_variation": 0.2},
-		"concrete": {"texture": "concrete_cracked", "tile_m": 3.0, "lap_spacing_m": 0.0, "windows": true, "tint": [0.95, 0.94, 0.9], "tint_variation": 0.15}
+		"siding": {
+			"paints": "siding",
+			"kind": 1,
+			"texture": "siding_painted",
+			"tile_m": 1.6,
+			"lap_spacing_m": 0.2,
+			"windows": true,
+			"tint": [
+				1.0,
+				1.0,
+				1.0
+			],
+			"tint_variation": 0.2,
+			"recolor": 0.8,
+			"paint": [
+				[
+					0.85,
+					0.83,
+					0.77
+				],
+				[
+					0.6,
+					0.66,
+					0.7
+				]
+			]
+		},
+		"brick": {
+			"paints": "brick",
+			"recolor": 0.75,
+			"kind": 2,
+			"texture": "brick_red",
+			"tile_m": 2.5,
+			"lap_spacing_m": 0.0,
+			"windows": true,
+			"tint": [
+				1.0,
+				1.0,
+				1.0
+			],
+			"tint_variation": 0.15
+		},
+		"planks": {
+			"texture": "planks_weathered",
+			"tile_m": 1.8,
+			"lap_spacing_m": 0.0,
+			"windows": false,
+			"tint": [
+				1.0,
+				1.0,
+				1.0
+			],
+			"tint_variation": 0.2
+		},
+		"concrete": {
+			"paints": "masonry",
+			"recolor": 0.85,
+			"kind": 3,
+			"texture": "concrete_cracked",
+			"tile_m": 3.0,
+			"lap_spacing_m": 0.0,
+			"windows": true,
+			"tint": [
+				0.95,
+				0.94,
+				0.9
+			],
+			"tint_variation": 0.15
+		},
+		"campus_brick": {
+			"paints": [[0.55, 0.31, 0.24], [0.52, 0.28, 0.22], [0.58, 0.34, 0.26], [0.5, 0.29, 0.24]],
+			"recolor": 0.6,
+			"kind": 2,
+			"texture": "brick_red",
+			"tile_m": 2.5,
+			"lap_spacing_m": 0.0,
+			"windows": true,
+			"tint": [
+				0.92,
+				0.86,
+				0.82
+			],
+			"tint_variation": 0.12,
+			"window": {
+				"spacing_m": 3.0,
+				"width_m": 1.5,
+				"height_m": 1.9,
+				"sill_m": 1.0
+			},
+			"note": "D-196 UNK red-brown brick, tall punched windows (Copeland, residence halls)"
+		},
+		"brick_tan": {
+			"paints": [[0.74, 0.63, 0.48], [0.7, 0.58, 0.44], [0.66, 0.56, 0.43], [0.76, 0.66, 0.52]],
+			"kind": 2,
+			"texture": "brick_red",
+			"tile_m": 2.5,
+			"lap_spacing_m": 0.0,
+			"windows": true,
+			"tint": [
+				1.0,
+				1.0,
+				1.0
+			],
+			"tint_variation": 0.1,
+			"recolor": 0.85,
+			"paint": [
+				[
+					0.78,
+					0.66,
+					0.5
+				],
+				[
+					0.7,
+					0.6,
+					0.46
+				]
+			],
+			"window": {
+				"spacing_m": 3.0,
+				"width_m": 1.5,
+				"height_m": 1.8,
+				"sill_m": 1.0
+			},
+			"note": "D-196 buff / tan brick"
+		},
+		"precast": {
+			"texture": "concrete_slab",
+			"tile_m": 3.0,
+			"lap_spacing_m": 0.0,
+			"windows": true,
+			"tint": [
+				1.05,
+				1.03,
+				0.98
+			],
+			"tint_variation": 0.1,
+			"window": {
+				"spacing_m": 2.0,
+				"width_m": 1.8,
+				"height_m": 1.3,
+				"sill_m": 1.0
+			},
+			"note": "D-196 precast concrete with ribbon windows"
+		},
+		"metal_panel": {
+			"texture": "metal_panel",
+			"tile_m": 2.0,
+			"lap_spacing_m": 0.0,
+			"windows": false,
+			"tint": [
+				0.95,
+				0.9,
+				0.78
+			],
+			"tint_variation": 0.1,
+			"note": "D-196 ribbed metal wall panels (gyms, warehouses, Big Apple upper walls)"
+		}
 	},
 	"classes": {
-		"shed": {"max_area_m2": 40, "osm_tags": ["shed", "garage", "garages", "carport", "hut"], "looks": {"planks": 1.0}, "roof": "gable", "pitch_deg": 20},
-		"house": {"max_area_m2": 400, "osm_tags": ["house", "residential", "detached", "semidetached_house", "bungalow", "static_caravan"], "looks": {"siding": 0.75, "brick": 0.25}, "roof": "gable", "pitch_deg": 30},
-		"large": {"max_area_m2": 1000000, "osm_tags": [], "looks": {"brick": 0.4, "concrete": 0.6}, "roof": "flat", "pitch_deg": 0}
+		"shed": {
+			"max_area_m2": 40,
+			"osm_tags": [
+				"shed",
+				"garage",
+				"garages",
+				"carport",
+				"hut"
+			],
+			"looks": {
+				"planks": 1.0
+			},
+			"roof": "gable",
+			"pitch_deg": 20,
+			"gable_min_rectangularity": 0.5
+		},
+		"house": {
+			"max_area_m2": 600,
+			"osm_tags": [
+				"house",
+				"residential",
+				"detached",
+				"semidetached_house",
+				"bungalow",
+				"static_caravan"
+			],
+			"looks": {
+				"siding": 0.75,
+				"brick": 0.25
+			},
+			"roof": "gable",
+			"pitch_deg": 30,
+			"gable_min_rectangularity": 0.55
+		},
+		"large": {
+			"max_area_m2": 1000000,
+			"osm_tags": [],
+			"looks": {
+				"brick": 0.4,
+				"concrete": 0.6
+			},
+			"roof": "flat",
+			"pitch_deg": 0
+		}
 	},
 	"gable_min_rectangularity": 0.85,
 	"gable_overhang_m": 0.35,
 	"min_wall_height_m": 2.6,
-	"roof_colors": [[0.16, 0.16, 0.17], [0.24, 0.2, 0.17], [0.3, 0.17, 0.14], [0.2, 0.23, 0.21], [0.33, 0.32, 0.3]],
-	"flat_roof_color": [0.36, 0.35, 0.33],
-	"window": {"spacing_m": 3.2, "floor_height_m": 3.0, "width_m": 1.1, "height_m": 1.3, "sill_m": 1.2, "boarded_fraction": 0.0, "broken_fraction": 0.2, "boarded_note": "boarded windows are 3D boards now (details.boarded_*), so the shader's painted boards stay off"},
+	"roof_colors": [
+		[
+			0.16,
+			0.16,
+			0.17
+		],
+		[
+			0.24,
+			0.2,
+			0.17
+		],
+		[
+			0.3,
+			0.17,
+			0.14
+		],
+		[
+			0.2,
+			0.23,
+			0.21
+		],
+		[
+			0.33,
+			0.32,
+			0.3
+		]
+	],
+	"flat_roof_color": [
+		0.36,
+		0.35,
+		0.33
+	],
+	"window": {
+		"spacing_m": 3.2,
+		"floor_height_m": 3.0,
+		"width_m": 1.1,
+		"height_m": 1.3,
+		"sill_m": 1.2,
+		"boarded_fraction": 0.0,
+		"broken_fraction": 0.2,
+		"boarded_note": "boarded windows are 3D boards now (details.boarded_*), so the shader's painted boards stay off"
+	},
 	"details": {
+		"_note_d218": "D-218: paints, trims, windows, porch roofs, shop fronts and the share of boarded windows now come from data/art/house_styles.json; trim_colors, boarded_window_chance and the looks' paint pairs are no longer read.",
 		"_note": "D-118 real 3D detail on generated houses and large buildings (tools/map_import/house_details.gd). Sheds get none. Chances are per building unless they say per window. Built into each cell's Trim / Boards meshes, drawn to detail_visible_m.",
-		"frame_w_m": 0.09, "frame_depth_m": 0.06, "sill_depth_m": 0.12,
-		"trim_colors": [[0.82, 0.8, 0.74], [0.72, 0.7, 0.64], [0.35, 0.3, 0.26], [0.55, 0.57, 0.55]],
-		"door": {"w_m": 0.95, "h_m": 2.1, "colors": [[0.34, 0.12, 0.1], [0.18, 0.22, 0.28], [0.5, 0.46, 0.38], [0.15, 0.15, 0.14], [0.28, 0.32, 0.25]], "steps": 2, "step_h_m": 0.17, "step_d_m": 0.3},
-		"porch_chance": 0.45, "porch": {"w_m": 3.2, "d_m": 1.8, "roof_h_m": 2.5},
-		"garage_chance": 0.4, "garage_min_edge_m": 9.0, "garage": {"w_m": 2.6, "h_m": 2.3}, "garage_colors": [[0.78, 0.77, 0.72], [0.6, 0.58, 0.52], [0.45, 0.42, 0.36]],
-		"chimney_chance": 0.45, "chimney_m": 0.7,
-		"boarded_house_chance": 0.15, "boarded_window_chance": 0.08,
-		"burned_chance": 0.04, "caved_roof_chance": 0.06, "burned_roof_color": [0.06, 0.055, 0.05],
+		"frame_w_m": 0.09,
+		"frame_depth_m": 0.06,
+		"sill_depth_m": 0.12,
+		"trim_colors": [
+			[
+				0.82,
+				0.8,
+				0.74
+			],
+			[
+				0.72,
+				0.7,
+				0.64
+			],
+			[
+				0.35,
+				0.3,
+				0.26
+			],
+			[
+				0.55,
+				0.57,
+				0.55
+			]
+		],
+		"door": {
+			"w_m": 0.95,
+			"h_m": 2.1,
+			"colors": [
+				[
+					0.34,
+					0.12,
+					0.1
+				],
+				[
+					0.18,
+					0.22,
+					0.28
+				],
+				[
+					0.5,
+					0.46,
+					0.38
+				],
+				[
+					0.15,
+					0.15,
+					0.14
+				],
+				[
+					0.28,
+					0.32,
+					0.25
+				]
+			],
+			"steps": 2,
+			"step_h_m": 0.17,
+			"step_d_m": 0.3
+		},
+		"porch_chance": 0.45,
+		"porch": {
+			"w_m": 3.2,
+			"d_m": 1.8,
+			"roof_h_m": 2.5
+		},
+		"garage_chance": 0.4,
+		"garage_min_edge_m": 9.0,
+		"garage": {
+			"w_m": 2.6,
+			"h_m": 2.3
+		},
+		"garage_colors": [
+			[
+				0.78,
+				0.77,
+				0.72
+			],
+			[
+				0.6,
+				0.58,
+				0.52
+			],
+			[
+				0.45,
+				0.42,
+				0.36
+			]
+		],
+		"chimney_chance": 0.45,
+		"chimney_m": 0.7,
+		"boarded_house_chance": 0.15,
+		"boarded_window_chance": 0.08,
+		"burned_chance": 0.04,
+		"caved_roof_chance": 0.1,
+		"roof_wear": {
+			"note": "12-12 every house keeps a roof; its condition varies: patches lying on gabled slopes, each kind with its own chance per try (max tries), size_m [min, max] edge, colours picked per house; on_burned = also on burned houses. tarp = blue / brown / grey tarps over leaks, bare = plywood where shingles blew off, moss = dark rot / moss. build_cells._roof_wear.",
+			"kinds": {
+				"tarp": {
+					"chance": 0.16,
+					"max": 1,
+					"size_m": [
+						1.6,
+						3.4
+					],
+					"colors": [
+						[
+							0.12,
+							0.26,
+							0.55
+						],
+						[
+							0.18,
+							0.34,
+							0.62
+						],
+						[
+							0.42,
+							0.34,
+							0.22
+						],
+						[
+							0.45,
+							0.47,
+							0.44
+						]
+					],
+					"on_burned": false
+				},
+				"bare": {
+					"chance": 0.28,
+					"max": 3,
+					"size_m": [
+						0.5,
+						1.6
+					],
+					"colors": [
+						[
+							0.52,
+							0.42,
+							0.29
+						],
+						[
+							0.44,
+							0.35,
+							0.24
+						],
+						[
+							0.33,
+							0.27,
+							0.2
+						]
+					],
+					"on_burned": true
+				},
+				"moss": {
+					"chance": 0.3,
+					"max": 2,
+					"size_m": [
+						0.8,
+						2.4
+					],
+					"colors": [
+						[
+							0.17,
+							0.2,
+							0.12
+						],
+						[
+							0.22,
+							0.24,
+							0.14
+						],
+						[
+							0.14,
+							0.14,
+							0.12
+						]
+					],
+					"on_burned": false
+				}
+			}
+		},
+		"damage": {
+			"note": "D-157 more damage states, on top of boarded / burned / caved (above): wall holes (1-2 jagged holes on a side or back wall, dark inside, broken bricks round the rim and rubble below; the wall's collision stays solid - the generated buildings have no interiors), burned shells (a share of burned buildings lose the whole roof: charred rafters on gabled ones, nothing on flat ones, a charred debris heap inside), caved porches (one post gone, the porch roof fallen to the ground on that side, the deck and the door path left clear). Nothing within keep_clear_m of a landmark's no_plant rect gets the new states. state = the building's one-word state for tests / counts: shell > burned > caved > holed > boarded > intact.",
+			"wall_hole_chance": 0.08,
+			"holes": [
+				1,
+				2
+			],
+			"hole_radius_m": [
+				0.45,
+				0.95
+			],
+			"shell_of_burned": 0.0,
+			"porch_caved_chance": 0.18,
+			"keep_clear_m": 20.0,
+			"rubble_colors": [
+				[
+					0.5,
+					0.42,
+					0.36
+				],
+				[
+					0.38,
+					0.33,
+					0.3
+				],
+				[
+					0.55,
+					0.53,
+					0.5
+				]
+			],
+			"char_color": [
+				0.09,
+				0.08,
+				0.07
+			]
+		},
+		"burned_roof_color": [
+			0.06,
+			0.055,
+			0.05
+		],
 		"parapet_h_m": 0.5,
 		"detail_visible_m": 220.0,
-		"grime": {"damp_m": 0.9, "damp": 0.45, "streaks": 0.35, "eave_dark": 0.3, "moss_chance": 0.35, "moss_m": 0.6, "moss_color": [0.2, 0.26, 0.12], "soot_color": [0.03, 0.028, 0.025]}
-	}
+		"street_life": {
+			"note": "D-148: house numbers beside the front door (digits from the footprint, odd / even by side of the street), doormats, window AC units (chance per window, houses), satellite dishes high on the front wall, storefront signs over big buildings' doors with letters missing (Label3D, drawn to sign_visible_m).",
+			"number_chance": 0.85,
+			"plate_color": [
+				0.82,
+				0.8,
+				0.74
+			],
+			"digit_color": [
+				0.12,
+				0.11,
+				0.1
+			],
+			"digit_h_m": 0.13,
+			"doormat_chance": 0.55,
+			"doormat_colors": [
+				[
+					0.28,
+					0.22,
+					0.15
+				],
+				[
+					0.18,
+					0.2,
+					0.17
+				],
+				[
+					0.35,
+					0.12,
+					0.1
+				]
+			],
+			"fx_burn_chance": 0.3,
+			"fx_drip_chance": 0.3,
+			"fx_pipe_chance": 0.25,
+			"door_ajar_chance": 0.12,
+			"door_ajar_deg": [
+				30.0,
+				80.0
+			],
+			"hanging_sign_chance": 0.4,
+			"ac_per_window": 0.035,
+			"ac_colors": [
+				[
+					0.78,
+					0.76,
+					0.7
+				],
+				[
+					0.6,
+					0.6,
+					0.58
+				]
+			],
+			"dish_chance": 0.18,
+			"dish_color": [
+				0.8,
+				0.8,
+				0.78
+			],
+			"sign_names": [
+				"HARDWARE",
+				"PHARMACY",
+				"LIQUOR",
+				"PAWN SHOP",
+				"DINER",
+				"BARBER",
+				"LAUNDROMAT",
+				"VIDEO RENTAL",
+				"PIZZA",
+				"BAIT & TACKLE",
+				"FLOWERS",
+				"THRIFT",
+				"AUTO PARTS",
+				"BAKERY",
+				"INSURANCE",
+				"TAVERN",
+				"GROCERY",
+				"DONUTS"
+			],
+			"sign_missing": 0.22,
+			"sign_board_colors": [
+				[
+					0.12,
+					0.2,
+					0.32
+				],
+				[
+					0.45,
+					0.1,
+					0.08
+				],
+				[
+					0.85,
+					0.82,
+					0.72
+				],
+				[
+					0.15,
+					0.25,
+					0.15
+				]
+			],
+			"sign_text_colors": [
+				[
+					0.92,
+					0.88,
+					0.78
+				],
+				[
+					0.95,
+					0.75,
+					0.2
+				],
+				[
+					0.12,
+					0.12,
+					0.12
+				]
+			],
+			"sign_visible_m": 70.0
+		},
+		"grime": {
+			"damp_m": 0.9,
+			"damp": 0.45,
+			"streaks": 0.35,
+			"eave_dark": 0.3,
+			"moss_chance": 0.35,
+			"moss_m": 0.6,
+			"moss_color": [
+				0.2,
+				0.26,
+				0.12
+			],
+			"soot_color": [
+				0.03,
+				0.028,
+				0.025
+			],
+			"crack_amount": 0.3,
+			"stains": 0.45,
+			"grime": 0.5,
+			"sun_bleach": 0.6,
+			"north_moss": 0.85,
+			"north_moss_m": 2.2,
+			"north_streaks": 0.55,
+			"grime_m": 0.45,
+			"grime_color": [
+				0.2,
+				0.16,
+				0.12
+			],
+			"stain_color": [
+				0.22,
+				0.17,
+				0.12
+			]
+		}
+	},
+	"flat_roof_colors": [
+		[
+			0.13,
+			0.13,
+			0.14
+		],
+		[
+			0.2,
+			0.19,
+			0.18
+		],
+		[
+			0.26,
+			0.25,
+			0.23
+		],
+		[
+			0.17,
+			0.18,
+			0.17
+		]
+	]
 }

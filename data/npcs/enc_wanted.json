@@ -3,7 +3,7 @@
 	"display_name": "Dale",
 	"dialogue_tree": "enc_wanted_talk",
 	"bark_prefix": "encwant_",
-	"model": "ubc_scavenger_m",
+	"model": "ev_wanted",
 	"talk_range": 3.2,
 	"subtitle_range": 18.0,
 	"greet_range": 10.0,

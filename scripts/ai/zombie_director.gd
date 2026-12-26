@@ -26,6 +26,7 @@ const SCHEMA := {
 	"perception_hz": TYPE_FLOAT, "corpse_seconds": TYPE_FLOAT,
 	"home_landmark": TYPE_STRING, "types_note": TYPE_STRING, "types_by_distance": TYPE_ARRAY,
 	"night_note": TYPE_STRING, "night_cell_cap_mult": TYPE_FLOAT, "night_weight_mult": TYPE_DICTIONARY,
+	"retired_note": TYPE_STRING, "retired_models": TYPE_DICTIONARY,  # session 12-11: read by Zombie.pick_model
 }
 const WORLD_MASK := 1
 
@@ -59,6 +60,12 @@ func _ready() -> void:
 		z.setup(def, float(_tuning.perception_hz), float(_tuning.corpse_seconds))
 		z.health.died.connect(_on_zombie_died.bind(z))
 		_pool.append(z)
+	var ids := {}  # D-213: every body an enemy can wear, made ready off the main thread (the first one froze the game)
+	for id: String in EnemyDB.all_ids():
+		var d := EnemyDB.get_enemy(id)
+		for i in (d.get("models", []) as Array).size():
+			ids[_pool[0].pick_model(d, i)] = true
+	CharacterAnimator.warm_clips(ids.keys(), true)
 
 
 func _physics_process(delta: float) -> void:

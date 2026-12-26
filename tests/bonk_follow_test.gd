@@ -20,7 +20,9 @@ func _ready() -> void:
 	await get_tree().create_timer(3.0).timeout
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	var me: Node3D = get_tree().get_first_node_in_group("local_player")
+	get_tree().get_first_node_in_group("quests").host_set_flags({"companion_bonk": 1, "with_bonk": 1, "away_bonk": 1})  # D-217 he travels with you
 	var bonk: Node3D = get_tree().get_first_node_in_group("bonk")
+	bonk.host_place(me.global_position + Vector3(1.0, 0.1, 0.0))
 	var map: RID = bonk.nav.get_navigation_map()
 	_bonk = bonk
 

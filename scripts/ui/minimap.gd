@@ -3,13 +3,13 @@
 # objective (pinned to the edge when it's off the map), teammates in their own colour with their name (D-092), your disc golf basket and tee pad during a round (D-076), street names
 # (upright, from the map meta, D-070), plus a north tick. Hidden when you have no body or a
 # full-screen window (map, quest book, inventory, pause) is open. Redraws 20x a second. Presentation only.
-# Depends on: world/generated/map/world_map.json (+ texture), Player (groups "local_player", "players"), Bonk
+# Depends on: world/generated/map/world_map.json (+ texture), MapPlaces + Discoveries (D-208: discovered places only), MapIcons (D-211), Player (groups "local_player", "players"), Bonk
 # (group "bonk"), QuestBookUI (group "quest_book"), QuestDirector (group "quests"), QuestRules, DiscGolfDirector (group "disc_golf").
 extends Control
 
 const META_PATH := "res://world/generated/map/world_map.json"
-const SIZE := 210.0
-const VIEW_M := 360.0          # metres across the minimap
+const SIZE := 150.0  # D-202: 40% smaller (was 210); D-207 a bit bigger again (was 126)
+const VIEW_M := 480.0          # metres across the minimap (D-207 zoomed out, was 360)
 const REDRAW_SECONDS := 0.05
 const COVERING := ["world_map_ui", "quest_book", "inventory_ui", "pause_menu", "crafting_ui"]
 
@@ -29,6 +29,7 @@ func _ready() -> void:
 	position = Vector2(14, 14)
 	size = Vector2(SIZE, SIZE)
 	_font = ThemeDB.fallback_font
+	texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	_border.draw_center = false
 	_border.border_color = Color(0.85, 0.75, 0.55, 0.9)
 	_border.set_border_width_all(2)
@@ -69,7 +70,7 @@ func _draw() -> void:
 	draw_texture(_tex, -me_px)
 	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 	# Street names along the streets, kept upright (D-070).
-	var inner_rect := Rect2(Vector2.ZERO, size).grow(-12.0)
+	var inner_rect := Rect2(Vector2.ZERO, size).grow(-7.0)
 	var reach := VIEW_M * 0.75
 	for st: Array in _meta.get("streets", []):
 		var sx := float(st[1])
@@ -80,21 +81,23 @@ func _draw() -> void:
 		if not inner_rect.has_point(sp):
 			continue
 		var ang := wrapf(float(st[3]) + yaw, -PI * 0.5, PI * 0.5)
-		var w := _font.get_string_size(str(st[0]), HORIZONTAL_ALIGNMENT_LEFT, -1, 10).x
+		var w := _font.get_string_size(str(st[0]), HORIZONTAL_ALIGNMENT_LEFT, -1, 8).x
 		draw_set_transform(sp, ang, Vector2.ONE)
-		draw_string_outline(_font, Vector2(-w * 0.5, 3.5), str(st[0]), HORIZONTAL_ALIGNMENT_LEFT, -1, 10, 3, Color(0, 0, 0, 0.8))
-		draw_string(_font, Vector2(-w * 0.5, 3.5), str(st[0]), HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Color(0.92, 0.9, 0.82))
+		draw_string_outline(_font, Vector2(-w * 0.5, 3.5), str(st[0]), HORIZONTAL_ALIGNMENT_LEFT, -1, 8, 2, Color(0, 0, 0, 0.8))
+		draw_string(_font, Vector2(-w * 0.5, 3.5), str(st[0]), HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color(0.92, 0.9, 0.82))
 	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 	# Landmark and point-of-interest markers that are on the map.
-	for l: Dictionary in _meta.get("labels", []):
+	var disc := get_tree().get_first_node_in_group("discoveries")
+	for l: Dictionary in MapPlaces.list():  # D-208: discovered places only
+		if not bool(l.always) and (disc == null or not disc.known(str(l.id))):
+			continue
 		var p := _screen(Vector3(float(l.x), 0.0, float(l.z)), c, yaw)
 		if not Rect2(Vector2.ZERO, size).grow(-4.0).has_point(p):
 			continue
-		var poi: bool = str(l.size) == "poi"
-		draw_circle(p, 4.0 if poi else 3.0, Color(0.9, 0.25, 0.15) if poi else Color(1.0, 0.92, 0.7))
+		MapIcons.draw(self, str(l.id), p, 16.0, MapIcons.tint(str(l.name)))  # D-211
 		var label := str(l.name).trim_suffix(" (raiders)")
-		draw_string_outline(_font, p + Vector2(6, 4), label, HORIZONTAL_ALIGNMENT_LEFT, -1, 11, 3, Color(0, 0, 0, 0.9))
-		draw_string(_font, p + Vector2(6, 4), label, HORIZONTAL_ALIGNMENT_LEFT, -1, 11, Color(1.0, 0.55, 0.45) if poi else Color(0.95, 0.9, 0.78))
+		draw_string_outline(_font, p + Vector2(10, 4), label, HORIZONTAL_ALIGNMENT_LEFT, -1, 9, 2, Color(0, 0, 0, 0.9))
+		draw_string(_font, p + Vector2(10, 4), label, HORIZONTAL_ALIGNMENT_LEFT, -1, 9, MapIcons.tint(str(l.name)))
 	# Tracked quest objectives (pinned to the edge when off the map).
 	var quests := get_tree().get_first_node_in_group("quests")
 	var book := get_tree().get_first_node_in_group("quest_book")
@@ -130,26 +133,26 @@ func _draw() -> void:
 			draw_circle(bp, 6.0, Color(0, 0, 0))
 			draw_circle(bp, 4.5, Color(0.95, 0.78, 0.15))
 			draw_circle(bp, 1.8, Color(0.2, 0.2, 0.2))
-	# Bonk and teammates.
-	var bonk := get_tree().get_first_node_in_group("bonk") as Node3D
-	if bonk:
-		_dot(_screen(bonk.global_position, c, yaw), Color(1.0, 0.55, 0.15))
+	# Companions and teammates.
+	for co: Node3D in get_tree().get_nodes_in_group("companions"):
+		if co.visible:
+			_dot(_screen(co.global_position, c, yaw), Color(1.0, 0.55, 0.15))
 	for pl in get_tree().get_nodes_in_group("players"):
 		if pl != _me and "water" in pl:  # each in their own colour, with their name (D-092)
 			var pp := _screen(pl.global_position, c, yaw)
 			var col := PlayerColors.color(int(pl.net_color))
 			_dot(pp, col)
 			if Rect2(Vector2.ZERO, size).has_point(pp) and str(pl.net_name) != "":
-				draw_string_outline(_font, pp + Vector2(7, 4), str(pl.net_name), HORIZONTAL_ALIGNMENT_LEFT, -1, 11, 3, Color(0, 0, 0, 0.9))
-				draw_string(_font, pp + Vector2(7, 4), str(pl.net_name), HORIZONTAL_ALIGNMENT_LEFT, -1, 11, col)
+				draw_string_outline(_font, pp + Vector2(7, 4), str(pl.net_name), HORIZONTAL_ALIGNMENT_LEFT, -1, 9, 2, Color(0, 0, 0, 0.9))
+				draw_string(_font, pp + Vector2(7, 4), str(pl.net_name), HORIZONTAL_ALIGNMENT_LEFT, -1, 9, col)
 	# You: an arrow pointing up. North tick on the rim.
-	draw_colored_polygon(PackedVector2Array([c + Vector2(0, -11), c + Vector2(8, 8), c + Vector2(0, 3), c + Vector2(-8, 8)]), Color(0, 0, 0))
+	draw_colored_polygon(PackedVector2Array([c + Vector2(0, -8), c + Vector2(6, 6), c + Vector2(0, 2), c + Vector2(-6, 6)]), Color(0, 0, 0))
 	draw_colored_polygon(PackedVector2Array([c + Vector2(0, -9), c + Vector2(6, 6), c + Vector2(0, 2), c + Vector2(-6, 6)]),
 		PlayerColors.color(int(_me.get("net_color"))) if is_instance_valid(_me) else Color(1.0, 0.85, 0.2))
 	var north := (Vector2(0, -1).rotated(yaw)).normalized()
-	var np := c + north * (SIZE * 0.5 - 12.0)
-	draw_string_outline(_font, np - Vector2(5, -5), "N", HORIZONTAL_ALIGNMENT_LEFT, -1, 14, 4, Color(0, 0, 0, 0.9))
-	draw_string(_font, np - Vector2(5, -5), "N", HORIZONTAL_ALIGNMENT_LEFT, -1, 14, Color(1.0, 0.4, 0.3))
+	var np := c + north * (SIZE * 0.5 - 8.0)
+	draw_string_outline(_font, np - Vector2(5, -5), "N", HORIZONTAL_ALIGNMENT_LEFT, -1, 11, 3, Color(0, 0, 0, 0.9))
+	draw_string(_font, np - Vector2(5, -5), "N", HORIZONTAL_ALIGNMENT_LEFT, -1, 11, Color(1.0, 0.4, 0.3))
 	draw_style_box(_border, Rect2(Vector2.ZERO, size))
 
 

@@ -1,0 +1,34 @@
+Models from Poly Pizza (https://poly.pizza). CC-BY ones: Creative Commons Attribution 3.0/4.0, credit below.
+
+pp_locker: "Locker" by J-Toastie (CC-BY) https://poly.pizza/m/aGmZ4jQD2y
+pp_red_locker: "Red Locker" by TRASH - TANUKI (CC-BY) https://poly.pizza/m/03FiPUcjhSl
+pp_golf_cart: "Golf cart" by Eric Wilson (CC-BY) https://poly.pizza/m/cHsYy--qKC0
+pp_piano: "Piano" by jeremy (CC-BY) https://poly.pizza/m/7U-93vxPOER
+pp_container_shelf: "Container Shelf" by MilkAndBanana (CC0) https://poly.pizza/m/cvmkDWTTL8
+pp_drawer: "Drawer" by Quaternius (CC0) https://poly.pizza/m/8xZQEZL2w3
+pp_dumbbell: "Dumbbell" by CreativeTrio (CC0) https://poly.pizza/m/PW9q10xh5g
+pp_computer: "Computer" by Poly by Google (CC-BY) https://poly.pizza/m/2EHvZLax4Y3
+pp_office_chair: "Office Chair" by Quaternius (CC0) https://poly.pizza/m/UfKvrZBK6C
+pp_treadmill: "Treadmill" by CreativeTrio (CC0) https://poly.pizza/m/9hYy4Zmk67
+pp_barbell: "Barbell" by J-Toastie (CC-BY) https://poly.pizza/m/S3myL1W9d7
+pp_safe: "Safe" by CreativeTrio (CC0) https://poly.pizza/m/N4egHD2Vms
+pp_bicycle: "Bicycle" by Poly by Google (CC-BY) https://poly.pizza/m/19VoUuA2pcN
+pp_lawn_mower: "Lawn mower" by Poly by Google (CC-BY) https://poly.pizza/m/1pdSPagFCub
+pp_cooler: "Blue Cooler, Closed" by S. Paul Michael (CC-BY) https://poly.pizza/m/2sX5RyEluoW
+pp_keg: "Keg" by Don Carson (CC0) https://poly.pizza/m/uaTAOcUXa4
+pp_first_aid: "First Aid Kit" by Quaternius (CC0) https://poly.pizza/m/Hp80p6148W
+pp_backpack: "Backpack" by Quaternius (CC0) https://poly.pizza/m/2g9Jm7kvIU
+pp_record_player: "Record player" by Poly by Google (CC-BY) https://poly.pizza/m/4-d0cvpHjpS
+pp_sewing_machine: "Sewing machine" by Poly by Google (CC-BY) https://poly.pizza/m/dwLFqHHYBxB
+pp_gas_can: "Gas can" by Poly by Google (CC-BY) https://poly.pizza/m/bOjbK_rGqRA
+pp_punching_bag: "Punching bag" by Poly by Google (CC-BY) https://poly.pizza/m/aODw_lbKxQP
+pp_punching_bag_b: "Punching Bag" by Zsky (CC-BY) https://poly.pizza/m/4VgbuuhY8j
+pp_punching_bag_c: "Punching Bag" by Jarlan Perez (CC-BY) https://poly.pizza/m/asZNAvVX_7t
+pp_atm: "ATM" by J-Toastie (CC-BY) https://poly.pizza/m/p4U0tSF5WN
+pp_vending: "Vending Machine" by J-Toastie (CC-BY) https://poly.pizza/m/ZhziWexNWk
+pp_vending_b: "Vending Machine" by Don Carson (CC-BY) https://poly.pizza/m/0CX6wj64Swu
+pp_boxing_gloves: "Boxing Gloves" by Zsky (CC-BY) https://poly.pizza/m/l2S6HNEpey
+dino_trex: "T-Rex" by Quaternius (CC0) https://poly.pizza/m/UYtneO5FpF
+dino_raptor: "Velociraptor" by Quaternius (CC0) https://poly.pizza/m/cnlGH2UcDd
+dino_triceratops: "Triceratops" by Quaternius (CC0) https://poly.pizza/m/IGvrUqGrRM
+dino_stegosaurus: "Stegosaurus" by Quaternius (CC0) https://poly.pizza/m/eFcNbOlpvl

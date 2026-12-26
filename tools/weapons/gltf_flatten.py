@@ -79,3 +79,24 @@ def primitives(g, bins):
     for ni in scene["nodes"]:
         walk(ni, np.eye(4))
     return out
+
+
+# Loose pieces of a triangle list: one id per triangle (triangles sharing a corner position are one piece). Pieces are
+# numbered by np.unique over the ids, so the numbers stay the same from run to run (D-213, gun_parts.json "from").
+def loose_pieces(pos, tri, tol=1e-5):
+    u, inv = np.unique(np.round(pos / tol).astype(np.int64), axis=0, return_inverse=True)
+    inv = inv.ravel()
+    par = np.arange(len(u))
+
+    def find(x):
+        while par[x] != x:
+            par[x] = par[par[x]]
+            x = par[x]
+        return x
+
+    for a, b, c in inv[tri]:
+        ra, rb = find(a), find(b)
+        par[rb] = ra
+        par[find(c)] = ra
+    root = np.array([find(i) for i in range(len(u))])
+    return np.unique(root[inv[tri[:, 0]]], return_inverse=True)[1].ravel()

@@ -1,0 +1,11 @@
+{
+	"_comment": "D-219 CC0 plant sources for the nature rework. ambientcg: ids saved as <out_dir>/<id>/ (all 1K / 2K jpg maps); polyhaven_models: 1K glTF with its files; polyhaven_textures: 1K diff / nor_gl / rough / alpha. Raw material for bakes: .gdignore keeps it out of the game. Downloaded by tools/assets/fetch_nature.tscn.",
+	"out_dir": "res://assets/nature_src",
+	"user_agent": "KearneyRPG-asset-import/0.1 (personal Godot game project)",
+	"ambientcg_url": "https://ambientcg.com/get?file=%s_%s.zip",
+	"ambientcg": {"Foliage001": "2K-JPG", "Foliage002": "2K-JPG", "Foliage003": "2K-JPG", "Foliage004": "2K-JPG", "Foliage005": "2K-JPG", "Foliage006": "2K-JPG", "Foliage007": "2K-JPG", "Foliage008": "2K-JPG",
+		"LeafSet001": "1K-JPG", "LeafSet005": "1K-JPG", "LeafSet009": "1K-JPG", "LeafSet013": "1K-JPG", "LeafSet014": "1K-JPG", "LeafSet016": "1K-JPG", "LeafSet017": "1K-JPG", "LeafSet021": "1K-JPG", "LeafSet022": "1K-JPG", "LeafSet023": "1K-JPG", "LeafSet026": "1K-JPG",
+		"Bark004": "1K-JPG", "Bark007": "1K-JPG", "Bark012": "1K-JPG", "Bark014": "1K-JPG"},
+	"polyhaven_models": ["nettle_plant", "dandelion_01", "weed_plant_02", "shrub_01", "shrub_sorrel_01", "dry_branches_medium_01", "tree_stump_02", "dead_tree_trunk", "bark_debris_01", "fern_02", "tree_small_02", "root_cluster_01"],
+	"polyhaven_textures": ["bark_willow", "bark_willow_02", "bark_brown_01", "bark_brown_02", "pine_bark", "bark_platanus", "brown_mud_leaves_01", "forest_leaves_02", "leafy_grass", "sparse_grass", "dry_ground_rocks", "concrete_wall_006", "concrete_slab_wall", "corrugated_iron_03"]
+}

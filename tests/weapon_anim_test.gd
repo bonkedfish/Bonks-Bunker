@@ -1,5 +1,5 @@
-# WeaponAnimTest — D-123 hand-made weapon animations. A kit survivor (survivor_lis) and a UBC body (ubc_ranger_f)
-# in third person plus first-person arms (survivor_lis, like the viewmodel) hold every gun and melee weapon:
+# WeaponAnimTest — D-123 hand-made weapon animations. A kit survivor (fp_lis) and a UBC body (ubc_ranger_f)
+# in third person plus first-person arms (fp_lis, like the viewmodel) hold every gun and melee weapon:
 # both hands stay on the grips at rest, through each gun's kick and (where the left hand holds it) its reload and
 # each melee weapon's swing; the reload moves the gun, the swing sweeps the weapon; switching holsters the old
 # weapon then draws the new one; every weapon in weapon_anims.json exists and names real clips.
@@ -80,7 +80,7 @@ func _scene() -> void:
 		add_child(a)
 		a.position = Vector3(-0.55 + 1.1 * i, 0, 0)
 		a.rotation_degrees.y = -150.0
-		a.set_model(["survivor_lis", "ubc_ranger_f"][i])
+		a.set_model(["fp_lis", "ubc_ranger_f"][i])
 		_rigs.append(a)
 		a.gun_debug_on = true
 	_cam3 = Camera3D.new()
@@ -93,7 +93,7 @@ func _scene() -> void:
 	_camfp.position = Vector3(0, 1.68, 3.5)
 	var fp := CharacterAnimator.new()
 	_camfp.add_child(fp)
-	fp.set_model("survivor_lis", true)
+	fp.set_model("fp_lis", true)
 	fp.gun_debug_on = true
 	_rigs.append(fp)
 	_cam3.current = true

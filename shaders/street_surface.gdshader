@@ -11,8 +11,18 @@
 // patches (alt_*, breaks up repeats), dirt/gravel drifted along the strip edges and in scattered patches
 // (edge_*), a crack network with weeds growing in it, potholes and darker repaired patches. All procedural in
 // world/strip space, so existing cells pick it up without a re-bake.
+// Wet (D-136): global uniforms from WeatherDirector - `wetness` darkens and smooths the surface (sky reflections
+// come from the radiance map, no SSR), `puddles` fills low spots, potholes and the strip edges (the crown sheds
+// water) with flat mirror water. `wet_quality` 0 (low tier) skips the puddles.
+// D-148: lane paint breaks along the cracks and is chipped (paint_chips).
+// D-141: fine grain up close (detail.gdshaderinc), under the wet layer so puddles stay flat. D-142: rain rings on
+// the puddles while it rains (rain_rings.gdshaderinc).
 shader_type spatial;
 render_mode cull_disabled;
+
+#include "res://shaders/detail.gdshaderinc"
+#include "res://shaders/rain_rings.gdshaderinc"
+#include "res://shaders/season.gdshaderinc"
 
 uniform sampler2D albedo_tex : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
 uniform sampler2D normal_tex : hint_normal, filter_linear_mipmap_anisotropic, repeat_enable;
@@ -24,6 +34,7 @@ uniform bool centre_joint = false;    // concrete roads: a joint along the centr
 uniform float line_wear = 0.35;       // 0 = fresh paint, 1 = gone
 uniform vec3 yellow : source_color = vec3(0.78, 0.62, 0.18);
 uniform vec3 white : source_color = vec3(0.82, 0.82, 0.78);
+uniform float paint_chips = 0.0;     // D-148 share of the lane paint flaked off in chips
 
 uniform sampler2D alt_albedo : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
 uniform sampler2D alt_normal : hint_normal, filter_linear_mipmap_anisotropic, repeat_enable;
@@ -41,6 +52,9 @@ uniform float weed_amount = 0.0;     // share of cracks / joints with weeds in t
 uniform float pothole_amount = 0.0;  // chance per 7 m cell of a pothole
 uniform float patch_amount = 0.0;    // chance per 3 x 6 m block of a repaired patch
 uniform vec3 weed_color : source_color = vec3(0.30, 0.34, 0.13);
+global uniform float wetness;
+global uniform float puddles;
+global uniform float wet_quality;
 
 float hash(vec2 p) {
 	p = fract(p * vec2(123.34, 456.21));
@@ -92,6 +106,7 @@ void fragment() {
 	vec3 arm = texture(arm_tex, uv).rgb;
 	vec3 nrm = texture(normal_tex, uv).rgb;
 	float rough = arm.g;
+	float sink = 0.0;  // D-136 where water collects (potholes)
 	float across = UV2.x;
 	float along = UV2.y;
 
@@ -126,9 +141,11 @@ void fragment() {
 		rough = mix(rough, rough * 0.8, p);
 	}
 
+	float crk = 0.0;  // D-148 the crack mask, so the lane paint breaks where the road has cracked
 	if (crack_amount > 0.0) {  // cracks, some with weeds
 		float region = step(1.0 - crack_amount, fbm(UV / 11.0 + 1.7));
 		float c = (1.0 - smoothstep(0.015, 0.045, crack_dist(UV / 2.2))) * region;
+		crk = c;
 		alb = mix(alb, alb * 0.3, c);
 		nrm = mix(nrm, vec3(0.5, 0.5, 0.85), c * 0.6);
 		float weeds = c * step(1.0 - weed_amount, vnoise(UV * 0.6 + 4.4));
@@ -143,6 +160,7 @@ void fragment() {
 		float d = length(UV - centre) / r + (vnoise(UV * 3.0) - 0.5) * 0.5;
 		float on = step(hash(pc + 11.9), pothole_amount);
 		float hole = (1.0 - smoothstep(0.85, 1.0, d)) * on;
+		sink = hole;
 		float rim = (smoothstep(0.75, 1.0, d) - smoothstep(1.0, 1.25, d)) * on;
 		vec2 e_uv = UV / edge_tile_m;
 		alb = mix(alb, texture(edge_albedo, e_uv).rgb * 0.55, hole);
@@ -185,6 +203,7 @@ void fragment() {
 			}
 		}
 		float wear = texture(albedo_tex, uv * 0.37 + 0.21).r;
+		paint *= (1.0 - crk) * mix(1.0, step(0.32, vnoise(UV * 7.0)), paint_chips);  // D-148 cracked, chipped
 		paint *= smoothstep(line_wear - 0.08, line_wear + 0.08, wear);
 	}
 	alb = mix(alb, paint_col * (0.7 + 0.3 * alb.r), paint);
@@ -200,6 +219,38 @@ void fragment() {
 		rough = mix(rough, texture(edge_arm, e_uv).g, w);
 	}
 
+	vec3 grain = detail_grain(UV, length(VERTEX), 1.0);  // D-141
+	alb *= grain.x;
+	nrm.xy += grain.yz;
+	if (wetness > 0.001) {  // D-136
+		alb *= mix(1.0, 0.58, wetness);
+		rough = mix(rough, 0.1 + rough * 0.2, wetness);
+		if (wet_quality > 0.5 && puddles > 0.001) {
+			float half_w = max(COLOR.b * 16.0, 0.5);
+			float pn = fbm(UV / 4.5 + 13.0) + smoothstep(0.5, 1.0, abs(across) / half_w) * 0.18 + sink * 0.6;
+			float t = 1.0 - puddles * 0.48;
+			float pud = smoothstep(t, t + 0.04, pn);
+			alb = mix(alb, alb * 0.28, pud);
+			rough = mix(rough, 0.02, pud);
+			nrm = mix(nrm, vec3(0.5, 0.5, 1.0), pud);
+			nrm.xy += rain_rings(UV, TIME, length(VERTEX), wet_quality).xy * 0.3 * pud;  // D-142
+		}
+	}
+
+	if (snow > 0.0) {  // D-161 snow: drifts thicker toward the edges, thinner (worn) in the middle of the lanes
+		float edge = COLOR.b > 0.0 ? smoothstep(0.3, 1.0, abs(across) / max(COLOR.b * 16.0, 0.5)) : 0.5;
+		float sc = season_snow_cover(1.0, fbm(UV / 5.0 + 23.0) * 0.7 + edge * 0.6) * (0.55 + edge * 0.45);
+		alb = mix(alb, snow_color * 0.95, sc);
+		rough = mix(rough, 0.7, sc);
+		nrm = mix(nrm, vec3(0.5, 0.5, 1.0), sc * 0.7);
+	}
+	if (freeze > 0.0 && wet_quality > 0.5) {  // frozen puddles in the low spots
+		float half_w2 = max(COLOR.b * 16.0, 0.5);
+		float pn2 = fbm(UV / 4.5 + 13.0) + smoothstep(0.5, 1.0, abs(across) / half_w2) * 0.18 + sink * 0.6;
+		float ice = smoothstep(0.78, 0.82, pn2) * freeze;
+		alb = mix(alb, vec3(0.55, 0.6, 0.64), ice * 0.7);
+		rough = mix(rough, 0.06, ice);
+	}
 	ALBEDO = alb;
 	ROUGHNESS = rough;
 	METALLIC = 0.0;

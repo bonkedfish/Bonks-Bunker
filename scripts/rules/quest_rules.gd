@@ -1,7 +1,8 @@
 # QuestRules — pure quest logic (D-054). The whole party shares one set of `flags` { name: int } (1 = set; counters
 # count up); everything about quests is derived from them, so saving / syncing quests is just saving / syncing flags.
 #   quest:     { name, act, main, summary, start: "auto" | flag, ordered (default true), objectives: [...],
-#                reward: { item: n }, locked_note (story outline entries that aren't playable yet) }
+#                reward: { item: n }, caps (D-156: bottle caps paid to each player on completion), locked_note (story
+#                outline entries that aren't playable yet) }
 #   objective: { text, flag, count (default 1), at: { landmark, offset: [x,y,z] } (map/HUD marker),
 #                reach_m (host sets the flag when a living player is within reach_m of `at`),
 #                have: { item: n } (host sets the flag when one player carries them) }
@@ -41,6 +42,11 @@ static func defs() -> Dictionary:
 static func order() -> Array:
 	defs()
 	return _order
+
+
+# D-156 bottle caps a quest pays each player when it completes (0 when it has none).
+static func caps(q: Dictionary) -> int:
+	return maxi(int(q.get("caps", 0)), 0)
 
 
 static func flag_met(flags: Dictionary, flag: String, count := 1) -> bool:

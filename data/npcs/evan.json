@@ -4,6 +4,7 @@
 	"dialogue_tree": "evan_talk",
 	"bark_prefix": "evan_",
 	"model": "mx_evan",
+	"hide_requires": "away_evan",
 	"talk_range": 3.0,
 	"subtitle_range": 20.0,
 	"greet_range": 12.0,

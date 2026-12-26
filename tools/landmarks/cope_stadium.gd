@@ -60,6 +60,7 @@ static func _flat_label(k: LandmarkKit, text: String, pos: Vector3, yaw_deg: flo
 	var l := Label3D.new()
 	l.name = "Paint_%d" % k.root.get_child_count()
 	l.text = text
+	l.font = SignMaker.font("anton")  # D-197 painted field numbers
 	l.font_size = size
 	l.pixel_size = 0.01
 	l.modulate = col
@@ -82,6 +83,8 @@ static func _scoreboard(k: LandmarkKit, s: Dictionary) -> void:
 		var l := Label3D.new()
 		l.name = "Score_%d" % k.root.get_child_count()
 		l.text = str(t.text)
+		l.font = SignMaker.font("anton")  # D-197 scoreboard lamps
+		l.shaded = false
 		l.font_size = int(t.size)
 		l.pixel_size = 0.01
 		l.modulate = Color(t.color[0], t.color[1], t.color[2])

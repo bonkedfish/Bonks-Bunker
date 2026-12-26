@@ -2,7 +2,8 @@
 # Multiplayer (host a world with a lobby code, or join one), Settings (opens the shared SettingsMenu), Controls
 # (every keybind, read live from the InputMap) and Quit. Singleplayer and Multiplayer share one WorldPicker
 # (saved worlds, new world, delete). Main connects the play_offline / host / join signals and writes status_label.
-# Builds its controls in code. Depends on: WorldPicker, ControlsList, SettingsMenu ($UI/Settings, group "settings_menu").
+# D-195: Fallout 4 look over the landmark cinematic (MenuCinematic): no backdrop, a dark fade on the left, title and a
+# left-aligned list of flat uppercase options that fill pale green-white on hover. Builds its controls in code. Depends on: WorldPicker, ControlsList, SettingsMenu ($UI/Settings, group "settings_menu").
 extends ColorRect
 
 signal play_offline
@@ -21,36 +22,52 @@ var _title: Label
 
 
 func _ready() -> void:
-	color = Color(0.05, 0.045, 0.035, 0.92)
-	var center := CenterContainer.new()
-	center.set_anchors_preset(Control.PRESET_FULL_RECT)
-	add_child(center)
-	var panel := PanelContainer.new()
-	panel.custom_minimum_size = Vector2(420, 0)
-	center.add_child(panel)
+	color = Color(0, 0, 0, 0)  # the cinematic shows through
+	var shade := TextureRect.new()  # dark on the left, clear by mid-screen, so the list reads over any shot
+	var g := Gradient.new()
+	g.set_color(0, Color(0, 0, 0, 0.85))
+	g.set_color(1, Color(0, 0, 0, 0))
+	g.add_point(0.55, Color(0, 0, 0, 0.55))
+	var gt := GradientTexture2D.new()
+	gt.gradient = g
+	gt.width = 256
+	gt.height = 4
+	shade.texture = gt
+	shade.stretch_mode = TextureRect.STRETCH_SCALE
+	shade.set_anchors_preset(Control.PRESET_LEFT_WIDE)
+	shade.anchor_right = 0.6
+	shade.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(shade)
+	var margin := MarginContainer.new()
+	margin.set_anchors_preset(Control.PRESET_LEFT_WIDE)
+	margin.offset_right = 520
+	margin.add_theme_constant_override("margin_left", 90)
+	margin.add_theme_constant_override("margin_top", 110)
+	margin.add_theme_constant_override("margin_bottom", 60)
+	add_child(margin)
 	var box := VBoxContainer.new()
 	box.add_theme_constant_override("separation", 12)
-	panel.add_child(box)
+	margin.add_child(box)
 	_title = Label.new()
 	_title.text = "BONK'S BUNKER"
-	_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_title.add_theme_font_size_override("font_size", 44)
+	_title.add_theme_font_size_override("font_size", 52)
 	_title.add_theme_color_override("font_color", Color(1.0, 0.82, 0.45))
 	_title.add_theme_color_override("font_outline_color", Color(0, 0, 0))
 	_title.add_theme_constant_override("outline_size", 8)
 	box.add_child(_title)
 	var sub := Label.new()
 	sub.text = "Kearney, Nebraska  -  five years after"
-	sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	sub.add_theme_color_override("font_color", Color(0.75, 0.7, 0.6))
+	sub.add_theme_color_override("font_color", Color(0.78, 0.82, 0.72))
 	box.add_child(sub)
+	var gap := Control.new()
+	gap.custom_minimum_size = Vector2(0, 40)
+	box.add_child(gap)
 	world_picker = WorldPicker.new()
 	code_field = LineEdit.new()
 	code_field.placeholder_text = "Lobby code, e.g. K7QPX"
 	code_field.max_length = 5
 	status_label = Label.new()
 	status_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	status_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	# Pages.
 	var home := _page(box, "home")
 	for spec: Array in [["Singleplayer", _show.bind("single")], ["Multiplayer", _show.bind("multi")],
@@ -72,12 +89,21 @@ func _ready() -> void:
 	_button(multi, "Back", _show.bind("home"))
 	var controls := _page(box, "controls")
 	_heading(controls, "CONTROLS")
+	_button(controls, "Back", _show.bind("home"))  # above the list so it's always on screen; Esc goes back too
 	controls.add_child(ControlsList.build())
-	_button(controls, "Back", _show.bind("home"))
 	box.add_child(status_label)
 	single.add_child(world_picker)  # in the tree from the start (tests pick a world before any page is shown)
 	single.move_child(world_picker, 2)
 	_show("home")
+
+
+func _input(event: InputEvent) -> void:
+	if visible and event.is_action_pressed("ui_cancel") and _pages.has("home") and not _pages.home.visible:
+		var s := get_tree().get_first_node_in_group("settings_menu") as CanvasItem
+		if s and s.visible:
+			return  # Esc closes Settings first
+		_show("home")
+		get_viewport().set_input_as_handled()
 
 
 func _show(page: String) -> void:
@@ -114,8 +140,8 @@ func _page(parent: Control, id: String) -> VBoxContainer:
 func _heading(parent: Control, text: String) -> void:
 	var l := Label.new()
 	l.text = text
-	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	l.add_theme_font_size_override("font_size", 20)
+	l.add_theme_font_size_override("font_size", 22)
+	l.add_theme_color_override("font_color", Color(0.86, 0.9, 0.82))
 	parent.add_child(l)
 
 
@@ -130,8 +156,23 @@ func _hint(parent: Control, text: String) -> void:
 
 func _button(parent: Control, text: String, action: Callable) -> Button:
 	var b := Button.new()
-	b.text = text
-	b.custom_minimum_size = Vector2(0, 38)
+	b.text = text.to_upper()
+	b.alignment = HORIZONTAL_ALIGNMENT_LEFT
+	b.custom_minimum_size = Vector2(300, 38)
+	b.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	b.add_theme_font_size_override("font_size", 22)
+	var pale := Color(0.86, 0.9, 0.82)
+	b.add_theme_color_override("font_color", pale)
+	b.add_theme_color_override("font_hover_color", Color(0.06, 0.07, 0.05))
+	b.add_theme_color_override("font_focus_color", Color(0.06, 0.07, 0.05))
+	b.add_theme_color_override("font_pressed_color", Color(0.06, 0.07, 0.05))
+	for st: String in ["normal", "hover", "pressed", "focus"]:
+		var sb := StyleBoxFlat.new()
+		sb.bg_color = Color(0, 0, 0, 0) if st == "normal" else pale
+		sb.content_margin_left = 14
+		sb.content_margin_right = 14
+		b.add_theme_stylebox_override(st, sb)
+	b.mouse_entered.connect(b.grab_focus)
 	b.pressed.connect(action)
 	parent.add_child(b)
 	return b

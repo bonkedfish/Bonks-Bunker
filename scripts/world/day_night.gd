@@ -76,7 +76,7 @@ func _drive_sky() -> void:
 		if _atmosphere == null:
 			return
 	_atmosphere.set_time_of_day(DayNightRules.sun_elevation(hour, tuning), night(),
-		DayNightRules.dusk_factor(hour, tuning), tuning)
+		DayNightRules.dusk_factor(hour, tuning), tuning, DayNightRules.morning_fog(hour, tuning))
 
 
 # --- net + save ---------------------------------------------------------------------------

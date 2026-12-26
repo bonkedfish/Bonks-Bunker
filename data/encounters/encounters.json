@@ -176,7 +176,8 @@
 				],
 				"size": 48,
 				"mat": "yellow",
-				"visible_m": 60
+				"visible_m": 60,
+				"style": "banner"
 			}
 		],
 		"placement": "road"
@@ -253,7 +254,8 @@
 				],
 				"size": 40,
 				"mat": "white",
-				"visible_m": 45
+				"visible_m": 45,
+				"style": "scrawl_plank"
 			}
 		],
 		"actions": {
@@ -569,7 +571,8 @@
 				],
 				"size": 40,
 				"mat": "yellow",
-				"visible_m": 50
+				"visible_m": 50,
+				"style": "chalk"
 			}
 		],
 		"actions": {
@@ -1079,7 +1082,8 @@
 				],
 				"size": 36,
 				"mat": "white",
-				"visible_m": 40
+				"visible_m": 40,
+				"style": "scrawl_plank"
 			}
 		],
 		"placement": "road",
@@ -1144,7 +1148,8 @@
 				],
 				"size": 34,
 				"mat": "yellow",
-				"visible_m": 35
+				"visible_m": 35,
+				"style": "chalk"
 			}
 		],
 		"actions": {
@@ -1422,7 +1427,8 @@
 				],
 				"size": 38,
 				"mat": "red",
-				"visible_m": 45
+				"visible_m": 45,
+				"style": "banner"
 			}
 		],
 		"placement": "road"
@@ -1473,7 +1479,8 @@
 				],
 				"size": 34,
 				"mat": "white",
-				"visible_m": 45
+				"visible_m": 45,
+				"style": "western"
 			},
 			{
 				"kit": "office_chair",

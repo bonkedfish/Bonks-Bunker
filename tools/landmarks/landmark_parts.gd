@@ -4,7 +4,9 @@
 # lights (OmniLight3D), loot containers and lair spawn markers. All coordinates are landmark-local metres
 # (x, y up, z), the same frame the data file uses.
 # Data shapes (arrays are plain JSON arrays):
-#   outline {poly [[x, z], ...], top, mat, t?, y0?, gaps? {"<edge i>": [gap, ...]}, tops? {"<edge i>": top}}
+#   outline {poly [[x, z], ...], top, mat, t?, y0?, gaps? {"<edge i>": [gap, ...]}, tops? {"<edge i>": top},
+#            band? {y, mat}}  band (D-196): a cladding skin in another material over the outer face from y to each
+#            edge's top (Big Apple: split-face block below, ribbed metal panels above), looks only
 #   mass   {rect [x0, z0, x1, z1], y0?, top, t?, mat, roof?, roof_y?, sides? {n|e|s|w: "skip" | [gap, ...]}}
 #          gap = [at (m from the side's west / north end), half width, sill?, top?, glazed?] (sill > 0 = window,
 #          glazed unless the 5th value is 0, which makes a doorway that starts at the sill height)
@@ -15,9 +17,11 @@
 #           seat_w?, bench?, face?, thick?}  rows run across `span` on the other axis; row i is `step` further
 #           along and `rise` higher than row i-1.
 #   prop   {box [cx, cy, cz, sx, sy, sz], mat, yaw?, collide?} | {cyl [x, y, z, r, h], mat, sides?, collide?}
-#   sign   {text, pos [x, y, z], yaw_deg, pitch_deg?, size, color [r, g, b], visible_m?}
+#   sign   {text, pos [x, y, z], yaw_deg, pitch_deg?, size, color [r, g, b], visible_m?, style?, mount?, sub?} (SignMaker, D-197)
 #   light  {pos [x, y, z], color, energy, range}
 #   loot   {id, name, table, pos [x, z] | [x, y, z], size [sx, sy, sz], color?, yaw_deg?}  (container_id = prefix_id)
+#   D-218: "trim" {floor, ceil, skirt | cove, frame, leaf, ...} dresses all walls (WornDress.dress_wall), "dress": true draws boxes as real things, "finish" [...] gives rooms
+#   their own skins, "indoor" [...] warm ambient boxes (WornTrim.indoor).
 #   spawn  [name, enemy id, [x, z] | [x, y, z], requires?]   (Marker3D "<prefix>_<name>", group lair_spawns, meta enemy;
 #          optional quest-flag list -> meta "requires", so LairDirector only wakes it while the list holds)
 # Every ground-level doorway (outline / mass gap with sill 0) whose inside floor is higher than the ground outside gets
@@ -28,7 +32,17 @@ extends RefCounted
 const LOOT := preload("res://scenes/loot_container.tscn")
 
 
+static var _trim: Dictionary = {}   # D-218 the landmark's "trim" (WornDress.dress_wall), {} = bare walls as before
+
+
 static func build_all(k: LandmarkKit, d: Dictionary, prefix: String, floor_y: float) -> void:
+	_trim = d.get("trim", {})
+	k.dress = k.dress or bool(d.get("dress", false))
+	WornDress.openings = []
+	if k.floors == [0.0]:
+		k.floors = [floor_y]
+	for r: Array in d.get("room_middles", []):
+		k.room_middles.append(Vector3(r[0], floor_y, r[1]))
 	for o: Dictionary in d.get("outlines", []):
 		outline(k, o)
 	for m: Dictionary in d.get("masses", []):
@@ -46,6 +60,11 @@ static func build_all(k: LandmarkKit, d: Dictionary, prefix: String, floor_y: fl
 	for p: Dictionary in d.get("props", []):
 		prop(k, p)
 	signs(k, d.get("signs", []))
+	WornTrim.indoor(k, d.get("indoor", []))   # D-218
+	for r: Dictionary in d.get("finish", []):  # D-218 a look per room: {rect, y?, ceil_y, insets?, wall?, floor?, ceil?, skirt? ...} (WornDress.finish_room)
+		WornDress.finish_room(k, r.rect, float(r.get("y", floor_y)), float(r.ceil_y), r, r.get("insets", [0.1, 0.1, 0.1, 0.1]))
+	if _trim.has("light_housing"):  # D-218 a lamp for every light
+		WornDress.fixtures(k, d.get("lights", []), float(_trim.ceil), str(_trim.light_housing), str(_trim.light_glow), str(_trim.get("light_kind", "tube")))
 	lights(k, d.get("lights", []))
 	loot(k, prefix, d.get("loot", []), floor_y)
 	spawns(k, prefix, d.get("spawns", []), floor_y)
@@ -91,16 +110,24 @@ static func outline(k: LandmarkKit, o: Dictionary) -> void:
 		var b := pts[(i + 1) % pts.size()]
 		var n := (b - a).normalized().orthogonal() * (-1.0 if area > 0.0 else 1.0)  # inward
 		wall(k, a + n * t * 0.5, b + n * t * 0.5, t, float(o.get("y0", -0.3)), float(tops.get(str(i), o.top)), str(o.mat),
-			gaps.get(str(i), []), float(o.get("door_h", 2.4)))
+			gaps.get(str(i), []), float(o.get("door_h", 2.4)), [1.0 if area > 0.0 else -1.0])
+		if o.has("band"):  # D-196 a 4 cm skin just outside the wall face, no collision
+			var top := float(tops.get(str(i), o.top))
+			var by := float(o.band.y)
+			if top > by:
+				seg(k, a - n * 0.03, (b - a).normalized(), -0.03, a.distance_to(b) + 0.03, by, top, 0.04, str(o.band.mat), false)
 
 
 # Wall from a to b (centre line), thickness t, from y0 to top, with gaps [at, half, sill?, top?] measured from a.
 # Gaps on different storeys may overlap along the wall (a door under upper windows): each stretch between gap ends
 # is solid wherever no gap covering it is open, so a window's sill wall never closes a door below it.
 static func wall(k: LandmarkKit, a: Vector2, b: Vector2, t: float, y0: float, top: float, mat: String, gaps: Array,
-		door_h := 2.4) -> void:
+		door_h := 2.4, faces: Array = [-1.0, 1.0]) -> void:
 	var dir := (b - a).normalized()
 	var length := a.distance_to(b)
+	var dressed: bool = _trim.has("floor") and y0 < float(_trim.floor) and top > float(_trim.floor) + 0.6 and not mat in _trim.get("bare", [])
+	if dressed:  # D-218
+		WornDress.dress_wall(k, a, b, t, gaps, door_h, _trim, faces, top)
 	var cuts: Array = []  # [s0, s1, sill, top, glazed]
 	var marks: Array = [0.0, length]
 	for g: Array in gaps:
@@ -129,6 +156,8 @@ static func wall(k: LandmarkKit, a: Vector2, b: Vector2, t: float, y0: float, to
 		if top > y:
 			seg(k, a, dir, s0, s1, y, top, t, mat)
 	for c: Array in cuts:  # glass in the windows (a raised doorway, 5th value 0, has none)
+		if dressed and _trim.has("frame"):
+			continue
 		if c[2] > 0.0 and c[4]:
 			seg(k, a, dir, c[0], c[1], c[2], c[3], 0.04, "glass", false)
 
@@ -277,6 +306,11 @@ static func rows(k: LandmarkKit, r: Dictionary) -> void:
 			var n := floori((float(p[1]) - float(p[0])) / seat_w)
 			for j in n:
 				var c := float(p[0]) + (j + 0.5) * seat_w
+				if k.dress and seat_w > 0.4:  # D-218 real theatre seats
+					var fw := Vector3(face, 0, 0) if along_x else Vector3(0, 0, face)
+					var sx := Transform3D(Basis(Vector3.UP, atan2(fw.x, fw.z)), Vector3(seat, y, c) if along_x else Vector3(c, y, seat))
+					WornFurniture.theatre_seat(k, sx, seat_mat, str(r.get("seat_frame", "steel")), k._seed(sx.origin) > 0.12, str(r.get("seat_wood", "wood")))
+					continue
 				var sp := Vector3(seat, y + 0.45, c) if along_x else Vector3(c, y + 0.45, seat)
 				var bk := Vector3(back, y + 0.75, c) if along_x else Vector3(c, y + 0.75, back)
 				var ss := Vector3(0.45, 0.08, seat_w - 0.06) if along_x else Vector3(seat_w - 0.06, 0.08, 0.45)
@@ -300,6 +334,13 @@ static func prop(k: LandmarkKit, p: Dictionary) -> void:
 			bool(p.get("collide", true)))
 	elif p.has("cyl"):
 		var c: Array = p.cyl
+		var h := float(c[4])
+		if k.dress and str(p.mat) == "steel" and h > 0.6 and h < 0.85 and float(c[3]) > 0.15 and float(c[3]) < 0.3:   # D-218 bar stools, round tables
+			WornFurniture.stool(k, Transform3D(Basis(), Vector3(c[0], c[1], c[2])), "booth" if k._defs.has("booth") else "steel", "steel", h, bool(p.get("collide", false)))
+			return
+		if k.dress and h > 0.65 and h < 0.85 and float(c[3]) > 0.4:
+			WornFurniture.table(k, Transform3D(Basis(), Vector3(c[0], c[1], c[2])), Vector3(float(c[3]) * 2.0, h, float(c[3]) * 2.0), str(p.mat), "steel", "pedestal", true, bool(p.get("collide", false)))
+			return
 		k.cylinder(Vector3(c[0], c[1], c[2]), float(c[3]), float(c[4]), str(p.mat), int(p.get("sides", 8)),
 			bool(p.get("collide", false)))
 
@@ -309,21 +350,7 @@ static func prop(k: LandmarkKit, p: Dictionary) -> void:
 static func signs(k: LandmarkKit, list: Array) -> void:
 	var i := k.root.get_child_count()
 	for s: Dictionary in list:
-		var p: Array = s.pos
-		var c: Array = s.color
-		var l := Label3D.new()
-		l.name = "Sign_%d" % i
-		l.text = str(s.text)
-		l.font_size = int(s.size)
-		l.pixel_size = 0.01
-		l.outline_size = 8
-		l.modulate = Color(c[0], c[1], c[2])
-		l.shaded = true
-		l.double_sided = false
-		l.position = Vector3(p[0], p[1], p[2])
-		l.rotation = Vector3(deg_to_rad(float(s.get("pitch_deg", 0.0))), deg_to_rad(float(s.yaw_deg)), 0.0)
-		l.visibility_range_end = float(s.get("visible_m", 60.0))
-		k.root.add_child(l)
+		SignMaker.make(k.root, s, "Sign_%d" % i, str(s.get("style", "plain")))  # D-197 real font + backing
 		i += 1
 
 
@@ -377,3 +404,16 @@ static func _v2(a: Array) -> Vector2:
 
 static func _v3(a: Array) -> Vector3:
 	return Vector3(a[0], a[1], a[2])
+
+
+# D-218 "fill": [{rect, y?, kinds, mats?, ...}] (WornFill), called by a landmark after everything else is in place; "fill_mats" = the shared materials.
+static func fills(k: LandmarkKit, d: Dictionary, floor_y: float) -> void:
+	var i := 0
+	for f: Dictionary in d.get("fill", []):
+		var o := f.duplicate()
+		var m: Dictionary = (d.get("fill_mats", {}) as Dictionary).duplicate()
+		m.merge(f.get("mats", {}), true)
+		o["mats"] = m
+		o["seed"] = int(f.get("seed", 100 + i))
+		WornFill.fill(k, f.rect, float(f.get("y", floor_y)), o)
+		i += 1

@@ -3,7 +3,7 @@
 	"display_name": "Patches",
 	"dialogue_tree": "patches_talk",
 	"bark_prefix": "chiller_",
-	"model": "survivor_lis",
+	"model": "ev_patches",
 	"talk_range": 3.0,
 	"subtitle_range": 14.0,
 	"greet_range": 8.0,

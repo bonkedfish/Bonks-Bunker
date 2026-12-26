@@ -1,0 +1,303 @@
+{
+	"note": "D-208 places on the map (WorldMapUI, Minimap) Fallout-style: a place's marker and name show once discovered - any player walking within radius_m of it unlocks it for the whole group (Discoveries, saved in the world). always: true = geography shown from the start (rivers, roads); known_at_start = discovered in a new world. Position: a landmark id (data/map/landmarks.json), a poi id (data/map/pois.json) or lat / lon. size: major (big gold name), minor (small), poi (red marker), store (small red marker, shown when zoomed in). below: name under its dot.",
+	"known_at_start": [
+		"bonk_house"
+	],
+	"places": {
+		"bonk_house": {
+			"name": "Bonk's House",
+			"size": "major",
+			"landmark": "bonk_house",
+			"radius_m": 150.0
+		},
+		"yanney_heritage_park": {
+			"name": "Yanney Heritage Park",
+			"size": "major",
+			"lat": 40.68198,
+			"lon": -99.1076,
+			"below": true,
+			"radius_m": 160.0
+		},
+		"yanney_gardens": {
+			"name": "The Gardens",
+			"size": "minor",
+			"landmark": "yanney_gardens",
+			"radius_m": 45.0
+		},
+		"yanney_tower": {
+			"name": "Gottschalk Tower",
+			"size": "minor",
+			"landmark": "yanney_tower",
+			"radius_m": 45.0
+		},
+		"yanney_amphitheater": {
+			"name": "Amphitheater",
+			"size": "minor",
+			"landmark": "yanney_amphitheater",
+			"radius_m": 45.0
+		},
+		"unk": {
+			"name": "UNK",
+			"size": "major",
+			"lat": 40.69867,
+			"lon": -99.10381,
+			"radius_m": 250.0
+		},
+		"downtown_kearney": {
+			"name": "Downtown Kearney",
+			"size": "major",
+			"lat": 40.695002,
+			"lon": -99.084189,
+			"radius_m": 220.0
+		},
+		"great_platte_river_road_archway": {
+			"name": "Great Platte River Road Archway",
+			"size": "major",
+			"lat": 40.669747,
+			"lon": -99.038342,
+			"radius_m": 180.0
+		},
+		"platte_river": {
+			"name": "Platte River",
+			"size": "minor",
+			"lat": 40.677,
+			"lon": -99.09,
+			"always": true
+		},
+		"interstate_80": {
+			"name": "Interstate 80",
+			"size": "minor",
+			"lat": 40.669998,
+			"lon": -99.056233,
+			"always": true
+		},
+		"kearney_high": {
+			"name": "Kearney High School",
+			"size": "major",
+			"landmark": "kearney_high",
+			"radius_m": 130.0
+		},
+		"copperfields": {
+			"name": "Copperfields (raiders)",
+			"size": "poi",
+			"landmark": "copperfields",
+			"radius_m": 55.0
+		},
+		"brix": {
+			"name": "Brix (raiders)",
+			"size": "poi",
+			"landmark": "brix",
+			"radius_m": 55.0
+		},
+		"the_other_side": {
+			"name": "The Other Side (raiders)",
+			"size": "poi",
+			"landmark": "the_other_side",
+			"radius_m": 55.0
+		},
+		"gillies": {
+			"name": "Gillie's (raiders)",
+			"size": "poi",
+			"landmark": "gillies",
+			"radius_m": 55.0
+		},
+		"centennial_dgc": {
+			"name": "Centennial Park DGC",
+			"size": "poi",
+			"landmark": "centennial_dgc",
+			"radius_m": 120.0
+		},
+		"cottonmill_dgc": {
+			"name": "Cottonmill DGC",
+			"size": "poi",
+			"landmark": "cottonmill_dgc",
+			"radius_m": 150.0
+		},
+		"dropzone": {
+			"name": "Drop Zone",
+			"size": "poi",
+			"landmark": "dropzone",
+			"radius_m": 110.0
+		},
+		"big_apple": {
+			"name": "Big Apple Fun Center",
+			"size": "poi",
+			"landmark": "big_apple",
+			"radius_m": 55.0
+		},
+		"rv_park": {
+			"name": "Kearney RV Park (raiders)",
+			"size": "poi",
+			"landmark": "rv_park",
+			"radius_m": 110.0
+		},
+		"country_club": {
+			"name": "Kearney Country Club",
+			"size": "poi",
+			"landmark": "country_club",
+			"radius_m": 140.0
+		},
+		"cope_stadium": {
+			"name": "Cope Stadium",
+			"size": "poi",
+			"landmark": "cope_stadium",
+			"radius_m": 90.0
+		},
+		"merryman": {
+			"name": "Merryman Performing Arts Center",
+			"size": "poi",
+			"landmark": "merryman",
+			"radius_m": 60.0
+		},
+		"kenwood": {
+			"name": "Kenwood Elementary",
+			"size": "poi",
+			"landmark": "kenwood",
+			"radius_m": 70.0
+		},
+		"futsal_court": {
+			"name": "Street Soccer (Downtown Futsal)",
+			"size": "poi",
+			"landmark": "futsal_court",
+			"radius_m": 50.0
+		},
+		"casino": {
+			"name": "Golden Loper Casino",
+			"size": "poi",
+			"landmark": "casino",
+			"radius_m": 70.0
+		},
+		"centennial_pool": {
+			"name": "Centennial Pool",
+			"size": "poi",
+			"landmark": "centennial_pool",
+			"radius_m": 45.0
+		},
+		"chillers_hq": {
+			"name": "Chillers HQ (Student Union)",
+			"size": "poi",
+			"landmark": "chillers_hq",
+			"radius_m": 80.0
+		},
+		"yanney_erc": {
+			"name": "Environment Resource Center",
+			"size": "minor",
+			"landmark": "yanney_erc",
+			"radius_m": 35.0
+		},
+		"yanney_splashground": {
+			"name": "Splashground",
+			"size": "minor",
+			"landmark": "yanney_splashground",
+			"radius_m": 35.0
+		},
+		"collection_point": {
+			"name": "Cash-Wa Distributing",
+			"size": "poi",
+			"landmark": "collection_point",
+			"radius_m": 70.0
+		},
+		"bunge_elevator": {
+			"name": "Bunge Elevator",
+			"size": "major",
+			"landmark": "bunge_elevator",
+			"radius_m": 110.0
+		},
+		"coop_elevator": {
+			"name": "Kearney Co-op Elevator",
+			"size": "poi",
+			"landmark": "coop_elevator",
+			"radius_m": 80.0
+		},
+		"sweet_sensations": {
+			"name": "Sweet Sensations",
+			"size": "poi",
+			"landmark": "sweet_sensations",
+			"radius_m": 40.0
+		},
+		"poi_00": {
+			"name": "Perkins",
+			"size": "store",
+			"poi": "poi_00",
+			"radius_m": 35.0
+		},
+		"poi_01": {
+			"name": "Bish's RV of Kearney",
+			"size": "store",
+			"poi": "poi_01",
+			"radius_m": 35.0
+		},
+		"poi_02": {
+			"name": "Conoco",
+			"size": "store",
+			"poi": "poi_02",
+			"radius_m": 35.0
+		},
+		"poi_03": {
+			"name": "VFW Post 759",
+			"size": "store",
+			"poi": "poi_03",
+			"radius_m": 35.0
+		},
+		"poi_04": {
+			"name": "Walgreens",
+			"size": "store",
+			"poi": "poi_04",
+			"radius_m": 35.0
+		},
+		"poi_05": {
+			"name": "Corner Store",
+			"size": "store",
+			"poi": "poi_05",
+			"radius_m": 35.0
+		},
+		"poi_06": {
+			"name": "Arby's",
+			"size": "store",
+			"poi": "poi_06",
+			"radius_m": 35.0
+		},
+		"poi_07": {
+			"name": "Trius Federal Credit Union",
+			"size": "store",
+			"poi": "poi_07",
+			"radius_m": 35.0
+		},
+		"poi_08": {
+			"name": "West Villa Animal Hospital",
+			"size": "store",
+			"poi": "poi_08",
+			"radius_m": 35.0
+		},
+		"poi_09": {
+			"name": "Earl May Garden Center",
+			"size": "store",
+			"poi": "poi_09",
+			"radius_m": 35.0
+		},
+		"poi_10": {
+			"name": "Red Lobster",
+			"size": "store",
+			"poi": "poi_10",
+			"radius_m": 35.0
+		},
+		"poi_11": {
+			"name": "McDonald's",
+			"size": "store",
+			"poi": "poi_11",
+			"radius_m": 35.0
+		},
+		"poi_12": {
+			"name": "Cunningham's Journal on the Lake",
+			"size": "store",
+			"poi": "poi_12",
+			"radius_m": 35.0
+		},
+		"poi_13": {
+			"name": "Roadside Diner",
+			"size": "store",
+			"poi": "poi_13",
+			"radius_m": 35.0
+		}
+	}
+}

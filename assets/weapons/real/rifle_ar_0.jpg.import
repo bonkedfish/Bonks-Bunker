@@ -3,23 +3,25 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dhdq38t10r4yl"
-path="res://.godot/imported/rifle_ar_0.jpg-78d41a93063d84d8a940ea50889a135b.ctex"
+path.bptc="res://.godot/imported/rifle_ar_0.jpg-78d41a93063d84d8a940ea50889a135b.bptc.ctex"
+path.astc="res://.godot/imported/rifle_ar_0.jpg-78d41a93063d84d8a940ea50889a135b.astc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
-"md5": "7d13d23ea0cd60d19438273149cd6051"
+"md5": "89ad1bc0aa0e46c920c3ec94c20d08a6"
 }
 
 [deps]
 
 source_file="res://assets/weapons/real/rifle_ar_0.jpg"
-dest_files=["res://.godot/imported/rifle_ar_0.jpg-78d41a93063d84d8a940ea50889a135b.ctex"]
+dest_files=["res://.godot/imported/rifle_ar_0.jpg-78d41a93063d84d8a940ea50889a135b.bptc.ctex", "res://.godot/imported/rifle_ar_0.jpg-78d41a93063d84d8a940ea50889a135b.astc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
@@ -39,5 +41,5 @@ process/premult_alpha=false
 process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
-process/size_limit=0
-detect_3d/compress_to=1
+process/size_limit=2048
+detect_3d/compress_to=0

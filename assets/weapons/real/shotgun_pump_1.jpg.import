@@ -3,23 +3,25 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dvmsy3hpt3c6g"
-path="res://.godot/imported/shotgun_pump_1.jpg-3178fa59695b5d0f3caf8d9a4b248ec1.ctex"
+path.bptc="res://.godot/imported/shotgun_pump_1.jpg-3178fa59695b5d0f3caf8d9a4b248ec1.bptc.ctex"
+path.astc="res://.godot/imported/shotgun_pump_1.jpg-3178fa59695b5d0f3caf8d9a4b248ec1.astc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
-"md5": "e7bb2b073b1888f5ba35a90691f8d5b2"
+"md5": "126bbbf49f759fbab27257e321cce599"
 }
 
 [deps]
 
 source_file="res://assets/weapons/real/shotgun_pump_1.jpg"
-dest_files=["res://.godot/imported/shotgun_pump_1.jpg-3178fa59695b5d0f3caf8d9a4b248ec1.ctex"]
+dest_files=["res://.godot/imported/shotgun_pump_1.jpg-3178fa59695b5d0f3caf8d9a4b248ec1.bptc.ctex", "res://.godot/imported/shotgun_pump_1.jpg-3178fa59695b5d0f3caf8d9a4b248ec1.astc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
@@ -39,5 +41,5 @@ process/premult_alpha=false
 process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
-process/size_limit=0
-detect_3d/compress_to=1
+process/size_limit=2048
+detect_3d/compress_to=0

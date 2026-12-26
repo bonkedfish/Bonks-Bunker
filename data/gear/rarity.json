@@ -4,7 +4,8 @@
 		"worn": {"name": "Worn", "weight": 50.0, "mult": 0.85, "cond": [0.35, 0.7], "mod_chance": 0.0, "color": [0.62, 0.6, 0.55]},
 		"standard": {"name": "", "weight": 32.0, "mult": 1.0, "cond": [0.6, 0.9], "mod_chance": 0.1, "color": [0.92, 0.92, 0.9]},
 		"pristine": {"name": "Pristine", "weight": 14.0, "mult": 1.12, "cond": [0.85, 1.0], "mod_chance": 0.35, "color": [0.35, 0.65, 1.0]},
-		"legendary": {"name": "Legendary", "weight": 4.0, "mult": 1.25, "cond": [1.0, 1.0], "mod_chance": 0.6, "color": [1.0, 0.75, 0.15]}
+		"legendary": {"name": "Legendary", "weight": 4.0, "mult": 1.25, "cond": [1.0, 1.0], "mod_chance": 0.6, "color": [1.0, 0.75, 0.15]},
+		"unique": { "name": "", "weight": 0.0, "mult": 1.0, "cond": [1.0, 1.0], "mod_chance": 0.0, "color": [0.42, 0.85, 1.0] }
 	},
 	"perks": {
 		"gun": {

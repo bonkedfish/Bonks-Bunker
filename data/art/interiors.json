@@ -1,0 +1,370 @@
+{
+	"note": "D-144 interior looks, added at runtime as an overlay on listed landmarks (scripts/world/interior_look.gd) - the hand-built scenes are never edited; delete a building's entry to get the original back. Rooms are found from the landmark's ceiling nodes (ceiling_prefixes), floor by a ray down. Per room: a baked ReflectionProbe (interior ambient: darker corners, local reflections; tier interior_probes), fake dusty sunbeams through openings found by rays (shafts), one merged mesh of litter / boxes / fallen furniture (clutter, one draw per building), peeling-paint decals on the walls (peel); the landmark's own lights are partly dead / flickering (lights). Everything is seeded by the landmark id, so every peer sees the same. D-171: probe ambient (day) eases to ambient_night after dark; light_shadows = blur / bias of the lamps' soft shadows (how many cast at once is the graphics tier's light_shadows); flicker_ease = how fast a flickering filament dims / recovers (1/s); max_rooms caps probes per building (biggest rooms first); a building with lighting_only gets no clutter / peel (generated landmarks stay as built but for their light), slab_rooms finds rooms under thin flat colliders; switch: one light switch per room with lamps (E, host decides, every peer sees). D-207 probe: the box is the room grown by grow_m on every side and blends over only blend_m, so the outside ambient no longer shows as a bright strip along floors, ceilings and walls (was blend 0.4 m inside the room).",
+	"ceiling_prefixes": [
+		"Ceiling",
+		"ceiling"
+	],
+	"active_m": 45.0,
+	"lights": {
+		"dead": 0.3,
+		"flicker": 0.3,
+		"flicker_hz": [
+			6.0,
+			14.0
+		],
+		"flicker_low": 0.15,
+		"flicker_ease": 40.0
+	},
+	"light_shadows": {
+		"blur": 1.2,
+		"bias": 0.06
+	},
+	"max_rooms": 24,
+	"switch": {
+		"height_m": 1.25,
+		"label": "Light switch",
+		"color": [
+			0.86,
+			0.84,
+			0.78
+		]
+	},
+	"probe": {
+		"ambient": [
+			0.2,
+			0.19,
+			0.17
+		],
+		"ambient_night": [
+			0.07,
+			0.08,
+			0.11
+		],
+		"ambient_energy": 1.0,
+		"intensity": 0.85,
+		"blend_m": 0.1,
+		"grow_m": 0.15,
+		"max_live": 12,
+		"live_m": 60.0,
+		"check_s": 0.5,
+		"hysteresis_m": 15.0
+	},
+	"shafts": {
+		"color": [
+			1.0,
+			0.9,
+			0.72
+		],
+		"energy": 0.22,
+		"length_m": 4.5,
+		"width_m": 1.0,
+		"max_per_room": 3,
+		"heights_m": [
+			1.1,
+			1.6
+		],
+		"rays": 24
+	},
+	"clutter": {
+		"per_m2": 0.08,
+		"max_per_room": 8,
+		"mix": {
+			"litter": 5,
+			"box": 3,
+			"chair": 2,
+			"table": 1,
+			"shelf": 1,
+			"slab": 2
+		},
+		"wood": [
+			[
+				0.36,
+				0.26,
+				0.17
+			],
+			[
+				0.44,
+				0.33,
+				0.21
+			],
+			[
+				0.29,
+				0.22,
+				0.16
+			]
+		],
+		"cardboard": [
+			[
+				0.55,
+				0.43,
+				0.28
+			],
+			[
+				0.48,
+				0.38,
+				0.25
+			]
+		],
+		"plaster": [
+			[
+				0.72,
+				0.7,
+				0.65
+			],
+			[
+				0.6,
+				0.58,
+				0.54
+			]
+		],
+		"models": {
+			"chair": "chair",
+			"table": "table",
+			"shelf": "storage",
+			"box": "crate"
+		}
+	},
+	"litter": {
+		"gen": "litter",
+		"radius_m": 0.7,
+		"pieces": [
+			4,
+			9
+		],
+		"mix": {
+			"paper": 5,
+			"cardboard": 2,
+			"can": 2,
+			"bottle": 1,
+			"bag": 1
+		},
+		"colors": {
+			"paper": [
+				[
+					0.86,
+					0.84,
+					0.78
+				],
+				[
+					0.74,
+					0.7,
+					0.6
+				]
+			],
+			"cardboard": [
+				[
+					0.55,
+					0.43,
+					0.28
+				]
+			],
+			"can": [
+				[
+					0.5,
+					0.5,
+					0.52
+				],
+				[
+					0.55,
+					0.15,
+					0.12
+				]
+			],
+			"bottle": [
+				[
+					0.2,
+					0.35,
+					0.2
+				],
+				[
+					0.4,
+					0.28,
+					0.12
+				]
+			],
+			"bag": [
+				[
+					0.12,
+					0.12,
+					0.12
+				],
+				[
+					0.8,
+					0.8,
+					0.78
+				]
+			]
+		}
+	},
+	"peel": {
+		"texture": "peel",
+		"per_room": 5,
+		"size_m": [
+			0.5,
+			1.4
+		],
+		"heights_m": [
+			0.6,
+			2.2
+		]
+	},
+	"buildings": {
+		"bonk_house": {
+			"decor_set": "home"
+		},
+		"bonk_bunker": {
+			"slab_rooms": true,
+			"decor_set": "survival"
+		},
+		"kearney_high": {
+			"lighting_only": true,
+			"slab_rooms": true,
+			"no_decor": true,
+			"max_rooms": 100,
+			"lights": {
+				"dead": 0.0,
+				"flicker": 0.07
+			}
+		},
+		"chillers_hq": {
+			"lighting_only": true,
+			"slab_rooms": true,
+			"decor_set": "hideout"
+		},
+		"kenwood": {
+			"lighting_only": true,
+			"slab_rooms": true,
+			"decor_set": "school"
+		},
+		"brix": {
+			"lighting_only": true,
+			"no_decor": true,
+			"lights": {"dead": 0.0, "flicker": 0.12, "flicker_hz": [6.0, 14.0], "flicker_low": 0.35, "flicker_ease": 40.0}
+		},
+		"copperfields": {
+			"lighting_only": true,
+			"no_decor": true,
+			"lights": {"dead": 0.0, "flicker": 0.12, "flicker_hz": [6.0, 14.0], "flicker_low": 0.35, "flicker_ease": 40.0}
+		},
+		"gillies": {
+			"lighting_only": true,
+			"no_decor": true,
+			"lights": {"dead": 0.0, "flicker": 0.12, "flicker_hz": [6.0, 14.0], "flicker_low": 0.35, "flicker_ease": 40.0}
+		},
+		"the_other_side": {
+			"lighting_only": true,
+			"no_decor": true,
+			"lights": {"dead": 0.0, "flicker": 0.12, "flicker_hz": [6.0, 14.0], "flicker_low": 0.35, "flicker_ease": 40.0}
+		}
+	},
+	"decor": {
+		"note": "12-12 InteriorLook._decor: per room up to min(area x per_m2, max_per_room), per building max_per_building; a ray down lands on the floor (floor_mix roles) or on a flat surface table_h_m above it (table_mix roles); roles from data/art/prop_catalog.json. scale_jitter per piece; visible_m / shadow_min_m for PropLod. A building with \"no_decor\" gets none. D-191: far fewer; floor pieces only against a wall (wall_m), long side along it; every piece needs all four footprint corners on one surface and nothing above it, and gap_m clear of the others. D-193: sets = per-building floor / table mixes (buildings[id].decor_set), else floor_mix / table_mix.",
+		"per_m2": 0.06,
+		"max_per_room": 6,
+		"max_per_building": 40,
+		"table_h_m": [
+			0.45,
+			1.35
+		],
+		"floor_mix": {
+			"plant": 2,
+			"crate": 2,
+			"lamp": 1,
+			"decor_floor": 1.5,
+			"chair": 0.5,
+			"appliance": 0.3
+		},
+		"table_mix": {
+			"tabletop": 5,
+			"decor_small": 3,
+			"lamp": 1,
+			"electronics": 0.5,
+			"tool": 0.3
+		},
+		"scale_jitter": [
+			0.9,
+			1.1
+		],
+		"visible_m": 22.0,
+		"shadow_min_m": 0.9,
+		"kinds_per_role": 4,
+		"wall_m": 1.2,
+		"gap_m": 0.25,
+		"tries_each": 6,
+		"sets": {
+			"home": {
+				"floor_mix": {
+					"plant": 2,
+					"decor_floor": 1,
+					"lamp": 1,
+					"home_floor": 1.5,
+					"crate": 0.5
+				},
+				"table_mix": {
+					"tabletop": 3,
+					"decor_small": 2,
+					"home_table": 3,
+					"lamp": 1
+				}
+			},
+			"survival": {
+				"floor_mix": {
+					"survival_floor": 5,
+					"crate": 2,
+					"gym": 0.7
+				},
+				"table_mix": {
+					"survival_table": 2,
+					"tool": 1.5,
+					"tabletop": 1,
+					"home_table": 0.5
+				}
+			},
+			"school": {
+				"floor_mix": {
+					"office_floor": 3,
+					"plant": 1,
+					"crate": 1,
+					"home_floor": 0.5,
+					"vending": 0.7
+				},
+				"table_mix": {
+					"office_table": 2,
+					"tabletop": 2,
+					"decor_small": 1
+				}
+			},
+			"hideout": {
+				"floor_mix": {
+					"gym": 3,
+					"survival_floor": 2,
+					"office_floor": 1,
+					"crate": 1,
+					"plant": 0.5,
+					"vending": 1
+				},
+				"table_mix": {
+					"survival_table": 1,
+					"tabletop": 2,
+					"home_table": 1,
+					"tool": 1,
+					"gym_table": 1
+				}
+			},
+			"bar": {
+				"floor_mix": {
+					"bar_floor": 3,
+					"crate": 1,
+					"survival_floor": 0.5,
+					"plant": 0.5,
+					"vending": 0.5
+				},
+				"table_mix": {
+					"tabletop": 3,
+					"decor_small": 2,
+					"home_table": 0.5
+				}
+			}
+		}
+	}
+}

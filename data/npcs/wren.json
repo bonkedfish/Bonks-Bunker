@@ -3,7 +3,7 @@
 	"display_name": "Wren",
 	"dialogue_tree": "wren_talk",
 	"bark_prefix": "wren_",
-	"model": "survivor_lis",
+	"model": "ev_wren",
 	"talk_range": 3.0,
 	"subtitle_range": 16.0,
 	"greet_range": 9.0,

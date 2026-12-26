@@ -1,9 +1,11 @@
-# CompanionBrain — pure decision-making for Bonk (D-031). No nodes, no physics, no rendering.
+# CompanionBrain — pure decision-making for a companion (Bonk D-031, others D-217). No nodes, no physics, no rendering.
 # Each tick the Bonk node feeds in what he perceives; the brain sets this tick's wishes:
 #   FOLLOW  stay within follow_distance of the nearest player (run if beyond catch_up_distance)
 #   COMBAT  on first sight of a zombie (after reaction_time): shoot every fire_interval, or bat it
 #           if within melee_range; regroup first if the group is beyond catch_up_distance;
 #           back to FOLLOW after combat_cooldown seconds without seeing a zombie.
+#           "engage_range" (Evan's shotgun): runs at a zombie further away than this instead of shooting, as long as the
+#           group is near.
 # Static helpers decide when a player is walking into Bonk and where he should sidestep to (D-035).
 # Depends on: Bonk's companion definition Dictionary (data/companions/bonk.json).
 class_name CompanionBrain
@@ -17,6 +19,7 @@ var wants_move := false
 var move_fast := false
 var wants_fire := false
 var wants_melee := false
+var wants_charge := false
 var combat_started := false
 
 var _def: Dictionary
@@ -35,6 +38,7 @@ func tick(delta: float, enemy_visible: bool, enemy_distance: float, leader_dista
 	move_fast = false
 	wants_fire = false
 	wants_melee = false
+	wants_charge = false
 	combat_started = false
 	_fire_cd = maxf(_fire_cd - delta, 0.0)
 	_melee_cd = maxf(_melee_cd - delta, 0.0)
@@ -62,6 +66,8 @@ func tick(delta: float, enemy_visible: bool, enemy_distance: float, leader_dista
 		if _melee_cd <= 0.0:
 			wants_melee = true
 			_melee_cd = float(_def.melee_interval)
+	elif enemy_distance > float(_def.get("engage_range", INF)):
+		wants_charge = _reaction <= 0.0
 	elif _reaction <= 0.0 and _fire_cd <= 0.0:
 		wants_fire = true
 		_fire_cd = float(_def.fire_interval)

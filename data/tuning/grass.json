@@ -1,25 +1,435 @@
 {
-	"note": "3D grass near the camera (D-115). Placement: tools/map_import/build_grass_masks.tscn writes one density mask per cell (mask_m metres per pixel, 0..255) from the baked cells - roads get a little (weeds through cracks), their edges more, sidewalks a little, buildings / water / greens / bunkers / tees / cart paths none, fairways some; run it after every build_cells. Runtime (GrassField): chunks of chunk_m around the camera out to the tier's radius_m, density = clumps per square metre at full mask, each clump dropped onto the Terrain collider with a ray (anything else under it - a building, a landmark floor, a car - means no grass). The last fade_share of the radius shrinks the blades to nothing, so there is no pop. Low tier draws none.",
+	"note": "3D grass near the camera (D-115). Placement: tools/map_import/build_grass_masks.tscn writes one density mask per cell (mask_m metres per pixel, 0..255) from the baked cells - roads, their edges and sidewalks none (D-134: roads are just road), buildings / water / greens / bunkers / tees / cart paths none, fairways some; run it after every build_cells. Runtime (GrassField): chunks of chunk_m around the camera out to the tier's radius_m, density = clumps per square metre at full mask, each clump dropped onto the Terrain collider with a ray (anything else under it - a building, a landmark floor, a car - means no grass). The last fade_share of the radius shrinks the blades to nothing, so there is no pop. wind_m (D-137) = blade-tip lean at full wind; strength and gusts come from the weather. Low tier draws none. Session 12-11 (grass on sidewalks): masks at 0.5 m, paving / roofs grow by paving_buffer_m in the mask. D-219 (user: realistic grass): tufts from the plant atlas (assets/plants/ground_plants.png, pictures named in data/art/plant_atlas.json). zones = what grows in a patch: a noise zone_m across runs about -0.6..0.6, the first zone whose up_to is above it is used; each species has its picture, weight, height_m and tint. fill (per tier) = how many low tufts from the zone's fill list stand round every clump on the same slope (no ray of their own). tints = colour x per picture. thick_m = size of thin and thick patches, thin_least = share left in the thinnest. build_ms / build_near_ms = time a frame for building chunks (near = the one you stand by).",
 	"mask_dir": "res://world/generated/grass",
-	"mask_m": 1.0,
-	"mask_values": {"open": 255, "road": 10, "road_edge": 110, "sidewalk": 25, "fairway": 70, "none": 0},
+	"mask_m": 0.5,
+	"paving_buffer_m": 0.3,
+	"mask_values": {
+		"open": 255,
+		"road": 0,
+		"road_edge": 0,
+		"sidewalk": 0,
+		"fairway": 70,
+		"none": 0
+	},
 	"chunk_m": 16.0,
-	"builds_per_frame": 1,
 	"update_s": 0.25,
 	"tiers": {
-		"low": {"density": 0.0, "radius_m": 0.0},
-		"medium": {"density": 0.8, "radius_m": 32.0},
-		"high": {"density": 1.6, "radius_m": 45.0}
+		"low": {
+			"density": 0.0,
+			"radius_m": 0.0
+		},
+		"medium": {
+			"density": 1.8,
+			"radius_m": 32.0,
+			"fill": 3
+		},
+		"high": {
+			"density": 2.6,
+			"radius_m": 45.0,
+			"fill": 8
+		}
 	},
 	"fade_share": 0.3,
-	"blades": 10,
-	"height_m": [0.22, 0.55],
-	"blade_width_m": 0.035,
-	"spread_m": 0.16,
-	"clump_scale": [0.7, 1.25],
-	"base_color": [0.22, 0.2, 0.1],
-	"tip_color": [0.74, 0.65, 0.4],
-	"green_tip_color": [0.42, 0.47, 0.2],
-	"green_share": 0.3,
-	"wind_m": 0.06
+	"wind_m": 0.12,
+	"zone_m": 26.0,
+	"thick_m": 7.0,
+	"thin_least": 0.25,
+	"zones": [
+		{
+			"name": "rough lawn",
+			"up_to": -0.12,
+			"species": [
+				{
+					"pic": "short",
+					"weight": 5,
+					"height_m": [
+						0.16,
+						0.28
+					]
+				},
+				{
+					"pic": "clover",
+					"weight": 3,
+					"height_m": [
+						0.15,
+						0.25
+					]
+				},
+				{
+					"pic": "mixed",
+					"weight": 2,
+					"height_m": [
+						0.28,
+						0.45
+					]
+				},
+				{
+					"pic": "wild",
+					"weight": 1,
+					"height_m": [
+						0.35,
+						0.5
+					]
+				},
+				{
+					"pic": "dead",
+					"weight": 1,
+					"height_m": [
+						0.2,
+						0.32
+					]
+				},
+				{
+					"pic": "weed",
+					"weight": 0.25,
+					"height_m": [
+						0.25,
+						0.4
+					]
+				}
+			],
+			"fill": [
+				{
+					"pic": "short",
+					"weight": 5,
+					"height_m": [
+						0.17,
+						0.32
+					]
+				},
+				{
+					"pic": "clover",
+					"weight": 3,
+					"height_m": [
+						0.15,
+						0.26
+					]
+				},
+				{
+					"pic": "dead",
+					"weight": 1,
+					"height_m": [
+						0.2,
+						0.34
+					]
+				}
+			]
+		},
+		{
+			"name": "meadow",
+			"up_to": 0.1,
+			"species": [
+				{
+					"pic": "lush",
+					"weight": 3,
+					"height_m": [
+						0.35,
+						0.62
+					]
+				},
+				{
+					"pic": "mixed",
+					"weight": 4,
+					"height_m": [
+						0.38,
+						0.66
+					]
+				},
+				{
+					"pic": "wild",
+					"weight": 3,
+					"height_m": [
+						0.4,
+						0.68
+					]
+				},
+				{
+					"pic": "seed",
+					"weight": 1.5,
+					"height_m": [
+						0.55,
+						0.8
+					]
+				},
+				{
+					"pic": "short",
+					"weight": 2,
+					"height_m": [
+						0.2,
+						0.32
+					]
+				},
+				{
+					"pic": "dead",
+					"weight": 1.5,
+					"height_m": [
+						0.3,
+						0.45
+					]
+				},
+				{
+					"pic": "aster",
+					"weight": 0.15,
+					"height_m": [
+						0.4,
+						0.6
+					]
+				},
+				{
+					"pic": "goldenrod",
+					"weight": 0.12,
+					"height_m": [
+						0.5,
+						0.75
+					]
+				}
+			],
+			"fill": [
+				{
+					"pic": "short",
+					"weight": 5,
+					"height_m": [
+						0.17,
+						0.32
+					]
+				},
+				{
+					"pic": "lush",
+					"weight": 2,
+					"height_m": [
+						0.25,
+						0.42
+					]
+				},
+				{
+					"pic": "mixed",
+					"weight": 2,
+					"height_m": [
+						0.25,
+						0.42
+					]
+				},
+				{
+					"pic": "clover",
+					"weight": 1,
+					"height_m": [
+						0.15,
+						0.26
+					]
+				},
+				{
+					"pic": "dead",
+					"weight": 1.5,
+					"height_m": [
+						0.2,
+						0.34
+					]
+				}
+			]
+		},
+		{
+			"name": "gone to seed",
+			"up_to": 0.26,
+			"species": [
+				{
+					"pic": "seed",
+					"weight": 5,
+					"height_m": [
+						0.6,
+						0.95
+					]
+				},
+				{
+					"pic": "mixed",
+					"weight": 3,
+					"height_m": [
+						0.45,
+						0.7
+					]
+				},
+				{
+					"pic": "dead",
+					"weight": 2.5,
+					"height_m": [
+						0.35,
+						0.55
+					]
+				},
+				{
+					"pic": "wild",
+					"weight": 2,
+					"height_m": [
+						0.45,
+						0.75
+					]
+				},
+				{
+					"pic": "goldenrod",
+					"weight": 0.3,
+					"height_m": [
+						0.6,
+						0.9
+					]
+				},
+				{
+					"pic": "sunflower",
+					"weight": 0.12,
+					"height_m": [
+						0.8,
+						1.2
+					]
+				}
+			],
+			"fill": [
+				{
+					"pic": "mixed",
+					"weight": 3,
+					"height_m": [
+						0.3,
+						0.5
+					]
+				},
+				{
+					"pic": "short",
+					"weight": 3,
+					"height_m": [
+						0.17,
+						0.32
+					]
+				},
+				{
+					"pic": "dead",
+					"weight": 3,
+					"height_m": [
+						0.2,
+						0.34
+					]
+				},
+				{
+					"pic": "wild",
+					"weight": 1,
+					"height_m": [
+						0.3,
+						0.5
+					]
+				}
+			]
+		},
+		{
+			"name": "dead straw",
+			"up_to": 9.0,
+			"species": [
+				{
+					"pic": "dead",
+					"weight": 5,
+					"height_m": [
+						0.32,
+						0.55
+					]
+				},
+				{
+					"pic": "mixed",
+					"weight": 2,
+					"height_m": [
+						0.35,
+						0.6
+					]
+				},
+				{
+					"pic": "seed",
+					"weight": 2,
+					"height_m": [
+						0.5,
+						0.8
+					]
+				},
+				{
+					"pic": "short",
+					"weight": 1.5,
+					"height_m": [
+						0.18,
+						0.3
+					]
+				}
+			],
+			"fill": [
+				{
+					"pic": "dead",
+					"weight": 5,
+					"height_m": [
+						0.2,
+						0.34
+					]
+				},
+				{
+					"pic": "short",
+					"weight": 2,
+					"height_m": [
+						0.17,
+						0.32
+					]
+				},
+				{
+					"pic": "mixed",
+					"weight": 1,
+					"height_m": [
+						0.25,
+						0.4
+					]
+				}
+			]
+		}
+	],
+	"corn": {
+		"note": "D-219 CropRows: real stalks nearer than near_m (per graphics tier), in squares of chunk_m; beyond that the cells' strips.",
+		"near_m": {
+			"low": 9.0,
+			"medium": 19.0,
+			"high": 28.0
+		},
+		"chunk_m": 16.0,
+		"meshes": [
+			"res://assets/plants/corn_near_0.res",
+			"res://assets/plants/corn_near_1.res"
+		]
+	},
+	"tints": {
+		"short": [
+			0.78,
+			0.84,
+			0.55
+		],
+		"clover": [
+			0.8,
+			0.88,
+			0.6
+		],
+		"mixed": [
+			0.8,
+			0.89,
+			0.6
+		],
+		"lush": [
+			0.83,
+			0.9,
+			0.6
+		],
+		"wild": [
+			0.8,
+			0.9,
+			0.62
+		],
+		"seed": [
+			0.79,
+			0.82,
+			0.6
+		],
+		"dead": [
+			0.72,
+			0.73,
+			0.54
+		]
+	},
+	"build_ms": 1.2,
+	"build_near_ms": 4.0
 }

@@ -1008,3 +1008,572 @@ a release, then gh release view) went to main as 02768d7.
   at ~180 fps, GPU 0.8-1.9 ms, update() 0.2-0.4 ms for all four, gun grips 0.000 m. MakeHuman textures re-imported
   VRAM + mipmaps (normal maps flagged). Known: hands stay open around guns; old saves' looks reset to the default
   (the old UBC keys are gone); Performance TIME_PROCESS in that test is unreliable (18 ms with nothing on screen).
+- 2026-11-29 RELEASED beta1.0 (D-132): https://github.com/bonkedfish/Bonks-Bunker/releases/tag/beta1.0 - Windows +
+  Mac, 2 parts each (Windows zip 3274 MB), uploaded in 993 s; source pushed to main ("Release beta1.0"). Notes now carry
+  the exact paste-ready commands with the real file names (first try failed: double quotes in the notes split the
+  gh command line on Windows - removed). Local copy: C:/Users/Fishb/BonksAlpha/beta1.0/BonksBunker.exe.
+- 2026-11-29 D-133 bug fixes (not released yet): disc golf basket checks every 4 cm along the step (no tunnelling
+  through chains at 26 m/s) and has a top band (bounces) and lid (slides off); bikes no longer drift sideways on
+  straight braking (slide follows steer only); Bonk walks to and revives a downed player within 15 m unless he's
+  downed himself (revive in 3.3 s from 6 m in test); props (hydrants, trash, etc.) no longer spawn on carriageways -
+  only cars, bikes and road barriers. Existing cells fixed by tools/map_import/fix_road_clutter.tscn (347 cells
+  rewritten; re-run removes 0, result in tests/_look/fix_road_clutter.txt). Tests: disc_golf, bike, bonk_revive all pass.
+- 2026-11-29 D-134 roads are just road (not released yet): the visible ground sinks 0.3 m under roads / sidewalks /
+  paths (+0.75 m), collider unchanged; 3D grass masks 0 on roads, edges and sidewalks. Built world fixed with
+  tools/map_import/fix_road_ground.tscn (800 cells, 39 min), then build_grass_masks (800 masks, 72 s). ground_look:
+  0 failures, road mask 0.00, grass high 6.7 ms / 470 draw calls / 777k prims / 1929 MB.
+- 2026-11-29 REALISM PASS (D-135..D-139) + ZOMBIE SIZE (D-140), not released. D-135 lighting is ON THE PC and its first
+  run passed (tests/lighting_look: 0 failures; street noon GPU 1.76 ms / 566 draw calls / 1859 MB; 07:09 with shafts
+  1.87 ms, shafts cost ~0 ms; mid-map noon 1.93 ms / 501 dc; medium 1.39 ms, low 0.81 ms); after that run I moved the
+  street camera onto a road, made the low sun brighter (sqrt curve) and the moon bigger - that re-run was cut off
+  when the PC went offline. D-136..D-140 were WRITTEN WHILE THE PC WAS OFF (the user asked for the code to be ready to
+  upload): nothing in them has run. Kept together in the session outputs folder "realism" with the original of every
+  file beside it in "realism_base" - on reconnect: stage each file from the PC, diff against realism_base (anything
+  the PC changed since gets merged, not overwritten), commit, run tools/refresh_classes (new class_names DecayMesh,
+  DecayBuilder, ZombieLook, BloodDecals, ZombieGait), then in order: lighting_look (re-run), wet_look, foliage_look,
+  build_cells full re-bake (~62 min: decay + the new bark / plant materials) + build_grass_masks, decay_look,
+  zombie_look_d139, zombie_size_look; fix, log, report with screenshots and perf.
+- 2026-12-01 uploaded the D-135..D-140 code (PC copies matched the saved originals, nothing to merge). One compile
+  fix: weather_director `var sun` needed an explicit float type. D-135 re-test: lighting_look 0 failures; street noon
+  GPU 1.60 ms / 494 dc / 1921 MB; 07:09 shafts on 1.92 ms vs off 1.65 ms (shafts +0.28 ms); night 0.85 ms; mid-map
+  noon 1.80 ms / 523 dc, 07:09 2.26 ms; medium 2.10 ms / 314 dc, low 1.96 ms / 179 dc. D-135 DONE.
+- 2026-12-01 D-136 DONE: wet_look 0 failures. Street dry GPU 2.82 ms / 506 dc / 1931 MB, soaked + puddles 2.49 ms
+  / 516 dc (wet costs nothing measurable, within noise); mid-map soaked 2.54 ms / 501 dc / 1873 MB; low tier soaked
+  1.91 ms / 212 dc. After the first look: wall cracks were thick black lines - now hairlines (UV x1.6/1.2, width
+  0.004-0.014, -35% instead of -60%, broken up by noise); puddles too faint - albedo x0.28, roughness 0.02.
+  Noted (not changed, pre-existing): sunlit lawns of the dry-grass ground texture read very pale from some angles.
+- 2026-12-01 D-137 DONE: foliage_look 0 failures. Frame-to-frame change calm fog 0.0036 vs storm 0.0064 (1.8x);
+  same storm wind on vs off: 303 / 303 draw calls, +0.04 ms GPU. Street calm 2.72 ms / 560 dc, storm 2.65 ms / 303 dc
+  (storms turn the sun's shadows off), mid-map clear 1.85 ms / 243 dc, storm 2.66 ms / 322 dc, 1.87-1.93 GB VRAM.
+  Bark + plants sway only after the next build_cells re-bake (their materials are in the vegetation assets).
+- 2026-12-01 D-138 DONE: full build_cells re-bake (~58 min, 7 batches, no errors; also brings D-137 bark + plant
+  sway and D-134 ground) + build_grass_masks (800 in 80 s). decay_look 0 failures: ivy, vines, litter (paper / heaps)
+  and rusted cars all near home; street with decay 3.00 ms vs hidden 2.99 ms GPU, +5 draw calls (505), 1994 MB;
+  mid-map 2.88 ms / 536 dc / 1976 MB. GPU numbers wander ~1 ms between separate runs (light load, clocks), so each
+  job's cost is measured inside one run, on vs off: shafts +0.28, wet ~0, wind +0.04, decay +0.01 ms.
+  Looks: ivy reads as narrow climbing strips (not wide sheets); crashed pile-ups rusty; litter low-key by cans.
+- 2026-12-01 D-139 DONE: zombie_look_d139 0 failures - 8/8 bodies dressed, looks differ per zombie and match per
+  seed (every peer), blood spreads with hits, hits splat the ground / walls, 12 per cell after 80 splats, pool 64
+  (high), all fade. Street with 8 zombies + 16 decals: GPU 2.52 ms, 540 dc, 2013 MB. Fix: ZombieLook.dress also
+  picked up the replaced model's meshes (set_model queue_frees the old one) - it now skips anything queued for
+  deletion. BloodDecals.live_in(at) added for the cap check.
+- 2026-12-01 D-140 DONE: zombie_size_look 0 failures. Hit capsules 2.15 (shambler) / 2.30 (brute) / 2.69 (heavy
+  bloater) / 2.46 m (tall runner), radii 0.42 / 0.51 / 0.63 / 0.43; movement collider still 1.8 x 0.35 for all; brute
+  stride x1.28 vs shambler x1.19 (10 vs 11 steps in 10 m); sway 4.2 deg, turn lean 12.3 deg, stop pitch 2.1 deg; a
+  brute hit shoves the player 0.36 m and shakes the camera (trauma 0.38). Street with 8 mixed zombies: GPU 2.88 ms,
+  574 dc, 2051 MB; mid-map 0.87 ms / 198 dc. Rags were flat grey boards - now a generated "rag" gear shape (6 torn
+  strips of uneven length curling out, double sided, rough, dark).
+- 2026-12-01 REALISM PASS D-135..D-139 + ZOMBIE SIZE D-140 ALL DONE AND TESTED (not released). Screenshots in
+  tests/_look: light_*, wet_*, foliage_*, decay_*, zlook_*, zsize_*.
+- 2026-12-01 REALISM ROUND 2 (D-141..D-146), all six jobs done and tested, 0 failures each, NOT released. Perf
+  is measured on vs off inside one run (GPU wanders ~1 ms between runs); high tier, RTX 4060, 1280x720 test window.
+  D-141 SURFACES (full build_cells re-bake + grass masks): detail grain, worn gravel / dirt edge beside paving,
+  sidewalk-edge weeds, tire / oil / scorch map decals (100 in the 9 cells round home, worst cell 39 of 48), bullet
+  holes (40 per cell cap held after 70 shots). Street +0.09 ms / +1 dc, interior +0.18, mid-map +0.24; low tier
+  street 1.26 ms / 228 dc. surface_look.
+  D-142 RAIN RINGS on lakes / rivers / street and mud puddles (WeatherDirector sends `rain`); D-136 re-checked.
+  Street raining +0.08 ms, interior +0.25, mid-map +0.36 (noise-level); low tier: no puddles, no rings. rain_look.
+  D-143 WATER: muddy silt tint, softer weaker sky reflection, close ripples, shore foam (depth texture), rings.
+  Lake shore 2.85 -> 2.82 ms (no measurable cost), street 2.47 / interior 1.76 / mid 2.77 ms. Cells embed their own
+  water material - WorldStreamer now swaps in the shared water.tres (like ground / streets). water_look.
+  D-144 INTERIORS overlay on bonk_house + bonk_bunker (runtime, scenes untouched): 2 rooms, 2 baked probes, 1 sunbeam,
+  10 peel decals, merged mess mesh, 1 dead / 1 flickering light. Interior 2.78 -> 2.64 ms, +6 dc; reflection atlas
+  cut to 16 slots (probes had pushed video memory to 2.45 GB; now 2.06). Medium SSAO (very low) interior 1.25 ms /
+  290 dc. interiors_look.
+  D-145 PARTICLES: leaves 60, insects 70 (dusk), 4 smoke columns, breath x6; street +0.06 ms / +1 dc (one draw per
+  emitter), interior +0.12, mid +0.27 (noise); low tier none. particles_look.
+  D-146 CHARACTERS + WEAPONS: survivor kit on both rigs (9 pieces), FP sleeve cuffs + wraps, weapon wear overlay;
+  first person pistol -0.02 ms / +0 dc, rifle -0.00 ms / +2 dc. character_look.
+  Screenshots: tests/_look surface_*, rain_*, water_*, interiors_*, particles_*, character_*.
+  Known / not done: tire marks are faint on the dark asphalt; smoke columns are thin and faint at distance; equipped
+  armour isn't shown (would need equipped slots sent to every peer); FP gloves not added (box shapes looked crude).
+- 2026-12-02 STREET-DETAIL ROUND started (D-147..), not released. D-147 DONE (job 1, utility + street objects):
+  partial re-bake (rebuild_home_mid 27 cells, rebuild_downtown 9 cells) + grass masks; street_look 0 failures.
+  Near home: 114 wire spans, 59 mailboxes, 17 stop signs, 3 benches; downtown: 196 spans, 74 meters, 79 stop signs,
+  2 news boxes; mid 266 spans. Cost on vs off: street -0.05 ms / +29 dc (545), downtown +0.02 ms / +47 dc (987,
+  2.62 GB), mid +0.05 ms / +8 dc; downtown low tier 4.48 ms / 413 dc. Fallen span found and shot. Rest of the
+  map still has the old cells until the full re-bake after job 4.
+- 2026-12-02 D-148 DONE (roads, curbs, buildings): roads_look 0 failures after the block rebakes. Counts in view -
+  street: 27 manholes, 16 storm drains, 19 curb ramps, 7 crosswalks; downtown: 45 / 83 / 88 / 21 + 26 storefront
+  signs; mid: 87 / 58 / 67 / 25. Cost: street +0.01 ms GPU +0 draws (522), downtown -0.04 ms +4 (1013, 2.69 GB VRAM),
+  mid -0.63 ms (noise) +3. Curb ramp back_m moved to 2.0-2.6 (FAILED) - lands with the full rebake.
+- 2026-12-02 D-149 DONE (yards and fences): yards_look 0 failures after the block rebakes. Downtown block bake: 1909
+  wood / 1510 chain-link / 512 picket panels, ~1200 yard things, 81 laundry lines. In view - street: 362 wood, 87
+  picket, 314 chain, 148 yard things; downtown 225 / 112 / 174 / 165; mid 403 / 52 / 264 / 167; 163 leaning-panel
+  batches near home. Cost: street +0.10 ms GPU +30 draws (553); downtown -0.15 ms (noise) -35 (966, 2.70 GB VRAM);
+  mid +0.04 ms +24 (572). Close shots taken from 7 m up / out (the first try put the camera inside a house).
+- 2026-12-02 D-150 DONE (abandoned stories): stories_look 0 failures after the block rebakes; all 5 scene kinds found
+  near the player. In view - street: 125 story prop instances, 1 note; downtown 47 / 3 notes / 7 blood decals; mid
+  77 / 3 / 11. Cost: street -0.08 ms GPU +6 draws (569); downtown -0.17 ms +0 (1031, 2.77 GB VRAM); mid +0.21 ms +0.
+- 2026-12-02 D-151 DONE (wind and weather motion): wind_look 0 failures after the block rebakes; every kind moves
+  more with its wind on than frozen and more in a storm than calm (diff in a box round each prop: hanging sign
+  0.017 vs 0.000 frozen / 0.003 calm, flag 0.010 / 0.000 / 0.003, tarp 0.019 / 0.015 / 0.001, ajar door 0.032 /
+  0.001 / 0.001, paper 0.033 / 0.000 / 0.002, chain-link 0.021 / 0.013 / 0.002). Downtown block bake: 69 ajar doors,
+  24 hanging signs, 4 flag poles, 64 tarps, 584 loose papers. Cost with wind 0.9: street -0.14 ms GPU +0 draws (569);
+  downtown -0.04 ms +4 (982, 2.80 GB VRAM); mid -0.34 ms +0 (540) - within noise.
+- 2026-12-02 D-152 DONE (animals): animals_look 0 failures (no bake needed). After 25 s - street: 16 on the ground
+  + 10 on the wires (crows / pigeons / cats / squirrels), pool full 26 / 26; mid 16 + 10; downtown 6 left after the
+  walk-up spook. A pigeon walked up to flew off; wire birds scattered at a scare(). Cost: street -0.07 ms GPU +15
+  draws (609; the 5 kinds' MultiMeshes + their shadow passes); downtown +0.02 ms -6 (951, 2.80 GB VRAM); mid
+  -0.29 ms +0 (569). The ground birds are small enough that the dry grass hides most of them past ~10 m.
+- 2026-12-02 D-153 DONE (physics props): phys_look 0 failures after the block rebakes. Downtown block bake: 525 can,
+  64 bottle, 18 box, 60 chair, 23 bike, 4 glass pane spots. Near the player 4-5 bodies at a time (40 m reach, caps 10 /
+  cell, 48 total). Walking through a box kicked it 3.4 m (1 noise event), it slept once still; a shot pushed a box
+  0.3 m; a shot broke a bottle. Cost: street +0.00 ms GPU +0 draws (584); downtown +0.02 ms +6 (2.76 GB VRAM); mid
+  +0.03 ms +3. Co-op sync is exercised in the D-156 two-player run.
+- 2026-12-02 D-154 DONE (fire, steam, water): fx_look 0 failures after the block rebakes (14 smouldering burned
+  houses, 262 drip spots in the downtown block bake, plus lit barrels / steaming manholes). A lit barrel at dusk:
+  flames + flickering orange light on the ground; a steaming manhole by day (faint - steam alpha raised 0.35 -> 0.5
+  after the shot); a dripping gutter in the rain. Cost: street +0.03 ms GPU +0 draws (807 at dusk); downtown
+  +0.02 ms +1 (1309, 2.84 GB VRAM); mid -0.11 ms +5 (554).
+- 2026-12-02 D-155 DONE (zombie-driven motion): horde_look 0 failures (no extra bake: the door / shelf spots rode in
+  the D-154 bake - 629 door spots, 6 shelves in the downtown block). 4 zombies at a house door slammed it open (dark
+  doorway, saved in horde_doors); a crowd round a glass pane broke it; round a shelf tipped it over (up axis -0.50).
+  HordeMotion costs a 0.25 s host check over the loaded doors; no draws until a door is open (2 meshes each).
+- 2026-12-02 D-156 DONE (bottle caps): caps_coop_test PASS with two real game processes over the lobby (host +
+  client): the client opened a container holding 25 caps + a bandage -> the client got 25, the host none, the
+  bandage stayed; completing "Unpaid Parking" paid 30 caps to both, toast "QUEST COMPLETE: Unpaid Parking +30 caps",
+  client HUD "+30 caps (55)"; a client's local add of 1000 caps changed nothing on the host; a 20-cap payment through
+  the dialogue cost path worked; the save held both characters' caps (30 / 35, version 1); an old save without caps
+  loads with 0. No per-frame cost (a count compare in the HUD).
+- 2026-12-02 Full map rebake started (build_cells, ~70 min) so every cell has the D-147..D-155 content, then grass
+  masks.
+- 2026-12-02 Full map rebake DONE (all 800 cells, ~60 min) + grass masks; roads_look re-run on it: 0 failures, curb
+  ramps now sit against the curb beside the crosswalk / storm drain. Everything on, high tier: street 2.35 ms GPU /
+  615 draws / 2.33 GB VRAM; downtown 2.85 ms / 1056 / 2.81 GB; mid 2.58 ms / 584 / 2.38 GB (frame 5.56 ms, vsync).
+  No job cost more than ~0.2 ms GPU at any spot.
+- 2026-12-02 STREET-DETAIL ROUND DONE (D-147..D-156, jobs 1-10). Not released. Open: quests.json mq3 names "Hunter"
+  with a surname (pre-existing, flagged to the user, not changed). Tests: street_look, roads_look, yards_look,
+  stories_look, wind_look, animals_look, phys_look, fx_look, horde_look, caps_coop_test (two processes).
+- 2026-12-02 VISUAL REALISM ROUND (jobs 1-9) started. Job 1 D-157 damage states DONE and tested (damage_look,
+  before / after on rebuild_home_small). Map currently baked with the damage states on for rows 10-11 only; the
+  whole map is re-imported at the end of the round.
+- 2026-12-02 Job 2 D-158 wall art + sun / shade weathering DONE and tested (wall_art_look).
+- 2026-12-02 Job 3 D-159 skyline DONE and tested (skyline_look). Pending the user's OK: fetch_skyline (water towers,
+  masts) - asked in chat, not run.
+- 2026-12-02 Job 4 D-160 ground clutter / farmland DONE and tested (nature_look, rebuild_country rows 12-17).
+- 2026-12-02 Job 5 D-161 seasons DONE and tested (season_look).
+- 2026-12-02 Job 6 D-162 storms / wet characters DONE and tested (storm_look).
+- 2026-12-02 Job 7 D-163 vehicles DONE and tested (vehicle_look).
+- 2026-12-02 Job 8 D-164 gear / hair wobble + clothes wear DONE and tested (wear_look). Coat / strap cloth swing
+  needs bones the models lack - noted, not built.
+- 2026-12-02 Job 9 D-165 polish DONE and tested (polish_look). Full map re-import (build_cells.tscn) started.
+- 2026-12-02 VISUAL REALISM ROUND DONE (D-157..D-165, jobs 1-9). Full map re-imported with everything on + grass
+  masks; final perf (high, RTX 4060): street GPU 2.86 ms / 583 draw calls / 837 k prims / 2.4 GB VRAM; country
+  2.91 ms / 243 / 1853 k / 1.9 GB; mid 2.88 ms / 675 / 1448 k / 2.5 GB; frame 5.56 ms everywhere (vsync). Not
+  released. Open: (1) fetch_skyline (water towers, masts, farmland outlines) waits for the user's download OK;
+  (2) no murals placed (no big windowless walls); (3) coat / hair-bone cloth needs model bones; (4) the game's sun
+  sits in the north-west (atmosphere.json sun_azimuth_deg 215) - untouched, weathering follows it; (5) quests.json
+  mq3 surname (from the earlier round). Tests: damage_look, wall_art_look, skyline_look, nature_look,
+  season_look, storm_look, vehicle_look, wear_look, polish_look.
+- 2026-12-02 Local Windows build READY at C:/Users/Fishb/BonksAlpha/dev-2026-12-02/BonksBunker.exe (export_local:
+  smoke test clean, models OK). Not committed, not pushed, not released.
+- 2026-12-02 D-166 breath / paving skirts / ground look done and tested on rebuild_home_small (ground_look);
+  full re-import + new local exe next.
+- 2026-12-02 D-166 in the whole map (full re-import + grass masks); local exe rebuilt at
+  C:/Users/Fishb/BonksAlpha/dev-2026-12-02/BonksBunker.exe (smoke test clean). Not committed, not pushed.
+- 2026-12-05 D-167 test windows open on the right monitor (override.cfg, verified: window on screen 0). The old
+  dev-2026-12-02 exe has no override.cfg (folder not connected); the next export_local build gets it.
+- 2026-12-05 D-168 realistic player characters fixed (retarget neck, relaxed idle stance, hair / hats fitted to each
+  head, eyebrows, skin, creator lighting). Test: tests/creator_look_before / _after (+ _idles comparison),
+  tests/hair_fit_probe. Not committed, not pushed.
+- 2026-12-05 Local exe rebuilt with D-167 / D-168 at C:/Users/Fishb/BonksAlpha/dev-2026-12-05/BonksBunker.exe (smoke
+  test clean, models OK, override.cfg beside it). creator_test passes. Perf at the 3 spots, same content (draw
+  calls / primitives unchanged): GPU street 3.3-4.6, country 5.7-7.6, mid 5.6-7.9 ms over two runs - up from ~3.2
+  on 12-02 and varying run to run with no content change, so it looks like outside GPU load or the new monitor,
+  not D-168; recheck when the PC is idle. Open: long hair still lets a bit of the shirt collar show at the nape
+  from close behind; first build of a new body + hair combo costs ~0.5 s (then cached).
+- 2026-12-05 D-169 every pickable character option checked in contact sheets (tests/creator_grid_<tag>: hair x body,
+  hat x hair, goggles, extras close / full, outfit x skin, heights, all clips on all bodies) and fixed: hair never
+  shows scalp or pokes through hats, fitted hats / goggles / backpack / bandolier / scarf built on each body
+  (scripts/visual/character_fit.gd), hair shading, heavy-shorts gap. creator_test passes. 6 players in the world
+  (tests/crowd_perf): +~130 draw calls, +~235 k triangles, CharacterAnimator.update 0.26 ms for all six; GPU times
+  on this PC swung 12-21 ms between identical runs today (outside load), so no clean GPU number. First build of a
+  new body + outfit ~0.5-0.8 s (cached after). Open: hat brims cast a dithered shadow pattern on faces in the test
+  bench light (soft-shadow filter at low shadow resolution); female bandolier floats a little over the chest.
+- 2026-12-06 D-170 realism pass 2 (in progress). Done: tee collars drawn onto the neck; short sleeves swung onto the
+  arm and skinned like it (no see-through gap above the arm on the heavy bodies / women's casual tee, sleeves stay
+  on when running); men's long-sleeve shirt untouched; matte cloth + sheen (cloth_look) and skin subsurface (sss)
+  on all tiers. Exe: C:/Users/Fishb/BonksAlpha/dev-2026-12-06/BonksBunker.exe (smoke test passed). Outfit build avg
+  219 ms / worst 438 ms (tests/creator_grid_u). Open: heavy-body and women's-casual tees still read wide / padded at
+  the shoulder; the front collar opens when leaning into a run; a small skin poke at one trapezius when running;
+  SSS doesn't show in the creator preview (transparent viewport) - it does in the world. Waiting on the user's
+  downloads (Poly Haven cloth textures; Sketchfab CC-BY hats / goggles / hair - list in DECISIONS D-170) for the
+  cloth detail normals, real hats and hair cards.
+- 2026-12-08 D-170 assets round: all agreed downloads are in the project (9 Poly Haven fabrics, 5 Sketchfab hats /
+  goggles, 2 hair sets; short-hair model skipped - ripped from Zepeto). Real hard hat / beanie / cowboy hat / cap /
+  goggles fitted to every head (creator_grid_h / _x checked), long hair (with the MakeHuman long hair underneath)
+  and ponytail as hair cards when no hat / goggles (creator_grid_r), woven fabric on every outfit and pores on skin.
+  creator_test passes. Open: goggles read a little large; the bob hair's back flap under hats; long hair cards are
+  a bit stringy at the front.
+12-11 session Phases 3-7 (D-172..D-175, resumed after the PC was off 12-09/10): lamp shadow cost fixed (render
+  layers 11 cells / 12 people left out of lamp shadows -> cached; interior GPU 6.3 -> 2.7 ms in the same run),
+  street lights at night, wires swing in wind, trash cans / grills / toys are host physics props (trash cans spill),
+  grass / plants / crop rows bend round players, heat shimmer over fires, birds glide, zombie hit knock-back +
+  host stagger. Tests: street_light_look, trash_can_look, nature_push_look, zombie_hit_look, perf_ablate (new);
+  parse_check 427/427, coop_test PASS, phys_look 0 failures. NOTE: frame numbers from 12-08 ran at a 60 Hz cap
+  (16.7 ms frame, low GPU clocks) and 12-11 at ~180 fps, so compare GPU times within one run only.
+  Open: heavy female body still broad-shouldered from the front in idle; mailbox doors, fence break / climb
+  (vault must go in predicted movement - design call), openable / barricadable doors, car doors / hoods (re-bake),
+  new death animations, bird landing; Overpass skyline download still pending.
+  Phase 7 regressions: caps_coop_test crashed in GearWobble._hair_step (a re-dressed body frees its hair meshes; a
+  typed loop variable can't hold a freed instance) - fixed (untyped loop, cache rebuilt); then PASS (one earlier run
+  failed only "client answered step 0" on an 11 s join - timing). coop_test PASS, phys_look 0 failures.
+12-11 playthrough-fix session (D-176..): Phase 0 parse_check baseline 427/427. 1a creator hitch fixed (presses
+  230-660 ms -> <= 5.7 ms cold / 1.5 ms warm; creator open now ~5.8 s). 1b shirts: new tests/shirt_fit measures
+  every top against the whole body; women's casual and all heavy tees stand 9-10 cm off the shoulder tops and
+  5-6 cm off the chest (female_avg shorts is fine); three runtime fixes failed and were reverted (FAILED D-177);
+  only the women's UV-rect fix (sleeves no longer denim) stays. Next try: shrink-wrap the tees per body in the
+  MakeHuman / Blender export.
+  1c: tests/wear_fit added (every hat / extra x body x pose, sheets); cap / goggles pass, hard hat / cowboy /
+  bandana clip at the head, and the scarf / sash / pack straps disappear under the women's / heavy tees once posed
+  (same root as 1b). appearance.json wear_fit (per-body offset / turn / scale) added, all identity. 1d not started.
+  2b done: Zombie.pick_model + zombies.json retired_models; school / jackrabbit defs moved to Mixamo models;
+  tests/zombie_model_audit 0 failures (was 12). 2a done: BloodFx (wounds on the hit bone that dry, droplet bursts,
+  drips, wall / ground splats, heavier on headshots / big hits), whole-skin tint removed; tests/blood_look passes caps,
+  no frame cost measured.
+  3 (partly): loot containers built by kind (ContainerMesh + prop_wear shader + containers.json), varied per id,
+  doors / lids / drawers open with sound; Meepo dock stand re-done (looks only). Decorative landmark props not done.
+  4 done: 4a no grass on paving - root causes 1 m masks + sidewalks spilling across cell edges never painted in the
+  neighbour's mask (+ sidewalk-seam weeds); masks now 0.5 m with a 0.3 m buffer and a cross-cell pass, all 800
+  regenerated; tests/sidewalk_grass 3,370 -> 6 clumps on paving (one spot by home), 5,259 -> 78 within 0.3 m.
+  4b natural trees (jitter, gaps, size mix, yard clumps, lean, tint; vegetation.json natural_trees); only home_mid and
+  downtown re-baked - run tools/map_import/build_cells (~65 min) then build_grass_masks (~4 min) to apply everywhere.
+  tests/tree_look: trees in a line 8-11 % -> 5-11 %, lean / tint on; 40 (mid) / 129 (downtown) trees still stand on
+  street paving - not caused by this change (before: 33 / 158), cause not checked (likely OSM trees in parking lots).
+  5 wrap-up: parse_check 439 / 439; coop_test PASS after fixing D-183 (client body dressed before ready);
+  caps_coop_test PASS (after two stalled runs, FAILED); meepo_test 0 failures; zombie_model_audit 0 failures.
+  Perf 12-12 00:34: street 712 draw calls / GPU 2.98 ms / 3159 MB; interior 521 / 2.80 ms; mid 683 / 2.97 ms.
+  Left over: tests/top_probe.gd (debug, delete with the user's ok); creator_test not re-run this session.
+12-12: top_probe deleted; full build_cells (about 85 min) + grass masks done - trees / grass rules on the whole map.
+  Hat nudges tried and reverted (FAILED). D-184 container open sync written, unproven.
+  REGRESSION OPEN: after the full rebuild coop_test and caps_coop_test fail - the client joins (19-47 s, was 9-14)
+  then never answers step 1; coop also hit a host error at character_weather.gd:113 (freed instance). Not D-184
+  (fails with it off). Suspects: the rebuilt cells, or the PC busy during the runs. Next: rerun on an idle PC; if it
+  still fails, watch the client window.
+12-12 later: user says the PC was idle. D-185 fixed a host debugger break (CharacterWeather). Co-op tests still fail
+  (FAILED 12-12) - root cause not found. Next: watch the client window during a run (needs screen access), or
+  rebuild the 9 cells round the bunker with rebuild_home_mid to see whether the full rebuild's cells are the cause.
+12-12 ~10:20: co-op freezes FIXED (D-186, creator warm-up deadlock; hung test clients ended with taskkill by window
+  title). caps_coop_test PASS; coop_test 30/31 - only the remote-bike smoothness check fails (4.3 deg per 1/60 s,
+  limit 3), client at ~37 fps with both debug windows open. parse_check 439/439, creator_hitch pass.
+  Next: find why the remote bike snaps (compare snapshot spacing on host vs client during step 13).
+
+12-12 afternoon: user asked for roofs on all houses, real interior props (hundreds), 40 % fewer cars (crashes near
+  Centennial). D-187 cars, D-188 roofs (CONFLICT flagged: burned shells off, D-157), D-189 props (359 Poly Haven
+  models, PropStream), D-190 the crash (reflection probe atlas overflow) fixed.
+  Perf in landmarks with / without the models (props_look): chillers 2.86 / 2.76 ms, bonk_house 2.95 / 2.76,
+  Kenwood 6.22 / 5.26, Merryman 8.35 / 7.85, Kearney High 3.06 / 3.01, Big Apple 3.05 / 3.00; video memory 3.9-4.8 GB.
+  Two full build_cells runs + grass masks (roofs pass 2: house class to 600 m2, darker varied flat roofs).
+  car_crash_probe at Centennial: cars 306 -> 187, no crash, worst frame 6.3 ms. caps_coop_test PASS; coop_test 1 fail
+  (the old remote-bike lean check, 17.6 deg per 1/60 s this run). phase_perf 15:37: street 717 dc / 2.89 ms, interior
+  735 / 2.91, mid 761 / 3.02; video memory 3.6-3.8 GB (was ~3.2 this morning). override.cfg back to display-only.
+  Local build rebuilt: C:/Users/Fishb/BonksAlpha/dev-2026-12-12/BonksBunker.exe (pck 5858 MB, smoke test ok).
+  Open: Merryman / Kenwood halls cost 5-8 ms GPU without props (not checked); leftover boxes listed in each kit
+  build log ("box-shaped:"); remote-bike smoothness check (4.3 deg vs 3).
+12-12 16:32 PAUSED by the user mid D-191 (user: props too cluttered / not where they'd be, bowling scoreboards became
+  floating tools, boxes still inside, lag + stutters). Done and on the PC, not yet verified in shots:
+  - LandmarkKit: a furniture box becomes a model only if it rests on something (floor, flat quad, counter, other
+    furniture; interior_props.json ground_tol_m) - else it stays a box (scoreboards); box_roles rules can list ids
+    (tv / monitor -> TV models only). tools/landmarks/build_all.tscn rebuilds every kit landmark (was running at pause).
+  - InteriorLook: decor far sparser (interiors.json decor), floor pieces + clutter models only against a wall with the
+    long side along it, all four footprint corners must land on one surface, nothing above, gap from others; no
+    clutter boxes in room middles any more. Probes: hysteresis_m 15 (a re-shown probe re-renders = hitch).
+  - PropStream per_frame 3. WorldStreamer frees unloaded cells a piece per frame (free_budget_ms).
+  - tests/stutter_walk: home -> 700 m toward downtown at sprint: 11-14 frames over 33 ms per 100 s, worst 68-95 ms,
+    all when new map cells appear (render CPU 10-21 ms that frame) - cell streaming, not the props; Kenwood walk 0.
+    Tried threaded cell instancing: no gain, removed.
+  Next: check build_all.txt, props_look shots (bonk_house, bunker, big_apple scoreboards), parse_check, diary D-191,
+  remaining-box list ("box-shaped:" in build logs) -> ask the user about more model packs for those.
+12-13 12:00 PAUSED again (D-191 still open). Since 12-12 pause:
+  - LandmarkKit gravity check now also counts flat triangles drawn directly (Kenwood's floor is raw tris; desks had
+    all turned back into boxes), bucketed by 4 m. Score monitors at Big Apple stay as their boxes (hung on the wall).
+  - Single long seat boxes (theatre / bleacher rows, interior_props.json no_row_roles) stay as built - Merryman had
+    rows of white dining chairs. Couches (couch_a/b/c) -> sofa; wood crates up to 1.05 m -> crate.
+  - Decor retries spots (interiors.json decor.tries_each 6) - with one try each almost nothing passed the wall /
+    footprint checks (Kenwood got 1 piece).
+  - tools/landmarks/build_all.tscn rebuilt all kit landmarks (headless, ~15 s total) after each change.
+  - props_look shots (12-13 11:59): bonk_house now 10 pieces, tidy; Merryman fixed; Big Apple still grey boxes.
+  Still boxes, no free model on Poly Haven: Big Apple arcade cabinets / consoles / ball returns, toilets (porcelain),
+  lockers, cots, tyres, Kenwood tubs, KH steel stools. Ask the user: another CC0 pack (e.g. Kenney) vs shaped code.
+  Next: check the props_look run started 12:00, parse_check, coop tests, diary D-191 entry, export.
+12-13 12:40 D-191 done (see DECISIONS): parse_check 449 OK, caps_coop_test PASS, props_look shots fine except Big
+  Apple boxes. Asked the user how to do the leftover boxes (arcade cabinets, ball returns, toilets, lockers, cots, tyres).
+12-13 14:5x D-192 Kenney fixtures + merger fix done; parse_check / caps test / export next.
+12-13 16:20 D-195 done: Fallout 4 style start menu over a landmark cinematic + loading screen (turning model, tips).
+  parse_check 454/454, menu_look shots OK, caps_coop_test PASS. Known: some cinematic shots sit close to a building
+  (Cope Stadium) - tune radius/height in data/art/menu_cinematic.json if the user minds. coop_test not rerun (old bike-lean fail).
+12-13 22:4x D-195 follow-up: MenuCinematic lifts the camera (6 m steps, max 42) until the landmark is in plain view at
+  the start / middle / end of the orbit (Cope Stadium stared at a wall). Yanney 6.8 h -> 10 h and Kearney High 7.6 h ->
+  14.5 h (dawn fog made them blank brown); Kearney High + Chillers pulled back (roofs filled the frame). menu_look now
+  shoots six different landmarks and logs which. Menu GPU 2.9-3.1 ms.
+12-13 23:3x D-196 STARTED (user: rebuild Big Apple + UNK main campus + 1 block, exteriors only for UNK, as accurate as
+  possible). User picked: USGS LiDAR, main campus + 1 block, data-driven generator. Sources: data/map/accurate_sites.json,
+  fetched by tools/map_import/fetch_accurate_sources.tscn into data/map/source/accurate/ (git-ignored): 3DEP
+  NE_SouthernNE_2018_D19 QL2 tiles 9202 9203 (Big Apple) 9105 9106 9205 9206 (UNK), NAIP photo, OSM per site.
+  LAZ reader works: tools/map_import/laz14/laz14.c (C, built + run in the cloud workspace; the PC has no Python/C).
+  9105 decoded: 4.10 M pts, ground matches the 3DEP DEM (median -0.09 m, MAD 0.05 m).
+  Known: buildings changed since the 2018 flight (Otto Olsen + Conrad Hall demolished 2021, Discovery Hall 2019, Fine
+  Arts addition) need OSM/NAIP heights instead of LiDAR.
+12-14 01:xx D-196 done: Big Apple + UNK main campus rebuilt from 2018 USGS LiDAR (see DECISIONS D-196). Cells rebuilt:
+  UNK cols 15-19 rows 0-5, Big Apple cols 18-20 rows 12-13 (+ grass masks). To redo: tools/map_import/fetch_accurate_
+  sources.tscn -> laz14 + tools/map_import/accurate/measure_site.py (cloud) -> data/accurate/*.json ->
+  rebuild_unk.tscn / rebuild_big_apple.tscn -> build_grass_masks.tscn.
+  Open: Big Apple east block height + interior use (the real east side is the 2021 indoor kart track, ours has laser
+  tag / glow golf); trees far from the camera fade with the normal vegetation range.
+12-14 06:xx D-197 (see DECISIONS): real signs everywhere (SignMaker / SignMount, 16 fonts, sign_styles.json), Big
+  Apple real layout + indoor kart building, Gottschalk Tower + Cope Amphitheater rebuilt from LiDAR 9003/9103.
+  build_all (all landmarks) done; full build_cells started ~06:35 (street / store / note fonts are baked into cells;
+  also drops the accurate copy of the kart building). Next: build_grass_masks, sign_audit, text_look again
+  (amphitheater plaza had grass clumps before the mask rebuild), caps_coop_test, export_local.
+12-14 evening D-197 DONE: full build_cells finished 07:30 (PC dropped after), grass masks rebuilt (+ grass_clear),
+  Yanney cells rebuilt with no_plant_rects (corn rows were on the plaza / lawn), sign_audit 0 floating (57 wall,
+  12 posts, 1 ground, 31 painted), text_look shots OK, caps_coop_test PASS, parse_check 463/463, export_local
+  dev-2026-12-14. Known: Big Apple / Merryman / downtown 3.4-4.4 GB video memory; corn rows still near the tower
+  outside its plaza (OSM farmland in the park); booths at the Big Apple bar became a wooden sofa model (D-191 swap).
+12-18 D-198 futsal (see DECISIONS): 3v3 downtown cage at Avenue A & E 21st, first to 5, AI fills empty spots, E at a
+  gate joins. Checks: tests/futsal_test PASS (3 AI matches 5-4 / 1-5 / 5-1, ~220 s, 74-96 passes; step ~45 us);
+  tests/futsal_look (new) PASS: join, kickoff, 13 possession changes a minute, Mixamo clips on all 5 AI bodies;
+  GPU 2.8-3.0 ms, frame 5.5 ms, 965-1,258 draw calls, 3.5-3.6 GB video memory. parse_check 469/469.
+  Not yet played by hand: shot / pass feel, two humans in one match, Bonk follows the player onto the pitch.
+  12-19: export_local found a quit crash in release builds (see FAILED), fixed with release_caches; caps_coop_test
+  PASS; export_local dev-2026-12-19 READY (smoke exit 0, models OK). dev-2026-12-18 is a bisect build: ignore.
+  tools/release/smoke_local.tscn reruns the smoke on a build (tests/_look/smoke_exe.txt / smoke_frames.txt /
+  smoke_user_args.txt / smoke_from_project.txt pick the exe, frames, game args, or the project).
+
+12-19 D-199..D-201 (see DECISIONS): guns placed by the Viewmodel (hip low right, aim = sights on the screen centre,
+  sway / bob / kick; tests/viewmodel_look 12/12); Golden Loper Casino by UNK (tests/casino_test 29/29, casino_look
+  PASS: cage, 3 blackjack rounds, roulette spin + payout, 2 hold'em hands, slots; GPU 2.7-2.8 ms, 443-979 draw calls,
+  3.4 GB); Sweet Sensations club downtown (tests/club_look PASS: 4 dancers + 7 staff / patrons, GPU 2.8 ms,
+  1,017 draw calls, 4.15 GB video memory). Cells rebuilt: cols 13-15 rows 2-4 (casino), cols 21-23 rows 4-6 (club).
+  parse_check 491/491, caps_coop_test PASS.
+  Waiting on the user: Mixamo dancer characters (characters/dancers/dancer_1..3.fbx) and dance clips
+  (animations/dance/, names in character_models.json mixamo_dance); until then the CC0 survivor_lis stands in at idle.
+  Not done: grass masks for the rebuilt cells; casino tables not tested with two real players.
+  export_local dev-2026-12-19 READY (smoke exit 0, models OK) with the casino, club and gun handling.
+
+12-19 D-202 (see DECISIONS): minimap 126 px, quest text size 10; no guns in activities (tests/activity_lock_test:
+  pool, blackjack, hold'em, roulette, cage, slots, golf, DZ range / putting / court, futsal - holstered, slot keys dead,
+  gun back after leaving; casino_coop_test PASS with 2 real players incl. hidden hole cards + holstered weapons);
+  grass masks rebuilt (build_grass_masks clean). New inventory: scripts/ui/inventory_ui.gd (rewrite),
+  scripts/visual/item_model.gd, data/ui/inventory_mat.json; tests/inventory_look PASS (129 3D items for 126 carried,
+  picking 121/129, open: GPU 2.0 ms, 1,315 draw calls, 1.34 M primitives, 3.7 GB video memory).
+  Known: ~140 ms hitch the first time the mat opens; slot tags of two stacked pistols overlap; zone headers clip
+  long armor slot tags.
+  parse_check 496/496, caps_coop_test PASS, activity_lock_test 22/22; export_local dev-2026-12-19 READY (rebuilt
+  with D-202; smoke exit 0, models OK).
+
+12-19 D-203 (see DECISIONS): load-in lag = the character creator's warm-up (now a body a frame behind the loading
+  screen, fits in a 4 ms budget only while the creator is open); encounter NPC models preloaded on a thread; controls
+  list small + scrollable with Back on screen (start + pause) and Esc. tests/startup_hitch after: first frozen frame
+  5.4 s -> 1.3 s, loading screen keeps moving, in-world stand / look / walk 0-3 frames over 25 ms (worst ~40 ms, a
+  zombie spawning), full-pack inventory opens worst 14 ms; encounter opens 10-17 ms (a fresh one ~150 ms, was 603).
+  creator_hitch worst warm press 1.5 ms; controls_look 4/4; parse_check 498/498; caps_coop_test PASS.
+  Known: in the creator screen the fit warm-up runs ~30 fps for a few seconds (single fits up to ~250 ms).
+
+12-19 D-204 (see DECISIONS): inventory tags readable; creator smooth (loading 7 s); riders sit on the seat (hips 0.1 m
+  over it, knees in, hands on bars, feet on pegs - tests/bike_look shots all 5 bikes); remote bikes drawn with their
+  rider's interpolation (coop_test 31/31). bike_test 0 failures, creator_hitch worst warm press 1.4 ms,
+  inventory_look 0 failures, parse_check 500/500, caps_coop_test PASS.
+
+12-19 D-205 (see DECISIONS): gun bob from real movement + roll; photo-textured interiors (bunker, Bonk's house, all
+  kit landmarks rebuilt); real steel bunk beds in the bunker (BunkBedMesh); Kenney atlases (no more white props);
+  fists only on the longboard. tests: bob_probe, interior_tex_look (bunker GPU 3.0 ms / 504 dc / 4.1 GB; Merryman
+  3.2 ms / 1,019 dc / 4.9 GB video memory), meepo_test 12/12, activity_lock_test 0 failures, coop_test 31/31,
+  parse_check 508/508.
+
+12-19 D-206 (see DECISIONS): futsal reworked Rematch-style. Kicks go exactly where you look (no pass assist), both
+  shot and pass charge, Q = chip / lofted pass, volleys and headers in the air; close control when walking, sprint
+  touches, first touch traps (walk) or lets it run (sprint); F knock-on, R fake shot / feint, V dodge (beats
+  tackles), crouch while sprinting = slide tackle (down a moment after), right click held off the ball = defending
+  stance; stamina; 5-minute matches + golden goal. Court 36 x 18 (was 30 x 15), turned to run east-west in the lot
+  and raised on a low deck (the lot's paving covered the turf). Ball lag: host loop now runs after the players move;
+  clients draw the ball they dribble at their own predicted feet and their own kicks at once; 30 Hz snapshots,
+  75 ms interpolation. Controls menu has General / Futsal tabs. Tests: futsal_test all pass (AI matches finish,
+  54 us / step), futsal_look 0 failures (GPU 2.7-3.0 ms, 1,070-1,307 draw calls, 4.4 GB), controls_look 5/5,
+  coop_test PASS, parse_check all OK. Not yet checked: a real two-PC futsal match (client prediction feel).
+
+12-19 D-207 (see DECISIONS): interiors lost their bright strip along floors / ceilings / walls (the room reflection
+  probes blended into the sky ambient over 0.4 m inside each room; boxes now grow 0.15 m past the room and blend over
+  0.1 m); bottom HUD ~30% smaller (status chips 24 px / 13 pt text, weapon + ammo 15 pt); minimap 150 px (was 126)
+  showing 480 m (was 360); human bodies walk / jog / sprint (UAL Walk added: slow movers used to jog in slow motion -
+  the "robotic" futsal look) and futsal AI bodies turn smoothly and lean into speed-ups and turns; quick goal replay
+  (last 2.5 s + 0.5 s, 0.7x, corner camera behind that goal, "REPLAY"; goal_pause 5.5 s). Tests: interior_light_probe
+  (strip gone in Bonk's house and Kenwood), futsal_look 0 failures (4 replays for 4 goals, camera back after; GPU
+  2.9-3.0 ms, 1,090-1,300 draw calls, 4.4 GB), parse_check all OK.
+
+12-19 D-208 (see DECISIONS): subtle camera bob on foot (HeadBob: ~2.5 cm dip per step walking, 3.4 cm sprinting,
+  1 cm sway, 0.4 deg roll, landing dip; Settings "Camera bob when walking" turns it off); key rebinding (Settings >
+  Change key bindings: 35 actions, click + press, Esc cancels, clash note, Reset all; saved in user://keybinds.cfg,
+  applied at start); Fallout-style map discovery (data/map/places.json, 47 places incl. Kenwood, Street Soccer,
+  Golden Loper Casino, Centennial Pool, Chillers HQ, Cash-Wa, Co-op elevator, Sweet Sensations and the 14 shops /
+  diners; markers hidden until anyone walks within the place's radius, the whole group gets it with "Discovered: X",
+  saved in the world, home known at start; WorldMapUI shows "Discovered N / 47"). Tests: d208_test 0 failures
+  (casino discovered by walking up; bob walk 2.6 cm / sprint 3.4 cm, back to rest; rebind / re-apply / reset),
+  parse_check 517 OK. Old worlds start their discoveries from home and fill in as you walk.
+  coop_test: 30/31 - the client's copy of the host's bike leans in steps up to 4.0-4.2 deg per 1/60 s against a 3.7
+  limit (was 3.2 at D-206); bike code untouched since, the big steps are at the lean onset with the client at
+  ~150 fps (6.7 ms frames). Not chased yet - worth a look if remote bikes look steppy.
+
+12-19 D-209 (see DECISIONS): futsal realism pass. AI bodies use the user's Mixamo jog set: backpedal, side-steps
+  and diagonals while they keep the ball in view (rules: within 14 m of the ball and not sprinting / carrying they
+  face it), the "Offensive Idle" ready stance standing, get up ("standing up") after falls and slides; remote
+  players in a match get the same side-step / backpedal clips. Humans' jog clip now loops (was missing from
+  LOOPING since D-207). AI plays passes off the side boards (bounce point allows for the board's energy loss, ~25
+  per match). Tired players shoot wider. First-person kicking leg (jeans + trainer from the hip, seen when you look
+  down). Score + clock boards over both long sides. Tests: futsal_test PASS (wall pass lands 0.9 m from the mate),
+  futsal_look 0 failures (9 body clip kinds in play; GPU 2.9-3.4 ms, 832-1,096 draw calls, 4.4 GB), parse_check OK,
+  coop_test PASS 31/31 (the D-208 bike lean-step miss didn't repeat - borderline, not a regression).
+  Still waiting on the user for the club: Mixamo dancer characters + dance clips (see D-201); also no
+  futsal "Victory" celebration clip yet (animations/futsal/Victory.fbx).
+
+- 2026-12-19 D-210 club dancers DONE (user pick "1" = MakeHuman asset packs, not Mixamo characters): community packs
+  underwear03 (CC-BY swimwear / bodysuits) + shoes01 (CC0 boots) unpacked into the user's MakeHuman data folder by
+  tools/assets/fetch_mh_packs.tscn. dancer_1..3.mhm written to MakeHuman models (female, young, 3 skin / build mixes;
+  1 bandeau + micro shorts + gogo boots + long01 hair, 2 halterneck romper + stiletto booties + ponytail01,
+  3 strapless bodysuit + gogo boots + bob02). Exported with NO screen driving: user plugin bonks_dancer_export.py
+  (MakeHuman user plugins folder, in settings.ini activeUserPlugins; runs 20 s after start only if
+  v1py3/dancer_jobs.txt exists, then renames it .done, log dancer_jobs_log.txt) - same FBX config as the Export
+  tab, Game engine skeleton. MakeHuman is started by tools/assets/launch_mh.tscn (pythonw makehuman.py [mhm]).
+  FBX + textures in assets/characters/makehuman_dancers/ (README has the CC-BY credits: Elvaerwyn, punkduck).
+  mx_dancer_1..3 now point there and use retarget_from UAL + retarget_extra Mixamo dance clips (the 7 the user had
+  downloaded: Salsa, Dancing, Maraschino Step, Twerk, Belly, Macarena, Arms Hip Hop -> animations/dance/, gitignored);
+  ClubFloor.DANCES gained dance_groove / maraschino / macarena. club_look PASS: 4 dancers + 7 others, 28 dance clips,
+  GPU 5.7 ms, 1,057 draw calls, 1.57 M primitives, 4.8 GB (D-201 run was 2.8 ms - the MakeHuman bodies + hair are
+  heavier than the stand-ins; watch it). Samba Dancing.fbx is listed but missing (my browser download hit a save
+  dialog). Booties spec map missing on import (harmless). Mixamo preview character switched to Y Bot.
+  New helper tools: list_dir, copy_files, copy_mh_src (Godot can read AppData / Downloads where the bridge can't).
+- 2026-12-22 D-211 DONE (exported): own body in first person (walk / run / longboard), sprint gun tilt, 47 map icons,
+  smaller Fallout 4-font captions that move above prompts. d211_look 0 failures (captions clear of a casino table, a
+  real disc golf round, the E prompt, four replies; 47 different icons); coop_test 30/31 then 31/31 (bike lean step 8.2
+  deg once, 3.3 on the rerun - the known flaky check); parse_check all OK; futsal_look 1 fail = Red scored before the
+  5 s phase check. Cost of the own body (same view on / off): +11 draw calls, +119 k primitives, no measurable GPU time.
+  These runs were capped at 60 Hz (frame 16.68 ms), so GPU ms (4.6-6.4) read higher than uncapped runs.
+  OPEN, waiting on the user: roads are drawn 6-8 cm and sidewalks 10 cm above the terrain collider (build_cells
+  ROAD_LIFT / streets.json lift_m, no collider of their own), so everyone's shoes sink into pavement - now visible
+  looking down. Stopgap: the Meepo + rider are drawn 7 cm higher (MeepoRider.SHOW_LIFT_M), so on grass the board floats.
+  Not checked yet: other players' view of the side-on longboard stance in a live co-op session.
+
+- 2026-12-23 D-212 DONE: characters rebuilt to look real and sit in the world. Every player outfit re-fitted to its body
+  (offline, tools/characters/fit_outfits.py), torso retarget + mocap idle / walk / run, new character shading with baked
+  occlusion (no rim glow, dusty colours), zombie looks baked per model, 18 raiders / Suits / survivors / wanderers as
+  clothed MakeHuman people (tools/characters/build_cast.py). Real-game shots: tests/people_look.tscn (tag and phases in
+  tests/_look). 16 characters in the street: GPU 5.35 ms, 937 draw calls, 4.4 GB (before: 5.76 ms, 960; street alone
+  5.2 ms, 634). After ANY character mesh change run tests/bake_char_ao.tscn (words in tests/_look/bake_char_ao.txt, e.g.
+  "--ids=mh --force"), then import: a stale table shows as black smudges on the clothes.
+  Raiders, Suits and wanderers now hold the real weapons (weapon_ids_by_slot), level, both hands on.
+  Still open: sprint is the jog clip played faster; zombie feet slide a little when walking (fixing it means quicker
+  steps, against D-140: user's call); women's sleeve caps stand 3-5 cm off with an arm raised; beards blocky from afar;
+  Pete, Skyler and the Wanderer share one face; the Warrok still looks like a fantasy beast. raider_look_test and
+  character_look_test only show the character creator (it opens over them): use people_look (phases "cast", "armed").
+  wear_look's "gear swings" check finds no wobbly gear any more (rags and kit gear are gone), not a bug.
+  shaders/recolor.gdshader is unused now (left in place). New shaders froze Godot at first compile on a 2-core machine
+  only: watch a low-core player's first start.
+  QUESTION STILL OPEN for the user: feet sink into pavement (roads / sidewalks have no collider of their own): 1 make
+  them solid (recommended), 2 lift characters only, 3 leave it.
+- 2026-12-23 D-213 DONE: hands on every weapon + storage cut + zombie freeze fixed.
+  HANDS: your own arms (skin, sleeves, dirt) hold every gun, melee weapon, disc and your fists; fingers fitted per weapon
+  (data/weapons/hand_grips.json, made by tools/hands/solve_grips.py), guns have working slides, bolts, magazines, cylinders,
+  triggers (gun_parts.json, baked by tools/weapons/bake_real_weapons.py), reloads carry real magazines / shells, plus breathing,
+  inertia, landing dip, idle fidgets, sprint pump (gun_feel.json fp_motion.scale = master, 0 = off). On the PC: viewmodel_look,
+  gun_feel_test, weapon_anim_test, disc_look, meepo_test, d211_look, self_body_look all 0 failures; sights still dead centre.
+  First person outdoors: GPU 5.8 ms, 749 draw calls, 3.3 GB video memory.
+  Known flaws: left hand hides the slide ~0.2 s while racking; ring / little finger don't close on the hunting rifle stock; the
+  aimed shotgun shows a lot of thumb just under the bead; axe's diagonal swing bends the left wrist 79 deg for a moment; one
+  hand size for all bodies.
+  STORAGE: project folder 25.3 -> 11.5 GB. Gone: build/beta1.0 (same files are on the GitHub release), old test shots,
+  clothing zips (tools/assets/clothing_packs.txt downloads them again). In the recycle bin: assets/vehicles zips.
+  8.3 GB of uncompressed textures now compressed, repeated map meshes shared: club video memory 4,750 -> 3,519 MB.
+  .godot/imported grew (6.9 GB): it holds a Windows AND a Mac version of each compressed texture, needed for Mac builds.
+  FREEZE FIXED: the first zombie of each kind stopped the game ~190 ms (clips fitted to its skeleton on the spot) and a dropped
+  frame every ~1.07 s followed for ~40 s. CharacterAnimator.warm_clips now gets every enemy body ready in the background at
+  load (~2.7 s): 2-4 ms per zombie; raiders with long hair still 65-95 ms the first time each kind shows up, 2 ms after.
+  Standing in the street 110 s: no frame over 21 ms (before: about one a second). hitch_test (10 m/s across town): 62-93 frames
+  over 25 ms -> 15-32, worst 148 -> 36-81 ms. The worker only does sums: see FAILED before touching it, and run
+  tests/quick_quit_test after (opens and closes Main 14 times; a hang shows as a missing last line).
+  Probes: spike_probe (names the nodes around a slow frame, then stops systems one by one), frame_beat_probe (is it the
+  display?), zombie_swap_probe (ms per body).
+  AFTER ANY CELL BUILD run tools/map_import/share_cell_meshes.tscn ("cell_" in tests/_look/share_cells_in.txt).
+  Still outside the project, the user's call: C:/Users/Fishb/BonksAlpha old builds (BonksGame.pck 2.5 GB, dev-2026-12-22).
+  JOIN BUG FIXED: once in a while a joining player's register_player RPC went out before Godot's peer was connected and was
+  lost (no creator, no name, character never saved; coop_test "name prompt NOT shown", 4 fails). Main now waits for the peer.
+  BUILD: export_local READY at C:/Users/Fishb/BonksAlpha/dev-2026-12-23 (pck 6,196 -> 3,050 MB). Nothing released or pushed.
+
+## D-214 solid ground and new zombies (2026-12-23) - on the PC, in the build, nothing released or pushed
+  GROUND: 800 cells made solid (solidify_cells, 519 s, map 28 MB smaller) + ramps on 5,261 front steps + 21 landmarks' floors
+  (landmark_floors, 31 s). ground_gap_test: sinking on roads, curbs, sidewalks 8-22 cm -> 0 (60 of 100 sampled cells, then stopped);
+  landmark_floor_test 35 failures -> 0; ground_walk_test 0; landmark_walk_test 0 (514 places, 0 worse); ground_nav_test 137 of 140 walks.
+  porch_walk_test: 3 landings on hillsides (1.7-2.2 m up) can't be reached from below: open.
+  ZOMBIES: see D-214. gait, ragdoll, zombie_fight, dead_people, zombie_types, scare, model_check, quick_quit, meepo, self_body_look, club_look
+  and coop_test (PASS) all 0 failures. bonk_house's driveway has a concrete texture.
+  COST (RTX 4060, street): 20 zombies hunting: GPU 5.1 ms, 926 draw calls, 3,385 MB video memory, 60 fps. 12 kills in 4 s: longest frame
+  31 ms. All 48 awake within 33 m (not normal play): about 20 ms a frame; about 0.22 ms a zombie. hitch_test: 20 slow frames, worst 52 ms.
+  KNOWN: feet hang up to 15 cm over the gutter by a curb and 17 cm at the back of a lower step; parked cars' wheels 13 cm in the road; from
+  about 1.5 m/s zombies use the human walk under their stoop (jog_above_speed 9 brings the shuffle back); fallen porch roofs have no
+  collider; chillers_hq: the hill stands 1.2 m high inside its west room; yanney_amphitheater stage hard to reach. New sounds
+  (zombie_fall, zombie_swipe) were never listened to.
+  AFTER ANY CELL BUILD: share_cell_meshes, then landmark_floors (build_cells makes the cells solid itself).
+  Old builds in C:/Users/Fishb/BonksAlpha went to the recycle bin (8.8 GB, freed when it is emptied).
+  BUILD: export_local READY at C:/Users/Fishb/BonksAlpha/dev-2026-12-23 (pck 3,065 MB, smoke test and model check OK). cells_before_solid is in the recycle bin.
+
+## D-215 / D-216 event people, casino, club (2026-12-23) - on the PC, in the build, nothing released or pushed
+  EVENT PEOPLE: npc_faces_test 0 failures (31 NPCs, right body, at most 4 deg off you).
+  CASINO + CLUB: nightlife_look (9 pm, real game): casino 41 people, GPU 6.4-6.5 ms, 435-1600 draw calls; club 46 people, GPU 5.6-6.5 ms, 1220-2200 draw
+  calls before the last merge pass; 60 fps in every view; video memory 4.3-4.8 GB (was 3.4: watch it for 6 GB cards).
+  Tests on the PC, 0 failures: casino_look (plays every game), casino_hall_test, casino_coop_test, coop_test, club_life_test, landmark_walk_test, door_walk_test.
+  ARRIVING (2026-12-24, arrive_hitch_test, limit 60 ms): casino PASS, worst 52 ms; club worst 57-64 ms (was 149), what is left is map cells at the test's drop
+  point. Event people come once their files and clips are ready. hitch_test across town: first runs after the update up to 92 ms, third run 14 slow frames,
+  worst 36 ms (D-214: 20 / 52). encounter_test, quick_quit_test, club_life_test, coop_test 0 failures.
+  BUILD: export_local READY at C:/Users/Fishb/BonksAlpha/dev-2026-12-24 (pck 3,203 MB, smoke test and model check OK). First try was broken: see FAILED (tools/).
+  AFTER CHANGING data/landmarks/casino.json or downtown_bars.json: build_casino / build_downtown_bars, then landmark_floors.
+  OPEN: nobody has heard the music or the casino sounds (judged by numbers); Bonk's walk map inside both places is the old floor plan until the cells
+  are rebuilt; walkers avoid you but not each other; held props (cue, shovel, cane) stay stiff in the hand.
+
+## D-217 companions, Colin, light wear (2026-12-24)
+  COMPANIONS: scripts/ai/companion.gd (was bonk.gd) + CompanionDirector + CompanionRules; who trusts you / travels / is on his way home = party flags
+  companion_<id>, with_<id>, away_<id>. A new companion: data/companions/<id>.json, a scene in CompanionDirector.SCENES, his id in CompanionRules.IDS
+  and in main.tscn's NpcSpawner list, a tree with "companion": {"join" / "leave": id}.
+  QUEST THINGS: data/quests/quest_sites.json (clues, pick-ups, people) and quest_waves.json (hold-this-place fights) need no code.
+  Map coordinates ("map": [x, z]): the zero point is NOT Bonk's house, the house is at about (-21.3, 0.4).
+  companion_test walks all seven quests, swap, send home, saves: 0 failures. bonk_revive, act_story, coop_test: 0 failures.
+  COLIN: model colin (tools/characters/people.json, curls of his own), stands at the pit in the Golden Loper; Slim, Miss Odette, Doc Renner are cas_guest_2, _4, _10.
+  WEAR: data/landmarks/casino.json "wear".strength (rebuild the casino after a change) and data/club/sweet_sensations.json (no rebuild): 0 = as new, now 1.5, at most 2.
+  VIDEO MEMORY: 56 people / casino textures of D-216 were still uncompressed (1 GB on disk size); compress_textures.tscn: casino 3.8 GB (was 4.3), club 4.3 (was 4.8).
+  After adding character textures always run it. GPU 5.9-6.5 ms, 429-1373 draw calls, 60 fps in every view. casino_hall, club_wear, nightlife_look 0 failures.
+  ARRIVING: casino worst 40 ms (PASS), club 65 ms (map cells at the test's drop point, as before). Quest people are prepared ahead and come one at a time.
+  BUILD: export_local READY at C:/Users/Fishb/BonksAlpha/dev-2026-12-24 (pck 3,394 MB, smoke test and model check OK; replaced the morning build). quick_quit_test 0 failures.
+
+## D-218 one worn, realistic look for the whole map (2026-12-24, everything on the PC; see the last lines for what is open)
+  MATERIALS: data/art/worn_materials.json (55 looks) + shaders/worn_surface.gdshaderinc + tools/landmarks/worn_{trim,furniture,dress,fill}.gd, used by every kit landmark.
+    New landmark: LandmarkKit gives the worn look by material id; keep the WORN_TINT blocks in the shader (the school's colours).
+  BARS: tools/landmarks/bars/*, data/landmarks/downtown_bars.json. Copperfields (stills, pit), Brix (bottle vine, sniper loft), The Other Side (upside-down bar, range), Gillies (buffalo, stage barracks).
+  SCHOOL: tools/landmarks/khs/*, plan in data/landmarks/kearney_high_plan.json (55 rooms, two floors at 0.12 and 4.32). F's gym: khs_gym.gd, data/landmarks/khs_gym.json.
+  HUNTER: scripts/ai/bosses/*, numbers in data/tuning/hunter_fight.json, rules in scripts/rules/hunter_fight_rules.gd. tempo_by_players shortens his pauses with 3-6 players (1.0 = off).
+  HOUSES: tools/map_import/reskin_houses.tscn swaps the houses inside the finished cells (about 6 min for 800; "again" in tests/_look/reskin_in.txt redoes them). Originals: world/generated/cells_before_houses.
+  LANDMARK CELLS: tools/map_import/rebuild_landmarks.tscn bakes only the cells under the big landmarks, then share_cell_meshes, build_grass_masks, reskin_houses, landmark_floors.
+  HOUSE AND BUNKER OF BONK: .tscn untouched; world/landmarks/bonk_*_dress.scn are added at load by StaticMeshMerger (build_bonk_home.tscn).
+  CARD TABLES: shaders/casino_table.gdshader + scripts/casino/table_wear.gd, strength = casino.json "wear".strength.
+  CAMERA TOUR: tests/place_tour.tscn takes pictures of any landmark in the real game from tests/_look/tour_in.json, with draw calls, memory and GPU time.
+  GAME LOG ON THE PC: put an override.cfg in the project root with [debug] file_logging/enable_file_logging.pc=true and file_logging/log_path to tests/_look; REMOVE it before an export.
+  CHECKED ON THE PC 2026-12-25: 0 failures in bars, worn_places, hunter_fight, khs_quest, downtown, zombie_types, companion, act_story, landmark_walk, door_walk, save, casino_hall,
+    club_wear, coop, quick_quit. arrive_hitch: casino worst 36 ms, club one frame of 96 ms (limit 60). 60 fps in every tour picture, GPU 4.9-6.6 ms, 586-1,981 draw calls, 4.2-5.3 GB.
+  MEMORY: +0.7 to +1.2 GB against D-217. tests/memory_probe.tscn and place_tour's <out>_textures.txt show where it goes. Many small meshes cost most (64 KB a buffer).
+  RUN MANY TESTS: tests/run_many.tscn, names in tests/_look/run_many_in.txt.
+  OPEN: khs_school_test wants 500 k triangles, the school has 819 k (runs at 60 fps). Grass over a 14 cm strip of the walk by the school's court (x -1498.8 z -120..-109).
+    3 hillside porches still can't be climbed (D-214). house_reskin_test needs more than 4 minutes on 800 cells: not finished on the PC. The fight was not played by a person, nor the real
+    lobby with 3-6 players. Six loot / enemy spots in the Archway, Merryman and Big Apple may be shut in, as before.
+  world/generated/cells_before_houses (backup, .gdignore keeps it out of the build) can go when the user likes the houses.
+
+## D-219 nature, Yanney Park, Bunge elevator, Dorn (2026-12-25, everything on the PC)
+  PLANTS: scripts/world/plant_reactor.gd (bend, trample, break; looks only, nothing on the network), grass_field.gd, crop_rows.gd; numbers data/tuning/{grass,plant_react}.json; pictures assets/plants (git-ignored folder: git add -f).
+  TREES: data/art/tree_shapes.json -> tools/trees -> assets/nature/trees; tools/map_import/reskin_trees.tscn swaps them in finished cells (7 min for 800). Look: shaders/tree.gdshader (sharp, edge_on).
+  YANNEY: tools/landmarks/build_yanney_park.tscn builds all its landmarks; ELEVATOR: build_bunge_elevator.tscn; ladders: scripts/world/ladder.gd.
+  DORN: quest sq_dorn, fight dorn_broadcast in quest_waves.json, gun railgun_dorn (one per world, saved flag sq_dorn_gun).
+  AFTER A CELL BUILD NOW: rebuild_landmarks, share_cell_meshes, build_grass_masks, reskin_houses, reskin_plants, reskin_trees, landmark_floors, build_world_map. tools/run_chain.tscn does a list unattended.
+    share_cell_meshes can die with signal 11 on a run; starting it again was enough (it logs the cell it is at).
+  CHECKED ON THE PC: 0 failures in plant_react, tree, yanney, ladder, dorn (--real not used), dorn_spots, landmark_walk, coop, save, companion, act_story, downtown, khs_quest, quick_quit.
+    High tier 60 fps everywhere, GPU 4.9-6.3 ms, 250-1,590 draw calls, 4.3-5.5 GB (D-218: 4.2-5.3). Low tier in the park: 5.3 ms GPU, 469 draws.
+  OPEN: arriving at the club has one frame of 81-126 ms (D-218: 96, limit 60). Nobody has PLAYED Dorn's quest: length, difficulty and gun balance are calculated.
+    The dead chase players, not the cable box; if the broadcast is too easy raise jam_m. Lore "tenth station / H" and free falls from the roof wait for the user.
+    world/generated/cells_before_trees and cells_before_houses are backups (.gdignore), deletable once the user likes the look.
+

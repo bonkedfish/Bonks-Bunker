@@ -1,0 +1,53 @@
+{
+	"note": "cas_guest_2, _4 and _10 are Slim, Miss Odette and Doc Renner (D-217): not in the crowd. D-216 who works and plays in the Golden Loper (looks only). roles: model ids, first choice first (cas_* = the cast made for the casino, the rest stand in until it is there; 'look:<n>' = a dressed player body, slow to build (so are bodies with a fitted hat: survivor_sam, ubc_mechanic_m, ubc_scavenger_m)). ai_names: which body goes with a poker player's name. room: people between the tables, casino space (floor 0.12; yaw degrees as in data/landmarks/casino.json: where they look, 0 = back wall, 180 = door); near: metres the player must be within; talk: [slot, of, seed]. slots: SlotMachine node name -> guest who plays it until a player sits down. About 35 bodies are alive at once, 43 round the Salt Lick; a body may appear twice when the two can't be seen together (poker table / slots, door / cage).",
+	"roles": {
+		"dealer_a": ["cas_dealer_f", "ubc_ranger_f"], "dealer_b": ["cas_dealer_m", "survivor_matt"], "dealer_c": ["cas_dealer_old", "survivor_sam"],
+		"dealer_high": ["cas_dealer_m", "suit_watcher"], "pit_boss": ["cas_pit_boss", "suit_handler"], "server_f": ["cas_server_f", "ubc_medic_f"],
+		"cashier": ["cas_cashier", "survivor_lis"], "security": ["cas_security", "suit_watcher"], "bartender": ["cas_bartender", "survivor_sam"],
+		"red_lady": ["cas_guest_1", "ubc_medic_f"], "rancher": ["cas_guest_12", "suit_handler"], "disco": ["cas_guest_3", "survivor_matt"],
+		"pearls": ["cas_guest_11", "survivor_lis"], "blue_suit": ["cas_guest_5", "suit_watcher"], "gold_top": ["cas_guest_6", "ubc_punk_f"],
+		"party_shirt": ["cas_guest_7", "ubc_scavenger_m"], "green_lady": ["cas_guest_8", "ubc_ranger_f"], "denim": ["cas_guest_9", "survivor_shaun"],
+		"tweed": ["cas_server_m", "ubc_drifter_m"], "braids": ["cas_guest_11", "ubc_medic_f"], "red_hair": ["cas_guest_12", "survivor_matt"],
+		"silver": ["cas_guest_13", "survivor_lis"], "biker": ["cas_guest_14", "ubc_mechanic_m"], "dots": ["cas_guest_15", "ubc_punk_f"],
+		"mustard": ["cas_guest_16", "survivor_sam"], "sweater": ["survivor_lis"], "matt": ["survivor_matt"], "shaun": ["survivor_shaun"],
+		"punk": ["ubc_punk_f"], "medic": ["ubc_medic_f"], "shades": ["suit_watcher"], "ranger": ["ubc_ranger_f"],
+		"drifter": ["ubc_drifter_m"], "grey_suit": ["suit_handler"], "server_off": ["cas_server_m", "survivor_shaun"]
+	},
+	"blackjack": {"dealers": ["dealer_a", "dealer_b"], "patrons": [["rancher", "red_lady"], ["party_shirt", "pearls"]]},
+	"roulette": {"dealer": "dealer_c", "patrons": {"1": "disco", "3": "gold_top"}},
+	"ai_names": {"Doc": "tweed", "Big Jim": "biker", "Tess": "silver", "Shorty": "denim", "Vee": "punk", "Hank": "blue_suit", "Lula": "medic", "Otis": "mustard"},
+	"slots": {"SlotMachine_6": "denim", "SlotMachine_7": "sweater", "SlotMachine_10": "ranger", "SlotMachine_12": "shades",
+		"SlotMachine_14": "biker", "SlotMachine_15": "silver", "SlotMachine_19": "tweed", "SlotMachine_22": "mustard", "SlotMachine_23": "blue_suit", "SlotMachine_26": "medic"},
+	"room": [
+		{"id": "security", "kind": "security", "staff": true, "act": "guard", "at": [2.4, -18.3], "yaw": 200, "near": 26},
+		{"id": "security", "kind": "security", "staff": true, "act": "guard", "at": [6.6, 16.6], "yaw": -90, "near": 14},
+		{"id": "pit_boss", "kind": "pit_boss", "staff": true, "act": "watch", "at": [0.0, 9.9], "yaw": 180, "near": 30, "gaze_h": 1.0, "to": [0.0, 5.4]},
+		{"id": "server_f", "kind": "server", "staff": true, "act": "serve", "at": [10.4, -9.4], "yaw": 250, "near": 45, "route": "cocktail_server"},
+		{"id": "bartender", "kind": "bartender", "staff": true, "act": "tend", "at": [13.35, -4.4], "yaw": -90, "near": 28, "table_h": 1.08, "table_ahead": 0.35},
+		{"id": "red_hair", "kind": "talker", "act": "talk", "at": [7.2, -11.9], "yaw": -70, "near": 21, "talk": [0, 2, 5], "gaze_h": 1.6, "to": [6.3, -11.6]},
+		{"id": "dots", "kind": "talker", "act": "talk", "at": [6.3, -11.6], "yaw": 110, "near": 21, "talk": [1, 2, 5], "gaze_h": 1.6, "to": [7.2, -11.9]},
+		{"id": "green_lady", "kind": "bar", "act": "sit_bar", "at": [11.55, -5.2], "yaw": 72, "near": 27, "seat_h": 0.75, "foot_h": 0.3, "table_h": 1.08, "table_ahead": 0.42, "talk": [0, 2, 11], "gaze_h": 1.45, "to": [11.55, -3.75]},
+		{"id": "shaun", "kind": "bar", "act": "sit_bar", "at": [11.55, -3.75], "yaw": 108, "near": 27, "seat_h": 0.75, "foot_h": 0.3, "table_h": 1.08, "table_ahead": 0.42, "talk": [1, 2, 11], "gaze_h": 1.45, "to": [11.55, -5.2]},
+		{"id": "matt", "kind": "bar", "act": "sit_bar", "at": [11.55, -6.65], "yaw": 90, "near": 27, "seat_h": 0.75, "foot_h": 0.3, "table_h": 1.08, "table_ahead": 0.42, "out": [-0.55, 0.0],
+			"via": [[9.9, -9.2]],
+			"stops": [
+				{"kind": "wheel", "act": "watch", "at": [5.2, -6.4], "yaw": -70, "gaze_h": 3.0, "to": [0.0, -4.5], "via": [[10.2, -8.8], [6.6, -8.2]]},
+				{"kind": "lounge", "act": "sit_drink", "at": [7.58, -6.4], "yaw": 90, "seat_h": 0.45, "gaze_h": 1.2, "to": [8.8, -6.4], "out": [-0.55, 0.0], "via": [[6.4, -6.4]]}
+			]},
+		{"id": "punk", "kind": "bar", "act": "sit_bar", "at": [11.55, 0.6], "yaw": 72, "near": 27, "seat_h": 0.75, "foot_h": 0.3, "table_h": 1.08, "table_ahead": 0.42, "talk": [0, 2, 23], "gaze_h": 1.45, "to": [11.55, 2.05]},
+		{"id": "server_off", "kind": "bar", "act": "sit_bar", "at": [11.55, 2.05], "yaw": 108, "near": 27, "seat_h": 0.75, "foot_h": 0.3, "table_h": 1.08, "table_ahead": 0.42, "talk": [1, 2, 23], "gaze_h": 1.45, "to": [11.55, 0.6]},
+		{"id": "red_hair", "kind": "talker", "act": "stand", "at": [-9.8, 15.3], "yaw": 0, "near": 17, "gaze_h": 1.5, "to": [-8.6, 17.1],
+			"via": [[-7.0, 7.2], [-7.0, 13.4], [-9.8, 14.0]],
+			"stops": [
+				{"kind": "wheel", "act": "watch", "at": [-6.3, 9.9], "yaw": 95, "gaze_h": 1.0, "to": [-4.2, 9.4], "via": [[-9.8, 14.0], [-7.0, 13.4]]}
+			]},
+		{"id": "dots", "kind": "talker", "act": "stand", "at": [-9.9, 14.0], "yaw": 5, "near": 17, "gaze_h": 1.5, "to": [-9.8, 15.3]},
+		{"id": "braids", "kind": "lounge", "act": "sit_talk", "at": [7.99, -0.69], "yaw": 150, "near": 24, "seat_h": 0.45, "talk": [0, 2, 17], "gaze_h": 1.2, "to": [9.22, -1.4]},
+		{"id": "grey_suit", "kind": "lounge", "act": "sit_drink", "at": [9.22, -1.4], "yaw": 270, "near": 24, "seat_h": 0.45, "talk": [1, 2, 17], "gaze_h": 1.2, "to": [7.99, -0.69]},
+		{"id": "drifter", "kind": "wheel", "act": "watch", "at": [-3.0, 6.5], "yaw": 95, "near": 24, "gaze_h": 1.0, "to": [-0.95, 5.0],
+			"via": [[-6.4, 7.0], [-5.6, 5.8]],
+			"stops": [
+				{"kind": "lounge", "act": "sit_drink", "at": [-8.57, 4.87], "yaw": 310, "seat_h": 0.45, "gaze_h": 1.2, "to": [-12.7, 8.3], "out": [0.3, -0.5], "via": [[-5.6, 5.2], [-7.4, 4.2]]}
+			]}
+	]
+}

@@ -135,12 +135,14 @@ func _chassis_pure(dirt: Dictionary, t: Dictionary) -> void:
 		BikeRules.chassis(s, dirt, t, 0.0, 0.0, 0.0, true, 0.0, dt)
 	var rest := float(s.fork)
 	var max_fork := 0.0
+	s.lean = 0.05  # a hair of lean, as when riding: used to swing the tail out on straight braking (D-133)
 	for i in 40:
 		BikeRules.chassis(s, dirt, t, 0.0, 1.0, 0.0, true, 0.0, dt)
 		max_fork = maxf(max_fork, float(s.fork))
 	_check(absf(rest - float(t.susp_static)) < 0.02 and max_fork > rest + 0.15 and float(s.shock) < rest,
 		"braking dives the fork (rest %.2f -> %.2f of travel), the rear rises (%.2f)" % [rest, max_fork, float(s.shock)])
 	_check(float(s.skid) > 0.0 and float(s.skid) < 0.5, "hard straight braking at 43 km/h: a light skid (%.2f)" % float(s.skid))
+	_check(absf(float(s.slide)) < 0.001, "straight braking: the tail stays in line - no sideways drift (D-133, slide %.3f)" % float(s.slide))
 	s = BikeRules.new_state(5.0)
 	s.speed = 8.0
 	s.drive = 7.0

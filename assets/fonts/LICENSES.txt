@@ -1,0 +1,19 @@
+Sign fonts (D-197) from the Google Fonts repository, https://github.com/google/fonts
+
+alfa_slab.ttf: AlfaSlabOne-Regular.ttf (OFL)  https://raw.githubusercontent.com/google/fonts/main/ofl/alfaslabone/AlfaSlabOne-Regular.ttf
+bebas.ttf: BebasNeue-Regular.ttf (OFL)  https://raw.githubusercontent.com/google/fonts/main/ofl/bebasneue/BebasNeue-Regular.ttf
+staatliches.ttf: Staatliches-Regular.ttf (OFL)  https://raw.githubusercontent.com/google/fonts/main/ofl/staatliches/Staatliches-Regular.ttf
+lobster.ttf: Lobster-Regular.ttf (OFL)  https://raw.githubusercontent.com/google/fonts/main/ofl/lobster/Lobster-Regular.ttf
+pacifico.ttf: Pacifico-Regular.ttf (OFL)  https://raw.githubusercontent.com/google/fonts/main/ofl/pacifico/Pacifico-Regular.ttf
+lilita.ttf: LilitaOne-Regular.ttf (OFL)  https://raw.githubusercontent.com/google/fonts/main/ofl/lilitaone/LilitaOne-Regular.ttf
+overpass.ttf: Overpass[wght].ttf (OFL)  https://raw.githubusercontent.com/google/fonts/main/ofl/overpass/Overpass%5Bwght%5D.ttf
+marker.ttf: PermanentMarker-Regular.ttf (Apache-2.0)  https://raw.githubusercontent.com/google/fonts/main/apache/permanentmarker/PermanentMarker-Regular.ttf
+oswald.ttf: Oswald[wght].ttf (OFL)  https://raw.githubusercontent.com/google/fonts/main/ofl/oswald/Oswald%5Bwght%5D.ttf
+playfair.ttf: PlayfairDisplay[wght].ttf (OFL)  https://raw.githubusercontent.com/google/fonts/main/ofl/playfairdisplay/PlayfairDisplay%5Bwght%5D.ttf
+stencil.ttf: BlackOpsOne-Regular.ttf (OFL)  https://raw.githubusercontent.com/google/fonts/main/ofl/blackopsone/BlackOpsOne-Regular.ttf
+typewriter.ttf: SpecialElite-Regular.ttf (Apache-2.0)  https://raw.githubusercontent.com/google/fonts/main/apache/specialelite/SpecialElite-Regular.ttf
+righteous.ttf: Righteous-Regular.ttf (OFL)  https://raw.githubusercontent.com/google/fonts/main/ofl/righteous/Righteous-Regular.ttf
+monoton.ttf: Monoton-Regular.ttf (OFL)  https://raw.githubusercontent.com/google/fonts/main/ofl/monoton/Monoton-Regular.ttf
+rye.ttf: Rye-Regular.ttf (OFL)  https://raw.githubusercontent.com/google/fonts/main/ofl/rye/Rye-Regular.ttf
+anton.ttf: Anton-Regular.ttf (OFL)  https://raw.githubusercontent.com/google/fonts/main/ofl/anton/Anton-Regular.ttf
+roboto_condensed.ttf: RobotoCondensed[wght].ttf (OFL)  https://raw.githubusercontent.com/google/fonts/main/ofl/robotocondensed/RobotoCondensed%5Bwght%5D.ttf

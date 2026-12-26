@@ -1,0 +1,76 @@
+{
+	"_comment": "D-213 the moving parts of each gun, read by tools/weapons/bake_real_weapons.py (which triangles) and scripts/visual/gun_parts.gd (how they move). Gun space: metres, grip at the origin, x right, y up, z back (muzzle -Z). Per part, in bone order (bone 1, 2, ...; the frame is bone 0): from = pieces of the original model, <primitive> or <primitive>.<loose piece> as listed by bake_real_weapons.py --pieces <weapon id> (made:<name> = a made-up piece, see real_weapons.json); shift = moves pieces in the bake; move = travel [x, y, z] at value 1; pivot / axis / turn = degrees turned at value 1; parent = moves with that part; step = degrees turned further with every shot; after_shot = its value at rest once a shot was fired (cocked hammer, open dust cover); hand = where the hand holds it (\"support\" = the gun's support point); grab = the name the hand pose goes by (else the part's own). aim = the part goes there as its owner aims down the sights (the AR stock, which would sit in the eye). lock = the part held back at that value while the magazine is empty. Clips move them with \"parts\" tracks in weapon_anims.json.",
+	"weapons": {
+		"pistol_9mm": {
+			"lock": ["slide", 0.93],
+			"parts": {
+				"slide": {"from": ["5", "4", "8"], "move": [0, 0, 0.04], "hand": [0, 0.062, 0.002]},
+				"trigger": {"from": ["6"], "pivot": [0, 0.027, -0.054], "axis": [1, 0, 0], "turn": -16},
+				"hammer": {"from": ["3"], "pivot": [0, 0.042, 0.012], "axis": [1, 0, 0], "turn": 38, "after_shot": 1},
+				"mag": {"grab": "mag_base", "from": ["0"], "pivot": [0, -0.06, -0.003], "hand": [0, -0.075, 0.0]}
+			}
+		},
+		"revolver_44": {
+			"parts": {
+				"crane": {"grab": "cylinder", "from": ["3.3"], "pivot": [-0.004, 0.037, -0.103], "axis": [0.0145, 0.0616, 0.998], "turn": 97, "hand": [-0.012, 0.05, -0.07]},
+				"cylinder": {"grab": "rod", "from": ["3.7", "3.4", "3.13"], "parent": "crane", "pivot": [0.00461, 0.06052, -0.07141], "axis": [0.0145, 0.0616, 0.998], "step": 60, "hand": [0.0015, 0.055, -0.147]},
+				"rounds_a": {"grab": "rounds", "from": ["2.0", "2.1"], "parent": "cylinder", "pivot": [-0.0074, 0.062, -0.071], "hand": [-0.0074, 0.062, -0.052]},
+				"rounds_b": {"grab": "rounds", "from": ["2.3", "2.5"], "shift": {"2.3": [0.0023, 0.0076, 0.0693]}, "parent": "cylinder", "pivot": [0.013, 0.069, -0.071], "hand": [0.013, 0.069, -0.052]},
+				"rounds_c": {"grab": "rounds", "from": ["2.2", "2.4"], "parent": "cylinder", "pivot": [0.009, 0.049, -0.071], "hand": [0.009, 0.049, -0.052]},
+				"hammer": {"from": ["3.11"], "pivot": [0.0075, 0.06, -0.034], "axis": [1, 0, 0], "turn": 34, "after_shot": 1},
+				"trigger": {"from": ["3.2"], "pivot": [0.005, 0.036, -0.055], "axis": [1, 0, 0], "turn": -18}
+			}
+		},
+		"smg_9mm": {
+			"parts": {
+				"bolt": {"from": ["0.28"], "move": [0, 0, 0.05]},
+				"charge": {"from": ["0.0"], "move": [0, 0, 0.075], "pivot": [0, 0.115, -0.3], "axis": [0, 0, 1], "turn": 0, "hand": [-0.036, 0.119, -0.304]},
+				"trigger": {"from": ["0.26"], "pivot": [0, 0.036, -0.066], "axis": [1, 0, 0], "turn": -15},
+				"mag": {"from": ["0.9", "0.10", "0.21", "0.29"], "pivot": [0, 0.04, -0.17], "hand": [0, -0.03, -0.195]}
+			}
+		},
+		"shotgun_pump": {
+			"parts": {
+				"pump": {"from": ["0.15", "0.3", "0.12"], "move": [0, 0, 0.078], "hand": "support"},
+				"bolt": {"from": ["made:bolt"], "move": [-0.006, 0, 0.02]},
+				"lifter": {"from": ["0.11"], "pivot": [0, 0.013, -0.155], "axis": [1, 0, 0], "turn": -14},
+				"trigger": {"from": ["0.9"], "pivot": [0, 0.008, -0.058], "axis": [1, 0, 0], "turn": -16},
+				"shell": {"from": ["made:shell"], "pivot": [0, 0.03, -0.14], "hand": [0, 0.026, -0.132]}
+			}
+		},
+		"rifle_hunting": {
+			"parts": {
+				"bolt": {"from": ["2"], "move": [0, 0, 0.076], "pivot": [0, 0.065, -0.04], "axis": [0, 0, 1], "turn": 0, "hand": [0.037, 0.042, -0.04]},
+				"trigger": {"from": ["1.10"], "pivot": [0, 0.009, 0.013], "axis": [1, 0, 0], "turn": -14},
+				"rounds": {"from": ["made:rounds"], "pivot": [0, 0.045, -0.085], "hand": [-0.004, 0.05, -0.07]}
+			}
+		},
+		"rifle_ar": {
+			"lock": ["bolt", 0.9],
+			"parts": {
+				"bolt": {"from": ["19"], "move": [0, 0, 0.06]},
+				"charge": {"grab": "slide", "from": ["21", "22"], "move": [0, 0, 0.065], "hand": [-0.012, 0.105, 0.002]},
+				"dust_cover": {"from": ["23"], "pivot": [0.0142, 0.0785, -0.15], "axis": [0, 0, 1], "turn": -150, "after_shot": 1},
+				"stock": {"from": ["9", "11", "12", "13", "14"], "move": [0, -0.17, 0.02], "aim": true},
+				"release": {"from": ["18"], "move": [-0.0025, 0, 0]},
+				"trigger": {"from": ["20"], "pivot": [0, 0.039, -0.082], "axis": [1, 0, 0], "turn": -14},
+				"mag": {"from": ["24"], "pivot": [0, 0.01, -0.15], "hand": [0, -0.06, -0.16]}
+			}
+		},
+		"railgun_dorn": {
+			"parts": {
+				"bolt": {"from": ["build_railgun.py"], "move": [0, 0, 0.075], "hand": [0.058, 0.092, -0.1]},
+				"trigger": {"from": ["build_railgun.py"], "pivot": [0, 0.031, -0.083], "axis": [1, 0, 0], "turn": -14},
+				"mag": {"from": ["build_railgun.py"], "pivot": [0, 0.01, -0.167], "hand": [0, -0.03, -0.167]}
+			}
+		},
+		"rifle_sniper": {
+			"parts": {
+				"bolt": {"from": ["0.28", "0.5"], "move": [0, 0, 0.08], "hand": [0.054, 0.045, -0.257]},
+				"trigger": {"from": ["0.10"], "pivot": [0.002, -0.031, -0.036], "axis": [1, 0, 0], "turn": -14},
+				"catch": {"from": ["0.13"], "pivot": [0.002, -0.012, -0.142], "axis": [1, 0, 0], "turn": 18},
+				"mag": {"from": ["0.16", "0.14", "made:mag_lid"], "pivot": [0.003, -0.02, -0.19], "hand": [0.003, -0.075, -0.19]}
+			}
+		}
+	}
+}

@@ -50,7 +50,8 @@ func _unhandled_input(event: InputEvent) -> void:
 	if not active:
 		return
 	if event.is_action_pressed("weapon_1") or event.is_action_pressed("weapon_2"):
-		_set_active(false)
+		if not _in_round():  # D-202: no guns during a round
+			_set_active(false)
 	elif event.is_action_pressed("disc_tilt_left"):
 		tilt_deg = minf(tilt_deg + float(_t.tilt_step_deg), float(_t.tilt_max_deg))
 	elif event.is_action_pressed("disc_tilt_right"):
@@ -104,6 +105,8 @@ func time_to_release() -> float:
 
 
 func _process(delta: float) -> void:
+	if player.is_local and not active and _in_round() and not carried().is_empty() and on_course():
+		_next_disc()  # D-202: in a round the disc stays in hand
 	if not player.is_local or not active:
 		return
 	if player.inventory.count(disc_id) <= 0 or not on_course():  # dropped / traded it away, or walked off the course
@@ -140,3 +143,9 @@ func _process(delta: float) -> void:
 # Point of the swing the charge has drawn the disc back to: address at 0, full reach-back at full power.
 func _wind_up_t(clip: ThrowPose.Clip) -> float:
 	return clip.reach * (1.0 - pow(1.0 - charge, 2.0))
+
+
+# D-202: the local player is in a disc golf round.
+func _in_round() -> bool:
+	var dg := get_tree().get_first_node_in_group("disc_golf")
+	return dg != null and bool(dg.round_active) and not (dg.my_entry() as Dictionary).is_empty()

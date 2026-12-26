@@ -3,7 +3,7 @@
 # random per play, so drop in as many variants as you like). An event with no files warns once, then stays silent.
 # Optional per event (D-087): "alias" plays another event's files (so new weapons can share recordings), "pitch"
 # shifts it (a deeper rifle, a snappier SMG).
-# Makes the "SFX" and "Ambience" buses and remembers their volumes in user://settings.cfg [audio].
+# Makes the "SFX", "Ambience" and "Music" (D-216) buses and remembers their volumes in user://settings.cfg [audio].
 # Voices are created once and reused (the oldest is stolen); a 3D event farther than its max_distance from the camera
 # is skipped. Owns the Ambience node. Presentation only: never decides anything for the game.
 # Depends on: DataLoader, data/audio/sounds.json, scripts/audio/ambience.gd.
@@ -12,7 +12,7 @@ extends Node
 const DATA_PATH := "res://data/audio/sounds.json"
 const AUDIO_DIR := "res://assets/audio/"
 const SETTINGS_PATH := "user://settings.cfg"
-const BUSES := ["SFX", "Ambience"]
+const BUSES := ["SFX", "Ambience", "Music"]  # D-216 L Music: the club
 const EXTENSIONS := ["ogg", "wav", "mp3"]
 const SCHEMA := {
 	"note": TYPE_STRING, "voices_3d": TYPE_FLOAT, "voices_2d": TYPE_FLOAT, "land_min_speed": TYPE_FLOAT,
@@ -77,7 +77,8 @@ func _ready() -> void:
 
 
 # A sound at a world position, heard by whoever is near. Returns a handle for stop() (0 = nothing played).
-func play_at(id: String, pos: Vector3) -> int:
+# D-140: pitch_mult / add_db shift this one play (a bigger zombie's lower, louder step).
+func play_at(id: String, pos: Vector3, pitch_mult := 1.0, add_db := 0.0) -> int:
 	var stream := pick(id)
 	if stream == null or _n3 == 0:
 		return 0
@@ -90,7 +91,7 @@ func play_at(id: String, pos: Vector3) -> int:
 	var p := _voices[i] as AudioStreamPlayer3D
 	p.global_position = pos
 	p.max_distance = float(def.max_distance)
-	return _start(i, stream, def)
+	return _start(i, stream, def, pitch_mult, add_db)
 
 
 # A sound the local player makes themselves (not positioned). Returns a handle for stop().
@@ -162,12 +163,12 @@ func save_volumes() -> void:
 	cfg.save(SETTINGS_PATH)
 
 
-func _start(i: int, stream: AudioStream, def: Dictionary) -> int:
+func _start(i: int, stream: AudioStream, def: Dictionary, pitch_mult := 1.0, add_db := 0.0) -> int:
 	var p: Node = _voices[i]
 	var j := float(def.pitch_jitter)
 	p.stream = stream
-	p.volume_db = float(def.volume_db)
-	p.pitch_scale = float(def.get("pitch", 1.0)) * (1.0 + _rng.randf_range(-j, j))
+	p.volume_db = float(def.volume_db) + add_db
+	p.pitch_scale = float(def.get("pitch", 1.0)) * pitch_mult * (1.0 + _rng.randf_range(-j, j))
 	p.bus = str(def.bus)
 	p.play()
 	_serial += 1

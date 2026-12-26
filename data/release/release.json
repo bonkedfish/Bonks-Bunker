@@ -3,7 +3,7 @@
 	"repo": "Bonks-Bunker",
 	"visibility": "public",
 	"first_version": "alpha2.1",
-	"min_version": "beta1.0",
+	"min_version": "beta2.0",
 	"title": "Bonk's Bunker",
 	"exe_name": "BonksBunker",
 	"split_mb": 1900,

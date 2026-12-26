@@ -30,6 +30,8 @@ func _ready() -> void:
 
 
 func show_tracer(from: Vector3, to: Vector3) -> void:
+	PlantReactor.shot(from, to)  # D-219 G corn snaps, leaves fly
+	TreeHits.shot(get_tree(), from, to)  # D-219 T bark chips, torn leaves
 	var span := to - from
 	var length := span.length()
 	if length < 0.05:

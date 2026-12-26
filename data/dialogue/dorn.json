@@ -1,0 +1,312 @@
+{
+	"note": "D-219 Dorn on top of the Bunge elevator, quest sq_dorn 'Signal from the Top'. Adult, calm, far cleverer than anybody and kind about it: exact numbers, corrects small mistakes, never insults. Story: he reads the Suits' static; the answer to his broadcast is a clue to Halvorsen (mq5b), he only knows her as 'H'. Flags: dorn_rumor, sq_dorn_met, _start, _r1.._r3, _ready, _on, _held, _gun.",
+	"barks": {
+		"dorn_idle": [
+			"Thirty-one crows on the west rail. Yesterday, thirty-two. I have a theory and I don't like it.",
+			"The wind will turn in about four minutes. You may want to hold on to your hat. Or acquire one.",
+			"People say it's quiet up here. It isn't. It's only polite.",
+			"A hundred and twenty-two rungs. I counted them once. I remember it every time.",
+			"The static breathes in every nineteen seconds. Listen. ...There.",
+			"Prime. Prime. Not prime. ...Sorry. Freight cars.",
+			"I ran out of paper in the second year. Concrete has more pages than you'd think.",
+			"If you drop something from here you have two point seven seconds to regret it."
+		],
+		"dorn_greet": [
+			"You skipped the fourth rung from the top. Everybody does. It's loose. Good instinct.",
+			"Hello. You breathe through your mouth when you climb. It costs you about eight percent. Sit down.",
+			"I heard you at the first platform. By the second I knew your weight, and that you'd keep going."
+		],
+		"dorn_busy": [
+			"One conversation at a time. I could do four. You couldn't.",
+			"A moment, please. I'm nearly finished being told something."
+		]
+	},
+	"trees": {
+		"dorn_talk": {
+			"start": "start",
+			"starts": [
+				{ "requires": "sq_dorn_gun", "node": "after" },
+				{ "requires": "sq_dorn_held", "node": "answer" },
+				{ "requires": "sq_dorn_on", "node": "during" },
+				{ "requires": ["sq_dorn_start", "sq_dorn_r1", "sq_dorn_r2", "sq_dorn_r3"], "node": "ready" },
+				{ "requires": "sq_dorn_start", "node": "remind" },
+				{ "requires": "sq_dorn_met", "node": "again" }
+			],
+			"nodes": {
+				"start": {
+					"speaker": "Dorn",
+					"text": "Good evening. Or good morning; I go by the stars, and they don't care what you call it. I'm Dorn. You're the first person to climb this elevator in four hundred and six days. The last one wanted copper.",
+					"flags": ["dorn_rumor", "sq_dorn_met"],
+					"choices": [
+						{ "text": "What are you doing up here?", "next": "up_here" },
+						{ "text": "How do you know who I am?", "next": "read_you" },
+						{ "text": "Nice view.", "next": "view" }
+					]
+				},
+				"read_you": {
+					"speaker": "Dorn",
+					"text": "I don't. I know you sleep on concrete, you favour your right knee, and somebody at your place makes terrible coffee. It's in your sleeves. Who you are is a longer calculation. I'd rather ask.",
+					"choices": [
+						{ "text": "That's unsettling.", "next": "unsettling" },
+						{ "text": "What are you doing up here?", "next": "up_here" }
+					]
+				},
+				"unsettling": {
+					"speaker": "Dorn",
+					"text": "Yes. I've been told. I had a teacher who said I should let people finish being themselves before I tell them about it. I'm out of practice. There's a chair.",
+					"choices": [{ "text": "What are you doing up here?", "next": "up_here" }]
+				},
+				"view": {
+					"speaker": "Dorn",
+					"text": "It's twenty-two kilometres to the horizon on a clear day. That's not why I'm here, but I'd be lying if I said I hadn't noticed.",
+					"choices": [{ "text": "So why are you here?", "next": "up_here" }]
+				},
+				"up_here": {
+					"speaker": "Dorn",
+					"text": "Listening. You've heard the static on the radio. Every channel, five years, the same. Most people decide it's noise. Noise doesn't repeat itself after nineteen seconds. That is not noise. That is somebody being careful.",
+					"choices": [
+						{ "text": "You decoded it?", "next": "decoded" },
+						{ "text": "Bonk says the same thing about the rhythm.", "next": "bonk", "requires": "mq_bonk_static" }
+					]
+				},
+				"bonk": {
+					"speaker": "Dorn",
+					"text": "Then your Bonk is a better mathematician than he lets on. Tell him I said so. He won't believe you, and that will be correct as well.",
+					"choices": [{ "text": "You decoded it?", "next": "decoded" }]
+				},
+				"decoded": {
+					"speaker": "Dorn",
+					"text": "The first year I assumed it was unbreakable. It is, if you use the key once. They were in a hurry. They used it twice. After that it was only arithmetic. Fourteen months of arithmetic. I ran out of paper, as you see.",
+					"choices": [
+						{ "text": "What does it say?", "next": "says" },
+						{ "text": "All this chalk is one sum?", "next": "chalk" }
+					]
+				},
+				"chalk": {
+					"speaker": "Dorn",
+					"text": "One and a half. The half is a recipe for bread. I do get hungry.",
+					"choices": [{ "text": "What does the static say?", "next": "says" }]
+				},
+				"says": {
+					"speaker": "Dorn",
+					"text": "Weather. Only weather. Date, hour, where it comes up off the river, how hard. The storms, a week before they happen. You don't forecast like that. That's not a forecast. That's an order.",
+					"choices": [
+						{ "text": "Who gives orders to a storm?", "next": "who" },
+						{ "text": "Evan calls it S.O.U.P.", "next": "soup", "requires": "mq_met_evan" }
+					]
+				},
+				"soup": {
+					"speaker": "Dorn",
+					"text": "It's in the header of every message. Sustained, Operational, and then two words they never spell out, not even to each other. That worries me more than the words would. He got that far by ear? ...I should like to meet Evan. From a distance, at first.",
+					"choices": [{ "text": "And who gives the orders?", "next": "who" }]
+				},
+				"who": {
+					"speaker": "Dorn",
+					"text": "People with clean shirts and a call sign: Granary. I don't know where it is. I know where it isn't, which is a longer list, and nearly finished. What I do know is that nobody down here has ever been told when to go inside.",
+					"choices": [{ "text": "You want to tell them.", "next": "plan" }]
+				},
+				"plan": {
+					"speaker": "Dorn",
+					"text": "I want to read Nebraska its own weather. On their channel, over their static, to every radio that still has a battery. This mast is tall enough to be heard and too lonely to be understood. It needs three friends.",
+					"choices": [
+						{ "text": "What do you need me to do?", "next": "offer" },
+						{ "text": "Why don't you do it yourself?", "next": "yourself" }
+					]
+				},
+				"yourself": {
+					"speaker": "Dorn",
+					"text": "Because I'm good at this and bad at stairs with teeth behind them. I tried, in spring. I made it four streets. I learned a great deal and most of it was about running.",
+					"choices": [{ "text": "All right. What do you need?", "next": "offer" }]
+				},
+				"offer": {
+					"speaker": "Dorn",
+					"text": "Three relays, on three high places: the deck of the tower in Yanney Park, the top walk of the west stand at Cope Stadium, and the Archway, right on top of their own machine. They will look everywhere before they look at themselves. I've left a lamp at each spot. Bring them up, switch them on, come back.",
+					"choices": [
+						{ "text": "Three high places. I'll do it.", "next": "accept" },
+						{ "text": "What's in it for me?", "next": "reward" },
+						{ "text": "I'll think about it.", "next": "bye_no" }
+					]
+				},
+				"reward": {
+					"speaker": "Dorn",
+					"text": "Fair. I have built one thing that isn't a radio. It works, which surprised us both. When this is done I'd rather you had it than me. I'd only take it apart to see why.",
+					"choices": [
+						{ "text": "Deal. Give me the relays.", "next": "accept" },
+						{ "text": "I'll think about it.", "next": "bye_no" }
+					]
+				},
+				"accept": {
+					"speaker": "Dorn",
+					"text": "Thank you. The order doesn't matter; I've checked all six. Each one has a green case and a switch. Up is on. When you hear five notes, it has heard me.",
+					"flag": "sq_dorn_start",
+					"choices": [{ "text": "Up is on. Got it.", "next": "bye" }]
+				},
+				"again": {
+					"speaker": "Dorn",
+					"text": "You came back. I'd put it at sixty-forty. Shall we talk about the three relays?",
+					"choices": [
+						{ "text": "Tell me about the relays again.", "next": "offer" },
+						{ "text": "Remind me what the static says.", "next": "says" },
+						{ "text": "Just passing through.", "next": "bye_no" }
+					]
+				},
+				"remind": {
+					"speaker": "Dorn",
+					"text": "Not all three are talking to me yet. The tower in Yanney Park. The top of the west stand at Cope Stadium. The Archway. Look for a tin with a lamp on it.",
+					"choices": [
+						{ "text": "Yanney Park isn't on yet?", "next": "r1", "requires": "!sq_dorn_r1" },
+						{ "text": "How do I get up the stadium?", "next": "r2", "requires": "!sq_dorn_r2" },
+						{ "text": "The Archway? Evan lives there.", "next": "r3", "requires": "!sq_dorn_r3" },
+						{ "text": "I'm on it.", "next": "bye" }
+					]
+				},
+				"r1": {
+					"speaker": "Dorn",
+					"text": "The observation deck, north-east corner. Stairs all the way. There used to be a wedding up there every Saturday. Statistically, half of those are still going.",
+					"choices": [{ "text": "Understood.", "next": "remind" }]
+				},
+				"r2": {
+					"speaker": "Dorn",
+					"text": "From the field, up the steps of the west stand until there are no more steps. South end of the walk. If you find you're inside, you've been too clever. It happens.",
+					"choices": [{ "text": "Understood.", "next": "remind" }]
+				},
+				"r3": {
+					"speaker": "Dorn",
+					"text": "Then he'll have opinions. Set it by the glass over the interstate. Tell him it's a radio, not a trap. In that order.",
+					"choices": [{ "text": "Understood.", "next": "remind" }]
+				},
+				"ready": {
+					"speaker": "Dorn",
+					"text": "Fifteen notes. I heard all fifteen. I haven't been this happy since a very specific Tuesday. ...Now the unpleasant part. The moment I transmit, everything within a mile with ears or orders will know where we are.",
+					"flag": "sq_dorn_ready",
+					"choices": [
+						{ "text": "What are we looking at?", "next": "threat" },
+						{ "text": "Then let's get it over with.", "next": "go" }
+					]
+				},
+				"threat": {
+					"speaker": "Dorn",
+					"text": "The dead first; the mast hums and they like a hum. Then Retrievers, because somebody will be sent to turn me off. There's a cable box at the foot of the ladder. Whoever stands next to it has the broadcast. I'd prefer that to be you.",
+					"choices": [
+						{ "text": "Can't I just shoot from up here?", "next": "from_top" },
+						{ "text": "How long?", "next": "how_long" },
+						{ "text": "Start it.", "next": "go" }
+					]
+				},
+				"from_top": {
+					"speaker": "Dorn",
+					"text": "You can, and geometry is on your side. But if they reach the box the signal stops, and it's a hundred and twenty-two rungs down. I'd have one eye on the box.",
+					"choices": [{ "text": "Start it.", "next": "go" }, { "text": "Not yet.", "next": "bye_no" }]
+				},
+				"how_long": {
+					"speaker": "Dorn",
+					"text": "A hundred and thirty-five seconds of clean signal. They'll come in three groups. People always do. I've never found out why.",
+					"choices": [{ "text": "Start it.", "next": "go" }, { "text": "Give me a minute first.", "next": "bye_no" }]
+				},
+				"go": {
+					"speaker": "Dorn",
+					"text": "Switch is in. The coils need forty seconds to warm, so you have time to climb down, if you don't stop to admire anything. Good luck. I don't believe in it, but it's free.",
+					"flag": "sq_dorn_on",
+					"choices": [{ "text": "Keep talking, Dorn.", "next": "bye_go" }]
+				},
+				"during": {
+					"speaker": "Dorn",
+					"text": "I'm reading Thursday to eleven counties. The box, please. Mind the box.",
+					"choices": [{ "text": "On it.", "next": "bye" }]
+				},
+				"answer": {
+					"speaker": "Dorn",
+					"text": "It went out. All of it, a week of storms, twice. Kearney, Lexington, Holdrege, somebody's truck near Ogallala. ...Sit down a moment. Something answered.",
+					"choices": [{ "text": "Who?", "next": "granary" }]
+				},
+				"granary": {
+					"speaker": "Dorn",
+					"text": "Granary, first. In clear; I must have hurt their feelings. 'Nine stations nominal. Tenth station, identify yourself.' I thought: well, that's me. So I listened to where they were pointing. It wasn't me.",
+					"choices": [{ "text": "There's a tenth station?", "next": "tenth" }]
+				},
+				"tenth": {
+					"speaker": "Dorn",
+					"text": "West, along the river. Very weak. Hand-keyed. It sends storm times, and not the ones Granary orders: the ones that really come. The corrections. Somebody is out there marking their homework, and she signs with one letter. H.",
+					"choices": [
+						{ "text": "Halvorsen.", "next": "halvorsen", "requires": "a2_ch1_gus" },
+						{ "text": "How do you know it's a she?", "next": "she" },
+						{ "text": "Can we find her?", "next": "find" }
+					]
+				},
+				"halvorsen": {
+					"speaker": "Dorn",
+					"text": "You have a name for it. Good. I had only a letter and a great deal of respect. If you go, go soon: Granary heard her too. They didn't sound surprised. They sounded like people who had lost something and just remembered where.",
+					"choices": [{ "text": "We'll find her first.", "next": "gun" }]
+				},
+				"she": {
+					"speaker": "Dorn",
+					"text": "I don't. It's the rhythm; it reminds me of somebody who taught me. That isn't evidence. I'm allowed one thing a year that isn't evidence.",
+					"choices": [{ "text": "Can we find her?", "next": "find" }]
+				},
+				"find": {
+					"speaker": "Dorn",
+					"text": "Follow the river west and ask who keeps a notebook about storms. I can't give you better than that yet. If you go, go soon: Granary heard it too, and they didn't sound surprised.",
+					"choices": [{ "text": "Then we'd better be first.", "next": "gun" }]
+				},
+				"gun": {
+					"speaker": "Dorn",
+					"text": "Which brings me to what I owe you. Two copper rails, four capacitors, a shotgun nobody was using. It throws scrap iron at about two kilometres a second, and it does not much mind what's in between. I named it for what you say when a thing is proved. There is one. There won't be another: I've used up all the copper and most of my eyebrows.",
+					"flags": ["sq_dorn_gun"],
+					"give": { "railgun_dorn": 1 },
+					"choices": [
+						{ "text": "Q.E.D. Thank you, Dorn.", "next": "howto" },
+						{ "text": "How does it work?", "next": "howto" }
+					]
+				},
+				"howto": {
+					"speaker": "Dorn",
+					"text": "Hold the trigger; count the tubes; let go when all five are lit. One piece of scrap metal a shot, and then it sulks for a while, so don't let them stand round you. In a line they're a problem in one dimension. You're good at those.",
+					"choices": [
+						{ "text": "What will you do now?", "next": "next" },
+						{ "text": "So long, Dorn.", "next": "bye_friend" }
+					]
+				},
+				"next": {
+					"speaker": "Dorn",
+					"text": "The weather, every evening, until they change the key. Then arithmetic. They think I'm a fault in the line. I've been called worse, and by people I liked.",
+					"choices": [{ "text": "So long, Dorn.", "next": "bye_friend" }]
+				},
+				"after": {
+					"speaker": "Dorn",
+					"text": "You're back, and it still has both rails. I'm pleased. What would you like to know?",
+					"choices": [
+						{ "text": "Anything new from the tenth station?", "next": "news" },
+						{ "text": "Remind me how the gun works.", "next": "howto_again" },
+						{ "text": "Could you build a second one?", "next": "second" },
+						{ "text": "Doesn't it get lonely up here?", "next": "lonely" },
+						{ "text": "Just saying hello.", "next": "bye_friend" }
+					]
+				},
+				"news": {
+					"speaker": "Dorn",
+					"text": "Every dusk, west along the river, four minutes. Last night there was one word that wasn't weather. 'Thursday.' I've been thinking about Thursday ever since.",
+					"choices": [{ "text": "Something else.", "next": "after" }, { "text": "See you, Dorn.", "next": "bye_friend" }]
+				},
+				"howto_again": {
+					"speaker": "Dorn",
+					"text": "Hold, five tubes, let go. Let go early and it forgives you; hold it three seconds too long and it doesn't wait. It eats scrap metal. It won't go through a hill. I tried a hill.",
+					"choices": [{ "text": "Something else.", "next": "after" }, { "text": "See you, Dorn.", "next": "bye_friend" }]
+				},
+				"second": {
+					"speaker": "Dorn",
+					"text": "No. I could explain why, and by the end you'd be able to build one, and then there would be two. Better this way.",
+					"choices": [{ "text": "Something else.", "next": "after" }, { "text": "See you, Dorn.", "next": "bye_friend" }]
+				},
+				"lonely": {
+					"speaker": "Dorn",
+					"text": "It did. Then somebody carried three heavy boxes up three tall buildings because a stranger asked. I've had to recalculate a few things.",
+					"choices": [{ "text": "Something else.", "next": "after" }, { "text": "See you, Dorn.", "next": "bye_friend" }]
+				},
+				"bye": { "speaker": "Dorn", "text": "Mind the fourth rung.", "end": true },
+				"bye_no": { "speaker": "Dorn", "text": "Of course. I'll be here. I'm nearly always here.", "end": true },
+				"bye_go": { "speaker": "Dorn", "text": "Good evening, Nebraska. This is the weather.", "end": true },
+				"bye_friend": { "speaker": "Dorn", "text": "Go well. It's clear until Thursday.", "end": true }
+			}
+		}
+	}
+}

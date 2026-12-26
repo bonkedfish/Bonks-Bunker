@@ -1,7 +1,10 @@
 # Graphics — autoload: applies the chosen quality tier (D-038) and remembers the player's choice per PC
 # in user://settings.cfg ("auto" or a tier name). "auto" picks from the GPU via GraphicsRules.
 # Applies to the window (render scale, MSAA, FXAA, FPS cap, shadow atlas) and to nodes as they appear:
-# WorldEnvironment (SSAO), DirectionalLight3D (shadows, shadow distance), Camera3D (view distance).
+# WorldEnvironment (SSAO), DirectionalLight3D (shadows, shadow distance, D-135 cascades + split blending),
+# Camera3D (view distance); D-135 also the soft-shadow filter and the volumetric fog volume size; D-171 the lamp
+# (positional) shadow atlas and filter; D-172 SMAA and the cascade splits. setting() hands
+# other nodes a tier value (Atmosphere reads light_shafts and shadows from it).
 # Depends on: GraphicsRules, data/tuning/graphics.json.
 extends Node
 
@@ -45,6 +48,11 @@ func get_view_distance() -> float:
 	return float(_tiers.get(tier, {}).get("view_distance", 500.0))
 
 
+# A value of the applied tier (D-135), or `default` if the tier doesn't have it.
+func setting(key: String, default: Variant = null) -> Variant:
+	return _tiers.get(tier, {}).get(key, default)
+
+
 func auto_tier() -> String:
 	var integrated := RenderingServer.get_video_adapter_type() == RenderingDevice.DEVICE_TYPE_INTEGRATED_GPU
 	return GraphicsRules.pick_tier(adapter_name, integrated, GraphicsRules.load_data().get("auto", {}))
@@ -59,8 +67,29 @@ func _apply() -> void:
 	vp.scaling_3d_scale = scale
 	vp.msaa_3d = {0: Viewport.MSAA_DISABLED, 2: Viewport.MSAA_2X, 4: Viewport.MSAA_4X}.get(int(t.msaa), Viewport.MSAA_DISABLED)
 	vp.screen_space_aa = Viewport.SCREEN_SPACE_AA_FXAA if t.fxaa else Viewport.SCREEN_SPACE_AA_DISABLED
+	if bool(t.get("smaa", false)):  # D-172 sharper edge AA than FXAA (wires, fences, roof lines), no temporal blur
+		vp.screen_space_aa = Viewport.SCREEN_SPACE_AA_SMAA
 	Engine.max_fps = int(t.max_fps)
 	RenderingServer.directional_shadow_atlas_set_size(int(t.shadow_atlas), true)
+	RenderingServer.directional_soft_shadow_filter_set_quality({"hard": RenderingServer.SHADOW_QUALITY_HARD,
+		"very_low": RenderingServer.SHADOW_QUALITY_SOFT_VERY_LOW, "low": RenderingServer.SHADOW_QUALITY_SOFT_LOW,
+		"medium": RenderingServer.SHADOW_QUALITY_SOFT_MEDIUM}.get(str(t.get("soft_shadows", "low")), RenderingServer.SHADOW_QUALITY_SOFT_LOW))
+	vp.positional_shadow_atlas_size = int(t.get("light_shadow_atlas", 2048))  # D-171 interior lamps + flashlight
+	RenderingServer.positional_soft_shadow_filter_set_quality({"hard": RenderingServer.SHADOW_QUALITY_HARD,
+		"very_low": RenderingServer.SHADOW_QUALITY_SOFT_VERY_LOW, "low": RenderingServer.SHADOW_QUALITY_SOFT_LOW,
+		"medium": RenderingServer.SHADOW_QUALITY_SOFT_MEDIUM}.get(str(t.get("light_soft_shadows", "low")), RenderingServer.SHADOW_QUALITY_SOFT_LOW))
+	RenderingServer.global_shader_parameter_set("wet_quality", 1.0 if bool(t.get("wet_puddles", true)) else 0.0)  # D-136
+	RenderingServer.global_shader_parameter_set("foliage_detail", 1.0 if bool(t.get("foliage_flutter", true)) else 0.0)  # D-137
+	RenderingServer.global_shader_parameter_set("detail_quality", 1.0 if bool(t.get("detail_grain", true)) else 0.0)  # D-141
+	var ao := str(t.get("ssao_quality", "medium"))  # D-144
+	RenderingServer.environment_set_ssao_quality({"very_low": RenderingServer.ENV_SSAO_QUALITY_VERY_LOW, "low": RenderingServer.ENV_SSAO_QUALITY_LOW,
+		"medium": RenderingServer.ENV_SSAO_QUALITY_MEDIUM}.get(ao, RenderingServer.ENV_SSAO_QUALITY_MEDIUM), ao == "very_low", 0.5, 2, 50.0, 300.0)
+	for n in get_tree().get_nodes_in_group("map_decals"):
+		_on_node_added(n)
+	for n in get_tree().get_nodes_in_group("wall_art"):
+		_on_node_added(n)
+	if float(t.get("volumetric_size", 0.0)) > 0.0:
+		RenderingServer.environment_set_volumetric_fog_volume_size(int(t.volumetric_size), int(t.volumetric_depth))
 	for n in get_tree().root.find_children("*", "WorldEnvironment", true, false):
 		_on_node_added(n)
 	for n in get_tree().root.find_children("*", "DirectionalLight3D", true, false):
@@ -75,10 +104,28 @@ func _on_node_added(n: Node) -> void:
 	if _tiers.is_empty():
 		return
 	var t: Dictionary = _tiers[tier]
+	if n is GeometryInstance3D and bool(t.get("smooth_lod", false)) and (n as GeometryInstance3D).visibility_range_end > 0.0:
+		(n as GeometryInstance3D).visibility_range_fade_mode = GeometryInstance3D.VISIBILITY_RANGE_FADE_SELF  # D-165 fade, not pop
 	if n is Camera3D:
 		n.far = float(t.view_distance)
 	elif n is DirectionalLight3D:
 		n.shadow_enabled = bool(t.shadows)
 		n.directional_shadow_max_distance = float(t.shadow_distance)
+		var splits := int(t.get("shadow_splits", 4.0))
+		n.directional_shadow_mode = DirectionalLight3D.SHADOW_ORTHOGONAL if splits <= 1 else (
+			DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS if splits == 2 else DirectionalLight3D.SHADOW_PARALLEL_4_SPLITS)
+		n.directional_shadow_blend_splits = splits >= 4
+		var at: Array = t.get("shadow_split_at", [])  # D-172 a tighter first cascade = crisper shadows near the player
+		if at.size() == 3:
+			n.directional_shadow_split_1 = float(at[0])
+			n.directional_shadow_split_2 = float(at[1])
+			n.directional_shadow_split_3 = float(at[2])
+	elif n is Decal and n.is_in_group("map_decals"):  # D-141 decals baked into the map cells
+		var m := float(t.get("map_decal_m", 60.0))
+		n.visible = m > 0.0
+		n.distance_fade_begin = m
+	elif n is Decal and n.is_in_group("wall_art"):  # D-158 graffiti / ads / murals / rust on walls
+		n.distance_fade_begin = float(t.get("wall_art_m", 60.0))
 	elif n is WorldEnvironment and n.environment:
 		n.environment.ssao_enabled = bool(t.ssao)
+		n.environment.ssao_light_affect = float(t.get("contact_shadows", 0.0))  # D-165 soft contact shadows in sunlight

@@ -1,0 +1,8 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/power_line.gdshader" id="1_slcsj"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_slcsj")
+shader_parameter/color = Color(0.05, 0.05, 0.05, 1)

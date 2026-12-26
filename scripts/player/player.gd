@@ -23,25 +23,36 @@
 # Unstick (D-091): the host puts a player who has been falling for fall_rescue_seconds back where they last stood
 # (only a hole in the map is that deep), and the pause menu's "Respawn at bunker" (request_respawn_bunker) puts the
 # owner back at their spawn.
-# Depends on: MovementRules, CombatRules, CarryRules, DataLoader, NetClock, Health, WeaponHolder, LifeState,
+# Fall damage (D-220): the host hurts whoever lands faster than a 5 m drop gives (MovementRules.fall_damage).
+# Camera bob (D-208): HeadBob moves the local camera a little per step while on foot.
+# Futsal (D-206): in a FutsalMatch, sprinting needs stamina (FutsalMatch.sprint_ok) and SportMoves adds the dodge (V,
+# FLAG_DODGE) and the slide tackle (crouch while sprinting) to the body's movement, predicted like walking.
+# Ladders (D-219): E on a Ladder sets _want_ladder, sent with every intent as FLAG_LADDER; LadderClimb moves the body on the host and in the owner's
+# prediction, hands and feet are LadderPose's (net_climbing tells the others). No shooting while climbing.
+# Depends on: LadderClimb, Ladder, LadderPose, MovementRules, CombatRules, CarryRules, DataLoader, NetClock, Health, WeaponHolder, LifeState,
 #             InventoryHolder, Viewmodel, CharacterAnimator (Body: other players see an animated survivor model,
 #             D-045), data/tuning/player_movement.json, combat.json, inventory.json, data/art/character_models.json,
-#             NameTag, NameRules, CharacterCreator (group "name_prompt"), AppearanceRules, BikeRider.
+#             NameTag, NameRules, CharacterCreator (group "name_prompt"), AppearanceRules, BikeRider, SportMoves, FutsalMatch.
 extends CharacterBody3D
 
 const NameTag := preload("res://scripts/player/name_tag.gd")
 const NameRules := preload("res://scripts/rules/name_rules.gd")
 
+const PLAYER_GEAR_PATH := "res://data/art/player_gear.json"  # D-146
 const TUNING_PATH := "res://data/tuning/player_movement.json"
 const FLAG_JUMP := 1
 const FLAG_SPRINT := 2
 const FLAG_CROUCH := 4
 const FLAG_INTERACT := 64             # held: revive a downed teammate in range
-const ALL_FLAGS := 511                # movement + WeaponHolder FIRE/RELOAD/SLOT2/SLOT3/AIM + INTERACT
+const FLAG_DODGE := 512               # D-206 futsal dodge (V) held, see SportMoves
+const FLAG_LADDER := 1024             # D-219 wants to be on the ladder (level, see LadderClimb)
+const ALL_FLAGS := 2047               # movement + WeaponHolder FIRE/RELOAD/SLOT2/SLOT3/AIM + INTERACT + DODGE + LADDER
 const DOWNED_EYE_HEIGHT := 0.45
 const INTERACT_MASK := 9              # world + interactables (layer 4); containers are on both
 const LOOK_INTERVAL := 0.1
 const WATER_MASK := 32
+const SNAP_WALKING := 0.1   # m: how far down the ground may drop within a tick and the feet stay on it
+const SNAP_RIDING := 0.35   # D-214 wheels stay down over solid curbs and their ramps at 15-20 m/s
 const PITCH_LIMIT := 1.5              # radians, ~86 degrees
 const INTERP_DELAY := NetClock.INTERP_DELAY
 const SNAP_BUFFER := 16               # remote snapshot ring size
@@ -51,6 +62,15 @@ const MAX_INTENTS_PER_TICK := 2       # host cap so a client can't move faster t
 const CORRECTION_EPSILON := 0.05      # metres of prediction error ignored
 
 static var tuning: Dictionary = {}
+var _push := Vector3.ZERO  # D-140 shove left to apply (m/s), fades out
+var sport_moves := SportMoves.new()  # D-206 futsal dodge / slide tackle (body movement)
+var _bob := HeadBob.new()  # D-208 local camera bob
+var climb := LadderClimb.new()  # D-219
+var _want_ladder := false       # local player
+var _climb_seq := 0
+var _climb_shown := false
+var _ladder_pose: LadderPose = null
+var _ladder_grabs := 0
 
 # Replicated host -> clients by $Sync.
 var net_position := Vector3.ZERO
@@ -60,6 +80,7 @@ var net_crouched := false
 var _body_reloading := false  # D-123: last seen Weapons.net_reloading / net_swings (body animations)
 var _body_swings := 0
 var net_ack_seq := 0
+var net_climbing := false  # D-219 on a ladder
 var net_color := 0  # D-092: index into PlayerColors, set by the host when this body spawns
 var net_name := "":  # D-081, "" until named
 	set(value):
@@ -69,7 +90,7 @@ var net_name := "":  # D-081, "" until named
 var net_look := {}:  # D-096: the character creator's look (AppearanceRules), set by the host; others see the body
 	set(value):
 		net_look = value
-		if is_inside_tree() and not is_local:
+		if is_node_ready():  # before _ready: body not bound yet and is_local not set; _ready dresses (D-211: own too)
 			_dress_body()
 
 var peer_id := 1
@@ -102,6 +123,7 @@ var looked_talkable: Node = null   # local player: Bonk/Evan (group "talkable") 
 var looked_pickup := 0             # local player: id of the dropped item (WorldDrops) under the crosshair, 0 = none
 var looked_workbench: Node = null  # local player: the crafting bench (group "workbenches") under the crosshair
 var looked_course_box: Node = null  # local player: a disc golf course box (group "course_boxes", D-069) under the crosshair
+var looked_ladder: Ladder = null    # local player: a ladder under the crosshair (D-219)
 var looked_sport_spot: Node = null  # local player: a Drop Zone bay / putting start / court post (group "sport_spots", D-074)
 var cutscene := false  # ace replay (D-076, set on every peer by AceReplay): no moving, looking or using
 var _tag: Label3D = null  # other players' bodies only
@@ -150,6 +172,15 @@ var _s_count := 0
 @onready var sport: SportInput = $Sport
 @onready var bike: BikeRider = $Bike
 
+var _shown_riding := false
+const SELF_BODY_BACK := 0.14  # D-211 m your own body sits behind the camera (no neck / chest in the view)
+const SELF_BODY_DOWN_BACK := 0.12  # D-211 looking down: the belly out from under the camera, legs and feet in view
+const SELF_BODY_RIDE_BACK := 0.2   # ...less on the longboard: feet stay over the deck
+const SELF_BODY_TILT_DEG := 13.0  # D-212 looking down: the whole body tips back over its heels, so the feet stay in view
+const SELF_BODY_LEAN_DEG := 34.0  # D-211 the chest leans back this far looking down, so it doesn't cover the legs
+const RIDE_STANCE_DEG := -75.0  # D-211 on the longboard the body stands side-on (left foot forward)
+var _busy := false  # D-202: in an activity (busy_activity), re-checked every 250 ms
+var _busy_at := -1000
 var riding: bool:  # on the Meepo (D-057)
 	get:
 		return meepo.net_riding
@@ -172,12 +203,14 @@ func _ready() -> void:
 	add_to_group("players")
 	if is_local:
 		add_to_group("local_player")
+	var torch := Flashlight.new()  # D-171
+	torch.name = "Flashlight"
+	add_child(torch)
 	camera.current = is_local
 	body.visible = not is_local
 	viewmodel.visible = is_local
-	var model := _model_id()
 	if is_local:
-		viewmodel.set_arms_model(model)
+		_dress_body()  # D-211 your own body, seen when you look down; D-213 and its arms on the gun
 	else:
 		_dress_body()
 		_tag = NameTag.new()
@@ -251,10 +284,19 @@ func submit_look(raw_name: String, look: Dictionary) -> void:
 
 # This body in its look (or the old by-peer survivor before the host has sent one).
 func _dress_body() -> void:
+	var kit := {"extra_gear": DataLoader.load_json(PLAYER_GEAR_PATH).get("body", [])}  # D-146 visible survivor kit
 	if net_look.is_empty():
-		body.set_model(_model_id())
+		body.set_model(_model_id(), false, kit)
+		if is_local:
+			viewmodel.set_arms_model(_model_id())
 	else:
-		body.set_model(AppearanceRules.model_of(net_look), false, AppearanceRules.dress(net_look))
+		var dress := AppearanceRules.dress(net_look)
+		if is_local:
+			viewmodel.set_arms_model(AppearanceRules.model_of(net_look), dress)  # D-213 your own arms on the gun
+		dress.merge(kit, true)
+		body.set_model(AppearanceRules.model_of(net_look), false, dress)
+	if is_local and is_node_ready():  # D-213 a new look: the new arms take the weapon up again
+		show_held_weapon()
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -285,6 +327,7 @@ func _physics_process(delta: float) -> void:
 				yaw = bike.look_yaw()
 			if not dead:
 				_simulate(_read_local_move(), flags, yaw, pitch, bike.want_gear)
+				_after_ladder()
 			weapons.host_step(_dry_flags(flags), yaw, pitch, float(_clock.tick), delta, dead)
 			_host_try_revive(flags, delta)
 		else:
@@ -302,6 +345,7 @@ func _physics_process(delta: float) -> void:
 		net_pitch = pitch
 		net_crouched = crouched
 		net_ack_seq = _last_processed_seq
+		net_climbing = climb.active()
 	elif is_local:
 		var move := Vector2.ZERO if dead else _read_local_move()
 		var flags := _read_local_flags() if not dead else WeaponHolder.slot_flags(selected_slot)
@@ -311,17 +355,29 @@ func _physics_process(delta: float) -> void:
 		_send_intent.rpc_id(1, _seq, move, flags, yaw, pitch, _clock.view_tick(), bike.want_gear)
 		if not dead:
 			_simulate(move, flags, yaw, pitch, bike.want_gear)
+			_after_ladder()
 		_history[_seq % HISTORY_SIZE] = global_position
 		bike.record(_seq)
 		weapons.client_step(_dry_flags(flags), selected_slot, delta, dead)
 	else:
 		_interpolate_remote()
 	if is_local:
+		if meepo.net_riding != _shown_riding:  # D-205: hop on - fists; off - the gun comes back
+			_shown_riding = meepo.net_riding
+			show_held_weapon()
 		_update_look(delta)
 		_update_aim(delta)
 		weapons.local_feel_step(delta)
+		weapons.charge_look(delta, viewmodel.arms)  # D-219
+		# D-208 camera bob on foot
+		_bob.step(camera, global_position, is_on_floor() and not climb.active(), not climb.active() and not bike.mounted and not meepo.net_riding
+			and water != MovementRules.Water.SWIM and not health.is_dead() and not cutscene, delta, bike.mounted)
+		climb.sway(camera, HeadBob.enabled(), delta)
+		_climb_look(climb.ladder if climb.active() else null)
+		_update_self_body(delta)
 	else:
-		body.set_weapon("" if bike.mounted else weapons.net_mesh, weapons.net_weapon)
+		_climb_look(Ladder.at(global_position) if net_climbing else null)
+		body.set_weapon("" if bike.mounted or net_climbing else weapons.net_mesh, weapons.net_weapon)
 		if weapons.net_reloading != _body_reloading:  # D-123: other players' reload / swing animations
 			_body_reloading = weapons.net_reloading
 			if _body_reloading and WeaponDB.has_weapon(weapons.net_weapon):
@@ -329,9 +385,87 @@ func _physics_process(delta: float) -> void:
 		if weapons.net_swings != _body_swings:
 			_body_swings = weapons.net_swings
 			body.gun_action("swing")
-		body.riding = meepo.net_riding
+		weapons.charge_look(delta, body)  # D-219
+		_ride_stance(delta)
 		body.update(delta, false, life.net_state != LifeState.ALIVE, health.current, weapons.net_armed, crouched)
 	_update_life_visuals()
+
+
+# D-211 local: your own body in first person - head (hair, hat) hidden, arms hidden while the gun arms show, set
+# SELF_BODY_BACK behind the camera; looking down leans the chest back out of the way so you see your legs and feet
+# (and the body's shadow). Hidden while another camera has the screen (golf view, replays, cutscenes). On the bike
+# BikeRider drives it (its third-person camera shows the whole body).
+func _update_self_body(delta: float) -> void:
+	if bike.mounted:
+		body.hide_head = false
+		body.hide_arms = false
+		body.lean_back = 0.0
+		body.rotation.x = 0.0
+		return
+	body.visible = life.net_state == LifeState.ALIVE and camera.current
+	if not body.visible:
+		return
+	var down := smoothstep(deg_to_rad(20.0), deg_to_rad(60.0), -pitch)
+	body.position.z = lerpf(SELF_BODY_BACK, SELF_BODY_RIDE_BACK if meepo.net_riding else SELF_BODY_DOWN_BACK, down)
+	body.hide_head = true
+	body.hide_arms = viewmodel.shows_arms()
+	body.lean_back = deg_to_rad(SELF_BODY_LEAN_DEG) * down
+	body.rotation.x = 0.0 if meepo.net_riding else deg_to_rad(SELF_BODY_TILT_DEG) * down
+	if climb.active():  # D-219 the body stays square to the rungs, behind the eye, wherever you look
+		body.lean_back = 0.0
+		body.rotation.x = 0.0
+	_ride_stance(delta)
+	if climb.active():
+		body.position = Basis(Vector3.UP, body.rotation.y) * Vector3(0.0, 0.0, SELF_BODY_BACK)
+	body.update(delta, false, false, health.current, false, crouched)
+
+
+# D-211 on the Meepo (everyone's bodies): side-on on the deck like a longboarder, head turned to where you're going.
+func _ride_stance(delta: float) -> void:
+	if _ladder_pose != null and _ladder_pose.ladder != null:  # D-219 facing the rungs
+		body.riding = false
+		body.rotation.y = lerp_angle(body.rotation.y, _ladder_pose.ladder.face_yaw() - rotation.y, minf(delta * 12.0, 1.0)) if not is_local \
+			else wrapf(_ladder_pose.ladder.face_yaw() - rotation.y, -PI, PI)
+		body.position = Vector3.ZERO
+		body.head_turn = clampf(-wrapf(body.rotation.y, -PI, PI), -1.1, 1.1)
+		return
+	body.riding = meepo.net_riding
+	var want := deg_to_rad(RIDE_STANCE_DEG) if meepo.net_riding else 0.0
+	body.rotation.y = move_toward(body.rotation.y, want, delta * 6.0)
+	body.position.y = MeepoRider.DECK_TOP_M if meepo.net_riding else 0.0
+	body.head_turn = -body.rotation.y
+
+
+# D-219 every peer: this body on `l` (null = off the ladder): hands and feet on the rungs, the weapon put away, a clink per grip.
+func _climb_look(l: Ladder) -> void:
+	var on := l != null
+	if on:
+		if _ladder_pose == null:
+			_ladder_pose = LadderPose.new()
+		_ladder_pose.ladder = l
+		if _ladder_pose.grabs != _ladder_grabs:
+			_ladder_grabs = _ladder_pose.grabs
+			Sfx.play_at("ladder_step", global_position + Vector3.UP)
+	if on == _climb_shown:
+		return
+	_climb_shown = on
+	body.climb_pose = _ladder_pose if on else null
+	body.plant_feet = not on
+	if not on:
+		_ladder_pose.ladder = null
+		body.position = Vector3.ZERO
+		body.head_turn = 0.0
+		if not is_local:
+			body.rotation.y = 0.0
+	if is_local:
+		viewmodel.visible = not on and life.net_state == LifeState.ALIVE and not bike.mounted and not disc.active and sport.mode == ""
+
+
+# D-219 local, after the tick's movement: the wish ends with the climb.
+func _after_ladder() -> void:
+	if not climb.active():
+		_want_ladder = false
+		_climb_seq = _seq
 
 
 # Survivor model for this player: the look's base body (D-096), else by peer id.
@@ -370,11 +504,17 @@ func _update_life_visuals() -> void:
 	if state == _shown_life_state:
 		return
 	_shown_life_state = state
+	if state != LifeState.ALIVE and climb.active():  # D-219 down on a ladder: to the foot of this piece of it
+		var foot := climb.ladder.global_transform * climb.ladder.bottom_exit
+		climb.drop()
+		_want_ladder = false
+		if multiplayer.is_server():
+			_host_teleport(foot + Vector3.UP * 0.05)
 	var alive := state == LifeState.ALIVE
 	collider.set_deferred("disabled", not alive)
 	body.visible = state != LifeState.DEAD and not is_local
 	if is_local:
-		viewmodel.visible = alive
+		viewmodel.visible = alive and sport.mode == ""
 	if state == LifeState.DOWNED:
 		head.position.y = DOWNED_EYE_HEIGHT
 	else:
@@ -399,6 +539,23 @@ func _host_try_revive(flags: int, delta: float) -> void:
 
 
 # Host: a hit (not hunger/thirst, attacker -1) makes the hurt sound for everyone (D-077).
+# D-140 host: a big hit shoves this player `push` (m/s, horizontal, fading at zombie_body.json attack.push_decay)
+# and shakes their camera by `shake` (Dread trauma). The owner predicts the same push, so reconcile stays small.
+func host_shove(push: Vector3, shake: float) -> void:
+	if not multiplayer.is_server() or bike.mounted:
+		return
+	_shove.rpc(push, shake)
+
+
+@rpc("authority", "call_local", "reliable")
+func _shove(push: Vector3, shake: float) -> void:
+	_push = push
+	if is_local:
+		var dread := get_tree().get_first_node_in_group("dread")
+		if dread:
+			dread.add_trauma(shake)
+
+
 func _on_hurt(_amount: float, attacker_peer: int) -> void:
 	if attacker_peer != -1:
 		_fx_hurt.rpc()
@@ -443,6 +600,9 @@ func _update_look(delta: float) -> void:
 	looked_workbench = null
 	looked_course_box = null
 	looked_sport_spot = null
+	looked_ladder = null
+	if climb.active():
+		return
 	if health.is_dead() or bike.mounted:  # no use prompts from the saddle (E shifts gears there)
 		return
 	var from := camera.global_position
@@ -462,11 +622,17 @@ func _update_look(delta: float) -> void:
 			looked_course_box = hit.collider
 		elif hit.collider.is_in_group("sport_spots"):
 			looked_sport_spot = hit.collider
+		elif hit.collider is Ladder and not meepo.net_riding and Ladder.pick(from, -camera.global_basis.z, global_position) != null:
+			looked_ladder = hit.collider
 
 
 # E: reviving a downed teammate in range wins; otherwise open the container / talk to the NPC / pick up the dropped
 # item / use the workbench / start a disc golf round at the course box / use a Drop Zone spot under the crosshair.
 func _try_open_container() -> void:
+	if climb.active():  # D-219 E steps off at the top; further down only jump lets go
+		if climb.at_top():
+			_want_ladder = false
+		return
 	if health.is_dead() or _downed_teammate_near():
 		return
 	if looked_container:
@@ -490,6 +656,8 @@ func _try_open_container() -> void:
 	elif looked_sport_spot:
 		var target: Node = looked_sport_spot.get_meta("target")
 		target.request_use.rpc_id(1, int(looked_sport_spot.get_meta("index", 0)))
+	elif looked_ladder:
+		_want_ladder = true
 
 
 func _downed_teammate_near() -> bool:
@@ -521,6 +689,9 @@ func request_respawn_bunker() -> void:
 
 # Falling this long can only be a hole in the map (no drop in Kearney takes 8 s): back to the last solid ground.
 func _host_fall_guard(delta: float) -> void:
+	if climb.active():  # D-219
+		_fall_time = 0.0
+		return
 	if is_on_floor():
 		_fall_time = 0.0
 		_safe_timer += delta
@@ -538,16 +709,32 @@ func _host_fall_guard(delta: float) -> void:
 		_host_teleport((_safe_pos if _safe_pos != Vector3.ZERO else _spawn_point) + Vector3(0, 0.3, 0))
 
 
+# D-220 fall damage, host only. Armor doesn't help (it would wear out on the pavement), so its share is taken out first.
+func _host_land(speed: float) -> void:
+	if life.net_state != LifeState.ALIVE:
+		return
+	var hurt := MovementRules.fall_damage(speed, _gravity, health.max_health, tuning)
+	if hurt <= 0.0:
+		return
+	var armor := health.resist
+	health.resist = 0.0
+	health.apply_damage(hurt, -1)
+	health.resist = armor
+	_fx_hurt.rpc()
+
+
 func _host_teleport(to: Vector3) -> void:
 	if bike.mounted:
 		bike.host_dismount(false)
 	meepo.net_riding = false
+	climb.drop()
 	global_position = to
 	velocity = Vector3.ZERO
 	_fall_time = 0.0
 
 
 func _respawn() -> void:
+	climb.drop()
 	global_position = _spawn_point
 	velocity = Vector3.ZERO
 	health.reset()
@@ -565,10 +752,17 @@ func _simulate(move: Vector2, flags: int, look_yaw: float, look_pitch: float, ge
 	head.rotation.x = pitch
 	var depth := _water_depth()
 	water = MovementRules.water_mode(depth, tuning)
+	floor_snap_length = SNAP_RIDING if bike.mounted or meepo.net_riding else SNAP_WALKING
 	if bike.mounted:
 		bike.simulate(move, flags, gear)
 		return
 	var dt := get_physics_process_delta_time()
+	climb.cool(flags, dt)
+	if climb.active() or (flags & FLAG_LADDER) != 0:  # D-219
+		if crouched and not climb.active() and _has_headroom():
+			_set_crouched(false)
+		if not meepo.net_riding and climb.step(self, head.global_position, -head.global_basis.z, move, flags, dt):
+			return
 	if water == MovementRules.Water.SWIM:
 		if crouched and _has_headroom():
 			_set_crouched(false)
@@ -582,13 +776,24 @@ func _simulate(move: Vector2, flags: int, look_yaw: float, look_pitch: float, ge
 	var carried := inventory.weight
 	var wading := water == MovementRules.Water.WADE
 	var was_on_floor := is_on_floor()
+	var wish := MovementRules.wish_direction(move, yaw)
+	var futsal := FutsalMatch.plays(self)  # D-206: stamina gates sprint, SportMoves adds dodge / slide
 	velocity = MovementRules.step_velocity(
-		velocity, MovementRules.wish_direction(move, yaw),
-		(flags & FLAG_SPRINT) != 0 and not wading and CarryRules.can_sprint(carried, _carry) and needs.can_sprint(), crouched,
+		velocity, wish,
+		(flags & FLAG_SPRINT) != 0 and not wading and CarryRules.can_sprint(carried, _carry) and needs.can_sprint() \
+			and (not futsal or FutsalMatch.sprint_ok(self)), crouched,
 		(flags & FLAG_JUMP) != 0, was_on_floor, _gravity, meepo.movement(tuning) if meepo.net_riding else tuning, dt,
-		CarryRules.speed_multiplier(carried, _carry) * (float(tuning.wade_speed_mult) if wading else 1.0) * effects.speed_mult())
+		CarryRules.speed_multiplier(carried, _carry) * (float(tuning.wade_speed_mult) if wading else 1.0) * effects.speed_mult()
+			* sport_moves.slow)
+	var shove := _push + sport_moves.step(futsal, flags, wish, velocity, yaw, dt)  # D-140 shoved by a zombie: moves us this frame without building up speed
+	velocity += shove
 	var fall := velocity.y
 	move_and_slide()
+	velocity -= shove
+	if _push != Vector3.ZERO:
+		_push = _push.move_toward(Vector3.ZERO, float(ZombieGait.tuning().attack.push_decay) * dt)
+	if not was_on_floor and is_on_floor() and multiplayer.is_server():
+		_host_land(-fall)
 	if is_local:  # jump / landing sounds, heard by this player only (D-077)
 		if was_on_floor and (flags & FLAG_JUMP) != 0 and fall > 0.5:
 			Sfx.play_local("jump")
@@ -603,11 +808,16 @@ func _water_depth() -> float:
 	return hit.position.y - global_position.y if not hit.is_empty() else 0.0
 
 
-# No firing while swimming or riding the Meepo; no firing or reloading on a motorcycle (D-083).
+# No firing while swimming; no firing or reloading on a motorcycle (D-083). D-205: on the Meepo the guns are away and
+# the fists are out (WeaponHolder), so punching is allowed and reloading isn't.
 func _dry_flags(flags: int) -> int:
+	if climb.active():  # D-219 both hands on the rungs
+		return flags & ~(WeaponHolder.FLAG_FIRE | WeaponHolder.FLAG_RELOAD | WeaponHolder.FLAG_AIM)
 	if bike.mounted:
 		return flags & ~(WeaponHolder.FLAG_FIRE | WeaponHolder.FLAG_RELOAD)
-	return flags & ~WeaponHolder.FLAG_FIRE if water == MovementRules.Water.SWIM or meepo.net_riding else flags
+	if meepo.net_riding:
+		return flags & ~WeaponHolder.FLAG_RELOAD
+	return flags & ~WeaponHolder.FLAG_FIRE if water == MovementRules.Water.SWIM else flags
 
 
 func _set_crouched(value: bool) -> void:
@@ -636,12 +846,15 @@ func _read_local_move() -> Vector2:
 
 func _read_local_flags() -> int:
 	var flags := 0
+	var busy := busy_activity()  # D-202: in a game - no weapon keys, no shooting / reloading / aiming
 	if Input.mouse_mode == Input.MOUSE_MODE_CAPTURED and not cutscene:
-		if Input.is_action_just_pressed("weapon_1"):
+		if busy:
+			pass
+		elif Input.is_action_just_pressed("weapon_1"):
 			_select_slot(0)
-		if Input.is_action_just_pressed("weapon_2"):
+		elif Input.is_action_just_pressed("weapon_2"):
 			_select_slot(1)
-		if Input.is_action_just_pressed("weapon_3"):
+		elif Input.is_action_just_pressed("weapon_3"):
 			_select_slot(2)
 		if Input.is_action_just_pressed("jump") or (bike.mounted and Input.is_action_pressed("jump")):  # bike: lean back
 			flags |= FLAG_JUMP
@@ -649,14 +862,18 @@ func _read_local_flags() -> int:
 			flags |= FLAG_SPRINT
 		if Input.is_action_pressed("crouch"):
 			flags |= FLAG_CROUCH
-		if Input.is_action_pressed("fire") and not disc.active and sport.mode == "":  # disc / Drop Zone game: left click is theirs
+		if Input.is_action_pressed("fire") and not busy:  # disc / Drop Zone / any game: left click is theirs
 			flags |= WeaponHolder.FLAG_FIRE
-		if Input.is_action_pressed("reload"):
+		if Input.is_action_pressed("reload") and not busy:
 			flags |= WeaponHolder.FLAG_RELOAD
-		if Input.is_action_pressed("aim") and str(weapons.weapon_in_slot(selected_slot).get("kind", "")) == "gun":
+		if Input.is_action_pressed("aim") and not busy and str(weapons.weapon_in_slot(selected_slot).get("kind", "")) == "gun":
 			flags |= WeaponHolder.FLAG_AIM  # aiming down sights tightens the spread on the host (D-122)
 		if Input.is_action_pressed("interact"):
 			flags |= FLAG_INTERACT
+		if sport.mode == "futsal" and Input.is_action_pressed("futsal_dodge"):
+			flags |= FLAG_DODGE
+	if _want_ladder and not bike.mounted:
+		flags |= FLAG_LADDER
 	flags |= WeaponHolder.slot_flags(selected_slot)
 	return flags
 
@@ -666,6 +883,22 @@ func _select_slot(slot: int) -> void:
 		return
 	selected_slot = slot
 	show_held_weapon()
+
+
+# D-202: true while this player is in an activity (disc golf, golf, Drop Zone, pickleball, futsal, pool, casino ...):
+# every node in group "activities" answers has_player(peer); the owner's own sport mode / disc count at once.
+func busy_activity() -> bool:
+	if is_local and (sport.mode != "" or disc.active):
+		return true
+	var now := Time.get_ticks_msec()
+	if now - _busy_at > 250:
+		_busy_at = now
+		_busy = false
+		for a in get_tree().get_nodes_in_group("activities"):
+			if a.has_player(int(peer_id)):
+				_busy = true
+				break
+	return _busy
 
 
 # The first-person view shows the weapon in the selected slot (D-087).
@@ -679,7 +912,7 @@ func show_held_weapon() -> void:
 func _update_aim(delta: float) -> void:
 	var w: Dictionary = weapons.weapon_in_slot(selected_slot)
 	var zoom := GunFeelRules.ads_zoom(w) if str(w.get("kind", "")) == "gun" else 1.0
-	var aiming := zoom > 1.0 and not bike.mounted and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED \
+	var aiming := zoom > 1.0 and not bike.mounted and not climb.active() and not busy_activity() and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED \
 		and Input.is_action_pressed("aim") and not health.is_dead()
 	viewmodel.set_aim(aiming)
 	_recoil_hold -= delta
@@ -694,13 +927,13 @@ func _update_aim(delta: float) -> void:
 	var want := _base_fov / zoom if aiming else _base_fov
 	if absf(camera.fov - want) > 0.01:
 		camera.fov = lerpf(camera.fov, want, minf(delta * 14.0, 1.0))
-	var scoped := aiming and zoom >= 2.5  # a real scope: hide the gun while looking through it
+	var scoped := aiming and (zoom >= 2.5 or float(w.get("zoom", 1.0)) >= 1.5)  # a real scope (D-199: a gun whose own scope zooms 1.5x+): hide the gun
 	if scoped != _scoped:
 		_scoped = scoped
 		if scoped:
 			viewmodel.visible = false
 		else:
-			viewmodel.visible = life.net_state == LifeState.ALIVE and not bike.mounted and not disc.active and sport.mode == ""
+			viewmodel.visible = life.net_state == LifeState.ALIVE and not bike.mounted and not disc.active and sport.mode == "" and not climb.active()
 
 
 # Local: one shot's view kick (D-122) - degrees up and right; _update_aim brings it back at rate deg/s once no shot
@@ -760,6 +993,9 @@ func _on_snapshot() -> void:
 # Compare where the host put us after intent N with where we predicted we'd be after intent N,
 # then shift the present (and the remaining history) by the difference.
 func _reconcile() -> void:
+	if climb.active() and not net_climbing and net_ack_seq > _climb_seq + 30:  # D-219 the host doesn't have us on it
+		climb.drop()
+		_want_ladder = false
 	if net_ack_seq <= 0 or _seq - net_ack_seq >= HISTORY_SIZE:
 		return
 	var error := net_position - _history[net_ack_seq % HISTORY_SIZE]

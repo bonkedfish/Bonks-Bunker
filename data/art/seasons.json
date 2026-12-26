@@ -1,0 +1,16 @@
+{
+	"note": "D-161 seasons, a world setting the host picks in the pause menu (saved with the world, sent to everyone; summer = the look the game always had). Each season sets the global shader values of shaders/season.gdshaderinc: autumn (leaves turn one of autumn_colors per tree, grass / ground go autumn_straw), leaf_drop (share of broadleaf foliage gone: crowns thin, bare at 1; evergreens keep theirs), snow (on up-facing ground, roofs, streets, evergreens, grass pressed down), freeze (puddles turn to ice). blend_s = how long a change takes. Extra baked leaf litter (vegetation.json autumn_litter) only shows in autumn. footprints: decal trail behind each player while snow >= min_snow, pool per graphics tier (graphics.json footprints), one every step_m, fading after fade_s.",
+	"default": "summer",
+	"order": ["summer", "autumn", "winter"],
+	"blend_s": 3.0,
+	"seasons": {
+		"summer": {"autumn": 0.0, "leaf_drop": 0.0, "snow": 0.0, "freeze": 0.0},
+		"autumn": {"autumn": 1.0, "leaf_drop": 0.35, "snow": 0.0, "freeze": 0.0},
+		"winter": {"autumn": 0.35, "leaf_drop": 1.0, "snow": 0.85, "freeze": 1.0}
+	},
+	"autumn_colors": [[0.78, 0.42, 0.12], [0.72, 0.2, 0.08], [0.82, 0.66, 0.18]],
+	"autumn_straw": [0.66, 0.52, 0.3],
+	"snow_color": [0.9, 0.92, 0.95],
+	"footprints": {"min_snow": 0.3, "step_m": 0.75, "stride_w_m": 0.16, "size_m": [0.16, 0.32], "fade_s": 90.0,
+		"texture": "res://assets/textures/footprint.png"}
+}

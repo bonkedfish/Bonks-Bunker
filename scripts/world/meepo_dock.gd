@@ -4,9 +4,10 @@
 # board is docked they can't ride. One slot per player. Still in group "meepo_chargers", so standing near it with a
 # board also charges it as before. Host decides (request_use); `slots` (peer per slot, 0 = free) goes to every peer
 # on change and to players who join. A slot frees itself when its player leaves the game or no longer has a board.
-# Front is local -Z. Mesh built in code, shared by every dock. Depends on: MeepoRider (each player's "meepo":
+# Front is local -Z. Mesh built in code, shared by every dock (session 12-11: the stand by ContainerMesh.dock_stand,
+# worn like the other interior props; the slots, their count and the use are unchanged). Depends on: MeepoRider (each player's "meepo":
 # host_dock / host_undock / docked_at / has_board / net_riding / net_battery), Player (group "players"), HUD (group
-# "hud": toasts).
+# "hud": toasts), ContainerMesh (the stand's look).
 class_name MeepoDock
 extends StaticBody3D
 
@@ -38,9 +39,18 @@ func _ready() -> void:
 	set_meta("display_name", "Meepo Charging Dock")
 	_make_meshes()
 	var stand := MeshInstance3D.new()
-	stand.mesh = _stand_mesh
+	stand.mesh = ContainerMesh.dock_stand(WIDTH, SLOTS, SLOT_GAP)  # session 12-11: detailed, worn (looks only)
 	stand.visibility_range_end = 90.0
+	stand.set_instance_shader_parameter("paint", Color(0.26, 0.29, 0.32))
+	stand.set_instance_shader_parameter("wear", 0.45)
+	stand.set_instance_shader_parameter("rust", 0.15)
+	stand.set_instance_shader_parameter("dirt", 0.4)
+	stand.set_instance_shader_parameter("seed", float(hash(str(global_position.snapped(Vector3.ONE))) % 100))
 	add_child(stand)
+	var lights := MeshInstance3D.new()  # the old stand mesh now only carries the glowing charge lights
+	lights.mesh = _stand_mesh
+	lights.visibility_range_end = 90.0
+	add_child(lights)
 	var shape := CollisionShape3D.new()
 	var box := BoxShape3D.new()
 	box.size = Vector3(WIDTH, 1.15, 0.5)
@@ -57,6 +67,7 @@ func _ready() -> void:
 		_boards.append(b)
 	var label := Label3D.new()
 	label.text = "MEEPO CHARGING DOCK"
+	label.font = SignMaker.font("stencil")  # D-197: stencilled on the dock
 	label.font_size = 40
 	label.pixel_size = 0.004
 	label.outline_size = 8
@@ -185,22 +196,15 @@ static func _make_meshes() -> void:
 		return
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
-	var body := Color(0.16, 0.18, 0.2)
-	var trim := Color(0.1, 0.45, 0.55)
-	_cuboid(st, Vector3(0, 0.05, 0), Vector3(WIDTH, 0.1, 0.5), body)              # base
-	_cuboid(st, Vector3(0, 0.6, 0.18), Vector3(WIDTH, 1.1, 0.12), body)            # back panel
-	_cuboid(st, Vector3(0, 1.17, 0.12), Vector3(WIDTH + 0.06, 0.06, 0.26), trim)   # top cap
-	for i in SLOTS + 1:  # dividers between the slots
-		var x := (i - SLOTS * 0.5) * SLOT_GAP
-		_cuboid(st, Vector3(x, 0.35, -0.05), Vector3(0.04, 0.5, 0.34), trim)
-	for i in SLOTS:  # charge lights over each slot
+	for i in SLOTS:  # charge lights over each slot (the stand itself: ContainerMesh.dock_stand, session 12-11)
 		_cuboid(st, Vector3(_slot_x(i), 1.0, 0.115), Vector3(0.1, 0.05, 0.02), Color(0.2, 0.95, 0.4))
 	st.generate_normals()
 	_stand_mesh = st.commit()
 	var m := StandardMaterial3D.new()
 	m.vertex_color_use_as_albedo = true
-	m.roughness = 0.6
-	m.metallic = 0.3
+	m.roughness = 0.3
+	m.emission_enabled = true
+	m.emission = Color(0.1, 0.6, 0.25)
 	_stand_mesh.surface_set_material(0, m)
 	st = SurfaceTool.new()  # a board standing on its tail in the slot
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)

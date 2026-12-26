@@ -70,6 +70,7 @@ var _replay: AceReplay
 
 
 func _ready() -> void:
+	add_to_group("activities")  # D-202: Player.busy_activity() asks has_player
 	add_to_group("disc_golf")
 	_t = DiscFlightRules.tuning()
 	_rng.randomize()
@@ -565,7 +566,7 @@ func _simulate(f: DiscFlightRules.Flight, basket: Vector3, c: DiscCourse) -> Arr
 			DiscFlightRules.step(f, dt, _t)
 			var contact := DiscGolfRules.basket_contact(f.pos - basket, prev - basket, f.vel.length(), _t)
 			if contact != DiscGolfRules.Basket.NONE:
-				_add_hit(hits, f.time, 1 if contact == DiscGolfRules.Basket.BOUNCE else 0)
+				_add_hit(hits, f.time, 1 if contact in [DiscGolfRules.Basket.BOUNCE, DiscGolfRules.Basket.TOP] else 0)
 			if contact == DiscGolfRules.Basket.CATCH:
 				f.pos = basket + Vector3(0.0, 0.62, 0.0) + Vector3(f.vel.x, 0.0, f.vel.z).normalized() * 0.08
 				holed = true
@@ -573,6 +574,13 @@ func _simulate(f: DiscFlightRules.Flight, basket: Vector3, c: DiscCourse) -> Arr
 			elif contact == DiscGolfRules.Basket.SPIT:
 				f.pos = prev
 				f.vel = Vector3(-f.vel.x, 0.0, -f.vel.z) * 0.2
+			elif contact == DiscGolfRules.Basket.TOP:  # on the lid / band from above: it slides off the side (D-133)
+				var off := Vector3(prev.x - basket.x, 0.0, prev.z - basket.z)
+				if off.length() < 0.01:
+					off = -Vector3(f.vel.x, 0.0, f.vel.z)
+				off = off.normalized() if off.length() > 0.001 else Vector3.BACK
+				f.pos = prev + Vector3.UP * 0.02
+				f.vel = off * maxf(1.5, Vector2(f.vel.x, f.vel.z).length() * 0.4) + Vector3.UP * 0.8
 			elif contact == DiscGolfRules.Basket.BOUNCE:
 				var radial := Vector3(prev.x - basket.x, 0.0, prev.z - basket.z).normalized()
 				f.pos = prev
@@ -964,3 +972,8 @@ func _process(delta: float) -> void:
 			roll = PI if absf(rolls[rolls.size() - 1]) > PI * 0.5 else 0.0
 		v.node.basis = Basis(Vector3.UP, yaw) * Basis(Vector3.FORWARD, -roll) \
 			* Basis(Vector3.UP, float(v.t) * 40.0 * float(v.hand) * float(v.get("spin", 1.0)) if moving else 0.0)
+
+
+# D-202: is this peer playing here (no weapons meanwhile)?
+func has_player(peer: int) -> bool:
+	return round_active and card.has(peer)

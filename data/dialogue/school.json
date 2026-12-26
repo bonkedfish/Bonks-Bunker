@@ -19,6 +19,40 @@
 			"You're RUINING my attendance record!",
 			"Okay. Okay! No more warnings. Straight to expulsion!"
 		],
+		"hunter_fight_dark": [
+			"Lights out. That's not a threat, that's third period.",
+			"You know what a hall monitor does when the power goes? He keeps walking."
+		],
+		"hunter_fight_spot": [
+			"There you are.",
+			"Got a pass for that corner?",
+			"I can hear you breathing. Everybody breathes."
+		],
+		"hunter_fight_pa": [
+			"Attention, students. Whoever is behind the bleachers: that's a write-up.",
+			"This is your evening announcement. Nobody is picking you up.",
+			"Lost and found has twenty-two pairs of shoes. Come and see if yours fit.",
+			"The breaker is by the doors. I'm telling you because it won't help.",
+			"Chess club is cancelled. You know why."
+		],
+		"hunter_fight_light": [
+			"AH! Who touched that? WHO TOUCHED THAT?",
+			"My eyes. Okay. That's tampering. That's a real one."
+		],
+		"hunter_fight_again": [
+			"Enough. Off. I like you better in the dark.",
+			"You used your light. I'm using my switch."
+		],
+		"hunter_fight_brawl": [
+			"No gun. No bat. Just gym class.",
+			"Dodgeball, people! Eyes up!",
+			"Twenty-two walked in here and sat DOWN.",
+			"I waxed this floor. I waxed it every Sunday."
+		],
+		"hunter_fight_reset": [
+			"And that's everybody. Attendance closed.",
+			"Doors are open. They always come back."
+		],
 		"hunter_fight_death": [
 			"...They said... the shirt would... stay clean...",
 			"Tell them... I filled... the number..."

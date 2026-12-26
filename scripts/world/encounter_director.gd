@@ -47,6 +47,27 @@ func _ready() -> void:
 		var d: Dictionary = (raw[id] as Dictionary).duplicate(true)
 		d["id"] = id
 		defs[id] = d
+	_preload_npc_models()
+
+
+# 12-19: the encounter NPCs' body files start loading on a worker thread now, so the first site with a person in it
+# doesn't stall the game while the model file is read (a 600 ms hitch on the open road). The loader keeps them.
+func _preload_npc_models() -> void:
+	var cm: Dictionary = DataLoader.load_json(CharacterAnimator.DATA_PATH)
+	var models: Dictionary = cm.get("models", {})
+	var seen := {}
+	for d: Dictionary in defs.values():
+		var npc: Dictionary = d.get("npc", {})
+		if npc.is_empty():
+			continue
+		var nd := DataLoader.load_json("res://data/npcs/%s.json" % str(npc.get("id", "")))
+		var m: Dictionary = models.get(str(nd.get("model", "")), {})
+		var path := str(m.get("path", "")) if m.has("path") else ("%s/%s" % [cm.get("kit_dir", ""), m.get("gltf", "")] if m.has("gltf") else "")
+		if path == "" or seen.has(path) or not ResourceLoader.exists(path):
+			continue
+		seen[path] = str(nd.model)
+		ResourceLoader.load_threaded_request(path)
+	CharacterAnimator.warm_clips(seen.values(), false)  # D-213: their clips too, off the main thread
 
 
 func _process(delta: float) -> void:
@@ -454,9 +475,7 @@ func _ambush(slot: int, site_seed: int) -> void:
 func _hide_npc(slot: int) -> void:
 	if not sites.has(slot):
 		return
-	var npc := (sites[slot] as Node).get_node_or_null("Npc")
-	if npc:
-		npc.queue_free()
+	(sites[slot] as EncounterSite).hide_npc()
 
 
 @rpc("authority", "call_local", "reliable")

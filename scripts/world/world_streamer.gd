@@ -5,15 +5,20 @@
 #   nobody yet (menu): the spawn hint (the bunker)
 # Full-detail cells within near_radius are loaded on a background thread and added one per frame; the
 # cell a body is standing in is loaded immediately if it's missing (so nobody falls through the world).
-# Cells beyond near_radius + unload_margin are freed. Low-detail shells cover every other cell out to the
+# Cells beyond near_radius + unload_margin are hidden and freed a piece per frame (D-191). Low-detail shells cover every other cell out to the
 # graphics tier's view distance (hidden where the full cell is loaded).
 # Generated cells contain no networked nodes, so each peer streams on its own. Landmarks stay resident.
 # Shared looks (D-115): the baked cells carry their own copies of the ground and street materials, so each near
 # cell's Terrain/Mesh and Street_<surface> meshes are pointed at the shared materials in materials_dir as it is
 # added - a change to data/art/streets.json (refresh_street_materials) then reaches every cell without a re-bake.
+# D-143: the Water mesh is pointed at the shared water.tres the same way (data/map/water.json "shader").
 # Perf: a cell add (or blocking load) slower than slow_ms is printed and kept in slow_events for tests.
+# D-172: a near cell's geometry goes on render layer 11 (CELL_LAYER) so interior lamps and flashlights can leave the
+# big merged cell meshes out of their shadow passes.
 # Depends on: CellGrid, DataLoader, Graphics autoload, data/map/streaming.json, the cell index.
 extends Node3D
+
+const CELL_LAYER := 1024  # D-172 render layer 11: the streamed map cells (everything else stays on layer 1)
 
 signal cell_loaded(cell: Vector2i)
 signal cell_unloaded(cell: Vector2i)
@@ -38,6 +43,7 @@ var _timer := 0.0
 var _positions := PackedVector3Array()
 var slow_events := PackedStringArray()
 var _shared_mats: Dictionary = {}  # mesh node name -> Material (D-115)
+var _trash: Array[Node] = []  # D-191 unloaded near cells, hidden, being freed bit by bit
 
 
 func _ready() -> void:
@@ -97,6 +103,27 @@ func _process(delta: float) -> void:
 			break
 		var item: Array = _ready_queue.pop_front()
 		_add_cell(item[0], item[1], item[2])
+	if not _trash.is_empty():
+		_free_some(float(_cfg.get("free_budget_ms", 2.0)))
+
+
+# D-191: unloaded near cells are freed in small pieces (a subtree of at most ~32 children at a time) within
+# budget_ms per frame instead of a whole cell (thousands of nodes) in one frame.
+func _free_some(budget_ms: float) -> void:
+	var t0 := Time.get_ticks_usec()
+	while not _trash.is_empty() and (Time.get_ticks_usec() - t0) < budget_ms * 1000.0:
+		var cell: Node = _trash[0]
+		if not is_instance_valid(cell):
+			_trash.pop_front()
+			continue
+		if cell.get_child_count() == 0:
+			_trash.pop_front()
+			cell.free()
+			continue
+		var n: Node = cell
+		while n.get_child(-1).get_child_count() > 32:
+			n = n.get_child(-1)  # down to a child with few children of its own
+		n.get_child(-1).free()
 
 
 func _update() -> void:
@@ -119,7 +146,10 @@ func _update() -> void:
 			_request(c, false)
 	for c: Vector2i in near_loaded.keys():
 		if not _keep_near.has(c):
-			near_loaded[c].queue_free()
+			var gone: Node3D = near_loaded[c]
+			gone.visible = false  # D-191: freed a little each frame (_free_some), not all at once
+			gone.process_mode = Node.PROCESS_MODE_DISABLED
+			_trash.append(gone)
 			near_loaded.erase(c)
 			cell_unloaded.emit(c)
 	for c: Vector2i in _want_far:
@@ -131,6 +161,12 @@ func _update() -> void:
 			_far_loaded.erase(c)
 		else:
 			_far_loaded[c].visible = not near_loaded.has(c)
+
+
+# D-195: true once nothing is loading or waiting to be added and the cell under `at` is in (menu cinematic and
+# loading screen wait on this).
+func settled_at(at: Vector3) -> bool:
+	return grid == null or (_pending.is_empty() and _ready_queue.is_empty() and near_loaded.has(grid.cell_of(at)))
 
 
 func _gather_positions() -> void:
@@ -196,6 +232,8 @@ func _add_cell(c: Vector2i, far: bool, scene: PackedScene) -> void:
 		if _far_loaded.has(c):
 			_far_loaded[c].visible = false
 		_use_shared_materials(node)
+		for g: Node in node.find_children("*", "GeometryInstance3D", true, false):
+			(g as GeometryInstance3D).layers = CELL_LAYER  # D-172 so interior lamps / flashlights can skip them as shadow casters
 		cell_loaded.emit(c)
 	_note_slow("add", c, far, t0)
 
@@ -207,6 +245,11 @@ func _use_shared_materials(cell: Node) -> void:
 	var terrain := cell.get_node_or_null("Terrain/Mesh") as MeshInstance3D
 	if terrain:
 		terrain.material_override = _shared("ground", dir)
+	var water := cell.get_node_or_null("Water") as MeshInstance3D  # D-143: the water look too
+	if water:
+		var wm := _shared("water", dir)
+		if wm:
+			water.material_override = wm
 	for n in cell.get_children():
 		if n is MeshInstance3D and str(n.name).begins_with("Street_"):
 			var m := _shared(str(n.name).trim_prefix("Street_").to_lower().insert(0, "street_"), dir)

@@ -3,7 +3,7 @@
 	"display_name": "Hollis",
 	"dialogue_tree": "enc_digger_talk",
 	"bark_prefix": "encdig_",
-	"model": "survivor_sam",
+	"model": "ev_digger",
 	"talk_range": 3.2,
 	"subtitle_range": 18.0,
 	"greet_range": 10.0,

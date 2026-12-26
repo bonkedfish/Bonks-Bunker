@@ -5,7 +5,7 @@
 class_name DiscGolfRules
 extends RefCounted
 
-enum Basket { NONE, CATCH, SPIT, BOUNCE }
+enum Basket { NONE, CATCH, SPIT, BOUNCE, TOP }
 
 const COURSES_PATH := "res://data/discgolf/courses.json"
 const COURSE_SCHEMA := {"name": TYPE_STRING, "landmark": TYPE_STRING, "box": TYPE_ARRAY, "bounds": TYPE_ARRAY, "holes": TYPE_ARRAY}
@@ -54,9 +54,28 @@ static func par_total(course: Dictionary) -> int:
 	return total
 
 
-# Disc at rel (relative to the basket's base) moving at speed, previous position prev_rel.
+# Disc at rel (relative to the basket's base) moving at speed, previous position prev_rel. The step between them is
+# checked every 4 cm (a fast disc moved ~40 cm per step and could skip the chains or the band). BOUNCE = off the
+# tray side, the pole or the top band (rim_radius_m reaches the band's edge plus the disc's radius); TOP = came down
+# onto the band / lid from above and slides off.
 static func basket_contact(rel: Vector3, prev_rel: Vector3, speed: float, t: Dictionary) -> Basket:
+	var n := maxi(1, ceili(rel.distance_to(prev_rel) / 0.04))
+	var q := prev_rel
+	for k in range(1, n + 1):
+		var p := prev_rel.lerp(rel, float(k) / n)
+		var hit := _contact_at(p, q, speed, t)
+		if hit != Basket.NONE:
+			return hit
+		q = p
+	return Basket.NONE
+
+
+static func _contact_at(rel: Vector3, prev_rel: Vector3, speed: float, t: Dictionary) -> Basket:
 	var d := Vector2(rel.x, rel.z).length()
+	if d <= float(t.rim_radius_m) and rel.y >= float(t.band_low_m) and rel.y <= float(t.top_m):
+		if prev_rel.y > float(t.band_high_m) or rel.y > float(t.band_high_m):
+			return Basket.TOP
+		return Basket.BOUNCE
 	var r := float(t.catch_radius_m)
 	if rel.y >= float(t.tray_low_m) and rel.y <= float(t.chains_high_m) and d <= r:
 		var came_from_side := Vector2(prev_rel.x, prev_rel.z).length() > r and prev_rel.y < float(t.chains_low_m)

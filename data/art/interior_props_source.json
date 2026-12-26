@@ -1,0 +1,11 @@
+{
+	"note": "12-12 interior props (user-approved download, about 250 models): every Poly Haven model in one of `categories` and none of `exclude`, at `resolution`, into out_dir/<id>/ by tools/assets/fetch_interior_props. Poly Haven is CC0 (no credit needed). The props themselves (which go where, scale, variation) are in data/art/interior_props.json.",
+	"source": "Poly Haven (polyhaven.com), CC0",
+	"assets_url": "https://api.polyhaven.com/assets?t=models",
+	"api_files_url": "https://api.polyhaven.com/files/%s",
+	"resolution": "1k",
+	"out_dir": "res://assets/props/polyhaven",
+	"user_agent": "KearneyRPG-asset-import/0.1 (personal Godot game project)",
+	"categories": ["furniture", "seating", "table", "shelves", "bed", "appliances", "electronics", "lighting", "decorative", "wall decoration", "vases", "dishes", "food", "books", "office", "containers", "tools", "props", "instrument", "potted plants"],
+	"exclude": ["nature", "rocks", "trees", "plants", "ground cover", "grass", "flowers", "succulent", "buildings", "structures", "ships", "weapons", "firearms", "creature", "rigged"]
+}

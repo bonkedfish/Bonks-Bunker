@@ -38,6 +38,8 @@ func _check() -> String:
 	for k in ["grass2", "dirt"]:
 		if layers.has(k):
 			textures.append(layers[k])
+	if data.ground.has("shoulder"):
+		textures.append(data.ground.shoulder.texture)
 	if data.has("decay"):
 		textures.append(data.decay.edge_texture)
 	for t in textures:
@@ -79,6 +81,7 @@ func make_surface_material(id: String) -> ShaderMaterial:
 	m.set_shader_parameter("joint_spacing_m", float(s.joint_spacing_m))
 	m.set_shader_parameter("centre_joint", bool(s.centre_joint))
 	m.set_shader_parameter("line_wear", float(data.line_wear))
+	m.set_shader_parameter("paint_chips", float(data.get("paint_chips", 0.0)))  # D-148
 	var d: Dictionary = s.get("decay", {})
 	if not d.is_empty():
 		var shared: Dictionary = data.decay
@@ -107,10 +110,28 @@ func make_ground_material() -> ShaderMaterial:
 			m.set_shader_parameter(k, float(l[k]))
 		var t: Array = l.layer_tint
 		m.set_shader_parameter("layer_tint", Color(t[0], t[1], t[2]))
+	var mud: Dictionary = g.get("mud", {})  # D-136
+	if not mud.is_empty():
+		m.set_shader_parameter("mud_color", Color(mud.color[0], mud.color[1], mud.color[2]))
+		m.set_shader_parameter("mud_damp", float(mud.damp))
+	var sh: Dictionary = g.get("shoulder", {})  # D-141 worn edge beside paving
+	if not sh.is_empty():
+		_set_maps(m, "shoulder", str(sh.texture))
+		m.set_shader_parameter("shoulder_tile_m", float(sh.tile_m))
+		m.set_shader_parameter("shoulder_m", float(sh.width_m))
+		m.set_shader_parameter("shoulder_dirt_m", float(sh.dirt_m))
+		var st: Array = sh.get("tint", [1.0, 1.0, 1.0])
+		m.set_shader_parameter("shoulder_tint", Color(st[0], st[1], st[2]))
 	var far: Dictionary = g.get("far", {})  # D-120: hides the tiling in the distance
 	for k: String in far:
 		m.set_shader_parameter({"start_m": "far_start_m", "end_m": "far_end_m", "tile_mult": "far_tile_mult",
 			"amount": "far_amount"}.get(k, k), float(far[k]))
+	var mo: Dictionary = g.get("mottle", {})  # D-166 clumps and greener patches so the ground isn't one flat colour
+	for k: String in mo:
+		if k == "green_tint":
+			m.set_shader_parameter(k, Color(mo[k][0], mo[k][1], mo[k][2]))
+		elif k != "note":
+			m.set_shader_parameter(k, float(mo[k]))
 	return m
 
 
@@ -122,19 +143,11 @@ func _set_maps(m: ShaderMaterial, prefix: String, texture: String) -> void:
 	m.set_shader_parameter(prefix + "_arm", load(dir + "/arm.jpg"))
 
 
-# Pitched roofs: photo shingles multiplied by each roof's vertex colour; mesh UV is in metres.
-func make_pitched_roof_material() -> ORMMaterial3D:
+# Pitched roofs: photo shingles coloured by each roof's vertex colour; mesh UV is in metres (D-218: shaders/house_roof.gdshader).
+func make_pitched_roof_material() -> ShaderMaterial:
 	var r: Dictionary = data.pitched_roof
-	var dir := "%s/%s" % [data.textures_dir, r.texture]
-	var m := ORMMaterial3D.new()
-	m.albedo_texture = load(dir + "/albedo.jpg")
-	m.normal_enabled = true
-	m.normal_texture = load(dir + "/normal.jpg")
-	m.orm_texture = load(dir + "/arm.jpg")
-	m.vertex_color_use_as_albedo = true
-	m.cull_mode = BaseMaterial3D.CULL_DISABLED
-	m.uv1_scale = Vector3.ONE / float(r.tile_m)
-	m.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
+	var m := _shader_material("res://shaders/house_roof.gdshader", r.texture, float(r.tile_m), [1.0, 1.0, 1.0])
+	m.set_shader_parameter("sun_side", BuildingLooks.sun_side())
 	return m
 
 

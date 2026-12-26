@@ -9,6 +9,7 @@
 #                                     {slot: uid}, next: uid} - rolled weapons / armor; missing = old save, its
 #                                     weapon counts in items become instances on load) } }
 #   bonk:       { position: [x,y,z], health }            (empty until first save)
+#   companions: { id: { position, health } }   (optional, D-217; missing = an older save, where Bonk was always with you)
 #   drops:      [[item_id, count, x, y, z(, gear instance)], ...] oldest first (optional, D-046; items dropped into
 #               the world; a dropped weapon / armor piece keeps its instance, D-087)
 #   quests:     { flag: int } (optional, D-054; the party's quest flags + counters, incl. boss_<id>_dead)
@@ -16,6 +17,8 @@
 #   disc_wear: { player_key: { disc_id: 0..1 } } (optional, D-119; how beaten in each player's discs are)
 #   bikes: { taken: [cell bike id], parked: { bike id: {model, scheme, fuel, pos [x, y, z], yaw, tipped} } } (optional, D-083:
 #          motorcycles players moved, and which cells' own bikes are gone)
+#   horde_doors: { slammed: [door id] } (optional, D-155: house doors a horde slammed open; missing = none)
+#   (D-156: bottle caps are the bottle_cap item in each player's items; missing = 0)
 # Zombies are not saved (they respawn). Bump VERSION and add a step to migrate() when the shape changes.
 # Depends on: ItemDB (to drop items that no longer exist).
 class_name SaveFormat

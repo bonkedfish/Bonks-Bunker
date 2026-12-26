@@ -1,0 +1,7 @@
+{
+	"note": "D-164 clothes wearing in over time and bodily wobble. wear (CharacterWeather, every peer from what it sees): grime +1 per grime_per_m_inv metres walked outside (x2 in rain, more in dust), up to max_grime, rain rinses it over rinse_s; blood + blood_per_hp per 100 health lost, fading over blood_fade_s; a hit of at least tear_min_hit (share of 100 health) tears the clothes (tear_per_hp per 100 lost, up to max_tear) - tears stay until the body is replaced (respawn). wobble (GearWobble): springy lag on the worn gear (backpack, bedroll, pouches, holster, zombie rags: player_gear.json / character_models.json entries with 'wobble': [stiffness, damping, max_deg]) and on long hair (hair_recolor.gdshader, hair below hair_from x body height swings, full at hair_to) within range_m of the camera, at most max_bodies; graphics tier cloth_wobble (off on low).",
+	"wear": {"grime_per_m_inv": 1500.0, "max_grime": 0.8, "rinse_s": 400.0, "blood_per_hp": 1.2, "blood_fade_s": 900.0,
+		"tear_min_hit": 0.15, "tear_per_hp": 0.6, "max_tear": 0.7},
+	"wobble": {"range_m": 35.0, "max_bodies": 12, "hair_stiffness": 40.0, "hair_damping": 7.0, "hair_max_m": 0.08,
+		"hair_from": 0.9, "hair_to": 0.78}
+}

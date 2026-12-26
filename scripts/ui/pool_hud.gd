@@ -16,6 +16,7 @@ var _last := ""
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	anchor_left = 0.5
+	add_to_group("bottom_prompts")  # D-211 captions move above it
 	anchor_right = 0.5
 	anchor_top = 1.0
 	anchor_bottom = 1.0
@@ -65,3 +66,7 @@ func _rect(pos: Vector2, sz: Vector2, col: Color) -> ColorRect:
 	r.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(r)
 	return r
+
+
+func prompt_rects() -> Array[Rect2]:
+	return [get_global_rect()]

@@ -24,6 +24,7 @@
 class_name BikeRider
 extends Node3D
 
+const StepSmoother := preload("res://scripts/player/step_smoother.gd")
 const FLAG_JUMP := 1
 const FLAG_SPRINT := 2
 const FLAG_CROUCH := 4
@@ -34,6 +35,8 @@ const LOOK_LIMIT := 2.6
 const RECENTER_AFTER := 1.2
 const RECENTER_RATE := 1.8
 const ZOMBIE_HIT_COOLDOWN := 0.6
+const SNAP_INTERVAL := 0.05  # the player Sync's replication_interval (scenes/player.tscn)
+const HIP_OVER_SEAT := 0.1  # D-204: hip joint height over the seat surface for a seated adult
 
 var net_ride := ""
 var net_state := PackedFloat32Array([0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0.3, 0.3, 0, 0, 0])
@@ -56,8 +59,11 @@ var _t: Dictionary = {}
 var _ride_seen := ""
 var _pivot: Node3D
 var _frame: Node3D  # D-124: the bike body on its suspension (child of _pivot; the wheels stay on _pivot)
+var _sit := Vector3.ZERO  # D-204: the seat contact point (BikeMesh.seat_point)
 var _accel := 0.0     # host / owner: smoothed m/s^2 along the heading
 var _ground_vy := 0.0
+var _climb := 0.0     # D-214 m gained in one go: a curb never throws the bike in the air
+var _smooth := StepSmoother.new()  # D-214 the camera eases over curbs
 var _vis_fork := 0.3
 var _vis_shock := 0.3
 var _vis_slide := 0.0
@@ -80,6 +86,11 @@ var _hits: Dictionary = {}  # host: zombie instance id -> msec of the last hit
 var _hint_cd := 0.0
 var _heard_gear := 0
 var _body_ready := false
+var _snap_t := PackedFloat64Array()  # D-204 other players' bikes: arrival time of each host snapshot ...
+var _view_clock := 0.0  # D-204: advances by the frame delta (even, like the frames on screen), kept on the wall clock
+var _last_arrival := 0.0
+var _interval := SNAP_INTERVAL
+var _snap_s: Array[PackedFloat32Array] = []  # ... and its net_state, drawn NetClock.INTERP_DELAY behind like positions
 
 @onready var player: Node = get_parent()
 
@@ -90,6 +101,52 @@ func _ready() -> void:
 	_h_heading.resize(HISTORY)
 	_h_pitch.resize(HISTORY)
 	($"../Health" as Health).damaged.connect(_on_damaged)
+	var psync: MultiplayerSynchronizer = player.get_node_or_null("Sync")
+	if psync:
+		psync.synchronized.connect(_on_snapshot)
+
+
+# D-204: other players' bikes used to ease toward the NEWEST host numbers while the rider's position is drawn
+# INTERP_DELAY in the past - lean / heading ran ahead of the body and stepped with each packet. Now each snapshot is
+# kept and the bike is drawn at the same moment as its rider.
+func _on_snapshot() -> void:
+	if multiplayer.is_server() or player.is_local or not mounted:
+		return
+	# Arrival times jitter with the network; the host sends every SNAP_INTERVAL, so each snapshot is stamped one
+	# interval after the last, eased slowly toward when it really arrived (stays in step, without the jitter).
+	var now := Time.get_ticks_usec() / 1000000.0
+	var stamp := now
+	if not _snap_t.is_empty():
+		var gap := now - _last_arrival
+		if gap < 0.25:  # the real send interval (a host frame or two over SNAP_INTERVAL), learnt slowly
+			_interval = lerpf(_interval, clampf(gap, 0.02, 0.15), 0.05)
+		stamp = _snap_t[-1] + _interval
+		stamp += (now - stamp) * 0.05
+		if absf(now - stamp) > 0.25:  # a long gap or a stall: start over from the real time
+			stamp = now
+	_last_arrival = now
+	_snap_t.append(stamp)
+	_snap_s.append(net_state.duplicate())
+	if _snap_t.size() > 24:
+		_snap_t.remove_at(0)
+		_snap_s.remove_at(0)
+
+
+func _sampled_state() -> PackedFloat32Array:
+	if _snap_t.is_empty():
+		return net_state
+	var at := _view_clock - NetClock.INTERP_DELAY
+	for i in range(_snap_t.size() - 1, 0, -1):
+		if _snap_t[i - 1] <= at:
+			var span := _snap_t[i] - _snap_t[i - 1]
+			var t := 1.0 if span <= 0.0 else clampf((at - _snap_t[i - 1]) / span, 0.0, 1.0)
+			var a := _snap_s[i - 1]
+			var b := _snap_s[i]
+			var out := a.duplicate()
+			for k in mini(a.size(), b.size()):
+				out[k] = lerp_angle(a[k], b[k], t) if k == 1 else lerpf(a[k], b[k], t)
+			return out
+	return _snap_s[0]
 
 
 # --- host ----------------------------------------------------------------------------------------
@@ -275,11 +332,11 @@ func simulate(move: Vector2, flags: int, gear: int) -> void:
 	player.rotation.y = heading
 	player.head.rotation.y = wrapf(player.yaw - heading, -PI, PI)
 	var fwd := Vector3(-sin(heading), 0.0, -cos(heading))
-	if not on_floor:
-		vy -= player._gravity * dt
+	vy = BikeRules.ride_vy(vy, on_floor, _climb, player._gravity, dt)
 	player.velocity = fwd * float(_s.speed) + Vector3.UP * vy
 	player.move_and_slide()
 	var after: float = Vector3(player.velocity.x, 0.0, player.velocity.z).dot(fwd)
+	_climb = BikeRules.climb_after(_climb, player.global_position.y - y0, player.is_on_floor())
 	# D-124 chassis: how much harder the ground pushed the bike up this tick (a landing is its fall speed).
 	var now_floor: bool = player.is_on_floor()
 	var gvy: float = (player.global_position.y - y0) / maxf(dt, 0.0001) if on_floor and now_floor else 0.0
@@ -429,15 +486,21 @@ func _process(delta: float) -> void:
 		_vis_slide = float(_s.slide)
 		_vis_skid = float(_s.skid)
 		_vis_accel = _accel
-	else:  # other players' bikes: ease toward the host's numbers
-		_vis_heading = lerp_angle(_vis_heading, net_state[1], k)
-		_vis_pitch = lerpf(_vis_pitch, net_state[2], k)
-		_vis_lean = lerpf(_vis_lean, net_state[4], k)
-		_vis_fork = lerpf(_vis_fork, net_state[10], k)
-		_vis_shock = lerpf(_vis_shock, net_state[11], k)
-		_vis_slide = lerpf(_vis_slide, net_state[12], k)
-		_vis_skid = lerpf(_vis_skid, net_state[13], k)
-		_vis_accel = lerpf(_vis_accel, net_state[14], k)
+	else:  # other players' bikes: the host's numbers at the moment the rider is drawn (D-204)
+		var wall := Time.get_ticks_usec() / 1000000.0
+		_view_clock += delta  # the CPU's frame times wobble (6 / 14 ms) even when the screen shows frames evenly
+		_view_clock += (wall - _view_clock) * 0.05
+		if absf(wall - _view_clock) > 0.2:
+			_view_clock = wall
+		var st := _sampled_state()
+		_vis_heading = st[1]
+		_vis_pitch = st[2]
+		_vis_lean = st[4]
+		_vis_fork = st[10]
+		_vis_shock = st[11]
+		_vis_slide = st[12]
+		_vis_skid = st[13]
+		_vis_accel = lerpf(_vis_accel, st[14], k)  # noisy (m/s^2): still smoothed
 		player.rotation.y = _vis_heading
 		player.head.rotation.y = wrapf(player.net_yaw - _vis_heading, -PI, PI)
 	var gear_now := int(_s.gear) if local_sim else int(net_state[6])
@@ -460,7 +523,13 @@ func _process(delta: float) -> void:
 	for w in _wheels:
 		w.rotation.x -= speed / float(_b.shape.wheel_r) * delta
 	var shift := BikeRules.rider_shift(_vis_lean, _vis_accel, _vis_pitch, 0.0, float(_b.lean_deg), _t)
-	var seat := Transform3D(Basis(Vector3.BACK, -shift.x), Vector3(shift.z, float(_b.shape.get("rider_y", 0.3)), 0.1 + shift.y))
+	# D-204: the body placed so its hip joint sits HIP_OVER_SEAT above the seat top (measured from the ride clip each
+	# frame); it used to be a fixed height per bike, which left the hips 0.25 m down inside the bike.
+	var at := Vector3(0, 0.3, 0.1)
+	var hip: Vector3 = player.body.ride_hip
+	if hip != Vector3.INF:
+		at = _sit + Vector3(0, HIP_OVER_SEAT + float(_b.shape.get("rider_y", 0.0)), 0) - hip
+	var seat := Transform3D(Basis(Vector3.BACK, -shift.x), at + Vector3(shift.z, 0, shift.y))
 	player.body.transform = _pivot.transform * _frame.transform * seat
 	var inv := seat.affine_inverse()  # bar grips and pegs in the rider's own frame (D-124 pose)
 	player.body.set_ride_pose(inv * _grips[0], inv * _grips[1], inv * _pegs[0], inv * _pegs[1], _tuck)
@@ -493,17 +562,20 @@ func _owner_view(delta: float, speed: float) -> void:
 			dist = maxf(from.distance_to(hit.position) - 0.25, 0.4)
 		cam.position = CAM_3P.normalized() * dist
 		if not _body_ready:
-			_body_ready = player.body.set_model(player._model_id())
+			_body_ready = player.body.skeleton() != null or player.body.set_model(player._model_id())  # D-211 already dressed
 		player.body.visible = true
 		player.body.update(delta, false, false, player.health.current, false, false)
 	else:
 		cam.position = Vector3.ZERO
 		player.body.visible = false
+	cam.position.y += _smooth.step(player.global_position, player.is_on_floor(), delta)
 
 
 # Mount / dismount on this peer, from net_ride.
 func _apply_ride() -> void:
 	_ride_seen = net_ride
+	_snap_t.clear()
+	_snap_s.clear()
 	var on := net_ride != ""
 	if on:
 		var parts := net_ride.split("|")
@@ -562,6 +634,7 @@ func _build_visual() -> void:
 	mi.visibility_range_end = 250.0
 	_frame.add_child(mi)
 	_grips = BikeMesh.grips(model)
+	_sit = BikeMesh.seat_point(model)
 	_pegs = BikeMesh.pegs(model)
 	_tuck = deg_to_rad(float((_t.get("rider_tuck_deg", {}) as Dictionary).get(str(_b.shape.bars), 10.0)))
 	for a: Vector3 in BikeMesh.axles(model):

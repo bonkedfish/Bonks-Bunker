@@ -1,0 +1,19 @@
+{
+	"note": "D-152 decorative animals (every peer runs its own, never synced, no gameplay effect): crows and pigeons pecking on the ground and perched on the power lines, stray dogs and cats, squirrels. Pooled, only near the local camera: a spawn try every spawn_every_s puts a group (flock [min, max]) of one kind at spawn_ring_m [min, max] from the camera on open ground; they despawn past despawn_m. cap = most on the ground at once and wire_birds_max = most perched on wires, both x the graphics tier's 'animals' (low 0.5). spook_m: the local player this close (or a gunshot within scare_m) and they go - birds fly up and away (fly_s then gone), dogs / cats / squirrels run away at run_mps. Birds and squirrels come out by day only (night < day_max_night). scale = size, colors = base colours (each animal gets a random brightness tint_range). gait = gait / flap radians per metre (run) or per second (fly).",
+	"spawn_every_s": 1.0,
+	"spawn_ring_m": [16.0, 42.0],
+	"despawn_m": 70.0,
+	"cap": 16,
+	"wire_birds_max": 10,
+	"wire_reach_m": 45.0,
+	"scare_m": 45.0,
+	"day_max_night": 0.5,
+	"tint_range": [0.75, 1.15],
+	"kinds": {
+		"crow": {"body": "bird", "weight": 1.0, "flock": [2, 5], "day_only": true, "on_wires": true, "spook_m": 8.0, "walk_mps": 0.35, "run_mps": 0.0, "fly_mps": 7.0, "fly_s": 6.0, "scale": 1.15, "gait": 16.0, "colors": [[0.05, 0.05, 0.06]]},
+		"pigeon": {"body": "bird", "weight": 1.2, "flock": [3, 7], "day_only": true, "on_wires": true, "spook_m": 5.5, "walk_mps": 0.3, "run_mps": 0.0, "fly_mps": 6.0, "fly_s": 5.0, "scale": 0.9, "gait": 19.0, "colors": [[0.46, 0.48, 0.53], [0.38, 0.39, 0.43], [0.58, 0.56, 0.53]]},
+		"dog": {"body": "dog", "weight": 0.3, "flock": [1, 2], "day_only": false, "on_wires": false, "spook_m": 14.0, "walk_mps": 1.1, "run_mps": 7.5, "fly_mps": 0.0, "fly_s": 0.0, "scale": 1.0, "gait": 4.5, "colors": [[0.42, 0.3, 0.18], [0.12, 0.1, 0.09], [0.62, 0.5, 0.34]]},
+		"cat": {"body": "cat", "weight": 0.45, "flock": [1, 1], "day_only": false, "on_wires": false, "spook_m": 9.0, "walk_mps": 0.6, "run_mps": 6.0, "fly_mps": 0.0, "fly_s": 0.0, "scale": 1.0, "gait": 7.0, "colors": [[0.15, 0.14, 0.13], [0.6, 0.38, 0.18], [0.55, 0.55, 0.55]]},
+		"squirrel": {"body": "squirrel", "weight": 0.6, "flock": [1, 2], "day_only": true, "on_wires": false, "spook_m": 6.0, "walk_mps": 0.5, "run_mps": 4.5, "fly_mps": 0.0, "fly_s": 0.0, "scale": 1.0, "gait": 14.0, "colors": [[0.45, 0.3, 0.18], [0.38, 0.36, 0.33]]}
+	}
+}

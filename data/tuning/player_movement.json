@@ -16,5 +16,8 @@
 	"swim_speed_mult": 0.45,
 	"swim_vertical_speed": 1.5,
 	"swim_buoyancy": 2.0,
-	"fall_rescue_seconds": 8.0
+	"fall_rescue_seconds": 8.0,
+	"fall_safe_m": 5.0,
+	"fall_deadly_m": 15.0,
+	"fall_min_damage": 8.0
 }

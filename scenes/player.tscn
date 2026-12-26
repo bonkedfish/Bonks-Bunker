@@ -129,6 +129,12 @@ properties/29/replication_mode = 2
 properties/30/path = NodePath("Weapons:net_swings")
 properties/30/spawn = true
 properties/30/replication_mode = 2
+properties/31/path = NodePath(".:net_climbing")
+properties/31/spawn = true
+properties/31/replication_mode = 2
+properties/32/path = NodePath("Weapons:net_charging")
+properties/32/spawn = true
+properties/32/replication_mode = 2
 
 [node name="Player" type="CharacterBody3D"]
 collision_layer = 2

@@ -1,0 +1,91 @@
+{
+	"note": "D-197 sign fonts from Google Fonts (github.com/google/fonts), SIL Open Font License 1.1 / Apache 2.0: free to ship inside the game. Fetched by tools/assets/fetch_fonts.tscn into assets/fonts/<id>.ttf.",
+	"base_url": "https://raw.githubusercontent.com/google/fonts/main/",
+	"fonts": {
+		"alfa_slab": {
+			"path": "ofl/alfaslabone/AlfaSlabOne-Regular.ttf",
+			"license": "OFL",
+			"use": "slab serif: carved wood, Copperfields"
+		},
+		"bebas": {
+			"path": "ofl/bebasneue/BebasNeue-Regular.ttf",
+			"license": "OFL",
+			"use": "tall bold sans: storefronts, Brix"
+		},
+		"staatliches": {
+			"path": "ofl/staatliches/Staatliches-Regular.ttf",
+			"license": "OFL",
+			"use": "retro condensed caps: The Other Side"
+		},
+		"lobster": {
+			"path": "ofl/lobster/Lobster-Regular.ttf",
+			"license": "OFL",
+			"use": "bold script: Gillies, diners"
+		},
+		"pacifico": {
+			"path": "ofl/pacifico/Pacifico-Regular.ttf",
+			"license": "OFL",
+			"use": "brush script"
+		},
+		"lilita": {
+			"path": "ofl/lilitaone/LilitaOne-Regular.ttf",
+			"license": "OFL",
+			"use": "chunky rounded: Big Apple"
+		},
+		"overpass": {
+			"path": "ofl/overpass/Overpass%5Bwght%5D.ttf",
+			"license": "OFL",
+			"use": "highway gothic look: street signs, park wayfinding"
+		},
+		"marker": {
+			"path": "apache/permanentmarker/PermanentMarker-Regular.ttf",
+			"license": "Apache-2.0",
+			"use": "spray paint / marker: graffiti, banners"
+		},
+		"oswald": {
+			"path": "ofl/oswald/Oswald%5Bwght%5D.ttf",
+			"license": "OFL",
+			"use": "condensed sans: schools, offices, pools"
+		},
+		"playfair": {
+			"path": "ofl/playfairdisplay/PlayfairDisplay%5Bwght%5D.ttf",
+			"license": "OFL",
+			"use": "serif: Merryman, country club, park plaques"
+		},
+		"stencil": {
+			"path": "ofl/blackopsone/BlackOpsOne-Regular.ttf",
+			"license": "OFL",
+			"use": "stencil: shelters, triage, military"
+		},
+		"typewriter": {
+			"path": "apache/specialelite/SpecialElite-Regular.ttf",
+			"license": "Apache-2.0",
+			"use": "typewriter: notes, paper signs"
+		},
+		"righteous": {
+			"path": "ofl/righteous/Righteous-Regular.ttf",
+			"license": "OFL",
+			"use": "retro rounded: fast food, gas stations"
+		},
+		"monoton": {
+			"path": "ofl/monoton/Monoton-Regular.ttf",
+			"license": "OFL",
+			"use": "neon tube lettering"
+		},
+		"rye": {
+			"path": "ofl/rye/Rye-Regular.ttf",
+			"license": "OFL",
+			"use": "western woodtype: RV park, co-op"
+		},
+		"anton": {
+			"path": "ofl/anton/Anton-Regular.ttf",
+			"license": "OFL",
+			"use": "heavy condensed: stadium, scoreboards"
+		},
+		"roboto_condensed": {
+			"path": "ofl/robotocondensed/RobotoCondensed%5Bwght%5D.ttf",
+			"license": "OFL",
+			"use": "D-211 captions (Fallout 4's subtitle font)"
+		}
+	}
+}

@@ -1,0 +1,17 @@
+{
+	"note": "How to dress a body in community-pack clothes (tested, D-212): run fit_outfits.py with --recipes on a file like this. 'export' = the MakeHuman export of the same body to start from (gives skin, eyes, shoes, skeleton); the clothes it came with are dropped piece by piece; each new garment is cloned from its clothing mesh ('like', which must stay listed before being dropped - dropping happens at the end). Copy the diffuse / normal textures into assets/characters/makehuman_parts/textures first and credit them in the README there. Tuning: a crumpled or sagging piece needs more 'hold' (0.01-0.03 keeps it near its modelled shape), a gaping zip 'rim_pin' 1, cloth that shows through needs more gap_m; 'cut_under_m' hides what lies under a piece except that far from its edges. 'mhclo' paths start at the repo root or are absolute.",
+	"recipes": {
+		"trousers": {"drape": false, "gap_m": 0.004, "smooth": 2},
+		"tee": {"drape": true, "subdivide": 1, "gap_m": 0.005, "hem_gap_m": 0.007, "waist_scale": 1.05, "bend": 0.00005, "friction": 0.15, "smooth": 8, "collar_pin": 0.5, "cut_under_m": 0.045},
+		"jacket": {"drape": true, "subdivide": 0, "gap_m": 0.006, "hold": 0.03, "rim_pin": 1.0, "smooth": 8, "collar_pin": 0.5, "cut_under_m": 0.045}
+	},
+	"outfits": {
+		"npc_example_female_avg": {"body": "female_avg", "export": "outfit_casual_female_avg", "garments": [
+			{"mesh": "female_casualsuit01", "made_for": "neutral", "parts": [{"pick": "rest", "recipe": "drop"}]},
+			{"mesh": "npc_jeans", "like": "female_casualsuit01", "mhclo": "../ext/data/clothes/punkduck_female_tight_jeans/punkduck_female_tight_jeans.mhclo", "parts": [{"pick": "rest", "recipe": "trousers"}]},
+			{"mesh": "npc_tee", "like": "female_casualsuit01", "mhclo": "../ext/data/clothes/joepal_crude_t-shirt_female/joepal_crude_t-shirt_female.mhclo", "parts": [{"pick": "rest", "recipe": "tee", "change": {"hold": 0.01, "gap_m": 0.007, "waist_scale": 1.08, "length_m": 0.03}}]}]},
+		"npc_example_male_avg": {"body": "male_avg", "export": "outfit_casual_male_avg", "garments": [
+			{"mesh": "male_casualsuit01", "made_for": "own", "parts": [{"pick": "rest", "recipe": "drop"}]},
+			{"mesh": "npc_coveralls", "like": "male_casualsuit01", "mhclo": "../ext/data/clothes/elvs_male_coveralls_1/elvs_male_coveralls_1.mhclo", "parts": [{"pick": "rest", "recipe": "jacket"}]}]}
+	}
+}

@@ -1,0 +1,532 @@
+{
+	"note": "D-219 the grain elevator by 27th Street and Grand Avenue (user: \"make that as realistic as possible\", climbable). Local frame = map axes (x east, z south, metres), origin map (3430, -2117), y 0 = the lot. \"measured\" = USGS 2021 LiDAR tile 9405 + NAIP aerial (ground 653.2 m): two rows of 15 silos, pitch 5.85 m, roof 36.7 m, belt gallery 39.3 m, headhouse 57.3 m, outside leg 51 m, two steel bins, dryer, sheds, the 76 x 78 m flat storage. Not to scale with reality: the gallery ends 9 m earlier (landing of ladder B), canopy and sheds 1 m narrower for walking. Built by tools/landmarks/build_bunge_elevator.tscn.",
+	"out_path": "res://world/landmarks/bunge_elevator.scn",
+	"measured": {
+		"silos": {
+			"count": 15,
+			"pitch": 5.85,
+			"first_z": -27.0,
+			"x_west": -4.325,
+			"x_east": 1.525,
+			"roof_y": 36.7,
+			"end": [-2.0, 60.4, 3.05]
+		},
+		"annex": [-6.6, -47.8, 15.6, -29.9],
+		"control_room": [9.4, -46.6, 15.6, -38.2],
+		"room_top": 4.3,
+		"room_gaps": [[5.8, 0.65, 0.0, 2.3], [2.2, 1.2, 1.0, 2.3]],
+		"shoulders": [[-5.2, -47.6, 0.0, -36.2, 46.7], [0.0, -47.6, 4.2, -44.3, 46.7]],
+		"headhouse": [0.0, -44.3, 8.9, -34.3, 57.3],
+		"windows": [
+			[2.6, 51.5, -34.28, 0, 1.7, 2.2],
+			[6.4, 51.5, -34.28, 0, 1.7, 2.2],
+			[2.6, 43.0, -34.28, 0, 1.7, 2.2],
+			[6.4, 43.0, -34.28, 0, 1.7, 2.2],
+			[8.92, 51.8, -37.0, 90, 1.6, 2.1],
+			[-0.02, 51.5, -37.2, -90, 1.7, 2.2],
+			[-0.02, 51.5, -41.6, -90, 1.7, 2.2],
+			[2.6, 51.5, -44.32, 180, 1.7, 2.2],
+			[6.4, 51.5, -44.32, 180, 1.7, 2.2],
+			[-5.22, 42.0, -39.5, -90, 1.6, 2.0],
+			[-5.22, 42.0, -44.2, -90, 1.6, 2.0],
+			[-2.6, 42.0, -36.18, 0, 1.6, 2.0]
+		],
+		"bins": [[1.0, -60.5, 3.5, 33.0, 35.3], [-2.3, -52.3, 3.9, 33.0, 35.6]],
+		"leg": [17.1, -36.2, 2.2, 51.0],
+		"dryer": [-16.6, -40.5, 1.9, 13.3],
+		"sheds": [[-12.6, -45.0, -6.6, -38.0, 16.7], [-13.2, -50.6, -6.6, -45.0, 8.9], [-13.2, -38.0, -6.6, -30.2, 8.9], [9.7, -55.4, 18.0, -48.1, 9.0]],
+		"canopy": [-11.2, -10.0, -7.6, 57.0, 5.0],
+		"dump_shed": [17.6, -46.0, 23.1, -29.0, 5.6],
+		"scale_office": [10.7, -24.4, 16.2, -17.4, 3.4],
+		"flat_storage": {
+			"rect": [62.0, -166.0, 138.0, -88.0],
+			"eave_y": 6.0,
+			"ridge_y": 17.2,
+			"ridge_z": -127.0,
+			"doors": [82.0, 118.0],
+			"tower": [38.0, -167.0, 2.4, 21.0],
+			"pit_house": [42.0, -174.0, 49.5, -160.5, 6.0],
+			"conveyor": [[39.4, 15.2, -166.2], [62.0, 16.6, -152.2], [97.0, 18.3, -129.6]]
+		}
+	},
+	"gallery": {
+		"rect": [-3.4, -31.0, 0.5, 54.4],
+		"height": 2.6,
+		"bays": 20,
+		"gaps_w": [
+			[4.0, 0.7],
+			[19.0, 0.7],
+			[45.0, 0.7],
+			[74.0, 0.7],
+			[12.0, 1.4, 1.0, 1.9],
+			[28.0, 1.4, 1.0, 1.9],
+			[36.0, 1.4, 1.0, 1.9],
+			[54.0, 1.4, 1.0, 1.9],
+			[63.0, 1.4, 1.0, 1.9]
+		],
+		"gaps_e": [
+			[4.0, 0.7],
+			[19.0, 0.7],
+			[45.0, 0.7],
+			[74.0, 0.7],
+			[12.0, 1.4, 1.0, 1.9],
+			[28.0, 1.4, 1.0, 1.9],
+			[36.0, 1.4, 1.0, 1.9],
+			[54.0, 1.4, 1.0, 1.9],
+			[63.0, 1.4, 1.0, 1.9]
+		],
+		"gaps_ends": [[2.9, 0.62]],
+		"belt_gaps": [-27.0, -12.0, 14.0, 43.0]
+	},
+	"ladders": {
+		"a": {
+			"at": -3.6,
+			"face": 4.55,
+			"levels": [0.0, 9.2, 18.4, 27.5, 36.7]
+		},
+		"b": {
+			"at": -2.0,
+			"face": 63.5,
+			"levels": [0.0, 9.2, 18.4, 27.5, 36.7]
+		},
+		"c": {
+			"at": -42.6,
+			"face": 8.95,
+			"levels": [36.7, 47.0, 57.3]
+		},
+		"mats": {"ladder": "ladder_steel", "cage": "cage_paint", "rail": "rail_paint", "grate": "grate", "frame": "frame_steel"}
+	},
+	"materials": {
+		"grate": {"shader": "res://shaders/steel_grate.gdshader"},
+		"slab": {"worn": "concrete", "color": [0.42, 0.4, 0.36], "drips": 0.8, "cracks": 0.9, "grime": 0.7},
+		"drive": {"worn": "concrete", "color": [0.39, 0.37, 0.33], "tile_m": 4.0, "cracks": 1.0, "grime": 0.8, "trod": 0.7, "rings": 0.8, "shadows": false},
+		"gravel": {"worn": "soil", "color": [0.43, 0.39, 0.32], "tile_m": 2.2, "shadows": false},
+		"galv": {
+			"worn": "iron_sheet",
+			"color": [0.6, 0.62, 0.62],
+			"metallic": 0.35,
+			"roughness": 0.55,
+			"rust": 0.6
+		},
+		"galv_roof": {
+			"worn": "iron_sheet",
+			"color": [0.56, 0.57, 0.56],
+			"metallic": 0.3,
+			"roughness": 0.6,
+			"rust": 0.8
+		},
+		"gallery": {
+			"worn": "iron_sheet",
+			"color": [0.58, 0.59, 0.57],
+			"rust": 0.9,
+			"drips": 1.0
+		},
+		"gallery_roof": {
+			"worn": "iron_sheet",
+			"color": [0.5, 0.49, 0.47],
+			"rust": 1.0
+		},
+		"hall_wall": {
+			"worn": "iron_sheet",
+			"color": [0.7, 0.7, 0.66],
+			"rust": 0.35,
+			"drips": 0.9,
+			"grime": 0.7
+		},
+		"hall_roof": {
+			"worn": "iron_sheet",
+			"color": [0.72, 0.73, 0.72],
+			"rust": 0.45,
+			"drips": 0.6
+		},
+		"hall_trim": {
+			"worn": "paint_metal",
+			"color": [0.4, 0.42, 0.43]
+		},
+		"hall_door": {
+			"worn": "iron_sheet",
+			"color": [0.46, 0.5, 0.5],
+			"rust": 0.7
+		},
+		"shed_wall": {
+			"worn": "iron_sheet",
+			"color": [0.6, 0.59, 0.54],
+			"rust": 1.0,
+			"drips": 1.0
+		},
+		"soot_steel": {
+			"worn": "iron_sheet",
+			"color": [0.13, 0.12, 0.11],
+			"rust": 0.9,
+			"drips": 0.8
+		},
+		"rust": {
+			"worn": "rust",
+			"color": [0.36, 0.2, 0.12]
+		},
+		"frame_steel": {
+			"worn": "paint_metal",
+			"color": [0.34, 0.35, 0.34],
+			"rust": 0.8
+		},
+		"ladder_steel": {
+			"worn": "paint_metal",
+			"color": [0.46, 0.46, 0.44],
+			"rust": 0.7
+		},
+		"cage_paint": {
+			"worn": "paint_metal",
+			"color": [0.62, 0.5, 0.14],
+			"rust": 0.9,
+			"peel": 0.8
+		},
+		"rail_paint": {
+			"worn": "paint_metal",
+			"color": [0.68, 0.54, 0.13],
+			"rust": 0.8,
+			"peel": 0.7
+		},
+		"grate_solid": {
+			"worn": "steel",
+			"color": [0.3, 0.3, 0.29]
+		},
+		"sash": {
+			"worn": "paint_metal",
+			"color": [0.3, 0.33, 0.3],
+			"rust": 0.9
+		},
+		"pane": {
+			"worn": "glass",
+			"color": [0.42, 0.48, 0.47],
+			"alpha": 0.55,
+			"dirt": 0.9
+		},
+		"glass": {
+			"worn": "glass",
+			"color": [0.42, 0.48, 0.47],
+			"alpha": 0.5,
+			"dirt": 0.9,
+			"broken": 0.5
+		},
+		"void_dark": {
+			"worn": "plain_dark",
+			"color": [0.035, 0.035, 0.035]
+		},
+		"plain_black": {
+			"worn": "plastic",
+			"color": [0.05, 0.05, 0.05],
+			"visible_m": 90.0
+		},
+		"belt": {
+			"worn": "rubber",
+			"color": [0.1, 0.1, 0.1]
+		},
+		"machine_green": {
+			"worn": "paint_metal",
+			"color": [0.24, 0.36, 0.3],
+			"rust": 0.7,
+			"peel": 0.7
+		},
+		"machine_grey": {
+			"worn": "paint_metal",
+			"color": [0.45, 0.46, 0.45],
+			"visible_m": 90.0
+		},
+		"corn": {
+			"worn": "soil",
+			"color": [0.66, 0.5, 0.22],
+			"tile_m": 0.9
+		},
+		"tie_wood": {
+			"worn": "planks",
+			"color": [0.24, 0.18, 0.13]
+		},
+		"tarp": {
+			"worn": "canvas",
+			"color": [0.22, 0.33, 0.36]
+		},
+		"car_brown": {
+			"worn": "paint_metal",
+			"color": [0.36, 0.19, 0.13],
+			"rust": 1.0,
+			"drips": 1.0
+		},
+		"car_grey": {
+			"worn": "paint_metal",
+			"color": [0.5, 0.5, 0.47],
+			"rust": 1.0,
+			"drips": 1.0
+		},
+		"trailer_red": {
+			"worn": "paint_metal",
+			"color": [0.46, 0.13, 0.1],
+			"rust": 0.8,
+			"drips": 0.8
+		},
+		"trailer_white": {
+			"worn": "paint_metal",
+			"color": [0.7, 0.69, 0.64],
+			"rust": 0.7,
+			"drips": 1.0
+		},
+		"trailer_green": {
+			"worn": "paint_metal",
+			"color": [0.15, 0.3, 0.18],
+			"rust": 0.7
+		},
+		"tyre_rubber": {
+			"worn": "rubber",
+			"color": [0.07, 0.07, 0.07]
+		},
+		"scale_deck": {
+			"worn": "steel",
+			"color": [0.36, 0.36, 0.35],
+			"rust": 0.6
+		},
+		"office_wall": {"worn": "wood_painted", "color": [0.62, 0.6, 0.52], "peel": 0.7},
+		"roof_tar": {
+			"worn": "flat_roof",
+			"color": [0.3, 0.29, 0.27]
+		},
+		"office_floor": {
+			"worn": "lino",
+			"color": [0.5, 0.47, 0.4],
+			"color_b": [0.24, 0.25, 0.24],
+			"checker_m": 0.305
+		},
+		"office_wood": {
+			"worn": "wood",
+			"color": [0.42, 0.29, 0.17],
+			"visible_m": 70.0
+		},
+		"office_vinyl": {
+			"worn": "leather",
+			"color": [0.36, 0.14, 0.1],
+			"visible_m": 70.0
+		},
+		"paper_old": {
+			"worn": "paper",
+			"color": [0.8, 0.77, 0.66],
+			"visible_m": 45.0
+		},
+		"paper_blue": {
+			"worn": "paper",
+			"color": [0.18, 0.3, 0.52],
+			"visible_m": 45.0
+		},
+		"crate_board": {"worn": "wood", "color": [0.5, 0.37, 0.23], "visible_m": 110.0},
+		"bench_wood": {
+			"worn": "wood",
+			"color": [0.44, 0.3, 0.18],
+			"visible_m": 90.0
+		},
+		"pegboard": {
+			"worn": "osb",
+			"color": [0.52, 0.4, 0.26],
+			"visible_m": 90.0
+		},
+		"copper": {
+			"worn": "brass",
+			"color": [0.72, 0.36, 0.2],
+			"visible_m": 60.0
+		},
+		"brass_old": {
+			"worn": "brass",
+			"color": [0.62, 0.48, 0.22],
+			"visible_m": 60.0
+		},
+		"cap_blue": {
+			"worn": "plastic",
+			"color": [0.1, 0.22, 0.46],
+			"visible_m": 60.0
+		},
+		"tool_red": {
+			"worn": "paint_metal",
+			"color": [0.58, 0.12, 0.09],
+			"visible_m": 60.0
+		},
+		"dish_white": {
+			"worn": "paint_metal",
+			"color": [0.74, 0.73, 0.69],
+			"visible_m": 250.0
+		},
+		"solar_blue": {
+			"worn": "plastic",
+			"color": [0.05, 0.08, 0.18],
+			"roughness": 0.18
+		},
+		"book_red": {
+			"worn": "paper",
+			"color": [0.42, 0.12, 0.1],
+			"visible_m": 45.0
+		},
+		"book_green": {
+			"worn": "paper",
+			"color": [0.13, 0.28, 0.18],
+			"visible_m": 45.0
+		},
+		"book_blue": {
+			"worn": "paper",
+			"color": [0.12, 0.19, 0.36],
+			"visible_m": 45.0
+		},
+		"book_tan": {
+			"worn": "paper",
+			"color": [0.62, 0.5, 0.32],
+			"visible_m": 45.0
+		},
+		"sheet_old": {
+			"worn": "fabric",
+			"color": [0.66, 0.63, 0.55],
+			"visible_m": 70.0
+		},
+		"blanket_navy": {
+			"worn": "fabric",
+			"color": [0.16, 0.2, 0.32],
+			"visible_m": 70.0
+		},
+		"trunk_green": {
+			"worn": "paint_metal",
+			"color": [0.22, 0.27, 0.17],
+			"visible_m": 70.0
+		},
+		"drum_blue": {
+			"worn": "plastic",
+			"color": [0.12, 0.25, 0.42]
+		},
+		"scope_green": {
+			"color": [0.2, 0.9, 0.5],
+			"emission": [0.25, 1.0, 0.5, 1.4],
+			"shadows": false,
+			"visible_m": 70.0
+		},
+		"led_amber": {
+			"color": [1.0, 0.6, 0.2],
+			"emission": [1.0, 0.55, 0.15, 2.2],
+			"shadows": false,
+			"visible_m": 70.0
+		},
+		"bulb_warm": {
+			"color": [1.0, 0.8, 0.5],
+			"emission": [1.0, 0.72, 0.38, 3.0],
+			"shadows": false,
+			"visible_m": 260.0
+		},
+		"beacon_red": {
+			"color": [1.0, 0.2, 0.1],
+			"emission": [1.0, 0.12, 0.06, 4.0],
+			"shadows": false
+		}
+	},
+	"yard": {
+		"ground": [
+			[4.4, -68, 26, 40, 0.03, "drive"],
+			[-20, -68, -6.5, 66, 0.025, "gravel"],
+			[-6.5, -68, 4.4, -47, 0.025, "gravel"],
+			[26, -68, 50, 18, 0.025, "gravel"],
+			[-6.5, 57, 4.4, 66, 0.025, "gravel"],
+			[33, -178, 62, -84, 0.025, "gravel"],
+			[62, -88, 138, -84, 0.025, "gravel"],
+			[4.4, 40, 16, 50, 0.025, "gravel"]
+		],
+		"siding": {
+			"x": -15.6,
+			"z0": -22.0,
+			"z1": 60.0,
+			"cars": [[6.0, "car_brown"], [25.0, "car_grey"]]
+		},
+		"trailers": [[25.5, 5.0, 24.0, "trailer_red"], [13.0, 17.0, -38.0, "trailer_white"], [33.0, -30.0, 8.0, "trailer_green"]],
+		"barriers": [[17.5, -2.0, 80.0], [13.0, 3.2, 65.0], [20.5, -12.5, 0.0], [9.0, 9.5, 20.0], [27.5, -16.0, 5.0], [14.0, -29.5, 90.0], [25.0, -24.0, 40.0]],
+		"corn": [
+			[20.4, -26.5, 2.6, 1.3, 0.02],
+			[-13.4, 20.4, 1.5, 0.75, 0.02],
+			[-13.4, 43.8, 1.7, 0.85, 0.02],
+			[16.0, -28.0, 1.3, 0.55, 0.02],
+			[43.0, -155.0, 3.4, 1.8, 0.02],
+			[20.4, -46.5, 1.6, 0.6, 0.02]
+		],
+		"barrels": [
+			[8.2, -17.0, "drum_blue"],
+			[8.9, -17.4, "rust"],
+			[24.2, -30.5, "rust"],
+			[24.0, -31.4, "machine_green"],
+			[-9.4, -28.6, "rust"],
+			[-10.1, -28.9, "rust"],
+			[7.0, 26.0, "rust"],
+			[31.0, -8.0, "rust"]
+		],
+		"crates": [
+			[12.6, -15.6, 1.0, 12, 0.0],
+			[13.7, -15.4, 1.0, -8, 0.0],
+			[13.1, -15.5, 0.9, 30, 1.0],
+			[7.2, -21.5, 0.9, 20, 0.0],
+			[22.0, -3.6, 1.1, 35, 0.0],
+			[29.5, -1.0, 1.0, 5, 0.0]
+		]
+	},
+	"camp": {
+		"chalk": {
+			"pos": [8.985, 38.55, -37.95],
+			"size": [5.4, 2.7]
+		},
+		"lights_path": [
+			[4.3, 38.6, -6.0],
+			[4.3, 38.6, -14.5],
+			[4.3, 38.6, -23.6],
+			[4.7, 39.2, -31.0],
+			[9.1, 39.4, -34.4],
+			[15.3, 39.0, -38.0],
+			[11.7, 39.0, -40.9],
+			[14.6, 39.2, -46.7],
+			[9.4, 39.2, -47.5]
+		]
+	},
+	"signs": [
+		{"text": "LADDER A\nTHE MANLIFT KNOWS WHAT IT DID", "pos": [5.2, 2.2, -6.0], "yaw_deg": 90, "size": 26, "style": "warning", "mount": "free", "visible_m": 45.0},
+		{"text": "MANLIFT\nOUT OF ORDER\nDO NOT ASK", "pos": [9.75, 1.9, -38.33], "yaw_deg": 180, "size": 20, "style": "paper", "mount": "free", "visible_m": 25.0},
+		{"text": "ALL TRUCKS\nSTOP AT SCALE", "pos": [16.32, 2.75, -19.2], "yaw_deg": 90, "size": 34, "style": "warning", "mount": "free", "visible_m": 70.0},
+		{"text": "CORN 0.00\nBEANS 0.00\nSCREAMS FREE", "pos": [16.32, 1.75, -23.7], "yaw_deg": 90, "size": 20, "style": "chalk", "mount": "free", "visible_m": 40.0},
+		{"text": "DANGER\nENGULFMENT HAZARD", "pos": [4.62, 1.9, 14.0], "yaw_deg": 90, "size": 30, "style": "warning", "mount": "free", "visible_m": 60.0},
+		{"text": "I AM UP HERE.\nBRING A QUESTION, NOT AN OPINION.  - D", "pos": [4.58, 38.9, -23.95], "yaw_deg": 0, "size": 20, "style": "scrawl_plank", "mount": "free", "visible_m": 50.0},
+		{"text": "DO NOT TOUCH THE BLUE ONES\n(40 FARADS. YOU WOULD NOT LEARN FROM IT.)", "pos": [11.9, 38.95, -47.33], "yaw_deg": 0, "size": 13, "style": "paper", "mount": "free", "visible_m": 25.0},
+		{"text": "KEARNEY  42 m BELOW YOUR CONCERN", "pos": [8.0, 57.95, -34.42], "yaw_deg": 180, "size": 16, "style": "scrawl_plank", "mount": "free", "visible_m": 30.0}
+	],
+	"lights": [
+		{"pos": [12.5, 3.9, -42.5], "color": [1.0, 0.78, 0.5], "energy": 1.2, "range": 8.0},
+		{"pos": [13.5, 3.0, -21.0], "color": [1.0, 0.8, 0.55], "energy": 0.7, "range": 6.0},
+		{"pos": [2.7, 40.6, -27.4], "color": [1.0, 0.72, 0.42], "energy": 1.0, "range": 6.0},
+		{"pos": [-1.2, 38.9, -20.0], "color": [1.0, 0.72, 0.42], "energy": 0.8, "range": 7.0}
+	],
+	"indoor": [
+		{"lo": [9.5, 0.0, -46.5], "hi": [15.4, 4.3, -38.3], "color": [0.34, 0.29, 0.24]},
+		{"lo": [10.9, 0.0, -24.2], "hi": [16.0, 3.4, -17.6], "color": [0.4, 0.37, 0.32]}
+	],
+	"loot": [
+		{"id": "control_lockers", "name": "Motor Room Locker", "table": "toolbox", "pos": [10.0, 0.05, -39.6], "size": [0.5, 1.7, 0.9], "color": [0.3, 0.36, 0.33]},
+		{"id": "scale_desk", "name": "Scale Ticket Drawer", "table": "bar_register", "pos": [11.3, 0.06, -18.2], "size": [0.8, 0.8, 0.5], "color": [0.45, 0.4, 0.32]},
+		{"id": "dump_toolbox", "name": "Pit Crew Toolbox", "table": "toolbox", "pos": [22.5, 0.05, -30.4], "size": [0.9, 0.55, 0.5], "color": [0.55, 0.14, 0.1]},
+		{"id": "gallery_south", "name": "Belt Crew Lunch Cooler", "table": "story_camp", "pos": [-0.2, 36.7, 52.9], "size": [0.6, 0.4, 0.4], "color": [0.18, 0.3, 0.45]},
+		{"id": "gallery_mid", "name": "Gallery Tool Chest", "table": "poi_garage", "pos": [0.05, 36.7, 8.0], "size": [0.5, 0.7, 0.9], "color": [0.5, 0.13, 0.1]},
+		{"id": "hoist_cache", "name": "Hoist House Cache", "table": "ammo_cache", "pos": [4.1, 36.7, -29.2], "size": [0.5, 0.45, 0.8], "color": [0.28, 0.31, 0.2]},
+		{"id": "headhouse_top", "name": "Highest Box in Kearney", "table": "story_stash", "pos": [1.0, 57.3, -35.4], "size": [0.8, 0.5, 0.5], "color": [0.3, 0.32, 0.24]},
+		{"id": "west_shed_bin", "name": "Sample Bin", "table": "junk_pile", "pos": [-9.9, 0.03, -27.6], "size": [1.0, 0.8, 0.7], "color": [0.4, 0.38, 0.33]}
+	],
+	"spawns": [
+		["yard_1", "zombie_shambler", [22.0, 20.0]],
+		["yard_2", "zombie_shambler", [9.0, 30.0]],
+		["yard_3", "zombie_shambler", [-12.8, -12.0]],
+		["yard_4", "zombie_shambler", [36.0, -46.0]],
+		["shed_1", "zombie_shambler", [20.0, -52.0]]
+	],
+	"markers": {
+		"DornSpot": [12.4, 36.72, -40.6, -90],
+		"DornPlayerSpot": [13.6, 36.72, -37.6, 90],
+		"BroadcastSpot": [10.4, 36.72, -36.4, 90],
+		"RailgunSpot": [11.0, 37.62, -46.75, 0],
+		"MastSpot": [4.4, 57.32, -37.2, 0],
+		"DefendSpot": [12.4, 0.05, -12.0, 0],
+		"WaveSouth": [27.0, 0.05, 30.0, 0],
+		"WaveNorth": [34.0, 0.05, -56.0, 0],
+		"WaveEast": [52.0, 0.05, -14.0, 0]
+	}
+}

@@ -1,5 +1,7 @@
 # SubtitleUI — NPC barks and conversation lines as Fallout-style captions (D-034, style D-036):
-# speaker name on top, line underneath, centred low on screen, white text with a dark outline, no box.
+# speaker name on top, line underneath, centred low on screen, white text with a dark outline, no box. Roboto Condensed
+# Bold, Fallout 4's subtitle font (D-211). Captions slide up above whatever prompt or panel is under them: nodes in
+# group "bottom_prompts" give prompt_rects() -> Array[Rect2] (screen space, only what shows now).
 # One speaker at a time: a player's reply shows first, then the NPC's answer.
 # Everyone within the speaking NPC's subtitle_range (sent with each line) sees them (the talker always does). Only the talker gets the
 # reply options; while choosing, the mouse is free and Esc leaves the conversation.
@@ -11,17 +13,22 @@ const MIN_SHOW := 3.0
 const SECONDS_PER_CHAR := 0.05
 const REPLY_MIN_SHOW := 1.2
 const REPLY_SECONDS_PER_CHAR := 0.035
-const TEXT_SIZE := 22
-const OUTLINE_SIZE := 7
+const TEXT_SIZE := 17  # D-211 (was 22)
+const OUTLINE_SIZE := 5
+const FONT := preload("res://assets/fonts/roboto_condensed.ttf")
+const REST_BOTTOM := 90.0   # px up from the bottom edge with nothing in the way
+const PROMPT_GAP := 10.0
+const SLIDE_PX_S := 1400.0
 const TEXT_COLOR := Color(1, 1, 1)
 const OUTLINE_COLOR := Color(0, 0, 0, 0.85)
 const CHOICE_COLOR := Color(0.85, 0.85, 0.85)
 const CHOICE_HOVER := Color(1.0, 0.82, 0.35)
-const MAX_WIDTH := 900.0
+const MAX_WIDTH := 760.0
 
 var choosing := false
 
 var _root: VBoxContainer
+var _font := FontVariation.new()
 var _name: Label
 var _label: Label
 var _choices: VBoxContainer
@@ -35,15 +42,12 @@ var _pending_choices := PackedStringArray()
 var _pending_is_talker := false
 
 
-# Screen y of the top of the caption block while one is showing, else INF (the disc HUD moves above it, D-120).
-func caption_top() -> float:
-	return _root.get_global_rect().position.y if _root and _root.visible else INF
-
-
 func _ready() -> void:
 	add_to_group("subtitles")
 	set_anchors_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_font.base_font = FONT
+	_font.variation_opentype = {"wght": 700}
 	_root = VBoxContainer.new()
 	_root.anchor_left = 0.5
 	_root.anchor_right = 0.5
@@ -51,7 +55,8 @@ func _ready() -> void:
 	_root.anchor_bottom = 1.0
 	_root.offset_left = -MAX_WIDTH * 0.5
 	_root.offset_right = MAX_WIDTH * 0.5
-	_root.offset_bottom = -90.0
+	_root.offset_top = -REST_BOTTOM
+	_root.offset_bottom = -REST_BOTTOM
 	_root.grow_vertical = Control.GROW_DIRECTION_BEGIN
 	_root.alignment = BoxContainer.ALIGNMENT_END
 	_root.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -123,12 +128,38 @@ func _show_bonk_line(speaker: String, text: String, choices: PackedStringArray, 
 func _show_caption(speaker: String, text: String) -> void:
 	_name.text = speaker
 	_label.text = text
-	_root.show()
+	if not _root.visible:
+		_root.show()
+		_set_bottom(_free_bottom())
+
+
+# Screen y the caption block's bottom edge should sit at: the rest line, moved above every prompt it would cover.
+func _free_bottom() -> float:
+	var h := _root.get_combined_minimum_size().y
+	var half := MAX_WIDTH * 0.5
+	var bottom := size.y - REST_BOTTOM
+	var rects: Array[Rect2] = []
+	for n in get_tree().get_nodes_in_group("bottom_prompts"):
+		if (n as CanvasItem).is_visible_in_tree():
+			rects.append_array(n.prompt_rects())
+	rects.sort_custom(func(a: Rect2, b: Rect2) -> bool: return a.end.y > b.end.y)  # lowest first
+	for r: Rect2 in rects:
+		if r.position.x > size.x * 0.5 + half or r.end.x < size.x * 0.5 - half:
+			continue
+		if r.position.y < bottom + PROMPT_GAP and r.end.y > bottom - h - PROMPT_GAP:
+			bottom = r.position.y - PROMPT_GAP
+	return maxf(bottom, h + 8.0)
+
+
+func _set_bottom(y: float) -> void:
+	_root.offset_bottom = y - size.y
+	_root.offset_top = _root.offset_bottom - _root.get_combined_minimum_size().y
 
 
 func _caption_label() -> Label:
 	var l := Label.new()
 	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	l.add_theme_font_override("font", _font)
 	l.add_theme_font_size_override("font_size", TEXT_SIZE)
 	l.add_theme_color_override("font_color", TEXT_COLOR)
 	l.add_theme_color_override("font_outline_color", OUTLINE_COLOR)
@@ -144,7 +175,8 @@ func _choice_button(index: int, text: String) -> Button:
 	b.flat = true
 	b.focus_mode = Control.FOCUS_NONE
 	b.alignment = HORIZONTAL_ALIGNMENT_CENTER
-	b.add_theme_font_size_override("font_size", TEXT_SIZE - 2)
+	b.add_theme_font_override("font", _font)
+	b.add_theme_font_size_override("font_size", TEXT_SIZE - 1)
 	b.add_theme_color_override("font_color", CHOICE_COLOR)
 	b.add_theme_color_override("font_hover_color", CHOICE_HOVER)
 	b.add_theme_color_override("font_pressed_color", CHOICE_HOVER)
@@ -182,12 +214,14 @@ func _unhandled_input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
 	if _pending and _now() >= _pending_at:
 		_pending = false
 		_show_bonk_line(_pending_speaker, _pending_text, _pending_choices, _pending_is_talker)
 	elif _root.visible and not choosing and not _pending and _now() >= _hide_at:
 		_root.hide()
+	if _root.visible:
+		_set_bottom(move_toward(size.y + _root.offset_bottom, _free_bottom(), SLIDE_PX_S * delta))
 
 
 func _near(at: Vector3, heard_m: float) -> bool:

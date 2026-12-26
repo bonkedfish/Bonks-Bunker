@@ -17,9 +17,16 @@
 		"wander_radius": 8.0,
 		"wander_pause": 3.0,
 		"models": [
+			"dead_farmer",
+			"mx_ch10",
+			"dead_nurse",
+			"dead_student",
 			"mx_warzombie",
-			"mx_zombiegirl",
-			"mx_ch10"
+			"dead_waitress",
+			"dead_clerk",
+			"dead_trucker",
+			"dead_coed",
+			"dead_grandpa"
 		]
 	},
 	"hall_monitor": {
@@ -39,10 +46,7 @@
 		"attack_damage": 10.0,
 		"wander_radius": 10.0,
 		"wander_pause": 1.5,
-		"models": [
-			"zombie_arm",
-			"zombie_basic"
-		],
+		"models": ["dead_student", "dead_coed"],
 		"scale": 0.92,
 		"tint": [
 			0.95,
@@ -68,9 +72,7 @@
 		"attack_damage": 34.0,
 		"wander_radius": 5.0,
 		"wander_pause": 3.0,
-		"models": [
-			"zombie_chubby"
-		],
+		"models": ["mx_warrok"],
 		"scale": 1.28,
 		"tint": [
 			0.1,
@@ -96,9 +98,7 @@
 		"attack_damage": 14.0,
 		"wander_radius": 4.0,
 		"wander_pause": 3.0,
-		"models": [
-			"zombie_ribcage"
-		],
+		"models": ["dead_waitress"],
 		"tint": [
 			0.35,
 			0.8,
@@ -129,9 +129,7 @@
 		"attack_damage": 30.0,
 		"wander_radius": 6.0,
 		"wander_pause": 3.0,
-		"models": [
-			"zombie_chubby"
-		],
+		"models": ["mx_warrok"],
 		"scale": 1.7,
 		"tint": [
 			0.95,
@@ -169,9 +167,7 @@
 		"attack_damage": 28.0,
 		"wander_radius": 3.0,
 		"wander_pause": 3.0,
-		"models": [
-			"zombie_ribcage"
-		],
+		"models": ["dead_waitress"],
 		"scale": 1.45,
 		"tint": [
 			0.3,
@@ -240,7 +236,7 @@
 			"cooldown_mult": 0.55
 		},
 		"bark_prefix": "hunter_fight_",
-		"subtitle_range": 45.0,
+		"subtitle_range": 70.0,
 		"drops": {
 			"rifle_hunting": 1,
 			"eagle_keycard": 1,
@@ -371,7 +367,7 @@
 		"wander_radius": 10.0,
 		"wander_pause": 1.5,
 		"models": [
-			"mx_parasite"
+			"dead_runner"
 		],
 		"scale": 0.95,
 		"hearing_mult": 1.6,
@@ -395,7 +391,7 @@
 		"wander_radius": 5.0,
 		"wander_pause": 4.0,
 		"models": [
-			"mx_warrok"
+			"dead_bloater"
 		],
 		"scale": 1.05,
 		"burst": {
@@ -585,9 +581,7 @@
 		"attack_damage": 42.0,
 		"wander_radius": 25.0,
 		"wander_pause": 2.0,
-		"models": [
-			"zombie_chubby"
-		],
+		"models": ["mx_warrok"],
 		"scale": 3.4,
 		"tint": [
 			0.62,
@@ -606,5 +600,8 @@
 			"col_trophy": 1,
 			"ammo_556": 20
 		}
-	}
+	},
+	"zombie_brute": {"name": "Brute", "max_health": 650.0, "walk_speed": 0.75, "chase_speed": 1.6, "turn_speed": 2.6, "sight_range": 22.0, "sight_fov_degrees": 140.0, "close_sense_range": 3.0, "lose_interest_seconds": 10.0, "attack_range": 1.6, "attack_reach": 2.2, "attack_windup": 0.9, "attack_cooldown": 1.8, "attack_damage": 32.0, "wander_radius": 6.0, "wander_pause": 4.0, "models": ["mx_warzombie", "mx_ch10"], "scale": 1.07, "hit_width": 1.15, "drop_table": "zombie_riot"},
+	"zombie_bloater_heavy": {"name": "Heavy Bloater", "max_health": 520.0, "walk_speed": 0.55, "chase_speed": 1.1, "turn_speed": 2.2, "sight_range": 20.0, "sight_fov_degrees": 140.0, "close_sense_range": 3.0, "lose_interest_seconds": 8.0, "attack_range": 1.9, "attack_reach": 2.0, "attack_windup": 0.9, "attack_cooldown": 1.0, "attack_damage": 0.0, "wander_radius": 4.0, "wander_pause": 5.0, "models": ["dead_bloater"], "scale": 1.12, "hit_width": 1.2, "burst": {"radius_m": 6.0, "damage": 70.0, "edge_frac": 0.35}, "drop_table": "zombie_bloater"},
+	"zombie_runner_tall": {"name": "Tall Runner", "max_health": 150.0, "walk_speed": 1.2, "chase_speed": 4.4, "turn_speed": 6.0, "sight_range": 28.0, "sight_fov_degrees": 150.0, "close_sense_range": 3.0, "lose_interest_seconds": 10.0, "attack_range": 1.6, "attack_reach": 2.1, "attack_windup": 0.35, "attack_cooldown": 0.9, "attack_damage": 13.0, "wander_radius": 10.0, "wander_pause": 1.5, "models": ["dead_runner"], "scale": 1.12, "hit_width": 0.9, "hearing_mult": 1.6, "rush_noise": true}
 }

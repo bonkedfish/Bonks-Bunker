@@ -1,4 +1,5 @@
 # ParseCheck — loads the given scripts and prints whether each compiled (parse errors print above). Dev helper.
+# Also walks scripts/, tools/ and tests/ for every other .gd, so new files are checked without editing PATHS.
 extends Node
 
 const PATHS := ["res://scripts/rules/bike_rules.gd", "res://scripts/vehicles/bike_rider.gd", "res://scripts/vehicles/bike_sound.gd", "res://scripts/vehicles/bike_mesh.gd", "res://tests/bike_test.gd", "res://tests/coop_test.gd", "res://scripts/visual/gun_pose.gd", "res://scripts/visual/arm_ik.gd", "res://scripts/visual/character_animator.gd", "res://tests/weapon_anim_test.gd", "res://scripts/rules/gun_feel_rules.gd", "res://scripts/fx/gun_fx.gd", "res://scripts/combat/weapon_holder.gd", "res://scripts/combat/combat_world.gd", "res://scripts/player/player.gd", "res://scripts/player/viewmodel.gd", "res://scripts/ui/hud.gd", "res://scripts/main.gd", "res://scripts/data/weapon_db.gd", "res://tests/gun_feel_test.gd", "res://tools/map_import/house_details.gd", "res://tools/map_import/building_looks.gd", "res://tests/house_look.gd", "res://tests/car_lineup.gd", "res://tools/map_import/vegetation_builder.gd", "res://tools/map_import/build_cells.gd",
@@ -77,7 +78,14 @@ const PATHS := ["res://scripts/rules/bike_rules.gd", "res://scripts/vehicles/bik
 
 func _ready() -> void:
 	var lines := PackedStringArray()
-	for p: String in PATHS:
+	var all: Array = PATHS.duplicate()
+	for root: String in ["res://scripts", "res://tools", "res://tests"]:
+		_walk(root, all)
+	var seen := {}
+	for p: String in all:
+		if seen.has(p):
+			continue
+		seen[p] = true
 		var s := load(p) as Script
 		lines.append("%s %s" % ["OK  " if s != null and s.can_instantiate() else "FAIL", p])
 		print("PARSE: " + lines[-1])
@@ -85,3 +93,12 @@ func _ready() -> void:
 	f.store_string("\n".join(lines))
 	f.close()
 	get_tree().quit()
+
+
+func _walk(dir: String, out: Array) -> void:
+	for f in DirAccess.get_files_at(dir):
+		if f.ends_with(".gd"):
+			out.append(dir + "/" + f)
+	for d in DirAccess.get_directories_at(dir):
+		if not d.begins_with("_") and not d.begins_with("."):
+			_walk(dir + "/" + d, out)

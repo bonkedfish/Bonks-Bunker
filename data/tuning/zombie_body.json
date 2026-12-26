@@ -1,0 +1,247 @@
+{
+	"note": "D-140 zombie size, movement, sound and presence. size = the body's standing height / ref_height_m (a 2.15 m zombie is 1.19). Hit capsule = model height_m x enemy scale (radius 0.35 x size x hit_width); the movement collider stays 1.8 x 0.35 so doorways and the 1.75 m / 0.5 m navmesh keep working. gait: stride_m x size per step (cadence = speed / stride, so bigger = slower steps; CharacterAnimator plays walk / run at the same rate), sway / lurch / bob per step, lean into turns, a pitch kick when it slows. sound: steps pitched (1 / size)^step_pitch_exp and louder by step_db_per_size, groans pitched groan_pitch x (1 / size)^groan_pitch_exp, a throat rumble under the groan within rumble_m; at most max_steps_per_s footfalls heard a second. attack: a hit shoves the player push_mps x size (decaying at push_decay) and shakes the camera shake x size. proportions: bone tweaks if the rig has those bones (names matched case-insensitively at the end of the bone name; D-212 the hunch is in the back only, the neck keeps the clip's angle so faces show). presence: rags (primitive gear on bones, drawn to rag_visible_m; D-212: none on the Mixamo bodies - they hung there like a row of blades, and those models have torn clothes of their own); skin and cloth: data/art/zombie_look.json. D-175 hit: the Body tips back away from the viewer flinch_deg_per_frac x (share of max health the hit took) / size (at most flinch_max_deg) on a spring (spring, damping: overshoots past upright, follow-through); a hit taking stagger_from or more of max health staggers it on the host: speed x stagger_speed for frac x stagger_s_per_frac s (at most stagger_max_s) / size.",
+	"ref_height_m": 1.8,
+	"gait_note": "D-214: feet no longer slide - the walk clips play by the ground covered and FootPlant holds the standing foot (character_models.json stride / foot_plant). The old stride_m / cadence_mult are gone: a step is as long as the clip's on that body. sway_deg over the standing leg, footfall_mps a dip per step (spring dip_spring / dip_damp), limp_* into a bad leg, lurch_deg with the pace, hips_lag_deg / hips_rate how far the body trails a turn. Host: surge = how much of the clip's own speed-up and drag within a step the zombie really moves with (the average stays), speed_up_s / slow_down_s to its speed, turn_slow = share of its speed while it still faces more than turn_slow_deg away.",
+	"gait": {
+		"sway_deg": 3.0,
+		"lurch_deg": 5.0,
+		"size_amp_exp": 0.7,
+		"footfall_mps": 0.28,
+		"dip_spring": 160.0,
+		"dip_damp": 15.0,
+		"limp_deg": 4.5,
+		"limp_dip_m": 0.035,
+		"limp_lift": 0.2,
+		"limp_splay_deg": 24.0,
+		"idle_sway_deg": 2.2,
+		"run_lean_deg": 1.2,
+		"hips_lag_deg": 38.0,
+		"hips_rate": 7.0,
+		"turn_lean_deg": 4.0,
+		"max_turn_lean_deg": 9.0,
+		"lean_rate": 5.0,
+		"stop_kick_deg": 3.0,
+		"stop_spring": 14.0,
+		"stop_damp": 5.0,
+		"max_stop_deg": 9.0,
+		"surge": 0.75,
+		"speed_up_s": 0.55,
+		"slow_down_s": 0.35,
+		"turn_slow": 0.4,
+		"turn_slow_deg": 60.0
+	},
+	"posture_note": "D-214 ZombiePosture, from net_style: stoop / side / hang / tilt = this body's own bend of back, neck and head; limp_chance a dragged leg (the rest limp a little), stiff_chance an arm that just hangs. watch: it follows a player it has noticed (notice_m close by, or while it moves faster than notice_speed x its walk speed, or attacks) with eyes at eye_share of its height, up to look_yaw_deg, taking them in every look_gap_s. reach: chasing within reach_m the arms come up towards the face, to reach_first of the way at once, all of it at reach_full_m (no_arm_chance: only when on top of you; one_arm_chance one only; late_chance the second one late). bent: share of the stoop a model that already stands bent goes without. stance: how far apart the feet stand against the idle clips' (they were made on a wide-legged creature: 0.88 m apart). brisk_stoop_deg: more stoop, and arms that hardly swing, in the faster walk (its legs are a living man's clip). detail_m: beyond it only the fixed bends show.",
+	"posture": {
+		"detail_m": 26.0,
+		"stoop_deg": [2, 16],
+		"side_deg": 7.0,
+		"hang_deg": [0, 34],
+		"tilt_deg": 16.0,
+		"bent": {"mx_warrok": 0.9, "mx_parasite": 0.6},
+		"stance": [0.38, 0.68],
+		"brisk_stoop_deg": 17.0,
+		"limp_chance": 0.4,
+		"stiff_chance": 0.4,
+		"no_arm_chance": 0.3,
+		"one_arm_chance": 0.3,
+		"late_chance": 0.2,
+		"chest_share": 0.25,
+		"eye_share": 0.9,
+		"look_yaw_deg": 75.0,
+		"daze_yaw_deg": 32.0,
+		"look_gap_s": [0.12, 0.6],
+		"look_spring": 8.0,
+		"daze_spring": 2.6,
+		"reach_m": 7.5,
+		"reach_full_m": 2.5,
+		"reach_first": 0.75,
+		"reach_rate": 1.8,
+		"notice_m": 6.0,
+		"notice_speed": 1.3
+	},
+	"sound": {
+		"step_m": 16.0,
+		"max_steps_per_s": 10.0,
+		"step_pitch_exp": 1.2,
+		"step_db_per_size": 6.0,
+		"groan_pitch": 0.86,
+		"groan_pitch_exp": 1.3,
+		"groan_db_per_size": 4.0,
+		"rumble_m": 9.0,
+		"rumble_chance": 0.7
+	},
+	"attack": {
+		"push_mps": 2.2,
+		"push_decay": 9.0,
+		"shake": 0.3,
+		"strikes_note": "D-214 strikes: cut from the model's clips; from / contact / to = seconds in the clip: the blow (contact) is timed to land when attack_windup ends, played from as far back as fits (never faster than rate_max), then on to `to` at `after` speed. lean_deg = how far the body falls into it (x miss_lean_mult for miss_hold_s when it hits nobody). ranged: what a spitter does.",
+		"strikes": {
+			"slam": {"clip": "attack", "from": 0.55, "contact": 1.46, "to": 2.25, "rate_max": 1.35, "after": 1.1, "weight": 1.0, "lean_deg": 9.0},
+			"swing_r": {"clip": "punch", "from": 0.45, "contact": 1.25, "to": 1.75, "rate_max": 1.4, "after": 1.0, "weight": 1.0, "lean_deg": 5.0},
+			"swing_l": {"clip": "punch_b", "from": 0.45, "contact": 1.25, "to": 1.75, "rate_max": 1.4, "after": 1.0, "weight": 1.0, "lean_deg": 5.0},
+			"back_r": {"clip": "punch", "from": 1.42, "contact": 1.86, "to": 2.45, "rate_max": 1.2, "after": 1.0, "weight": 0.5, "lean_deg": 6.0},
+			"back_l": {"clip": "punch_b", "from": 1.42, "contact": 1.86, "to": 2.45, "rate_max": 1.2, "after": 1.0, "weight": 0.5, "lean_deg": 6.0},
+			"bite": {"clip": "grab", "from": 0.35, "contact": 0.98, "to": 1.6, "rate_max": 1.4, "after": 0.9, "weight": 0.8, "lean_deg": 6.0}
+		},
+		"ranged": ["bite"],
+		"blend_in_s": 0.14,
+		"blend_out_s": 0.4,
+		"lean_spring": 190.0,
+		"lean_damping": 17.0,
+		"lean_hold_s": 0.12,
+		"miss_hold_s": 0.45,
+		"miss_lean_mult": 2.1,
+		"rise_blend_s": 0.8,
+		"swipe_event": "zombie_swipe"
+	},
+	"proportions": {
+		"head": {
+			"names": [
+				"Head"
+			],
+			"scale": 0.86
+		},
+		"shoulders": {
+			"names": [
+				"LeftArm",
+				"RightArm",
+				"UpperArm.L",
+				"UpperArm.R",
+				"upperarm_l",
+				"upperarm_r"
+			],
+			"stretch": 1.3
+		},
+		"elbows": {
+			"names": [
+				"LeftForeArm",
+				"RightForeArm",
+				"LowerArm.L",
+				"LowerArm.R",
+				"lowerarm_l",
+				"lowerarm_r"
+			],
+			"stretch": 1.1
+		},
+		"wrists": {
+			"names": [
+				"LeftHand",
+				"RightHand",
+				"Hand.L",
+				"Hand.R",
+				"hand_l",
+				"hand_r"
+			],
+			"stretch": 1.12
+		},
+		"hunch": {
+			"names": [
+				"Spine2",
+				"Chest",
+				"UpperChest",
+				"spine_03"
+			],
+			"hunch_deg": 9.0,
+			"axis": [
+				1.0,
+				0.0,
+				0.0
+			]
+		}
+	},
+	"presence": {
+		"rag_visible_m": 30.0,
+		"rags_mixamo": [],
+		"rags_kit": [
+			{
+				"rag": true,
+				"shape": "rag",
+				"bone": "Torso",
+				"pos": [
+					0.04,
+					-0.25,
+					0.14
+				],
+				"rot_deg": [
+					8,
+					0,
+					6
+				],
+				"size": [
+					0.26,
+					0.3,
+					0.012
+				],
+				"color": [
+					0.09,
+					0.08,
+					0.07
+				]
+			},
+			{
+				"rag": true,
+				"shape": "rag",
+				"bone": "Torso",
+				"pos": [
+					-0.05,
+					0.05,
+					-0.17
+				],
+				"rot_deg": [
+					-10,
+					0,
+					-9
+				],
+				"size": [
+					0.3,
+					0.34,
+					0.012
+				],
+				"color": [
+					0.11,
+					0.1,
+					0.08
+				]
+			}
+		]
+	},
+	"hit": {
+		"flinch_deg_per_frac": 120.0,
+		"flinch_max_deg": 16.0,
+		"spring": 90.0,
+		"damping": 10.0,
+		"stagger_from": 0.15,
+		"stagger_s_per_frac": 2.5,
+		"stagger_max_s": 0.8,
+		"stagger_speed": 0.3,
+		"clip_from_s": 0.52,
+		"clip_s": 0.6,
+		"bones_m": 30.0,
+		"spring_part": 105.0,
+		"damping_part": 9.5,
+		"max_part_rad": 1.15,
+		"max_dip_m": 0.24,
+		"power_floor": 0.18,
+		"power_gain": 1.5,
+		"power_max": 0.9,
+		"kinds": {
+			"shot": 1.0,
+			"pellets": 1.25,
+			"melee": 1.3,
+			"other": 0.6
+		},
+		"parts_note": "D-214 springs per struck part, x the hit's power (power_floor + power_gain x share of max health, x kinds, / size, at most power_max rad): head = head snaps, chest / twist = torso bends and turns away, whip = the head lags behind it, arm = the arm is thrown, belly = folds over, leg_dip_m / belly_dip_m = knees give (m), leg_lean / tilt = the whole body leans. Bones only within bones_m of the camera. clip_from_s / clip_s: the stagger clip for hits of stagger_from or more.",
+		"parts": {
+			"head": 2.3,
+			"chest": 1.5,
+			"twist": 1.7,
+			"whip": 0.55,
+			"arm": 1.7,
+			"belly": 1.25,
+			"belly_dip_m": 0.12,
+			"leg_dip_m": 0.55,
+			"leg_lean": 0.4,
+			"tilt": 0.5
+		}
+	}
+}

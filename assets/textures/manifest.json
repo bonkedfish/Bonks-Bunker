@@ -26,17 +26,17 @@
 		"bark_broad": {
 			"maps": {
 				"albedo": {
-					"bytes": 2356592,
+					"bytes": 2356592.0,
 					"file": "albedo.jpg",
 					"url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/bark_brown_02/bark_brown_02_diff_2k.jpg"
 				},
 				"arm": {
-					"bytes": 849538,
+					"bytes": 849538.0,
 					"file": "arm.jpg",
 					"url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/bark_brown_02/bark_brown_02_arm_2k.jpg"
 				},
 				"normal": {
-					"bytes": 3707907,
+					"bytes": 3707907.0,
 					"file": "normal.jpg",
 					"url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/bark_brown_02/bark_brown_02_nor_gl_2k.jpg"
 				}
@@ -47,23 +47,44 @@
 		"bark_pine": {
 			"maps": {
 				"albedo": {
-					"bytes": 3167561,
+					"bytes": 3167561.0,
 					"file": "albedo.jpg",
 					"url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/pine_bark/pine_bark_diff_2k.jpg"
 				},
 				"arm": {
-					"bytes": 3084928,
+					"bytes": 3084928.0,
 					"file": "arm.jpg",
 					"url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/pine_bark/pine_bark_arm_2k.jpg"
 				},
 				"normal": {
-					"bytes": 4637035,
+					"bytes": 4637035.0,
 					"file": "normal.jpg",
 					"url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/pine_bark/pine_bark_nor_gl_2k.jpg"
 				}
 			},
 			"page": "https://polyhaven.com/a/pine_bark",
 			"polyhaven_id": "pine_bark"
+		},
+		"blanket_wool": {
+			"maps": {
+				"albedo": {
+					"bytes": 3650614,
+					"file": "albedo.jpg",
+					"url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/poly_wool_herringbone/poly_wool_herringbone_diff_2k.jpg"
+				},
+				"arm": {
+					"bytes": 5200286,
+					"file": "arm.jpg",
+					"url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/poly_wool_herringbone/poly_wool_herringbone_arm_2k.jpg"
+				},
+				"normal": {
+					"bytes": 4048573,
+					"file": "normal.jpg",
+					"url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/poly_wool_herringbone/poly_wool_herringbone_nor_gl_2k.jpg"
+				}
+			},
+			"page": "https://polyhaven.com/a/poly_wool_herringbone",
+			"polyhaven_id": "poly_wool_herringbone"
 		},
 		"brick_red": {
 			"maps": {
@@ -86,6 +107,48 @@
 			"page": "https://polyhaven.com/a/red_bricks_04",
 			"polyhaven_id": "red_bricks_04"
 		},
+		"carpet_dirty": {
+			"maps": {
+				"albedo": {
+					"bytes": 3818108.0,
+					"file": "albedo.jpg",
+					"url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/dirty_carpet/dirty_carpet_diff_2k.jpg"
+				},
+				"arm": {
+					"bytes": 4570721.0,
+					"file": "arm.jpg",
+					"url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/dirty_carpet/dirty_carpet_arm_2k.jpg"
+				},
+				"normal": {
+					"bytes": 4376244.0,
+					"file": "normal.jpg",
+					"url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/dirty_carpet/dirty_carpet_nor_gl_2k.jpg"
+				}
+			},
+			"page": "https://polyhaven.com/a/dirty_carpet",
+			"polyhaven_id": "dirty_carpet"
+		},
+		"ceiling_plaster": {
+			"maps": {
+				"albedo": {
+					"bytes": 3216521.0,
+					"file": "albedo.jpg",
+					"url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/grey_plaster/grey_plaster_diff_2k.jpg"
+				},
+				"arm": {
+					"bytes": 1712870.0,
+					"file": "arm.jpg",
+					"url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/grey_plaster/grey_plaster_arm_2k.jpg"
+				},
+				"normal": {
+					"bytes": 1237098.0,
+					"file": "normal.jpg",
+					"url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/grey_plaster/grey_plaster_nor_gl_2k.jpg"
+				}
+			},
+			"page": "https://polyhaven.com/a/grey_plaster",
+			"polyhaven_id": "grey_plaster"
+		},
 		"concrete_cracked": {
 			"maps": {
 				"albedo": {
@@ -106,6 +169,27 @@
 			},
 			"page": "https://polyhaven.com/a/cracked_concrete",
 			"polyhaven_id": "cracked_concrete"
+		},
+		"concrete_floor_worn": {
+			"maps": {
+				"albedo": {
+					"bytes": 482906.0,
+					"file": "albedo.jpg",
+					"url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/concrete_floor_worn_001/concrete_floor_worn_001_diff_2k.jpg"
+				},
+				"arm": {
+					"bytes": 649883.0,
+					"file": "arm.jpg",
+					"url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/concrete_floor_worn_001/concrete_floor_worn_001_arm_2k.jpg"
+				},
+				"normal": {
+					"bytes": 870609.0,
+					"file": "normal.jpg",
+					"url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/concrete_floor_worn_001/concrete_floor_worn_001_nor_gl_2k.jpg"
+				}
+			},
+			"page": "https://polyhaven.com/a/concrete_floor_worn_001",
+			"polyhaven_id": "concrete_floor_worn_001"
 		},
 		"concrete_slab": {
 			"maps": {
@@ -128,6 +212,27 @@
 			"page": "https://polyhaven.com/a/concrete_floor_damaged_01",
 			"polyhaven_id": "concrete_floor_damaged_01"
 		},
+		"concrete_wall_b": {
+			"maps": {
+				"albedo": {
+					"bytes": 2666189.0,
+					"file": "albedo.jpg",
+					"url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/concrete_wall_008/concrete_wall_008_diff_2k.jpg"
+				},
+				"arm": {
+					"bytes": 2585631.0,
+					"file": "arm.jpg",
+					"url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/concrete_wall_008/concrete_wall_008_arm_2k.jpg"
+				},
+				"normal": {
+					"bytes": 2342650.0,
+					"file": "normal.jpg",
+					"url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/concrete_wall_008/concrete_wall_008_nor_gl_2k.jpg"
+				}
+			},
+			"page": "https://polyhaven.com/a/concrete_wall_008",
+			"polyhaven_id": "concrete_wall_008"
+		},
 		"dirt": {
 			"maps": {
 				"albedo": {
@@ -148,6 +253,27 @@
 			},
 			"page": "https://polyhaven.com/a/dirt_floor",
 			"polyhaven_id": "dirt_floor"
+		},
+		"floor_tiles": {
+			"maps": {
+				"albedo": {
+					"bytes": 1394898.0,
+					"file": "albedo.jpg",
+					"url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/floor_tiles_06/floor_tiles_06_diff_2k.jpg"
+				},
+				"arm": {
+					"bytes": 267827.0,
+					"file": "arm.jpg",
+					"url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/floor_tiles_06/floor_tiles_06_arm_2k.jpg"
+				},
+				"normal": {
+					"bytes": 1010594.0,
+					"file": "normal.jpg",
+					"url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/floor_tiles_06/floor_tiles_06_nor_gl_2k.jpg"
+				}
+			},
+			"page": "https://polyhaven.com/a/floor_tiles_06",
+			"polyhaven_id": "floor_tiles_06"
 		},
 		"grass_dirt": {
 			"maps": {
@@ -254,6 +380,48 @@
 			"page": "https://polyhaven.com/a/leaves_forest_ground",
 			"polyhaven_id": "leaves_forest_ground"
 		},
+		"mattress_linen": {
+			"maps": {
+				"albedo": {
+					"bytes": 3607181,
+					"file": "albedo.jpg",
+					"url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rough_linen/rough_linen_diff_2k.jpg"
+				},
+				"arm": {
+					"bytes": 5194705,
+					"file": "arm.jpg",
+					"url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rough_linen/rough_linen_arm_2k.jpg"
+				},
+				"normal": {
+					"bytes": 3849356,
+					"file": "normal.jpg",
+					"url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rough_linen/rough_linen_nor_gl_2k.jpg"
+				}
+			},
+			"page": "https://polyhaven.com/a/rough_linen",
+			"polyhaven_id": "rough_linen"
+		},
+		"metal_panel": {
+			"maps": {
+				"albedo": {
+					"bytes": 2325335.0,
+					"file": "albedo.jpg",
+					"url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/corrugated_iron_02/corrugated_iron_02_diff_2k.jpg"
+				},
+				"arm": {
+					"bytes": 4037544.0,
+					"file": "arm.jpg",
+					"url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/corrugated_iron_02/corrugated_iron_02_arm_2k.jpg"
+				},
+				"normal": {
+					"bytes": 2178443.0,
+					"file": "normal.jpg",
+					"url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/corrugated_iron_02/corrugated_iron_02_nor_gl_2k.jpg"
+				}
+			},
+			"page": "https://polyhaven.com/a/corrugated_iron_02",
+			"polyhaven_id": "corrugated_iron_02"
+		},
 		"pavement": {
 			"maps": {
 				"albedo": {
@@ -275,6 +443,27 @@
 			"page": "https://polyhaven.com/a/pavement_05",
 			"polyhaven_id": "pavement_05"
 		},
+		"pillow_cotton": {
+			"maps": {
+				"albedo": {
+					"bytes": 3009673,
+					"file": "albedo.jpg",
+					"url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/cotton_jersey/cotton_jersey_diff_2k.jpg"
+				},
+				"arm": {
+					"bytes": 4615270,
+					"file": "arm.jpg",
+					"url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/cotton_jersey/cotton_jersey_arm_2k.jpg"
+				},
+				"normal": {
+					"bytes": 3302722,
+					"file": "normal.jpg",
+					"url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/cotton_jersey/cotton_jersey_nor_gl_2k.jpg"
+				}
+			},
+			"page": "https://polyhaven.com/a/cotton_jersey",
+			"polyhaven_id": "cotton_jersey"
+		},
 		"planks_weathered": {
 			"maps": {
 				"albedo": {
@@ -295,6 +484,27 @@
 			},
 			"page": "https://polyhaven.com/a/weathered_brown_planks",
 			"polyhaven_id": "weathered_brown_planks"
+		},
+		"plaster_wall": {
+			"maps": {
+				"albedo": {
+					"bytes": 3305310.0,
+					"file": "albedo.jpg",
+					"url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/grey_plaster_02/grey_plaster_02_diff_2k.jpg"
+				},
+				"arm": {
+					"bytes": 1654213.0,
+					"file": "arm.jpg",
+					"url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/grey_plaster_02/grey_plaster_02_arm_2k.jpg"
+				},
+				"normal": {
+					"bytes": 2099645.0,
+					"file": "normal.jpg",
+					"url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/grey_plaster_02/grey_plaster_02_nor_gl_2k.jpg"
+				}
+			},
+			"page": "https://polyhaven.com/a/grey_plaster_02",
+			"polyhaven_id": "grey_plaster_02"
 		},
 		"road_cracked": {
 			"maps": {
@@ -358,6 +568,48 @@
 			},
 			"page": "https://polyhaven.com/a/wood_peeling_paint_weathered",
 			"polyhaven_id": "wood_peeling_paint_weathered"
+		},
+		"wallpaper_old": {
+			"maps": {
+				"albedo": {
+					"bytes": 3325490.0,
+					"file": "albedo.jpg",
+					"url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/decrepit_wallpaper/decrepit_wallpaper_diff_2k.jpg"
+				},
+				"arm": {
+					"bytes": 1948954.0,
+					"file": "arm.jpg",
+					"url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/decrepit_wallpaper/decrepit_wallpaper_arm_2k.jpg"
+				},
+				"normal": {
+					"bytes": 2906832.0,
+					"file": "normal.jpg",
+					"url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/decrepit_wallpaper/decrepit_wallpaper_nor_gl_2k.jpg"
+				}
+			},
+			"page": "https://polyhaven.com/a/decrepit_wallpaper",
+			"polyhaven_id": "decrepit_wallpaper"
+		},
+		"wood_floor": {
+			"maps": {
+				"albedo": {
+					"bytes": 2884395.0,
+					"file": "albedo.jpg",
+					"url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/dark_wooden_planks/dark_wooden_planks_diff_2k.jpg"
+				},
+				"arm": {
+					"bytes": 3171369.0,
+					"file": "arm.jpg",
+					"url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/dark_wooden_planks/dark_wooden_planks_arm_2k.jpg"
+				},
+				"normal": {
+					"bytes": 2930852.0,
+					"file": "normal.jpg",
+					"url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/dark_wooden_planks/dark_wooden_planks_nor_gl_2k.jpg"
+				}
+			},
+			"page": "https://polyhaven.com/a/dark_wooden_planks",
+			"polyhaven_id": "dark_wooden_planks"
 		}
 	}
 }

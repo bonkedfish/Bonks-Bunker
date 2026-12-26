@@ -3,7 +3,7 @@
 	"display_name": "The Bargain King",
 	"dialogue_tree": "enc_bargain_talk",
 	"bark_prefix": "encbarg_",
-	"model": "ubc_drifter_m",
+	"model": "ev_bargain",
 	"talk_range": 3.2,
 	"subtitle_range": 18.0,
 	"greet_range": 10.0,

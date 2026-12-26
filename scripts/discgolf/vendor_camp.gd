@@ -39,24 +39,24 @@ func build(id: String, course: Dictionary) -> Array[RID]:
 	_shape(body, Vector3(-2.0, 0.55, -2.1), Vector3(0.75, 1.1, 0.5))   # menu sign
 	_shape(body, Vector3(2.75, 1.1, -0.7), Vector3(BOARD_SIZE.x, 2.2, 0.16))  # records board
 	_shape(body, Vector3(2.0, 0.45, -2.2), Vector3(0.5, 0.9, 0.5))     # trash can
-	var banner := _label("JOHN PORK'S", 56, Color(1.0, 0.96, 0.9))
+	var banner := _label("John Pork's", 62, Color(1.0, 0.96, 0.9), "lobster")  # D-197 sign fonts
 	banner.position = Vector3(0, EAVE - 0.11, -HALF - 0.02)
 	banner.rotation.y = PI
 	banner.visibility_range_end = 70.0
 	add_child(banner)
-	var under := _label("DISC-SIDE CONCESSIONS", 34, Color(0.55, 0.08, 0.1))
+	var under := _label("DISC-SIDE CONCESSIONS", 36, Color(0.55, 0.08, 0.1), "bebas")
 	under.outline_size = 0
 	under.position = Vector3(0, 0.45, -1.35)
 	under.rotation.y = PI
 	under.visibility_range_end = 30.0
 	add_child(under)
-	var menu := _label("COLD BEER\nSELTZERS - SHOTS\nWATER - HOT DOGS\nPORK RINDS\nPARTY FAVORS\n\nSCRAP ONLY\ncheap!", 30,
-		Color(0.95, 0.95, 0.9))
+	var menu := _label("COLD BEER\nSELTZERS - SHOTS\nWATER - HOT DOGS\nPORK RINDS\nPARTY FAVORS\n\nSCRAP METAL ONLY\ncheap!", 30,
+		Color(0.95, 0.95, 0.9), "marker")
 	menu.position = Vector3(-2.0, 0.6, -2.29)
 	menu.rotation = Vector3(-0.2, PI, 0)
 	menu.visibility_range_end = 20.0
 	add_child(menu)
-	board = _label("", 30, Color(0.95, 0.93, 0.82))
+	board = _label("", 30, Color(0.95, 0.93, 0.82), "marker")
 	board.pixel_size = 0.0021
 	# Text hangs down from the panel's top-left corner as seen from the front (turned round, so its +X is camp -X).
 	board.position = Vector3(2.75 + BOARD_SIZE.x * 0.5 - 0.1, 0.55 + BOARD_SIZE.y - 0.08, -0.76)
@@ -91,8 +91,9 @@ func _shape(body: StaticBody3D, centre: Vector3, size: Vector3) -> void:
 	body.add_child(cs)
 
 
-func _label(text: String, font_size: int, col: Color) -> Label3D:
+func _label(text: String, font_size: int, col: Color, font_id := "") -> Label3D:
 	var l := Label3D.new()
+	l.font = SignMaker.font(font_id)
 	l.text = text
 	l.font_size = font_size
 	l.pixel_size = 0.004

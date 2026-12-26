@@ -5,10 +5,15 @@
 #         and a glow on the ground, then the strike warn_s later where they stood: damage falls off over radius_m,
 #         players under a roof take none. Tells zombies to hear less (hearing_mult) and disc golf to blow harder
 #         (storm_wind).
-#   Every peer: blends rain / storm / fog levels toward the state, drives Atmosphere.set_weather (clouds, sky,
+#   Every peer: D-136 wets the surfaces in rain and dries them after (WeatherRules.wet_step -> global shader
+#         uniforms wetness / puddles; D-145 hosts AmbientParticles; D-142 `rain` for rain rings on water and puddles); D-137 sets the foliage wind (wind_dir / wind_strength / wind_gust) for the
+#         weather. Blends rain / storm / fog levels toward the state, drives Atmosphere.set_weather (clouds, sky,
 #         fog, sun, flashes), rain streaks around the camera (not indoors), WeatherSound (rain bed, thunder after the
 #         sound's travel time), and draws the bolts.
-# Depends on: WeatherRules, WeatherSound, Atmosphere (sibling "Atmosphere"), DropZone.toast (HUD toasts), Player
+# D-162: dust storms (state "dust": Atmosphere.set_dust browns sky and fog, strong wind) and, after one, the host may
+# call a rare blood-red sunset (_sky_event, sent to everyone and to joiners); clouds roll in storms (Atmosphere);
+# ScreenRain runs drops down the screen outside in rain; CharacterWeather soaks / dusts the people you can see.
+# Depends on: ScreenRain, CharacterWeather, WeatherRules, WeatherSound, Atmosphere (sibling "Atmosphere"), DropZone.toast (HUD toasts), Player
 # (group "players": peer_id, health, is_local).
 class_name WeatherDirector
 extends Node3D
@@ -18,6 +23,17 @@ const ROOF_MASK := 1
 var state := "clear"
 var mode := "auto"           # "auto" or a forced state (host's pause menu)
 var levels := Vector3.ZERO   # (rain, storm, fog) now, blended
+var wet := Vector2.ZERO      # D-136 (wetness, puddles) 0..1
+var dust := 0.0              # D-162 dust storm 0..1, blended
+var red_sky := 0.0           # D-162 the red-sunset event 0..1, blended
+var _red_left := 0.0         # seconds the red sunset still has
+var indoors := false         # D-162 read by ScreenRain (the camera is under a roof)
+var _wet_sent := Vector2(-1.0, -1.0)
+var _rain_sent := -1.0  # D-142
+var _wind_sent := Vector2(-1.0, -1.0)
+var _wind_dir_in := 0.0
+var _clock_s := 0.0
+var _daynight: Node
 
 var _t: Dictionary
 var _rng := RandomNumberGenerator.new()
@@ -47,6 +63,9 @@ func _ready() -> void:
 	_sound = WeatherSound.new()
 	add_child(_sound)
 	_build_rain()
+	add_child(AmbientParticles.new())  # D-145 leaves, insects, smoke, breath
+	add_child(ScreenRain.new())  # D-162
+	add_child(CharacterWeather.new())  # D-162
 	_bolt_mesh = ImmediateMesh.new()
 	_bolt = MeshInstance3D.new()
 	_bolt.mesh = _bolt_mesh
@@ -64,6 +83,11 @@ func _ready() -> void:
 	_glow.visible = false
 	add_child(_glow)
 	multiplayer.peer_connected.connect(_on_peer_connected)
+
+
+# D-162 the current lightning flash 0..1 (ScreenRain).
+func flash_level() -> float:
+	return _flash
 
 
 func hearing_mult() -> float:
@@ -155,16 +179,28 @@ func _under_roof(pos: Vector3) -> bool:
 func _on_peer_connected(peer: int) -> void:
 	if multiplayer.is_server():
 		_set_state.rpc_id(peer, state, mode)
+		if _red_left > 0.0:
+			_sky_event.rpc_id(peer, _red_left)
 
 
 # --- every peer -----------------------------------------------------------------------------------
 
 @rpc("authority", "call_local", "reliable")
 func _set_state(new_state: String, new_mode: String) -> void:
+	if multiplayer.is_server() and state == "dust" and new_state != "dust":  # D-162 a dust storm just ended
+		var d: Dictionary = _t.get("dust", {})
+		if _rng.randf() < float(d.get("red_sunset_chance", 0.0)):
+			_sky_event.rpc(float(d.get("red_sunset_s", 1500.0)))
 	state = new_state
 	mode = new_mode
 	if new_state != "clear":
 		_sound.prepare()
+
+
+# D-162 the host's rare sky event: a blood-red sunset for the next `seconds`.
+@rpc("authority", "call_local", "reliable")
+func _sky_event(seconds: float) -> void:
+	_red_left = seconds
 
 
 @rpc("authority", "call_local", "reliable")
@@ -190,9 +226,15 @@ func _process(delta: float) -> void:
 	if multiplayer.has_multiplayer_peer() and multiplayer.is_server():
 		_host_tick(delta)
 	levels = WeatherRules.blend(levels, WeatherRules.levels(state, _t), delta, _t)
+	_surfaces(delta)
 	_flash = maxf(0.0, _flash - delta * 2.5)
+	dust = move_toward(dust, WeatherRules.dust_level(state, _t), delta / float(_t.blend_seconds))
+	_red_left = maxf(0.0, _red_left - delta)
+	red_sky = move_toward(red_sky, 1.0 if _red_left > 0.0 else 0.0, delta / 30.0)
 	if _atmos and _atmos.has_method("set_weather"):
 		_atmos.set_weather(levels.x, levels.y, levels.z, _flash)
+		_atmos.set_dust(dust)
+		_atmos.set_red_sky(red_sky)
 	_bolt_time -= delta
 	if _bolt.visible and _bolt_time <= 0.0:
 		_bolt.visible = false
@@ -203,10 +245,39 @@ func _process(delta: float) -> void:
 	if _roof_timer <= 0.0:
 		_roof_timer = 0.5
 		_indoors = levels.x > 0.01 and _under_roof(cam.global_position - Vector3.UP * 1.6)
+		indoors = _indoors
 	_rain.global_position = cam.global_position + Vector3.UP * float(_t.rain.height_m) * 0.5
 	_rain.amount_ratio = 0.0 if _indoors else levels.x
 	_rain.emitting = levels.x > 0.01 and not _indoors
 	_sound.set_rain(levels.x, _indoors)
+
+
+# D-136 / D-137: global shader uniforms, only re-sent when they move (no per-frame work for the GPU side).
+func _surfaces(delta: float) -> void:
+	if _daynight == null:
+		_daynight = get_parent().get_node_or_null("DayNight")
+	var sun: float = 1.0 - (_daynight.night() if _daynight else 0.0)
+	wet = WeatherRules.wet_step(wet, levels.x, sun, delta, _t)
+	if absf(wet.x - _wet_sent.x) > 0.002 or absf(wet.y - _wet_sent.y) > 0.002:
+		_wet_sent = wet
+		RenderingServer.global_shader_parameter_set("wetness", wet.x)
+		RenderingServer.global_shader_parameter_set("puddles", wet.y)
+	if absf(levels.x - _rain_sent) > 0.01 or (levels.x == 0.0 and _rain_sent != 0.0):  # D-142 rain rings
+		_rain_sent = levels.x
+		RenderingServer.global_shader_parameter_set("rain", levels.x)
+	var wind := WeatherRules.wind_for(levels, _t)
+	if dust > 0.001:  # D-162 a dust storm blows hard
+		var dw: Array = _t.get("dust", {}).get("wind", [0.85, 0.9])
+		wind = wind.lerp(Vector2(dw[0], dw[1]), dust)
+	if absf(wind.x - _wind_sent.x) > 0.005 or absf(wind.y - _wind_sent.y) > 0.005:
+		_wind_sent = wind
+		RenderingServer.global_shader_parameter_set("wind_strength", wind.x)
+		RenderingServer.global_shader_parameter_set("wind_gust", wind.y)
+	_clock_s += delta
+	_wind_dir_in -= delta
+	if _wind_dir_in <= 0.0:  # the direction turns slowly: once a second is plenty
+		_wind_dir_in = 1.0
+		RenderingServer.global_shader_parameter_set("wind_dir", WeatherRules.wind_dir(_clock_s, _t))
 
 
 func _build_rain() -> void:

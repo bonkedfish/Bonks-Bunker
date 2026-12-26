@@ -1,0 +1,89 @@
+{
+	"note": "Hunter Conner's boss fight 'Detention' (D-218), every number. Metres, seconds, m/s, damage in hit points (a player has 100). Places are in data/landmarks/khs_gym.json. Rules: scripts/rules/hunter_fight_rules.gd; health and drops: data/enemies/enemies.json hunter_conner.",
+	"phases": [
+		{"id": "snipe", "title": "First Period", "below": 1.0},
+		{"id": "dark", "title": "Lights Out", "below": 0.67},
+		{"id": "brawl", "title": "Expulsion", "below": 0.34}
+	],
+	"start_s": 1.2,
+	"reset_s": 10.0,
+	"reset_note": "Nobody alive or downed in the gym for this long: he starts over with full health.",
+	"tempo_by_players": [1.0, 1.0, 0.92, 0.85, 0.8, 0.75],
+	"tempo_note": "Pauses between his attacks are this much shorter with 1..6 players. Warnings are never shortened.",
+	"exposed_mult": 1.5,
+	"reach_up_m": 1.6,
+	"melee_arc_deg": 100.0,
+	"snipe": {
+		"run_speed": 5.4,
+		"walkway_speed": 5.0,
+		"settle_s": 1.7,
+		"lock_s": 0.5,
+		"rest_s": 1.0,
+		"lag_from": 1.6,
+		"lag_to": 7.0,
+		"shots_per_perch": 3,
+		"flinch_damage": 45.0,
+		"leave_damage": 170.0,
+		"crowd_m": 5.0,
+		"cover_shots": {"table": 3, "mat": 3, "cart": 2, "horse": 3},
+		"weapon": {"id": "rifle_sniper", "damage": 32.0, "range": 95.0, "noise_radius": 40.0},
+		"shove": {"windup_s": 0.55, "reach": 2.3, "damage": 10.0, "push": 8.0, "rest_s": 1.1}
+	},
+	"cut": {"warn_s": 1.8, "down_s": 3.6, "note": "Lights flicker for warn_s, then die; at down_s he is on the floor and hunting. He takes no damage until then."},
+	"dark": {
+		"prowl_speed": 2.6,
+		"rush_speed": 5.0,
+		"away_speed": 4.6,
+		"clock_s": 95.0,
+		"clock_note": "The scoreboard counts this down: at 0:00 the backup power comes on by itself.",
+		"breaker_wait_s": 6.0,
+		"breaker_reach_m": 3.4,
+		"beam_m": 18.0,
+		"beam_half_deg": 17.0,
+		"near_m": 2.6,
+		"hear_run_m": 8.0,
+		"hear_run_speed": 4.0,
+		"see_torch_m": 22.0,
+		"see_torch_half_deg": 60.0,
+		"notice_s": 0.35,
+		"spot_s": 0.8,
+		"chase_s": 7.0,
+		"hits_per_chase": 2,
+		"gone_s": 1.3,
+		"gone_min_m": 13.0,
+		"bored_s": 20.0,
+		"whistle_every_s": 5.5,
+		"pa_every_s": 13.0,
+		"blind_s": 4.5,
+		"lit_s": 22.0,
+		"pull_s": 1.4,
+		"swing": {"windup_s": 0.65, "reach": 2.5, "damage": 26.0, "push": 5.0, "rest_s": 0.8}
+	},
+	"board": {"warn_s": 3.4, "fall_s": 0.45, "radius": 3.7, "damage": 62.0, "push": 6.0, "fire_after_s": 1.2},
+	"fire": {
+		"wave_s": 17.0, "warn_s": 1.6, "burn_s": 12.5, "out_s": 1.2, "spread_mps": 9.0,
+		"patch_r": 1.35, "max_patches": 30, "lane_m": 4.4, "damage_per_s": 9.0, "tick_s": 0.5, "grace_s": 0.5
+	},
+	"brawl": {
+		"walk_speed": 3.2,
+		"run_speed": 4.9,
+		"rest_s": 0.9,
+		"charge": {"from_m": 6.0, "to_m": 18.0, "windup_s": 1.0, "speed": 10.5, "past_m": 4.0, "half_width": 1.0, "damage": 28.0, "push": 9.0, "stun_s": 2.6, "cooldown_s": 8.0},
+		"combo": {"from_m": 2.4, "cooldown_s": 1.2, "blows": [
+			{"windup_s": 0.55, "reach": 2.3, "damage": 12.0, "push": 2.0, "step_m": 0.7},
+			{"windup_s": 0.45, "reach": 2.3, "damage": 12.0, "push": 2.0, "step_m": 0.7},
+			{"windup_s": 0.85, "reach": 2.7, "damage": 22.0, "push": 7.0, "step_m": 0.9}
+		]},
+		"shove": {"windup_s": 0.5, "reach": 2.4, "damage": 6.0, "push": 11.0, "cooldown_s": 6.0, "crowd": 2},
+		"balls": {"from_m": 8.0, "windup_s": 0.9, "count": 3, "gap_s": 0.55, "speed": 15.0, "lead": 0.6, "radius": 1.5, "damage": 18.0, "push": 3.0, "burn_s": 4.0, "burn_r": 1.1, "cooldown_s": 7.0}
+	},
+	"looks": {
+		"laser_color": [1.0, 0.02, 0.01],
+		"beam_color": [1.0, 0.93, 0.78],
+		"beam_energy": 9.0,
+		"dark_ambient": 0.05,
+		"half_power": 0.4,
+		"fire_lights": 5,
+		"active_m": 75.0
+	}
+}

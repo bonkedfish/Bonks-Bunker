@@ -39,7 +39,7 @@ func _ready() -> void:
 	if weather:
 		weather.request_mode("clear")
 	for n: Node in get_tree().get_nodes_in_group("players"):  # park Bonk: he'd fight the escort for us
-		if n != _me and n.get_script() and str(n.get_script().resource_path).ends_with("bonk.gd"):
+		if n != _me and n.get_script() and str(n.get_script().resource_path).ends_with("companion.gd"):
 			n.global_position += Vector3(0, 400, 0)
 			n.process_mode = Node.PROCESS_MODE_DISABLED
 	await _safe_zones()

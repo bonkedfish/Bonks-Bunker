@@ -43,6 +43,36 @@ static func dusk_factor(hour: float, t: Dictionary) -> float:
 	return clampf(1.0 - absf(e) / 9.0, 0.0, 1.0)
 
 
+# D-135: 0..1 soft morning fog - rises from morning_fog.start_hour to peak_hour, burns off by end_hour.
+static func morning_fog(hour: float, t: Dictionary) -> float:
+	var m: Dictionary = t.get("morning_fog", {})
+	if m.is_empty():
+		return 0.0
+	var a := float(m.start_hour)
+	var p := float(m.peak_hour)
+	var b := float(m.end_hour)
+	if hour <= a or hour >= b:
+		return 0.0
+	return smoothstep(a, p, hour) if hour < p else 1.0 - smoothstep(p, b, hour)
+
+
+# D-135: 0..1 how "low" the sun is for light shafts - peaks at low_sun.peak_deg above the horizon and fades out
+# width_deg either side (0 at night: the moon makes no shafts).
+static func low_sun(elevation_deg: float, t: Dictionary) -> float:
+	var l: Dictionary = t.get("low_sun", {})
+	if l.is_empty() or elevation_deg <= 0.0:
+		return 0.0
+	return clampf(1.0 - absf(elevation_deg - float(l.peak_deg)) / float(l.width_deg), 0.0, 1.0)
+
+
+# D-135: 0..1 golden-hour warmth of the sunlight - 1 at the horizon, 0 above low_sun.golden_until_deg.
+static func golden(elevation_deg: float, t: Dictionary) -> float:
+	var l: Dictionary = t.get("low_sun", {})
+	if l.is_empty() or elevation_deg <= 0.0:
+		return 0.0
+	return 1.0 - smoothstep(2.0, float(l.golden_until_deg), elevation_deg)
+
+
 static func is_night(hour: float, t: Dictionary) -> bool:
 	return night_factor(hour, t) > 0.5
 

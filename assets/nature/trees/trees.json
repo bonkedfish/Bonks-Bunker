@@ -1,0 +1,128 @@
+{
+	"card_m": 1.28,
+	"grid": 16,
+	"species": {
+		"ash": {
+			"kind": "tree",
+			"tile": 16,
+			"variants": 4
+		},
+		"bare": {
+			"kind": "tree",
+			"tile": 184,
+			"variants": 4
+		},
+		"boxwood": {
+			"kind": "bush",
+			"tile": -1,
+			"variants": 4
+		},
+		"branch": {
+			"kind": "ground",
+			"tile": -1,
+			"variants": 3
+		},
+		"bur_oak": {
+			"kind": "tree",
+			"tile": 92,
+			"variants": 4
+		},
+		"bush_round": {
+			"kind": "bush",
+			"tile": -1,
+			"variants": 4
+		},
+		"catalpa": {
+			"kind": "tree",
+			"tile": 124,
+			"variants": 3
+		},
+		"cedar": {
+			"kind": "tree",
+			"tile": 232,
+			"variants": 4
+		},
+		"cottonwood": {
+			"kind": "tree",
+			"tile": 48,
+			"variants": 4
+		},
+		"dead_trunk": {
+			"kind": "ground",
+			"tile": -1,
+			"variants": 3
+		},
+		"dogwood": {
+			"kind": "bush",
+			"tile": -1,
+			"variants": 4
+		},
+		"elm": {
+			"kind": "tree",
+			"tile": 0,
+			"variants": 4
+		},
+		"hackberry": {
+			"kind": "tree",
+			"tile": 108,
+			"variants": 4
+		},
+		"honey_locust": {
+			"kind": "tree",
+			"tile": 64,
+			"variants": 4
+		},
+		"juniper": {
+			"kind": "bush",
+			"tile": -1,
+			"variants": 4
+		},
+		"leafy": {
+			"kind": "tree",
+			"tile": 168,
+			"variants": 4
+		},
+		"lilac": {
+			"kind": "bush",
+			"tile": -1,
+			"variants": 4
+		},
+		"maple": {
+			"kind": "tree",
+			"tile": 32,
+			"variants": 4
+		},
+		"pine": {
+			"kind": "tree",
+			"tile": 216,
+			"variants": 4
+		},
+		"russian_olive": {
+			"kind": "tree",
+			"tile": 136,
+			"variants": 4
+		},
+		"siberian_elm": {
+			"kind": "tree",
+			"tile": 152,
+			"variants": 4
+		},
+		"spruce": {
+			"kind": "tree",
+			"tile": 200,
+			"variants": 4
+		},
+		"stump": {
+			"kind": "ground",
+			"tile": -1,
+			"variants": 4
+		},
+		"willow": {
+			"kind": "tree",
+			"tile": 80,
+			"variants": 3
+		}
+	},
+	"tile_px": 128,
+	"views": 4
+}

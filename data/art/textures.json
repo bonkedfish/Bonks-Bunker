@@ -3,26 +3,138 @@
 	"api_files_url": "https://api.polyhaven.com/files/%s",
 	"resolution": "2k",
 	"format": "jpg",
-	"maps": {"albedo": ["Diffuse"], "normal": ["nor_gl"], "arm": ["arm"], "roughness": ["Rough"]},
+	"maps": {
+		"albedo": [
+			"Diffuse"
+		],
+		"normal": [
+			"nor_gl"
+		],
+		"arm": [
+			"arm"
+		],
+		"roughness": [
+			"Rough"
+		]
+	},
 	"out_dir": "res://assets/textures",
 	"user_agent": "KearneyRPG-asset-import/0.1 (personal Godot game project)",
 	"textures": {
-		"brick_red": {"polyhaven_id": "red_bricks_04", "use": "brick walls"},
-		"siding_painted": {"polyhaven_id": "wood_peeling_paint_weathered", "use": "house siding"},
-		"planks_weathered": {"polyhaven_id": "weathered_brown_planks", "use": "sheds, fences"},
-		"concrete_cracked": {"polyhaven_id": "cracked_concrete", "use": "commercial walls, foundations"},
-		"pavement": {"polyhaven_id": "pavement_05", "use": "sidewalks"},
-		"road_cracked": {"polyhaven_id": "road_damaged", "use": "roads"},
-		"concrete_slab": {"polyhaven_id": "concrete_floor_damaged_01", "use": "sidewalks, driveways"},
-		"grass_dry": {"polyhaven_id": "withered_grass", "use": "lawns, open ground"},
-		"gravel": {"polyhaven_id": "gravel_road", "use": "alleys"},
-		"roof_shingles": {"polyhaven_id": "grey_roof_01", "use": "pitched roofs"},
-		"grass_dirt": {"polyhaven_id": "grass_ground", "use": "second ground layer: dry grass with dirt (D-115)"},
-		"dirt": {"polyhaven_id": "dirt_floor", "use": "bare dirt patches, worn ground (D-115)"},
-		"gravel_shoulder": {"polyhaven_id": "gravel_ground_01", "use": "dirt and gravel drifted onto road edges (D-115)"},
-		"asphalt_b": {"polyhaven_id": "asphalt_02", "use": "second asphalt blended with road_cracked so roads don't repeat (D-115)"},
-		"leaf_litter": {"polyhaven_id": "leaves_forest_ground", "use": "fallen leaves under the trees at the disc golf courses (D-129)"},
-		"bark_broad": {"polyhaven_id": "bark_brown_02", "use": "trunks and limbs of leafy trees (D-130)"},
-		"bark_pine": {"polyhaven_id": "pine_bark", "use": "trunks of pines, spruces and cedars (D-130)"}
+		"brick_red": {
+			"polyhaven_id": "red_bricks_04",
+			"use": "brick walls"
+		},
+		"siding_painted": {
+			"polyhaven_id": "wood_peeling_paint_weathered",
+			"use": "house siding"
+		},
+		"planks_weathered": {
+			"polyhaven_id": "weathered_brown_planks",
+			"use": "sheds, fences"
+		},
+		"concrete_cracked": {
+			"polyhaven_id": "cracked_concrete",
+			"use": "commercial walls, foundations"
+		},
+		"pavement": {
+			"polyhaven_id": "pavement_05",
+			"use": "sidewalks"
+		},
+		"road_cracked": {
+			"polyhaven_id": "road_damaged",
+			"use": "roads"
+		},
+		"concrete_slab": {
+			"polyhaven_id": "concrete_floor_damaged_01",
+			"use": "sidewalks, driveways"
+		},
+		"grass_dry": {
+			"polyhaven_id": "withered_grass",
+			"use": "lawns, open ground"
+		},
+		"gravel": {
+			"polyhaven_id": "gravel_road",
+			"use": "alleys"
+		},
+		"roof_shingles": {
+			"polyhaven_id": "grey_roof_01",
+			"use": "pitched roofs"
+		},
+		"grass_dirt": {
+			"polyhaven_id": "grass_ground",
+			"use": "second ground layer: dry grass with dirt (D-115)"
+		},
+		"dirt": {
+			"polyhaven_id": "dirt_floor",
+			"use": "bare dirt patches, worn ground (D-115)"
+		},
+		"gravel_shoulder": {
+			"polyhaven_id": "gravel_ground_01",
+			"use": "dirt and gravel drifted onto road edges (D-115)"
+		},
+		"asphalt_b": {
+			"polyhaven_id": "asphalt_02",
+			"use": "second asphalt blended with road_cracked so roads don't repeat (D-115)"
+		},
+		"leaf_litter": {
+			"polyhaven_id": "leaves_forest_ground",
+			"use": "fallen leaves under the trees at the disc golf courses (D-129)"
+		},
+		"bark_broad": {
+			"polyhaven_id": "bark_brown_02",
+			"use": "trunks and limbs of leafy trees (D-130)"
+		},
+		"bark_pine": {
+			"polyhaven_id": "pine_bark",
+			"use": "trunks of pines, spruces and cedars (D-130)"
+		},
+		"metal_panel": {
+			"polyhaven_id": "corrugated_iron_02",
+			"use": "ribbed metal wall panels: Big Apple upper walls, metal campus sheds (D-196)"
+		},
+		"plaster_wall": {
+			"polyhaven_id": "grey_plaster_02",
+			"use": "interior walls of commercial / public buildings (D-205)"
+		},
+		"ceiling_plaster": {
+			"polyhaven_id": "grey_plaster",
+			"use": "interior ceilings (D-205)"
+		},
+		"wallpaper_old": {
+			"polyhaven_id": "decrepit_wallpaper",
+			"use": "interior walls of houses, peeling (D-205)"
+		},
+		"carpet_dirty": {
+			"polyhaven_id": "dirty_carpet",
+			"use": "carpeted floors (D-205)"
+		},
+		"floor_tiles": {
+			"polyhaven_id": "floor_tiles_06",
+			"use": "kitchen / bathroom / hall tile floors (D-205)"
+		},
+		"wood_floor": {
+			"polyhaven_id": "dark_wooden_planks",
+			"use": "wooden house floors (D-205)"
+		},
+		"concrete_wall_b": {
+			"polyhaven_id": "concrete_wall_008",
+			"use": "bunker and basement walls (D-205)"
+		},
+		"concrete_floor_worn": {
+			"polyhaven_id": "concrete_floor_worn_001",
+			"use": "bunker and garage floors, steps (D-205)"
+		},
+		"blanket_wool": {
+			"polyhaven_id": "poly_wool_herringbone",
+			"use": "wool blankets on the bunker bunks (D-205)"
+		},
+		"mattress_linen": {
+			"polyhaven_id": "rough_linen",
+			"use": "mattress covers (D-205)"
+		},
+		"pillow_cotton": {
+			"polyhaven_id": "cotton_jersey",
+			"use": "pillow cases (D-205)"
+		}
 	}
 }

@@ -19,7 +19,9 @@
 # runs in local_feel_step(), never anything that decides a hit.
 # D-123: net_weapon (held weapon id) and net_swings (a count of melee swings) let other peers animate this player;
 # the local reload start plays the first-person reload clip.
-# Depends on: WeaponDB, GearRules, CombatRules, GunFeelRules, CombatWorld (group "combat_world"), GunFx (group
+# D-219: a gun with "charge" (Dorn's railgun) is charged by holding fire and fires on letting go (ChargeRules); the host
+# decides, the owner mirrors it, net_charging lets the others see and hear it (RailHum, CharacterAnimator.set_charge).
+# Depends on: ChargeRules, RailHum, WeaponDB, GearRules, CombatRules, GunFeelRules, CombatWorld (group "combat_world"), GunFx (group
 # "gun_fx"), Viewmodel, InventoryHolder, parent Player, Sfx.
 class_name WeaponHolder
 extends Node
@@ -39,8 +41,11 @@ var net_reserve := 0
 var net_reloading := false
 var net_mesh := ""
 var net_armed := false
+var _holstered := false  # D-202: host - its player is in a game (Player.busy_activity)
+var _fists_only := false  # D-205: host - its player is on the longboard (fists only)
 var net_weapon := ""   # D-123: held weapon id (other players' animations)
 var net_swings := 0    # D-123: melee swings started (other players see each one)
+var net_charging := false  # D-219: the trigger of a charged gun is held
 
 var viewmodel: Node3D  # set by Player
 var inventory: InventoryHolder:  # set by Player
@@ -78,6 +83,12 @@ var _local_bloom := 0.0      # owning client: the same, mirrored for its own tra
 var _burst := 0              # local: shot index in the current burst (recoil pattern)
 var _last_shot_t := -10.0
 var _feel_time := 0.0
+var _charge := 0.0           # D-219 host: seconds of charge
+var _charge_armed := false   # the trigger was let go since the last shot
+var _local_charge := 0.0     # owning client: the same, mirrored
+var _local_armed := false
+var _shown_charge := 0.0     # every peer: what is seen and heard
+var _hum: RailHum
 var _cycle_left := -1.0      # local: seconds to the pump / bolt sound
 var _cycle_sound := ""
 var _reload_elapsed := -1.0  # local: how far into the current reload (-1 = not reloading)
@@ -95,7 +106,14 @@ func _ready() -> void:
 
 
 func weapon_in_slot(slot: int) -> Dictionary:
+	if _fists_now():
+		return _fists  # D-205: on the longboard only fists
 	return _defs[slot] if slot >= 0 and slot < _defs.size() else {}
+
+
+# D-205: riding the Meepo longboard - guns away, fists out (every peer knows: net_riding is replicated).
+func _fists_now() -> bool:
+	return _player != null and "riding" in _player and bool(_player.riding)
 
 
 # Slot index from intent flags.
@@ -176,7 +194,8 @@ func _rebuild() -> void:
 			_mags[i] = mini(_mags[i], int(_defs[i].mag_size))
 	if viewmodel and _player and _player.is_local and _player.has_method("show_held_weapon"):
 		_player.show_held_weapon()
-	_publish()
+	if multiplayer.is_server():  # D-204: net_* are the host's word - a client re-reading its gear (the host's wear
+		_publish()  # flush after a shot changes it) reset its own net_mag to the full magazine and never saw the shot
 
 
 # --- host ----------------------------------------------------------------------
@@ -194,25 +213,49 @@ func host_step(flags: int, aim_yaw: float, aim_pitch: float, view_tick: float, d
 		_flush_left = FLUSH_SECONDS
 		host_flush()
 	if dead:
+		_charge = 0.0
+		net_charging = false
 		return
+	if _player.has_method("busy_activity") and _player.busy_activity():  # D-202: in a game - weapon holstered
+		if not _holstered:
+			_holstered = true
+			_charge = 0.0
+			host_flush()
+			_reload_end = 0.0
+			_publish()
+		return
+	if _holstered:
+		_holstered = false
+		_next_attack = maxf(_next_attack, _sim_time + _switch_time)
+		_publish()
+	if _fists_now() != _fists_only:  # D-205: on / off the longboard - a weapon switch
+		_fists_only = not _fists_only
+		host_flush()
+		_reload_end = 0.0
+		_swing_at = -1.0
+		_next_attack = maxf(_next_attack, _sim_time + _switch_time)
+		_publish()
 
 	var want_slot := slot_of_flags(flags)
 	if want_slot != _slot:
 		host_flush()
 		_bloom = 0.0
+		_charge = 0.0
 		_slot = want_slot
 		_reload_end = 0.0
 		_swing_at = -1.0
 		_next_attack = maxf(_next_attack, _sim_time + _switch_time)
 
-	var w := _defs[_slot]
+	var w := _fists if _fists_only else _defs[_slot]
 	if _reload_end > 0.0 and _sim_time >= _reload_end:
 		_finish_reload(w)
 	var eye: Vector3 = _player.eye_position()
 	var dir := CombatRules.aim_direction(aim_yaw, aim_pitch)
 	var kind := str(w.get("kind", ""))
 
-	if kind == "gun":
+	if kind == "gun" and w.has("charge"):
+		_host_charge(w, fire_down, fire_pressed, reload_pressed, eye, dir, view_tick, delta)
+	elif kind == "gun":
 		var feel: Dictionary = w.get("feel", {})
 		if _sim_time - _host_last_shot > float(GunFeelRules.tuning().burst_reset_s):  # recovers once you stop
 			_bloom = GunFeelRules.bloom_recover(_bloom, feel, delta)
@@ -253,8 +296,38 @@ func host_step(flags: int, aim_yaw: float, aim_pitch: float, view_tick: float, d
 		if _swing_at >= 0.0 and _sim_time >= _swing_at:
 			_swing_at = -1.0
 			_combat.host_melee(_player, w, eye, dir, view_tick)
-			_wear[_slot] += float(w.get("wear", 0.0))
+			if not _fists_only:
+				_wear[_slot] += float(w.get("wear", 0.0))
 	_publish()
+
+
+# D-219 one step of a charged gun. It loads itself again as soon as it has cooled (one shot in it, nothing else to do).
+func _host_charge(w: Dictionary, down: bool, pressed: bool, reload_pressed: bool, eye: Vector3, dir: Vector3, view_tick: float,
+		delta: float) -> void:
+	var ready := _reload_end == 0.0 and _sim_time >= _next_attack
+	if _mags[_slot] <= 0:
+		if pressed and ready and _spare_ammo(w) <= 0 and _player.is_local:
+			Sfx.play_local(_sound(w, "dry"))
+		if ready:
+			_start_reload(w)
+		ready = false
+	elif reload_pressed:
+		_start_reload(w)
+	if pressed:
+		_charge_armed = true
+	var held := down and ready and _charge_armed
+	var fire := ready and ChargeRules.fires(_charge, held, w.charge)
+	_charge = 0.0 if fire or not ready else ChargeRules.step(_charge, held, delta, w.charge)
+	net_charging = held and not fire
+	if not fire:
+		return
+	_charge_armed = false
+	_mags[_slot] -= 1
+	_wear[_slot] += float(w.get("wear", 0.0))
+	_next_attack = _sim_time + float(w.fire_interval)
+	_combat.host_pierce(_player, w, eye, dir, view_tick)
+	if _player.is_local:
+		_local_fired(w)
 
 
 func _start_reload(w: Dictionary) -> void:
@@ -277,14 +350,14 @@ func _spare_ammo(w: Dictionary) -> int:
 
 
 func _publish() -> void:
-	var w := _defs[_slot]
+	var w := _fists if _fists_only else _defs[_slot]
 	net_slot = _slot
 	net_mag = _mags[_slot]
 	net_reserve = _spare_ammo(w)
 	net_reloading = _reload_end > 0.0
-	net_mesh = str(w.get("mesh", ""))
-	net_armed = str(w.get("kind", "")) == "gun"
-	net_weapon = str(w.get("id", ""))
+	net_mesh = "" if _holstered else str(w.get("mesh", ""))
+	net_armed = not _holstered and str(w.get("kind", "")) == "gun"
+	net_weapon = "" if _holstered else str(w.get("id", ""))
 
 
 # --- owning client (feedback only, never damage) ----------------------------------
@@ -302,6 +375,10 @@ func client_step(flags: int, slot: int, delta: float, dead: bool) -> void:
 	var feel: Dictionary = w.get("feel", {})
 	if _local_time - _local_last_shot > float(GunFeelRules.tuning().burst_reset_s):
 		_local_bloom = GunFeelRules.bloom_recover(_local_bloom, feel, delta)
+	if w.has("charge"):
+		_client_charge(w, fire_down, pressed, slot, delta, dead)
+		return
+	_local_charge = 0.0
 	if w.is_empty() or dead or _local_time < _local_next_attack:
 		return
 	var kind := str(w.get("kind", ""))
@@ -326,6 +403,57 @@ func client_step(flags: int, slot: int, delta: float, dead: bool) -> void:
 		_local_next_attack = _local_time + float(w.swing_interval)
 		viewmodel.swing(float(w.windup))
 		Sfx.play_local(_sound(w, "swing"))
+
+
+# D-219 the owner's mirror of _host_charge: the bar, the glow and its own beam at once.
+func _client_charge(w: Dictionary, down: bool, pressed: bool, slot: int, delta: float, dead: bool) -> void:
+	var ready := not dead and net_slot == slot and net_mag > 0 and not net_reloading and _local_time >= _local_next_attack
+	if pressed:
+		_local_armed = true
+		if not dead and net_slot == slot and net_mag <= 0 and net_reserve <= 0 and not net_reloading:
+			Sfx.play_local(_sound(w, "dry"))
+	var held := down and ready and _local_armed
+	var fire := ready and ChargeRules.fires(_local_charge, held, w.charge)
+	_local_charge = 0.0 if fire or not ready else ChargeRules.step(_local_charge, held, delta, w.charge)
+	if fire:
+		_local_armed = false
+		_local_next_attack = _local_time + float(w.fire_interval)
+		Sfx.play_local(_sound(w, "fire"))
+		_combat.local_pierce(_player, w)
+		_local_fired(w)
+
+
+# D-219 how far the gun in hand is charged, 0..1 (HUD bar).
+func charge_share() -> float:
+	return _shown_charge
+
+
+# D-219 every peer, once per physics frame: glow, whine and light of a charged gun. animator = the arms or the body that holds it.
+func charge_look(delta: float, animator: CharacterAnimator) -> void:
+	var id := net_weapon if not _player.is_local else str(weapon_in_slot(net_slot).get("id", ""))
+	var c: Dictionary = WeaponDB.get_weapon(id).get("charge", {}) if id != "" and WeaponDB.has_weapon(id) else {}
+	if c.is_empty():
+		if _shown_charge > 0.0:
+			_shown_charge = 0.0
+			_hum.step(0.0, Vector3.ZERO)
+		return
+	if _player.is_local:
+		_shown_charge = ChargeRules.share(_charge if multiplayer.is_server() else _local_charge, c)
+	else:
+		_shown_charge = clampf(_shown_charge + delta * (1.0 / float(c.seconds) if net_charging else -4.0), 0.0, 1.0)
+	animator.set_charge(_shown_charge)
+	if _shown_charge > 0.0 and _hum == null:
+		_hum = RailHum.new()
+		add_child(_hum)
+	if _hum:
+		_hum.step(_shown_charge, animator.global_position if _shown_charge <= 0.0 else _coils(animator))
+	if _player.is_local and _shown_charge > 0.0:
+		viewmodel.tremble(_shown_charge)
+
+
+func _coils(animator: CharacterAnimator) -> Vector3:
+	var tip := animator.weapon_tip(-_player.global_basis.z)
+	return tip + _player.global_basis.z * 0.3 if tip != Vector3.INF else _player.eye_position()
 
 
 # Local player's own feedback for one shot (D-122): view kick from the recoil pattern, the gun kicking back, and

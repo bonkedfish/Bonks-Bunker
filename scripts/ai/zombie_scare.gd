@@ -112,7 +112,7 @@ func host_activate(z) -> void:
 			z._home = (hit.position as Vector3) + (hit.normal as Vector3) * float(tuning.lurk.wall_gap_m) - Vector3.UP
 	if best < INF:
 		lurking = true
-		z._set_destination(z._home)
+		z._set_destination(z._home, true)
 
 
 # Host, each physics step (after the brain ticked). Returns the speed multiplier for this step.

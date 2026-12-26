@@ -11,7 +11,7 @@ const OUT_DIR := "res://tests/_look"
 const BasketMesh := preload("res://scripts/discgolf/basket_mesh.gd")
 const TeeBox := preload("res://scripts/discgolf/tee_box.gd")
 const DiscMesh := preload("res://scripts/discgolf/disc_mesh.gd")
-const RIGS := ["survivor_lis", "ubc_scavenger_m"]
+const RIGS := ["fp_lis", "ubc_scavenger_m"]
 
 var _log := PackedStringArray()
 var _fails := 0
@@ -85,7 +85,7 @@ func _ready() -> void:
 	_cam.rotation = Vector3.ZERO
 	var arms := CharacterAnimator.new()
 	_cam.add_child(arms)
-	_check(arms.set_model("survivor_lis", true), "first-person arms load")
+	_check(arms.set_model("fp_lis", true), "first-person arms load")
 	for st: String in styles:
 		for phase: String in ["reach", "release"]:
 			var c := ThrowPose.clip(st)

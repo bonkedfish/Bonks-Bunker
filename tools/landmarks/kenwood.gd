@@ -11,10 +11,21 @@ extends RefCounted
 
 const LOOT := preload("res://scenes/loot_container.tscn")
 const Rooms := preload("res://tools/landmarks/kenwood_rooms.gd")
+const Finish := preload("res://tools/landmarks/kenwood_finish.gd")
+
+static var _trim: Dictionary = {}
 
 
 static func build(k: LandmarkKit, d: Dictionary, rng: RandomNumberGenerator) -> void:
 	var m: Dictionary = d.dims
+	k.floors = [float(m.floor_y)]   # D-218: real shapes for boxes, framed doors, a look per room (Finish)
+	k.cell_m = 180.0
+	k.dress = true
+	WornTrim.indoor(k, d.get("indoor", []))
+	WornDress.openings = []
+	_trim = {"floor": float(m.floor_y), "ceil": float(m.ceiling_y), "frame": "door_trim", "leaf": "door_leaf", "metal": "steel", "kind": "half_glass", "leaves": 0.55, "smashed": 0.3}
+	for r: Dictionary in d.rooms:
+		k.room_middles.append(Vector3((float(r.rect[0]) + float(r.rect[2])) * 0.5, float(m.floor_y), (float(r.rect[1]) + float(r.rect[3])) * 0.5))
 	var fy := float(m.floor_y)
 	var poly := _poly(d.footprint)
 	var halls: Array = d.halls
@@ -86,6 +97,7 @@ static func build(k: LandmarkKit, d: Dictionary, rng: RandomNumberGenerator) -> 
 	# Interior walls up to the dropped ceiling.
 	for w: Dictionary in d.walls:
 		_wall(k, _v2(w.a), _v2(w.b), 0.2, ceil_y, float(m.door_h), "wall", w.get("doors", []), -1.0)
+	Finish.build(k, d)   # D-218
 	_canopies(k, d)
 	_rooftop(k, d, roof_y)
 	_site(k, d, rng)
@@ -101,6 +113,8 @@ static func _wall(k: LandmarkKit, a: Vector2, b: Vector2, t: float, top: float, 
 		gaps: Array, extend: float) -> void:
 	var dir := (b - a).normalized()
 	var length := (b - a).length()
+	if not _trim.is_empty():
+		WornDress.dress_wall(k, a, b, t, gaps, door_h, _trim, [], top)
 	var e := maxf(extend, 0.0)
 	var cuts: Array = []
 	for g in gaps:
@@ -158,9 +172,13 @@ static func _windows(k: LandmarkKit, a: Vector2, b: Vector2, n: Vector2, t: floa
 			var mid := a + dir * (s + pane * 0.5)
 			for side: float in [-1.0, 1.0]:  # outside face, inside face
 				var off := n * (t * 0.5 + side * (t * 0.5 + 0.02))
-				k.box_xf(Transform3D(basis, Vector3(mid.x + off.x, (y0 + y1) * 0.5, mid.y + off.y)), Vector3(0.02, y1 - y0, pane), "glass", false)
+				var wx := Transform3D(basis * Basis(Vector3.UP, PI * 0.5), Vector3(mid.x + off.x, y0, mid.y + off.y))
+				WornTrim.bx(k, wx * Transform3D(Basis(), Vector3(0, (y1 - y0) * 0.5, 0)), Vector3(pane, y1 - y0, 0.016), "pane_out" if side < 0.0 else "pane_in")
+				WornTrim.window(k, wx, pane, y1 - y0, 0.02, "window_frame", 3, 2, "pane_out", [0, 1, 2, 3, 4, 5])
+				if side < 0.0 and k._seed(wx.origin) < 0.22:
+					WornTrim.boards(k, wx * Transform3D(Basis(), Vector3(0, 0.05, -0.06)), pane, y1 - y0 - 0.1, 4, "wood", int(mid.x * 7.0 + mid.y * 13.0))
 			var sill := n * (-0.08)
-			k.box_xf(Transform3D(basis, Vector3(mid.x + sill.x, y0 - 0.06, mid.y + sill.y)), Vector3(0.18, 0.08, pane + 0.1), "trim", false)
+			k.box_xf(Transform3D(basis, Vector3(mid.x + sill.x, y0 - 0.06, mid.y + sill.y)), Vector3(0.18, 0.08, pane + 0.1), "concrete", false)
 		s += pane + float(m.window_gap_m)
 
 
@@ -228,23 +246,11 @@ static func _place(k: LandmarkKit, d: Dictionary) -> void:
 	var fy := float(d.dims.floor_y)
 	var i := 0
 	for s: Dictionary in d.signs:
-		var p: Array = s.pos
-		var c: Array = s.color
-		var l := Label3D.new()
-		l.name = "Sign_%d" % i
-		l.text = str(s.text)
-		l.font_size = int(s.size)
-		l.pixel_size = 0.01
-		l.outline_size = 8
-		l.modulate = Color(c[0], c[1], c[2])
-		l.shaded = true
-		l.double_sided = false
-		l.position = Vector3(p[0], p[1], p[2])
-		l.rotation.y = deg_to_rad(float(s.yaw_deg))
-		l.visibility_range_end = float(s.get("visible_m", 60.0))
-		k.root.add_child(l)
+		SignMaker.make(k.root, s, "Sign_%d" % i, "institution")  # D-197
 		i += 1
 	i = 0
+	var low: Array = d.lights.filter(func(l: Dictionary) -> bool: return float(l.pos[1]) < 3.2)
+	WornDress.fixtures(k, low, 3.2, "window_frame", "tube_glow")
 	for ld: Dictionary in d.lights:
 		var p: Array = ld.pos
 		var c: Array = ld.color

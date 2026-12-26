@@ -139,6 +139,7 @@ func build_cell(root: Node3D, signs: Array) -> int:
 			for side in 2:  # front and back of the blade
 				var l := Label3D.new()
 				l.text = shorten(str(s[2] if k == 0 else s[4]), data.abbreviations)
+				l.font = SignMaker.font("overpass")  # D-197 highway-gothic lettering like real US street blades
 				l.font_size = int(data.font_size)
 				l.pixel_size = float(data.pixel_size)
 				l.modulate = _color(data.text_color)

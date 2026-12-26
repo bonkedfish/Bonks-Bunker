@@ -64,7 +64,7 @@
 		"shadow_corner": {
 			"name": "Something goes round the corner",
 			"kind": "figure",
-			"model": "ubc_drifter_m",
+			"model": "ev_wanderer",
 			"where": "near_player",
 			"distance_m": [16.0, 30.0],
 			"out_of_sight": false,
@@ -134,7 +134,7 @@
 		"sitting_in_your_bunker": {
 			"name": "Somebody sitting in your bunker",
 			"kind": "figure",
-			"model": "ubc_scavenger_m",
+			"model": "ev_beggar",
 			"where": "bunker_in",
 			"at": [-1.9, 0.0, -2.4],
 			"player_within_m": 26.0,

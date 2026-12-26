@@ -73,7 +73,7 @@
 			"tank_l": 7.0,
 			"engine": "single",
 			"spawn_weight": 3.0,
-			"shape": {"wheelbase": 1.45, "wheel_r": 0.36, "wheel_w": 0.11, "seat_h": 0.93, "tank": [0.42, 0.2, 0.26], "bars": "wide", "fenders": "dirt", "fairing": false, "exhaust": "high", "rider_y": 0.08},
+			"shape": {"wheelbase": 1.45, "wheel_r": 0.36, "wheel_w": 0.11, "seat_h": 0.93, "tank": [0.42, 0.2, 0.26], "bars": "wide", "fenders": "dirt", "fairing": false, "exhaust": "high", "rider_y": 0.0},
 			"schemes": [[[0.92, 0.42, 0.08], [0.1, 0.1, 0.1], [0.2, 0.2, 0.22]], [[0.12, 0.3, 0.75], [0.92, 0.92, 0.9], [0.2, 0.2, 0.22]], [[0.25, 0.6, 0.15], [0.08, 0.08, 0.08], [0.15, 0.15, 0.16]]]
 		},
 		"moto_450": {
@@ -89,7 +89,7 @@
 			"tank_l": 9.0,
 			"engine": "single",
 			"spawn_weight": 2.0,
-			"shape": {"wheelbase": 1.48, "wheel_r": 0.31, "wheel_w": 0.14, "seat_h": 0.9, "tank": [0.45, 0.2, 0.28], "bars": "wide", "fenders": "moto", "fairing": false, "exhaust": "high", "rider_y": 0.05},
+			"shape": {"wheelbase": 1.48, "wheel_r": 0.31, "wheel_w": 0.14, "seat_h": 0.9, "tank": [0.45, 0.2, 0.28], "bars": "wide", "fenders": "moto", "fairing": false, "exhaust": "high", "rider_y": 0.0},
 			"schemes": [[[0.95, 0.95, 0.95], [0.85, 0.1, 0.12], [0.12, 0.12, 0.14]], [[0.95, 0.75, 0.1], [0.1, 0.1, 0.1], [0.12, 0.12, 0.14]], [[0.45, 0.2, 0.6], [0.95, 0.95, 0.95], [0.12, 0.12, 0.14]]]
 		},
 		"cafe_500": {
@@ -105,7 +105,7 @@
 			"tank_l": 13.0,
 			"engine": "twin",
 			"spawn_weight": 2.0,
-			"shape": {"wheelbase": 1.4, "wheel_r": 0.33, "wheel_w": 0.12, "seat_h": 0.8, "tank": [0.55, 0.24, 0.32], "bars": "clipons", "fenders": "street", "fairing": false, "exhaust": "low", "rider_y": -0.03},
+			"shape": {"wheelbase": 1.4, "wheel_r": 0.33, "wheel_w": 0.12, "seat_h": 0.8, "tank": [0.55, 0.24, 0.32], "bars": "clipons", "fenders": "street", "fairing": false, "exhaust": "low", "rider_y": 0.0},
 			"schemes": [[[0.1, 0.32, 0.18], [0.9, 0.86, 0.72], [0.1, 0.1, 0.1]], [[0.72, 0.72, 0.74], [0.08, 0.08, 0.08], [0.1, 0.1, 0.1]], [[0.85, 0.38, 0.1], [0.9, 0.86, 0.72], [0.1, 0.1, 0.1]]]
 		},
 		"sport_600": {
@@ -137,7 +137,7 @@
 			"tank_l": 18.0,
 			"engine": "vtwin",
 			"spawn_weight": 1.5,
-			"shape": {"wheelbase": 1.65, "wheel_r": 0.34, "wheel_w": 0.15, "seat_h": 0.68, "tank": [0.55, 0.26, 0.36], "bars": "ape", "fenders": "cruiser", "fairing": false, "exhaust": "dual", "rider_y": -0.13},
+			"shape": {"wheelbase": 1.65, "wheel_r": 0.34, "wheel_w": 0.15, "seat_h": 0.68, "tank": [0.55, 0.26, 0.36], "bars": "ape", "fenders": "cruiser", "fairing": false, "exhaust": "dual", "rider_y": 0.0},
 			"schemes": [[[0.05, 0.05, 0.06], [0.82, 0.82, 0.85], [0.06, 0.06, 0.06]], [[0.42, 0.06, 0.1], [0.92, 0.88, 0.76], [0.06, 0.06, 0.06]], [[0.06, 0.12, 0.35], [0.82, 0.82, 0.85], [0.06, 0.06, 0.06]]]
 		}
 	}

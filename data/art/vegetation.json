@@ -37,6 +37,7 @@
 			"shadows": false
 		},
 		"grass_clump": {
+			"tuft": true,
 			"gltf": "grass_clump/grass_medium_02.gltf",
 			"variants": 2,
 			"scale": [
@@ -77,419 +78,137 @@
 		}
 	},
 	"trees": {
-		"leafy_variants": 3,
-		"bare_variants": 1,
 		"bare_fraction": 0.3,
 		"height_m": [
 			7.0,
 			13.0
 		],
-		"trunk_radius_m": [
-			0.18,
-			0.35
-		],
-		"canopy_colors": [
-			[
-				0.28,
-				0.32,
-				0.15
-			],
-			[
-				0.36,
-				0.36,
-				0.17
-			],
-			[
-				0.42,
-				0.37,
-				0.18
-			]
-		],
-		"bark_color": [
-			0.29,
-			0.24,
-			0.19
-		],
-		"visible_m": 300.0,
 		"collide": true
 	},
-	"cards": {
-		"_comment": "D-130 textured trees: meta = the card layout written by tools/trees/bake_tree_cards.py, bark = Poly Haven bark folder per leaf_card kind, near_m = textured trees drawn to here (the vertex-coloured mesh from here to trees.visible_m), alpha_cut = leaf alpha scissor. Species pick leaf cards with leaf_card (broad default, needle).",
-		"meta": "res://assets/textures/tree_cards/cards.json",
-		"bark": {"broad": "res://assets/textures/bark_broad", "needle": "res://assets/textures/bark_pine"},
-		"near_m": 160.0,
-		"alpha_cut": 0.4
+	"wind": {
+		"_comment": "D-137 plant wind (shaders/wind.gdshaderinc; strength and gusts come from the weather): plant_sway_m = lean at full wind, plant_height_m = height where the bend is full. Trees: shaders/tree.gdshader. Grass: data/tuning/grass.json.",
+		"plant_sway_m": 0.12,
+		"plant_height_m": 0.9
 	},
 	"species": {
 		"elm": {
-			"shape": "vase",
-			"variants": 2,
 			"height_m": [
 				12.0,
 				19.0
 			],
-			"trunk_radius_m": [
-				0.3,
-				0.5
-			],
-			"dense": 0.6,
-			"far": "round",
-			"canopy_colors": [
-				[
-					0.26,
-					0.35,
-					0.14
-				],
-				[
-					0.3,
-					0.37,
-					0.15
-				]
-			],
-			"bark_color": [
-				0.33,
-				0.29,
-				0.25
-			]
+			"far": "round"
 		},
 		"ash": {
-			"shape": "round",
-			"variants": 2,
 			"height_m": [
 				9.0,
 				15.0
 			],
-			"trunk_radius_m": [
-				0.22,
-				0.38
-			],
-			"dense": 0.5,
-			"far": "round",
-			"canopy_colors": [
-				[
-					0.3,
-					0.38,
-					0.15
-				],
-				[
-					0.34,
-					0.4,
-					0.17
-				]
-			],
-			"bark_color": [
-				0.36,
-				0.33,
-				0.28
-			]
+			"far": "round"
 		},
 		"maple": {
-			"shape": "round",
-			"variants": 2,
 			"height_m": [
 				10.0,
 				17.0
 			],
-			"trunk_radius_m": [
-				0.25,
-				0.42
-			],
-			"dense": 1.0,
-			"far": "round",
-			"canopy_colors": [
-				[
-					0.27,
-					0.39,
-					0.16
-				],
-				[
-					0.24,
-					0.34,
-					0.13
-				]
-			],
-			"bark_color": [
-				0.42,
-				0.4,
-				0.38
-			]
+			"far": "round"
 		},
 		"cottonwood": {
-			"shape": "tall_open",
-			"variants": 2,
 			"height_m": [
 				16.0,
 				25.0
 			],
-			"trunk_radius_m": [
-				0.45,
-				0.8
-			],
-			"dense": 0.4,
-			"far": "round",
-			"canopy_colors": [
-				[
-					0.38,
-					0.45,
-					0.18
-				],
-				[
-					0.42,
-					0.47,
-					0.2
-				]
-			],
-			"bark_color": [
-				0.45,
-				0.42,
-				0.38
-			]
+			"far": "round"
 		},
 		"honey_locust": {
-			"shape": "airy",
-			"variants": 1,
 			"height_m": [
 				8.0,
 				14.0
 			],
-			"trunk_radius_m": [
-				0.2,
-				0.32
-			],
-			"dense": 0.3,
-			"far": "round",
-			"canopy_colors": [
-				[
-					0.44,
-					0.49,
-					0.2
-				],
-				[
-					0.5,
-					0.52,
-					0.22
-				]
-			],
-			"bark_color": [
-				0.25,
-				0.2,
-				0.17
-			]
+			"far": "round"
 		},
 		"willow": {
-			"shape": "weeping",
-			"variants": 1,
 			"height_m": [
 				7.0,
 				12.0
 			],
-			"trunk_radius_m": [
-				0.3,
-				0.45
-			],
-			"dense": 0.7,
-			"far": "round",
-			"canopy_colors": [
-				[
-					0.42,
-					0.48,
-					0.2
-				]
-			],
-			"bark_color": [
-				0.32,
-				0.28,
-				0.22
-			]
+			"far": "round"
 		},
 		"spruce": {
-			"leaf_card": "needle",
-			"shape": "cone",
-			"variants": 2,
 			"height_m": [
 				8.0,
 				16.0
 			],
-			"trunk_radius_m": [
-				0.15,
-				0.28
-			],
-			"far": "cone",
-			"canopy_colors": [
-				[
-					0.19,
-					0.29,
-					0.24
-				],
-				[
-					0.23,
-					0.32,
-					0.29
-				]
-			],
-			"bark_color": [
-				0.3,
-				0.24,
-				0.2
-			]
+			"far": "cone"
 		},
 		"pine": {
-			"leaf_card": "needle",
-			"shape": "pine",
-			"variants": 2,
 			"height_m": [
 				12.0,
 				20.0
 			],
-			"trunk_radius_m": [
-				0.25,
-				0.4
-			],
-			"far": "cone",
-			"canopy_colors": [
-				[
-					0.18,
-					0.27,
-					0.13
-				],
-				[
-					0.2,
-					0.3,
-					0.15
-				]
-			],
-			"bark_color": [
-				0.45,
-				0.3,
-				0.2
-			]
+			"far": "cone"
 		},
 		"cedar": {
-			"leaf_card": "needle",
-			"shape": "column",
-			"variants": 2,
 			"height_m": [
 				4.0,
 				8.0
 			],
-			"trunk_radius_m": [
-				0.12,
-				0.22
-			],
-			"far": "cone",
-			"canopy_colors": [
-				[
-					0.17,
-					0.24,
-					0.12
-				],
-				[
-					0.2,
-					0.26,
-					0.13
-				]
-			],
-			"bark_color": [
-				0.4,
-				0.28,
-				0.2
-			]
+			"far": "cone"
 		},
 		"bush_round": {
-			"shape": "bush",
-			"variants": 3,
 			"height_m": [
 				1.0,
 				2.0
 			],
-			"trunk_radius_m": [
-				0.05,
-				0.05
-			],
-			"bush": true,
-			"canopy_colors": [
-				[
-					0.27,
-					0.36,
-					0.15
-				],
-				[
-					0.33,
-					0.4,
-					0.18
-				],
-				[
-					0.22,
-					0.3,
-					0.13
-				]
-			],
-			"bark_color": [
-				0.3,
-				0.25,
-				0.2
-			]
+			"bush": true
 		},
 		"juniper": {
-			"leaf_card": "needle",
-			"shape": "bush",
-			"variants": 2,
 			"height_m": [
 				0.6,
 				1.1
 			],
-			"trunk_radius_m": [
-				0.05,
-				0.05
-			],
-			"bush": true,
-			"canopy_colors": [
-				[
-					0.18,
-					0.27,
-					0.2
-				],
-				[
-					0.21,
-					0.3,
-					0.22
-				]
-			],
-			"bark_color": [
-				0.3,
-				0.25,
-				0.2
-			]
+			"bush": true
 		},
 		"lilac": {
-			"shape": "bush",
-			"variants": 2,
 			"height_m": [
 				1.8,
 				2.8
 			],
-			"trunk_radius_m": [
-				0.05,
-				0.05
+			"bush": true
+		},
+		"bur_oak": {
+			"height_m": [
+				12.0,
+				20.0
 			],
-			"bush": true,
-			"canopy_colors": [
-				[
-					0.3,
-					0.38,
-					0.17
-				],
-				[
-					0.42,
-					0.33,
-					0.5
-				]
+			"far": "round"
+		},
+		"hackberry": {
+			"height_m": [
+				9.0,
+				15.0
 			],
-			"bark_color": [
-				0.3,
-				0.25,
-				0.2
-			]
+			"far": "round"
+		},
+		"catalpa": {
+			"height_m": [
+				8.0,
+				13.0
+			],
+			"far": "round"
+		},
+		"russian_olive": {
+			"height_m": [
+				5.0,
+				9.0
+			],
+			"far": "round"
+		},
+		"siberian_elm": {
+			"height_m": [
+				10.0,
+				16.0
+			],
+			"far": "round"
 		}
 	},
 	"tree_mixes": {
@@ -499,7 +218,10 @@
 			"maple": 2,
 			"honey_locust": 2,
 			"leafy": 1,
-			"bare": 2
+			"bare": 2,
+			"hackberry": 2,
+			"siberian_elm": 2,
+			"catalpa": 1
 		},
 		"yard": {
 			"maple": 3,
@@ -510,7 +232,10 @@
 			"honey_locust": 1,
 			"pine": 1,
 			"leafy": 1,
-			"bare": 2
+			"bare": 2,
+			"bur_oak": 1,
+			"catalpa": 1,
+			"russian_olive": 1
 		},
 		"golf": {
 			"spruce": 3,
@@ -526,17 +251,33 @@
 			"cottonwood": 6,
 			"willow": 3,
 			"ash": 1,
-			"bare": 2
+			"bare": 2,
+			"russian_olive": 2,
+			"hackberry": 1
 		},
 		"bush": {
 			"bush_round": 4,
 			"juniper": 3,
 			"lilac": 2
+		},
+		"farm": {
+			"cedar": 4,
+			"russian_olive": 2,
+			"siberian_elm": 2,
+			"cottonwood": 1,
+			"bur_oak": 1,
+			"bare": 2
+		},
+		"conifer": {
+			"spruce": 3,
+			"pine": 2,
+			"cedar": 2
 		}
 	},
 	"plants": {
 		"tall_grass": {
 			"kind": "grass",
+			"pics": ["mixed", "seed", "lush"],
 			"variants": 3,
 			"height_m": [
 				0.5,
@@ -677,7 +418,300 @@
 					0.28
 				]
 			]
+		},
+		"dead_grass": {
+			"kind": "grass",
+			"pics": ["dead", "dead", "seed"],
+			"variants": 3,
+			"height_m": [
+				0.35,
+				0.8
+			],
+			"blades": [
+				10,
+				18
+			],
+			"visible_m": 50.0,
+			"colors": [
+				[
+					0.6,
+					0.55,
+					0.45
+				],
+				[
+					0.52,
+					0.48,
+					0.4
+				],
+				[
+					0.66,
+					0.6,
+					0.48
+				]
+			]
+		},
+		"twigs": {
+			"kind": "twigs",
+			"variants": 3,
+			"height_m": [
+				0.8,
+				1.3
+			],
+			"blades": [
+				5,
+				9
+			],
+			"visible_m": 30.0,
+			"colors": [
+				[
+					0.3,
+					0.24,
+					0.18
+				],
+				[
+					0.36,
+					0.3,
+					0.24
+				],
+				[
+					0.42,
+					0.38,
+					0.33
+				]
+			]
+		},
+		"rocks": {
+			"kind": "rocks",
+			"variants": 3,
+			"height_m": [
+				0.7,
+				1.5
+			],
+			"blades": [
+				2,
+				5
+			],
+			"visible_m": 45.0,
+			"colors": [
+				[
+					0.5,
+					0.48,
+					0.44
+				],
+				[
+					0.42,
+					0.4,
+					0.37
+				],
+				[
+					0.58,
+					0.55,
+					0.5
+				]
+			]
+		},
+		"branch": {
+			"kind": "branch",
+			"variants": 3,
+			"height_m": [
+				1.5,
+				3.5
+			],
+			"blades": [
+				3,
+				6
+			],
+			"visible_m": 60.0,
+			"colors": [
+				[
+					0.32,
+					0.27,
+					0.22
+				],
+				[
+					0.4,
+					0.36,
+					0.31
+				]
+			]
+		},
+		"corn": {
+			"kind": "corn",
+			"variants": 3,
+			"height_m": [
+				0.95,
+				1.05
+			],
+			"visible_m": 70.0,
+			"sway_height_m": 2.4,
+			"row_m": 8.0,
+			"spacing_m": [
+				0.45,
+				0.75
+			],
+			"plant_h_m": [
+				1.9,
+				2.5
+			],
+			"head_color": [
+				0.62,
+				0.52,
+				0.3
+			],
+			"colors": [
+				[
+					0.52,
+					0.5,
+					0.28
+				],
+				[
+					0.45,
+					0.47,
+					0.24
+				],
+				[
+					0.6,
+					0.53,
+					0.32
+				]
+			]
+		},
+		"corn_far": {
+			"kind": "crop_far",
+			"variants": 1,
+			"height_m": [
+				1.0,
+				1.0
+			],
+			"visible_m": 260.0,
+			"visible_from_m": 55.0,
+			"row_m": 8.0,
+			"plant_h_m": [
+				1.9,
+				2.2
+			],
+			"colors": [
+				[
+					0.5,
+					0.48,
+					0.28
+				]
+			]
+		},
+		"soy": {
+			"kind": "soy",
+			"variants": 3,
+			"height_m": [
+				0.95,
+				1.05
+			],
+			"visible_m": 60.0,
+			"sway_height_m": 0.7,
+			"row_m": 8.0,
+			"spacing_m": [
+				0.35,
+				0.55
+			],
+			"plant_h_m": [
+				0.45,
+				0.7
+			],
+			"colors": [
+				[
+					0.42,
+					0.45,
+					0.2
+				],
+				[
+					0.55,
+					0.5,
+					0.25
+				],
+				[
+					0.5,
+					0.42,
+					0.22
+				]
+			]
+		},
+		"soy_far": {
+			"kind": "crop_far",
+			"variants": 1,
+			"height_m": [
+				1.0,
+				1.0
+			],
+			"visible_m": 200.0,
+			"visible_from_m": 50.0,
+			"row_m": 8.0,
+			"plant_h_m": [
+				0.5,
+				0.6
+			],
+			"colors": [
+				[
+					0.47,
+					0.46,
+					0.23
+				]
+			]
+		},
+		"autumn_litter": {
+			"kind": "leaves",
+			"variants": 3,
+			"height_m": [
+				1.2,
+				1.8
+			],
+			"blades": [
+				22,
+				34
+			],
+			"visible_m": 40.0,
+			"ground_cover": true,
+			"season_only": 1,
+			"colors": [
+				[
+					0.78,
+					0.42,
+					0.12
+				],
+				[
+					0.72,
+					0.22,
+					0.08
+				],
+				[
+					0.82,
+					0.66,
+					0.18
+				],
+				[
+					0.55,
+					0.36,
+					0.16
+				]
+			]
 		}
+	},
+	"natural_trees": {
+		"note": "session 12-11 (trees stood in ruled lines): street trees slide street_jitter_along x spacing along the street and up to street_jitter_side_m across the grass strip, their chance follows noise street_gap_scale_m across (x (1 + noise x street_gap_strength)) so they come in runs and gaps, sizes x street_size_mult; a yard tree gets a clump of up to yard_cluster_max more within yard_cluster_r_m at yard_cluster_chance; every tree leans up to lean_deg and its leaves are shaded +-tint (VegetationBuilder), both from its spot.",
+		"street_jitter_along": 0.3,
+		"street_jitter_side_m": 0.6,
+		"street_gap_scale_m": 70.0,
+		"street_gap_strength": 1.4,
+		"street_size_mult": [
+			0.7,
+			1.25
+		],
+		"yard_cluster_chance": 0.35,
+		"yard_cluster_max": 2,
+		"yard_cluster_r_m": [
+			2.5,
+			5.0
+		],
+		"lean_deg": 5.0,
+		"tint": 0.14
 	},
 	"placement": {
 		"street_tree_spacing_m": 14.0,
@@ -709,5 +743,6 @@
 			14.0
 		]
 	},
-	"note": "D-098: species are TreeMesh.build_species shapes (kind 'tree_<id>', bushes 'tree_<id>' too but without colliders); tree_mixes weight which species go where ('leafy' = the old generic tree_leafy, 'bare' = dead tree_bare); plants are PlantMesh kinds (no collision). Placement: street / yard trees from those mixes, patches of tall grass, wildflowers and bushes per cell, reeds and cottonwoods / willows along every water edge, landmark 'rough_trees' (the golf course tree lines, data/map/landmarks.json). D-129: plants with \"ground_cover\" (leaf_litter) lie on the ground and may be planted inside landmark no_plant_rects."
+	"note": "D-098: species are TreeMesh.build_species shapes (kind 'tree_<id>', bushes 'tree_<id>' too but without colliders); tree_mixes weight which species go where ('leafy' = the old generic tree_leafy, 'bare' = dead tree_bare); plants are PlantMesh kinds (no collision). Placement: street / yard trees from those mixes, patches of tall grass, wildflowers and bushes per cell, reeds and cottonwoods / willows along every water edge, landmark 'rough_trees' (the golf course tree lines, data/map/landmarks.json). D-129: plants with \"ground_cover\" (leaf_litter) lie on the ground and may be planted inside landmark no_plant_rects. D-160: more species (bur oak, hackberry, catalpa, russian olive, siberian elm; a 'farm' windbreak mix), 3 dead-tree variants, ground plants dead_grass / twigs / rocks / branch (fallen limbs), crop rows corn / soy (one row_m strip per instance, built in metres, own sway height) with cheap *_far strips drawn only beyond visible_from_m (measured to the 64 m block centre, so near and far overlap a little) - placed by tools/map_import/ground_nature.gd from data/art/fields.json. D-161: season_only 1 = drawn only in autumn (autumn_litter, the extra drifts of coloured leaves; plant_sway.gdshader).",
+	"_trees_note": "D-219: species here = where a tree may stand and how tall it gets; how it LOOKS is data/art/tree_shapes.json (tools/trees/grow_trees.py). shrub_a / b / c, stump, dead_trunk (props) and branch (plants) are drawn with the grown bushes and wood too (tools/map_import/tree_reskin.gd)."
 }

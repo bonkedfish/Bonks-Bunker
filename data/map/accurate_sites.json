@@ -1,0 +1,61 @@
+{
+	"note": "D-196 accurate rebuild sources per site (Big Apple, UNK main campus + 1 block). bbox = [south, west, north, east] (deg). lidar = USGS 3DEP NE_SouthernNE_2018_D19 QL2 tiles (public domain) covering the bbox; naip_m = metres per pixel for the USGS NAIP aerial photo export. Fetched by tools/map_import/fetch_accurate_sources.tscn into data/map/source/accurate/ (git-ignored).",
+	"lidar_base": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/NE_SouthernNE_2018_D19/NE_SouthernNE_B3_2018/LAZ/USGS_LPC_NE_SouthernNE_2018_D19_14T_ML_%s.laz",
+	"naip_url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer/exportImage",
+	"overpass_url": "https://overpass-api.de/api/interpreter",
+	"sites": {
+		"big_apple": {
+			"bbox": [
+				40.6758,
+				-99.093,
+				40.6802,
+				-99.086
+			],
+			"lidar": [
+				"9202",
+				"9203"
+			],
+			"naip_m": 0.3
+		},
+		"unk": {
+			"bbox": [
+				40.6972,
+				-99.1035,
+				40.7068,
+				-99.0912
+			],
+			"lidar": [
+				"9105",
+				"9106",
+				"9205",
+				"9206"
+			],
+			"naip_m": 0.5
+		},
+		"yanney": {
+			"bbox": [
+				40.6795,
+				-99.1105,
+				40.685,
+				-99.1045
+			],
+			"lidar": [
+				"9003",
+				"9103"
+			],
+			"naip_m": 0.3
+		},
+		"bunge": {"bbox": [40.6995, -99.0655, 40.7035, -99.0600], "lidar": ["9405"], "naip_m": 0.3}
+	},
+	"outputs": [
+		"res://data/accurate/big_apple.json",
+		"res://data/accurate/unk.json"
+	],
+	"defaults": {
+		"floor_h": 3.8,
+		"floor_h_dormitory": 3.05,
+		"floor_h_house": 2.9,
+		"floor_h_residential": 2.9,
+		"note": "storey height for the window rows when a building has no floor_h of its own, by OSM building tag"
+	}
+}

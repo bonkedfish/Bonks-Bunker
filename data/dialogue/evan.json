@@ -18,6 +18,61 @@
 		],
 		"evan_busy": [
 			"One customer at a time! I've only got the one brain and it's already full of bees."
+		],
+		"evan_combat_start": [
+			"CLEAN SHIRT? No. Dead guy. Better.",
+			"They're here! I TOLD you! I tell everybody!",
+			"Get behind me! No, behind the OTHER me!",
+			"Contact! That's what the radio guys say!"
+		],
+		"evan_kill": [
+			"Maintenance, level two!",
+			"Escalator's going DOWN, pal.",
+			"That one's out of order.",
+			"Put that on your clipboard!"
+		],
+		"evan_reload": [
+			"Reloading! Look busy!",
+			"Shells, shells, who put jerky in the shells?"
+		],
+		"evan_downed": [
+			"I'm down! Tell Gary... tell Gary he still owes me!"
+		],
+		"evan_self_revive": [
+			"I'm up. I'm fine. The floor was listening anyway."
+		],
+		"evan_revived_by_player": [
+			"You came back. Huh. People don't, usually."
+		],
+		"evan_player_downed": [
+			"No no no, not you, I just got used to you!"
+		],
+		"evan_friendly_fire": [
+			"HEY. I'm on the list of people you don't shoot!"
+		],
+		"evan_boss": [
+			"That's a BIG one. That's not on any schedule I ever saw."
+		],
+		"evan_find": [
+			"Found this. It was just lying there. In a house. In a drawer. Take it.",
+			"Here. Don't ask where I had it.",
+			"This was on the ground and now it's yours. That's the economy.",
+			"I don't need it. The raccoon said you might."
+		],
+		"evan_heading_home": [
+			"Back to the egg."
+		],
+		"evan_landmark_yanney_tower": [
+			"That tower's got no eagles on it. I checked. Twice. That's what worries me."
+		],
+		"evan_landmark_bonk_house": [
+			"Bonk's place! Good fences. You can tell a man was scared here in an organized way."
+		],
+		"evan_landmark_casino": [
+			"A casino. Finally, somebody honest about taking your stuff."
+		],
+		"evan_landmark_kearney_high": [
+			"I know those boots. He used to park here."
 		]
 	},
 	"trees": {
@@ -51,10 +106,78 @@
 					],
 					"flag": "mq_met_evan"
 				},
+				"dorn_rumor": {"speaker": "Evan", "text": "SOMEBODY is. There's a light up on the Bunge elevator, off Grand Avenue. The big concrete one. Blinks at night. On, off, off, on. I blinked back once with a flashlight and it CORRECTED me. It fixed my spelling, man. Don't tell it I'm here.", "flag": "dorn_rumor", "choices": [{"text": "I'll go up and look.", "next": "menu"}]},
 				"menu": {
 					"speaker": "Evan",
 					"text": "What else, what else? Talk fast, the hum starts at 3:12.",
 					"choices": [
+						{"text": "Is anybody else listening to that static?", "next": "dorn_rumor", "requires": ["mq_met_evan", "!dorn_rumor"]},
+						{
+							"text": "Come with me, Evan.",
+							"next": "join",
+							"requires": [
+								"companion_evan",
+								"!with_evan"
+							]
+						},
+						{
+							"text": "You should come with us, Evan.",
+							"next": "not_yet",
+							"requires": [
+								"mq1_static_done",
+								"!companion_evan"
+							]
+						},
+						{
+							"text": "Anything I can do for you?",
+							"next": "e1_offer",
+							"requires": [
+								"mq1_static_done",
+								"!cq_evan1_start"
+							]
+						},
+						{
+							"text": "[Dish, transformer, rod] Here are your parts.",
+							"next": "e1_done",
+							"requires": [
+								"cq_evan1_dish",
+								"cq_evan1_coil",
+								"cq_evan1_rod",
+								"!cq_evan1_told"
+							]
+						},
+						{
+							"text": "What's next for the antenna?",
+							"next": "e2_offer",
+							"requires": [
+								"cq_evan1_done",
+								"!cq_evan2_start"
+							]
+						},
+						{
+							"text": "[Clipboard] You're on their list.",
+							"next": "e2_done",
+							"requires": [
+								"cq_evan2_clip",
+								"!cq_evan2_told"
+							]
+						},
+						{
+							"text": "So when do we listen?",
+							"next": "e3_offer",
+							"requires": [
+								"cq_evan2_done",
+								"!cq_evan3_start"
+							]
+						},
+						{
+							"text": "It's dead quiet down there now. What came in?",
+							"next": "e3_done",
+							"requires": [
+								"cq_evan3_held",
+								"!cq_evan3_done"
+							]
+						},
 						{
 							"text": "[Eagle Keycard] I took this off the Suits' collector.",
 							"next": "card_1",
@@ -102,6 +225,13 @@
 						{
 							"text": "Why do they call you Jerkin'?",
 							"next": "jerky"
+						},
+						{
+							"text": "Head back to the Archway for now.",
+							"next": "leave",
+							"requires": [
+								"with_evan"
+							]
 						},
 						{
 							"text": "I'm gonna go.",
@@ -610,6 +740,174 @@
 					"choices": [
 						{
 							"text": "I'll tell him.",
+							"next": "menu"
+						}
+					]
+				},
+				"not_yet": {
+					"speaker": "Evan",
+					"text": "Out there? With who watching the egg? No, no, no. I don't leave till I know who she's talking to. Ask me what I NEED. Nobody asks what I need.",
+					"choices": [
+						{
+							"text": "Fair enough.",
+							"next": "menu"
+						}
+					]
+				},
+				"join": {
+					"speaker": "Evan",
+					"text": "Me? Outside? With the SKY? ...Hold on. Hat. Shotgun. Jerky. Gary, you're in charge. Don't let the raccoon change the prices. Let's go before I think about it.",
+					"companion": {
+						"join": "evan"
+					},
+					"end": true
+				},
+				"leave": {
+					"speaker": "Evan",
+					"text": "Back to the egg. Good. Somebody has to sit on it. If I'm not there by dark, tell Gary he was a good partner.",
+					"companion": {
+						"leave": "evan"
+					},
+					"end": true
+				},
+				"e1_offer": {
+					"speaker": "Evan",
+					"text": "Do for me? Nobody's asked me that since the escalator. ...Okay. Lean in. The machine TALKS. So somebody ANSWERS. I want to hear who. I need an antenna the Suits didn't build. Parts they'd never look at. Boring parts. Beautiful boring parts.",
+					"choices": [
+						{
+							"text": "What do you need?",
+							"next": "e1_go"
+						},
+						{
+							"text": "Maybe later.",
+							"next": "menu"
+						}
+					]
+				},
+				"e1_go": {
+					"speaker": "Evan",
+					"text": "A satellite dish, there's one at the RV park on the way in. The transformer out of the Big Apple's sign, the bowling place. And a copper rod, the Co-op elevator has a good one out back. Don't write it down. ...Okay, write it down. Then EAT it.",
+					"flag": "cq_evan1_start",
+					"choices": [
+						{
+							"text": "I'll find them.",
+							"next": "bye"
+						}
+					]
+				},
+				"e1_done": {
+					"speaker": "Evan",
+					"text": "Look at her. LOOK at her. You carried a bowling alley across town for me. You know what people usually carry for me? Nothing. They carry nothing, and quickly.",
+					"flag": "cq_evan1_told",
+					"choices": [
+						{
+							"text": "Will it work?",
+							"next": "e1_done_2"
+						}
+					]
+				},
+				"e1_done_2": {
+					"speaker": "Evan",
+					"text": "It'll work. I only ever broke one thing in my life and I did that on purpose.",
+					"choices": [
+						{
+							"text": "Okay, Evan.",
+							"next": "menu"
+						}
+					]
+				},
+				"e2_offer": {
+					"speaker": "Evan",
+					"text": "Next is paper. See, I know how I look. I've seen me. If I say 'the Suits wrote it all down', people look at the hat. So we get the thing they wrote it down ON. One of their supply drops came down west of here two nights ago. Quiet parachute. Rude parachute.",
+					"choices": [
+						{
+							"text": "I'll get your paper.",
+							"next": "e2_go"
+						},
+						{
+							"text": "Not today.",
+							"next": "menu"
+						}
+					]
+				},
+				"e2_go": {
+					"speaker": "Evan",
+					"text": "It's lying right by East 1st Street. They'll have people on it. Clean ones. Go for the clipboard, there's ALWAYS a clipboard. And shoot from behind something, they aim like people who had lunch.",
+					"flag": "cq_evan2_start",
+					"choices": [
+						{
+							"text": "Understood.",
+							"next": "bye"
+						}
+					]
+				},
+				"e2_done": {
+					"speaker": "Evan",
+					"text": "'Jenkins, E. Maintenance. Leave in place.' ...Leave in place. Five years I thought I was hiding. They knew. They knew the whole time. I'm not the guy who got away. I'm a SPARE PART.",
+					"flag": "cq_evan2_told",
+					"choices": [
+						{
+							"text": "You're not a part, Evan.",
+							"next": "e2_done_2"
+						}
+					]
+				},
+				"e2_done_2": {
+					"speaker": "Evan",
+					"text": "...No. No, I'm not. You know what a part doesn't do? Build an antenna. ...Thanks. Don't tell Gary I got quiet just now.",
+					"choices": [
+						{
+							"text": "Your secret's safe.",
+							"next": "menu"
+						}
+					]
+				},
+				"e3_offer": {
+					"speaker": "Evan",
+					"text": "Tonight. 3:12. Every night she hums, and this time we've got an ear on her. You put the antenna out front, by the visitor centre. I stay up here with the headphones. One problem. She hums, the antenna hums back, and the dead LOVE a hum.",
+					"choices": [
+						{
+							"text": "I'll hold it as long as you need.",
+							"next": "e3_go"
+						},
+						{
+							"text": "Let me get ready first.",
+							"next": "menu"
+						}
+					]
+				},
+				"e3_go": {
+					"speaker": "Evan",
+					"text": "I marked the spot with a cone. Bring shells. Bring friends. If it falls over, I heard nothing and I was never here.",
+					"flag": "cq_evan3_start",
+					"choices": [
+						{
+							"text": "Listen closely.",
+							"next": "bye"
+						}
+					]
+				},
+				"e3_done": {
+					"speaker": "Evan",
+					"text": "I got it. I got ALL of it. It's a voice. A real one, a lady, and she's reading names. Not the ones they took. The ones who are still OUT here. Yours is on it. Mine's on it. And you know what she said after mine? She said 'dangerous'. ME.",
+					"flag": "companion_evan",
+					"choices": [
+						{
+							"text": "They're right.",
+							"next": "e3_done_2"
+						}
+					]
+				},
+				"e3_done_2": {
+					"speaker": "Evan",
+					"text": "Nobody ever held a door for me against forty dead people. I'm done sitting on the egg. You want company out there, you say the word. The raccoon can run the shop.",
+					"choices": [
+						{
+							"text": "Come with me, Evan.",
+							"next": "join"
+						},
+						{
+							"text": "I'll come back for you.",
 							"next": "menu"
 						}
 					]

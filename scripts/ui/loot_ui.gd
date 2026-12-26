@@ -82,6 +82,8 @@ func show_container(container: Node, items: Dictionary) -> void:
 		root.get_first_child().select(0)
 	_empty.visible = ids.is_empty()
 	if not visible:
+		if container.has_method("set_open"):  # session 12-11: the door / lid swings open on this peer
+			container.set_open(true)
 		var inv := get_tree().get_first_node_in_group("inventory_ui")
 		if inv and inv.visible:
 			inv.hide()
@@ -96,6 +98,8 @@ func close() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	if is_instance_valid(_container):
 		_container.request_close.rpc_id(1)
+		if _container.has_method("set_open"):
+			_container.set_open(false)
 	_container = null
 
 

@@ -1,0 +1,52 @@
+{
+	"_note": "D-213 starting points for solve_grips.py, weapon space (grip at 0, x right, y up, -z muzzle, metres): at = middle of the palm bones, fingers = wrist-to-knuckle direction, palm = the way the palm faces, trigger = where the index pad rests, thumb = where the thumb pad goes, web = where the skin between thumb and index sits, under_z = the palm goes under the handguard there (y = height range looked at), top = fingertips stay below this height, mirror = the right hand's grip mirrored and moved back (round handles), free = fingers that touch nothing, move / turn = how far the fit may go (cm, deg), curl = starting finger angles.",
+	"curl": {"thumb": [0, 0, 0, 0, 0], "index": [35, 45, 28, 0], "middle": [45, 60, 35, 0], "ring": [45, 60, 35, 0], "pinky": [45, 60, 35, 0]},
+	"weapons": {
+		"pistol_9mm": {
+			"right": {"at": [0.02, -0.016, 0.04], "fingers": [0.4, 0, -0.92], "palm": [-0.93, 0, -0.35], "trigger": [0.003, 0.008, -0.068], "thumb": [-0.022, 0.034, -0.035], "web": [0, 0.016, 0.038], "turn": 15, "web_w": 200},
+			"left": {"at": [-0.04, -0.04, 0.008], "fingers": [0.25, 0.05, -0.97], "palm": [1, 0, 0.25], "thumb": [-0.024, 0.018, -0.07], "turn": 12}
+		},
+		"revolver_44": {
+			"right": {"at": [0.024, 0.0, 0.032], "fingers": [0.4, 0, -0.92], "palm": [-0.92, 0, -0.4], "trigger": [0.003, 0.014, -0.062], "thumb": [-0.022, 0.045, -0.04], "web": [0, 0.05, 0.012]},
+			"left": {"at": [-0.04, -0.028, 0.008], "fingers": [0.25, 0.05, -0.97], "palm": [1, 0, 0.25], "thumb": [-0.024, 0.024, -0.07], "turn": 12}
+		},
+		"smg_9mm": {
+			"right": {"at": [0.022, -0.008, 0.018], "fingers": [0.4, 0, -0.92], "palm": [-0.92, 0, -0.4], "trigger": [0.003, 0.012, -0.088], "thumb": [-0.024, 0.03, -0.05], "web": [0, 0.036, 0.006]},
+			"left": {"at": [-0.012, 0.045, -0.285], "under_z": -0.285, "y": [0.06, 0.14]}
+		},
+		"shotgun_pump": {
+			"right": {"at": [0.034, 0.002, 0.03], "fingers": [-0.12, -0.05, -1], "palm": [-1, 0.05, 0.12], "trigger": [0.003, -0.006, -0.086], "thumb": [-0.016, 0.024, -0.03], "web": [0.014, 0.03, -0.002], "turn": 14, "web_w": 60},
+			"left": {"under_z": -0.33, "y": [-0.02, 0.055]}
+		},
+		"rifle_hunting": {
+			"right": {"at": [0.032, -0.002, 0.112], "fingers": [-0.1, 0, -1], "palm": [-1, 0.05, 0.12], "trigger": [0.003, -0.012, 0.012], "thumb": [-0.018, 0.016, 0.055], "web": [0.012, 0.028, 0.078], "turn": 9, "web_w": 60},
+			"left": {"under_z": -0.24, "y": [-0.02, 0.07]}
+		},
+		"rifle_ar": {
+			"right": {"at": [0.018, -0.01, 0.03], "fingers": [0.4, 0, -0.92], "palm": [-0.92, 0, -0.4], "trigger": [0.003, 0.012, -0.094], "thumb": [-0.022, 0.026, -0.03], "web": [0, 0.03, 0.018], "turn": 15, "web_w": 200},
+			"left": {"under_z": -0.32, "y": [0.04, 0.112]}
+		},
+		"rifle_sniper": {
+			"right": {"at": [0.034, -0.034, 0.052], "fingers": [-0.1, 0, -1], "palm": [-1, 0.05, 0.12], "trigger": [0.003, -0.047, -0.045], "thumb": [-0.018, -0.004, -0.015], "web": [0.014, 0.004, 0.015], "turn": 10, "web_w": 60},
+			"left": {"under_z": -0.33, "y": [-0.03, 0.06]}
+		},
+		"railgun_dorn": {
+			"right": {"at": [0.022, -0.012, 0.028], "fingers": [0.4, 0, -0.92], "palm": [-0.92, 0, -0.4], "trigger": [0.003, 0.012, -0.095], "thumb": [-0.022, 0.018, -0.03], "web": [0, 0.022, 0.018], "turn": 15, "web_w": 200},
+			"left": {"under_z": -0.39, "y": [0.02, 0.06]}
+		},
+		"bat_baseball": {
+			"right": {"at": [0.024, 0.008, -0.075], "fingers": [0.1, -0.62, -0.78], "palm": [-1, -0.1, 0], "thumb": [-0.014, -0.014, -0.1], "thumb_w": 60, "turn": 15},
+			"left": {"mirror": 0.095}
+		},
+		"axe_fire": {
+			"right": {"at": [0.024, 0.012, -0.1], "fingers": [0.1, -0.62, -0.78], "palm": [-1, -0.1, 0], "thumb": [-0.018, -0.01, -0.14500000000000002], "thumb_w": 30, "turn": 15},
+			"left": {"at": [-0.024, 0.008, 0.015], "fingers": [-0.1, -0.55, -0.83], "palm": [1, -0.1, 0], "thumb": [0.018, -0.02, -0.030000000000000006], "thumb_w": 30, "turn": 15}
+		},
+		"knife_combat": {
+			"right": {"at": [0.022, 0.01, 0.012], "fingers": [0.1, -0.55, -0.83], "palm": [-1, -0.1, 0], "thumb": [-0.02, -0.01, -0.035], "thumb_w": 30}
+		},
+		"disc_golden_ace": {
+			"right": {"at": [0.118, -0.034, 0.052], "fingers": [-0.8, 0.1, -0.6], "palm": [0.1, 1.0, 0.0], "thumb": [0.07, 0.01, 0.01], "thumb_w": 100, "turn": 12, "move": 1.5, "top": 0.0, "curl": {"index": [0, 30, 20, 0], "middle": [2, 35, 25, 0], "ring": [4, 35, 25, 0], "pinky": [6, 35, 25, 0]}}
+		}
+	}
+}

@@ -1,0 +1,17 @@
+{
+	"note": "D-208 camera bob (HeadBob): metres / degrees at walking (walk_speed m/s) and running (run_speed m/s) pace, blended by speed. y = how far the eye dips per footfall, x = side sway per stride, roll = tilt per stride. stride_*_m = metres per two steps. ease_per_s = how fast the bob fades in / out (1 / s). land_dip_m = a short dip on landing, recovered at land_recover_mps. Keep it small: the user asked for realistic, nothing massive.",
+	"min_speed": 0.6,
+	"walk_speed": 3.5,
+	"run_speed": 6.5,
+	"walk_y_m": 0.022,
+	"run_y_m": 0.034,
+	"walk_x_m": 0.010,
+	"run_x_m": 0.014,
+	"walk_roll_deg": 0.35,
+	"run_roll_deg": 0.55,
+	"stride_walk_m": 1.5,
+	"stride_run_m": 2.3,
+	"ease_per_s": 4.0,
+	"land_dip_m": 0.05,
+	"land_recover_mps": 0.35
+}

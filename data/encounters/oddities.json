@@ -106,7 +106,8 @@
 					],
 					"size": 28,
 					"mat": "dark",
-					"visible_m": 18
+					"visible_m": 18,
+					"style": "paper"
 				}
 			],
 			"use": {
@@ -402,7 +403,8 @@
 					],
 					"size": 34,
 					"mat": "orange",
-					"visible_m": 60
+					"visible_m": 60,
+					"style": "scrawl_plank"
 				}
 			],
 			"npc": {
@@ -495,7 +497,8 @@
 					"size": 20,
 					"mat": "white",
 					"visible_m": 14,
-					"yaw": 90
+					"yaw": 90,
+					"style": "plaque_small"
 				}
 			],
 			"use": {
@@ -1973,7 +1976,8 @@
 					],
 					"size": 24,
 					"mat": "white",
-					"visible_m": 16
+					"visible_m": 16,
+					"style": "neon"
 				}
 			],
 			"use": {
@@ -2134,7 +2138,8 @@
 					],
 					"size": 26,
 					"mat": "white",
-					"visible_m": 20
+					"visible_m": 20,
+					"style": "elegant"
 				}
 			],
 			"note": "shuffle: these props are rebuilt in new spots every time the cell reloads."
@@ -2238,7 +2243,9 @@
 					],
 					"size": 30,
 					"mat": "yellow",
-					"visible_m": 20
+					"visible_m": 20,
+					"style": "led",
+					"mount": "painted"
 				}
 			],
 			"use": {
@@ -2342,7 +2349,9 @@
 					],
 					"size": 24,
 					"mat": "white",
-					"visible_m": 18
+					"visible_m": 18,
+					"style": "paper",
+					"mount": "free"
 				}
 			],
 			"use": {
@@ -2581,7 +2590,8 @@
 					],
 					"size": 46,
 					"mat": "red",
-					"visible_m": 70
+					"visible_m": 70,
+					"style": "scrawl_plank"
 				}
 			],
 			"use": {
@@ -2646,7 +2656,9 @@
 					],
 					"size": 20,
 					"mat": "white",
-					"visible_m": 14
+					"visible_m": 14,
+					"style": "paper",
+					"mount": "free"
 				}
 			],
 			"use": {
@@ -2731,7 +2743,7 @@
 					"yaw": 0
 				},
 				{
-					"sign": "4,118",
+					"sign": "PARKING TICKET\n#4,118",
 					"at": [
 						0,
 						1.45,
@@ -2739,7 +2751,9 @@
 					],
 					"size": 16,
 					"mat": "yellow",
-					"visible_m": 16
+					"visible_m": 16,
+					"style": "paper",
+					"mount": "free"
 				},
 				{
 					"box": [
@@ -3320,7 +3334,9 @@
 					],
 					"size": 24,
 					"mat": "white",
-					"visible_m": 20
+					"visible_m": 20,
+					"style": "paper",
+					"mount": "free"
 				}
 			],
 			"use": {
@@ -3370,7 +3386,8 @@
 					],
 					"size": 28,
 					"mat": "yellow",
-					"visible_m": 40
+					"visible_m": 40,
+					"style": "scrawl_plank"
 				},
 				{
 					"cyl": [

@@ -2,6 +2,8 @@
 # Graphics: Auto (shows what it picked) / Low / Medium / High, applied at once and remembered per PC.
 # Sound effects / Ambience volume sliders (D-077): applied while dragging, saved by Sfx when the panel closes.
 # "Show performance stats" (the bottom-right debug readout, same as F3): saved by the DebugOverlay.
+# D-208: "Camera bob when walking" (HeadBob, saved in user://settings.cfg) and "Change key bindings..." (KeybindPanel).
+# D-216: Music volume; "Reduce flashing lights" (FlashSetting).
 # Doesn't pause (co-op). Leaves Esc alone while the inventory, a loot window or a dialogue choice is open.
 # Builds its controls in code. Group "settings_menu". Depends on: Graphics autoload, groups
 # "inventory_ui", "loot_ui", "subtitles", "debug_overlay"; Main's menu ($UI/Menu, read through the parent); Sfx autoload.
@@ -13,6 +15,7 @@ var _graphics: OptionButton
 var _gpu: Label
 var _sfx: HSlider
 var _amb: HSlider
+var _music: HSlider  # D-216 L
 var _stats: CheckButton
 
 
@@ -49,10 +52,25 @@ func _ready() -> void:
 	box.add_child(_gpu)
 	_sfx = _volume_slider(box, "Sound effects", "SFX")
 	_amb = _volume_slider(box, "Ambience", "Ambience")
+	_music = _volume_slider(box, "Music", "Music")  # D-216 L
 	_stats = CheckButton.new()
 	_stats.text = "Show performance stats (F3)"
 	_stats.toggled.connect(_on_stats_toggled)
 	box.add_child(_stats)
+	var bob := CheckButton.new()  # D-208
+	bob.text = "Camera bob when walking"
+	bob.button_pressed = HeadBob.enabled()
+	bob.toggled.connect(func(on: bool) -> void: HeadBob.set_enabled(on))
+	box.add_child(bob)
+	var calm := CheckButton.new()  # D-216 L photosensitivity
+	calm.text = "Reduce flashing lights"
+	calm.button_pressed = FlashSetting.reduced()
+	calm.toggled.connect(func(on: bool) -> void: FlashSetting.set_reduced(on))
+	box.add_child(calm)
+	var keys := Button.new()  # D-208 rebind keys
+	keys.text = "Change key bindings..."
+	keys.pressed.connect(_open_keys)
+	box.add_child(keys)
 	var resume := Button.new()
 	resume.text = "Back"
 	resume.pressed.connect(close)
@@ -66,6 +84,7 @@ func open() -> void:
 	_refresh()
 	_sfx.set_value_no_signal(Sfx.get_volume("SFX"))
 	_amb.set_value_no_signal(Sfx.get_volume("Ambience"))
+	_music.set_value_no_signal(Sfx.get_volume("Music"))
 	var overlay := get_tree().get_first_node_in_group("debug_overlay")
 	_stats.set_pressed_no_signal(overlay != null and bool(overlay.shown))
 	move_to_front()  # over the pause menu, which stays up behind it
@@ -103,6 +122,11 @@ func _volume_slider(box: VBoxContainer, text: String, bus: String) -> HSlider:
 	s.value_changed.connect(func(v: float) -> void: Sfx.set_volume(bus, v))
 	box.add_child(s)
 	return s
+
+
+func _open_keys() -> void:
+	var panel := KeybindPanel.new()
+	add_child(panel)
 
 
 func _on_stats_toggled(on: bool) -> void:

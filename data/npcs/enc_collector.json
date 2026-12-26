@@ -3,7 +3,7 @@
 	"display_name": "Winifred",
 	"dialogue_tree": "enc_collector_talk",
 	"bark_prefix": "enccoll_",
-	"model": "ubc_punk_f",
+	"model": "ev_collector",
 	"talk_range": 3.2,
 	"subtitle_range": 18.0,
 	"greet_range": 10.0,

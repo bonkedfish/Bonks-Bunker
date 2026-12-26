@@ -7,7 +7,8 @@
 # which bike (if any) is parked in a map cell for a world.
 # D-124 chassis(): suspension (a spring-damper per end in fractions of travel: brake dive, drive squat, the lifted
 # end of a wheelie / stoppie unloading, bumps from the ground), forgiving skids (braking while steering at speed, or
-# a power slide leaned over on the gas in 1st / 2nd: the tail steps out, the slide adds turn, never a crash) and
+# a power slide leaned over on the gas in 1st / 2nd: the tail steps out as far as you steer, the slide adds turn,
+# never a crash) and
 # rider_shift() (how far the rider leans past the bike and shifts fore / aft / sideways).
 # State `s` is a Dictionary mutated in place (no allocation per tick): speed (m/s along the heading, < 0 = pushed back),
 # rpm, free_rpm, gear (0 = neutral), clutch, lean (rad, + = right), pitch (rad, + = nose up), pitch_rate, yaw_rate
@@ -261,8 +262,9 @@ static func chassis(s: Dictionary, b: Dictionary, t: Dictionary, throttle: float
 		if g >= 1 and g <= 2 and bool(s.engine):
 			target = maxf(target, throttle * clampf((absf(float(s.lean)) - lean_max * 0.5) / (lean_max * 0.5), 0.0, 1.0))
 	s.skid = move_toward(float(s.skid), clampf(target, 0.0, 1.0), float(t.skid_rate) * dt)
-	var side := signf(steer) if absf(steer) > 0.1 else signf(float(s.lean))
-	var slide_to := side * float(s.skid) * deg_to_rad(float(t.slide_deg))
+	# D-133: the tail only steps out while you steer (it used to swing out on straight braking and on any lean -
+	# bikes looked like they drifted sideways); the skid itself (sound) still comes on straight braking.
+	var slide_to := steer * float(s.skid) * deg_to_rad(float(t.slide_deg))
 	s.slide = move_toward(float(s.slide), slide_to, float(t.slide_rate) * dt)
 
 
@@ -297,6 +299,22 @@ static func pitch_crash(s: Dictionary, t: Dictionary) -> String:
 	if float(s.pitch) < -deg_to_rad(float(t.endo_deg)):
 		return "went over the bars"
 	return ""
+
+
+# D-214 solid curbs: the vertical speed a tick starts with. Riding up something small (a curb, a sidewalk edge: less than
+# HOP_CLIMB_M gained so far) never throws the bike in the air; a real hill or ramp still does.
+const HOP_CLIMB_M := 0.4
+
+
+static func ride_vy(vy: float, on_floor: bool, climb: float, gravity: float, dt: float) -> float:
+	if not on_floor:
+		return vy - gravity * dt
+	return vy if climb >= HOP_CLIMB_M else minf(vy, 0.0)
+
+
+# Height gained in one go: grows while the wheels climb, starts over when the ground levels out or drops.
+static func climb_after(climb: float, rise: float, on_floor: bool) -> float:
+	return climb + rise if on_floor and rise > 0.002 else 0.0
 
 
 static func landing_crash(pitch: float, vy: float, t: Dictionary) -> String:

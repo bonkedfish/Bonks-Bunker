@@ -1,0 +1,22 @@
+# Written for Bonk's Bunker (D-210 club dancer, CC0 body + CC0/CC-BY community clothes)
+version v1.2.1
+name dancer_3
+tags dancer
+camera 0.0 0.0 0.0 0.0 0.0 1.0
+modifier macrodetails/Gender 0.000000
+modifier macrodetails/Age 0.450000
+modifier macrodetails/Caucasian 0.500000
+modifier macrodetails/African 0.100000
+modifier macrodetails/Asian 0.400000
+modifier macrodetails-height/Height 0.540000
+modifier macrodetails-universal/Weight 0.450000
+modifier macrodetails-universal/Muscle 0.550000
+modifier macrodetails-proportions/BodyProportions 0.750000
+modifier breast/BreastSize 0.600000
+modifier breast/BreastFirmness 0.600000
+skeleton game_engine.mhskel
+skinMaterial skins/young_caucasian_female/young_caucasian_female.mhmat
+clothes punkduck_female_strapless_bodysuit 610883ce-6292-4741-a1bb-a77201126451
+clothes scailman_gogo_platform_boots 74f0b4e8-392a-4687-80ed-16156a1ae3b9
+clothesHideFaces True
+subdivide False

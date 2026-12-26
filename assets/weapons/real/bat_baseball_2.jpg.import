@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cylm666jlidip"
-path="res://.godot/imported/bat_baseball_2.jpg-f1bcc87112c3746464db948d65b215ce.ctex"
+path.bptc="res://.godot/imported/bat_baseball_2.jpg-f1bcc87112c3746464db948d65b215ce.bptc.ctex"
+path.astc="res://.godot/imported/bat_baseball_2.jpg-f1bcc87112c3746464db948d65b215ce.astc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "34d5e237b1bb82622937cbe00cb2b126"
@@ -14,12 +16,12 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/weapons/real/bat_baseball_2.jpg"
-dest_files=["res://.godot/imported/bat_baseball_2.jpg-f1bcc87112c3746464db948d65b215ce.ctex"]
+dest_files=["res://.godot/imported/bat_baseball_2.jpg-f1bcc87112c3746464db948d65b215ce.bptc.ctex", "res://.godot/imported/bat_baseball_2.jpg-f1bcc87112c3746464db948d65b215ce.astc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
@@ -39,5 +41,5 @@ process/premult_alpha=false
 process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
-process/size_limit=0
-detect_3d/compress_to=1
+process/size_limit=2048
+detect_3d/compress_to=0

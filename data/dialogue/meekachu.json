@@ -150,10 +150,12 @@
 					],
 					"flag": "mq_meek_met"
 				},
+				"dorn_rumor": {"speaker": "Meekachu", "text": "Bro. The Bunge. By Grand Avenue. There's a guy up there. Blonde. One of us yelled 'how's it going' and he told us the wind speed and what she had for breakfast. From the ROOF. He wasn't even mean about it. He sounded lonely, man.", "flag": "dorn_rumor", "choices": [{"text": "Maybe I'll climb up.", "next": "menu"}]},
 				"menu": {
 					"speaker": "Meekachu",
 					"text": "Okay. Okay. Where were we. I was... I was somewhere. You were also somewhere. Beautiful. What do you need?",
 					"choices": [
+						{"text": "What's that light on the grain elevator?", "next": "dorn_rumor", "requires": ["!dorn_rumor"]},
 						{
 							"text": "Evan ran the keycard. The machine printed a list.",
 							"next": "printout",

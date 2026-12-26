@@ -1,0 +1,48 @@
+{
+	"note": "D-200 Golden Loper Casino (Hwy 30 by UNK). Chips are the inventory item casino_chip (1 chip = 1 cap at the cage). cage: buy amounts. blackjack: decks in the shoe, reshuffle_at (fraction left), dealer_hits_soft17, pays (blackjack 3:2), min / max bet, bet_steps, seconds (bet window, per action, deal pacing), ai_seats (patrons always sitting, seats they take), ai_bet. holdem: seats, small / big blind, ai_seats, ai_stack (an AI busts -> rebuys), act_seconds, between_hands, ai (style numbers: loose, aggression, bluff). roulette: single-zero European wheel, bet window, min / max bet, physics (wheel / ball radii m, speeds rad/s, decay, drop speed, bounce). slots: bet per spin, reel strips (symbol ids), paytable [[a, b, c] -> pays x bet, 'any' matches anything], symbols (name, colour). seat_m: how far from its seat a player may stand before they leave. npc_near_m: dealers / patrons are only there while a player is this close (who they are: data/crowd/casino_people.json).",
+	"name": "Golden Loper Casino",
+	"seat_m": 2.6,
+	"npc_near_m": 40.0,
+	"cage": {"buy": [10, 50, 100]},
+	"blackjack": {
+		"decks": 6, "reshuffle_at": 0.25, "dealer_hits_soft17": false, "blackjack_pays": 1.5,
+		"min_bet": 2, "max_bet": 100, "bet_steps": [2, 5, 10, 25, 50, 100],
+		"bet_seconds": 12.0, "act_seconds": 20.0, "deal_seconds": 0.45, "settle_seconds": 4.0,
+		"seats": 5, "ai_seats": [0, 4], "ai_bet": [2, 10]
+	},
+	"holdem": {
+		"seats": 6, "small_blind": 1, "big_blind": 2, "ai_seats": [1, 2, 3, 4, 5], "ai_stack": 120,
+		"act_seconds": 25.0, "ai_think": [0.8, 2.2], "deal_seconds": 0.35, "between_hands": 5.0,
+		"ai": {"loose": 0.45, "aggression": 0.35, "bluff": 0.08}
+	},
+	"roulette": {
+		"bet_seconds": 20.0, "min_bet": 1, "max_bet": 100, "bet_steps": [1, 5, 10, 25, 50],
+		"wheel_r": 0.36, "track_r": 0.40, "pocket_r": 0.245, "deflector_r": 0.33,
+		"wheel_speed": [2.2, 3.0], "wheel_decay": 0.04,
+		"ball_speed": [16.0, 20.0], "ball_air": 0.12, "ball_friction": 0.9, "drop_speed": 5.2,
+		"deflector_kick": [0.6, 2.2], "bounces": [2, 5], "settle_seconds": 6.0
+	},
+	"slots": {
+		"bet": 1, "spin_seconds": [1.6, 2.2, 2.8],
+		"strip": ["cherry", "lemon", "bar", "cherry", "bell", "lemon", "seven", "cherry", "lemon", "bar", "bell", "lemon",
+			"cherry", "loper", "lemon", "bar", "cherry", "bell", "lemon", "bar"],
+		"paytable": [
+			[["loper", "loper", "loper"], 100],
+			[["seven", "seven", "seven"], 50],
+			[["bar", "bar", "bar"], 20],
+			[["bell", "bell", "bell"], 15],
+			[["lemon", "lemon", "lemon"], 8],
+			[["cherry", "cherry", "cherry"], 10],
+			[["cherry", "cherry", "any"], 3],
+			[["cherry", "any", "any"], 1]
+		],
+		"symbols": {
+			"cherry": {"name": "Cherry", "color": [0.85, 0.08, 0.12]},
+			"lemon": {"name": "Lemon", "color": [0.95, 0.85, 0.15]},
+			"bar": {"name": "BAR", "color": [0.1, 0.1, 0.1]},
+			"bell": {"name": "Bell", "color": [0.95, 0.7, 0.1]},
+			"seven": {"name": "7", "color": [0.8, 0.05, 0.05]},
+			"loper": {"name": "Loper", "color": [0.05, 0.25, 0.6]}
+		}
+	}
+}

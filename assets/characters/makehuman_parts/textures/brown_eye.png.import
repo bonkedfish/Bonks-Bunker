@@ -2,9 +2,9 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cu6xmtwx3ii4b"
-path.s3tc="res://.godot/imported/brown_eye.png-648a816aab216f67b18a5a7c0f650df5.s3tc.ctex"
-path.etc2="res://.godot/imported/brown_eye.png-648a816aab216f67b18a5a7c0f650df5.etc2.ctex"
+uid="uid://cdke62bkbpfuy"
+path.bptc="res://.godot/imported/brown_eye.png-648a816aab216f67b18a5a7c0f650df5.bptc.ctex"
+path.astc="res://.godot/imported/brown_eye.png-648a816aab216f67b18a5a7c0f650df5.astc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
@@ -13,12 +13,12 @@ metadata={
 [deps]
 
 source_file="res://assets/characters/makehuman_parts/textures/brown_eye.png"
-dest_files=["res://.godot/imported/brown_eye.png-648a816aab216f67b18a5a7c0f650df5.s3tc.ctex", "res://.godot/imported/brown_eye.png-648a816aab216f67b18a5a7c0f650df5.etc2.ctex"]
+dest_files=["res://.godot/imported/brown_eye.png-648a816aab216f67b18a5a7c0f650df5.bptc.ctex", "res://.godot/imported/brown_eye.png-648a816aab216f67b18a5a7c0f650df5.astc.ctex"]
 
 [params]
 
 compress/mode=2
-compress/high_quality=false
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0

@@ -71,6 +71,9 @@ func pick_look(class_id: String, centre: Vector2) -> String:
 
 func roof_color(centre: Vector2, pitched: bool) -> Color:
 	var c: Array = data.flat_roof_color
+	if not pitched and data.has("flat_roof_colors"):  # D-188: tar / gravel / membrane, darker so they read as roofs
+		var fl: Array = data.flat_roof_colors
+		c = fl[mini(int(rand01(centre, 3) * fl.size()), fl.size() - 1)]
 	if pitched:
 		var list: Array = data.roof_colors
 		c = list[mini(int(rand01(centre, 2) * list.size()), list.size() - 1)]
@@ -86,7 +89,7 @@ static func rand01(centre: Vector2, salt: int) -> float:
 func make_wall_material(look_id: String) -> ShaderMaterial:
 	var look: Dictionary = data.looks[look_id]
 	var dir := "%s/%s" % [data.textures_dir, look.texture]
-	var w: Dictionary = data.window
+	var w: Dictionary = data.window.merged(look.get("window", {}), true)  # D-196 a look may set its own window grid
 	var m := ShaderMaterial.new()
 	m.shader = load(SHADER_PATH)
 	m.set_shader_parameter("albedo_tex", load(dir + "/albedo.jpg"))
@@ -96,24 +99,53 @@ func make_wall_material(look_id: String) -> ShaderMaterial:
 	var t: Array = look.tint
 	m.set_shader_parameter("tint", Color(t[0], t[1], t[2]))
 	m.set_shader_parameter("tint_variation", float(look.tint_variation))
-	m.set_shader_parameter("lap_spacing_m", float(look.lap_spacing_m))
 	m.set_shader_parameter("recolor", float(look.get("recolor", 0.0)))
-	var paint: Array = look.get("paint", [])
-	if paint.size() == 2:
-		m.set_shader_parameter("paint_a", Color(paint[0][0], paint[0][1], paint[0][2]))
-		m.set_shader_parameter("paint_b", Color(paint[1][0], paint[1][1], paint[1][2]))
+	m.set_shader_parameter("kind", int(look.get("kind", 0)))  # D-218
+	var list: Variant = look.get("paints", [])
+	if list is String:
+		list = HouseStyle.load_data().paints[list]
+	if not (list as Array).is_empty():
+		var paints := PackedColorArray()
+		for i in 16:
+			var c: Array = list[i % (list as Array).size()]
+			paints.append(Color(c[0], c[1], c[2]))
+		m.set_shader_parameter("paints", paints)
 	m.set_shader_parameter("windows", bool(look.windows))
 	m.set_shader_parameter("win_spacing", float(w.spacing_m))
 	m.set_shader_parameter("floor_h", float(w.floor_height_m))
 	m.set_shader_parameter("win_w", float(w.width_m))
 	m.set_shader_parameter("win_h", float(w.height_m))
 	m.set_shader_parameter("sill", float(w.sill_m))
-	m.set_shader_parameter("boarded_fraction", float(w.boarded_fraction))
 	m.set_shader_parameter("broken_fraction", float(w.broken_fraction))
+	m.set_shader_parameter("sun_side", sun_side())  # D-158
 	var g: Dictionary = data.details.grime  # D-118 weathering
-	for k: String in ["damp_m", "damp", "streaks", "eave_dark", "moss_chance", "moss_m"]:
-		m.set_shader_parameter(k, float(g[k]))
-	for k: String in ["moss_color", "soot_color"]:
-		var c: Array = g[k]
-		m.set_shader_parameter(k, Color(c[0], c[1], c[2]))
+	for k: String in ["damp_m", "damp", "streaks", "eave_dark", "moss_chance", "moss_m", "crack_amount", "stains", "grime", "grime_m", "sun_bleach", "north_moss", "north_moss_m", "north_streaks"]:
+		if g.has(k):  # D-136 keys are optional (the shader defaults match the data)
+			m.set_shader_parameter(k, float(g[k]))
+	for k: String in ["moss_color", "soot_color", "grime_color", "stain_color"]:
+		if g.has(k):
+			var c: Array = g[k]
+			m.set_shader_parameter(k, Color(c[0], c[1], c[2]))
 	return m
+
+
+# D-218: which wall kind of the shader a look is (0 photo, 1 siding, 2 brick, 3 masonry).
+func wall_kind(look_id: String) -> int:
+	return int(data.looks[look_id].get("kind", 0))
+
+
+# D-218: frames, doors, porches, shop fronts - one material for all of them.
+func make_trim_material() -> ShaderMaterial:
+	var m := ShaderMaterial.new()
+	m.shader = load("res://shaders/house_trim.gdshader")
+	m.set_shader_parameter("flake_tex", load(str(data.textures_dir) + "/siding_painted/albedo.jpg"))
+	m.set_shader_parameter("letter_tex", load(str(data.textures_dir) + "/shop_letters/letters.png"))  # tools/decals/bake_shop_letters.py
+	m.set_shader_parameter("shingle_tex", load(str(data.textures_dir) + "/roof_shingles/albedo.jpg"))
+	return m
+
+
+# D-158: horizontal direction toward the game's (fixed-azimuth) sun, from atmosphere.json - the light shines along
+# -Z of a basis turned sun_azimuth_deg about Y, so the sun sits the opposite way.
+static func sun_side() -> Vector3:
+	var az := deg_to_rad(float(DataLoader.load_json("res://data/art/atmosphere.json").get("sun_azimuth_deg", 180.0)))
+	return Vector3(sin(az), 0.0, cos(az))

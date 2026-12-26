@@ -1,75 +1,2001 @@
 {
-	"note": "Great Platte River Road Archway landmark (D-049). Local metres: origin = middle of the span on the ground, x east, z south (map), from the OSM outline (way 140213931). The span crosses I-80 north-south; north tower (stairs, lobby) by the visitor centre, south tower = Evan's camp. Post-apocalyptic condition. Built by tools/landmarks/build_archway.tscn -> world/landmarks/archway.scn.",
-	"out_path": "res://world/landmarks/archway.scn",
-	"seed": 1849,
-	"materials": {
-		"brick": {"texture": "brick_red", "tile_m": 2.0, "color": [0.95, 0.72, 0.62]},
-		"stone": {"texture": "concrete_cracked", "tile_m": 1.5, "color": [0.8, 0.72, 0.6]},
-		"concrete": {"texture": "concrete_cracked", "tile_m": 3.0, "color": [0.8, 0.78, 0.75]},
-		"copper": {"color": [0.3, 0.46, 0.38], "metallic": 0.4, "roughness": 0.55},
-		"bronze": {"color": [0.36, 0.25, 0.14], "metallic": 0.7, "roughness": 0.45},
-		"truss": {"color": [0.3, 0.13, 0.1], "metallic": 0.4, "roughness": 0.7},
-		"steel": {"color": [0.2, 0.18, 0.17], "metallic": 0.5, "roughness": 0.7},
-		"facade": {"texture": "planks_weathered", "tile_m": 2.5, "color": [0.85, 0.62, 0.45]},
-		"floor": {"texture": "planks_weathered", "tile_m": 2.0, "color": [1.0, 0.9, 0.8]},
-		"roof_metal": {"color": [0.42, 0.36, 0.3], "metallic": 0.4, "roughness": 0.6},
-		"plaster": {"color": [0.62, 0.56, 0.48], "roughness": 0.95, "visible_m": 150.0},
-		"glass": {"color": [0.16, 0.2, 0.22], "metallic": 0.4, "roughness": 0.1, "alpha": 0.6},
-		"wood": {"texture": "planks_weathered", "tile_m": 1.0, "color": [0.75, 0.55, 0.38], "visible_m": 150.0},
-		"canvas": {"color": [0.72, 0.66, 0.52], "roughness": 1.0, "visible_m": 150.0},
-		"hide": {"color": [0.22, 0.14, 0.09], "roughness": 1.0, "visible_m": 150.0},
-		"diner_red": {"color": [0.55, 0.08, 0.08], "roughness": 0.5, "visible_m": 150.0},
-		"chrome": {"color": [0.7, 0.7, 0.72], "metallic": 0.9, "roughness": 0.25, "visible_m": 150.0},
-		"tile": {"color": [0.78, 0.74, 0.64], "roughness": 0.6, "shadows": false, "visible_m": 150.0},
-		"foil": {"color": [0.78, 0.79, 0.8], "metallic": 0.9, "roughness": 0.4, "shadows": false, "visible_m": 150.0},
-		"mattress": {"color": [0.5, 0.48, 0.4], "roughness": 1.0, "visible_m": 150.0},
-		"cork": {"color": [0.55, 0.4, 0.25], "roughness": 1.0, "visible_m": 150.0},
-		"paper": {"color": [0.85, 0.82, 0.72], "roughness": 1.0, "shadows": false, "visible_m": 150.0},
-		"string": {"color": [0.7, 0.05, 0.05], "roughness": 1.0, "shadows": false, "visible_m": 150.0},
-		"jerky": {"color": [0.3, 0.08, 0.05], "roughness": 0.8, "shadows": false, "visible_m": 150.0},
-		"fur": {"color": [0.35, 0.34, 0.32], "roughness": 1.0, "visible_m": 150.0},
-		"sign": {"color": [0.28, 0.08, 0.07], "roughness": 0.7}
-	},
-	"span": {"half_width_m": 9.9, "half_length_m": 40.0, "deck_y": 9.0, "deck_depth_m": 1.4, "room_h_m": 6.2,
-		"roof_rise_m": 2.6, "truss_panel_m": 8.0, "partitions_z": [-20, 0, 20], "doors_x": [-6, 6, -6],
-		"overlook_z": [4, 16]},
-	"towers": {"half_width_m": 10.5, "depth_m": 12.0, "north_z": -46.0, "south_z": 46.0, "top_y": 21.0,
-		"roof_rise_m": 8.0, "base_y": -3.0, "stone_to_y": 3.0},
-	"visitor_centre": {"lo": [-27.8, -89.6], "hi": [36.5, -52.0], "height_m": 6.0, "roof_rise_m": 3.0},
-	"signs": [
-		{"text": "THE ARCHWAY", "tower": "north"},
-		{"text": "THE ARCHWAY", "tower": "south"}
-	],
-	"lights": [[0, 3, -46], [0, 13, -46], [0, 13.5, -30], [0, 13.5, -10], [0, 13.5, 10], [0, 13.5, 30], [0, 13, 46]],
-	"light_color": [1.0, 0.72, 0.45],
-	"light_range_m": 13.0,
-	"light_energy": 1.6,
-	"evan": {"npc_id": "evan", "pos": [2.0, 9.0, 47.5]},
-	"loot": [
-		{"id": "lobby_ticket_booth", "name": "Ticket Booth", "table": "archway_gift_shop", "pos": [5, 0, -50.6], "size": [1.6, 1.1, 0.7]},
-		{"id": "lobby_lockers", "name": "Staff Lockers", "table": "archway_exhibit", "pos": [9.4, 0, -43], "size": [0.6, 1.9, 1.4]},
-		{"id": "tower_toolbox", "name": "Maintenance Toolbox", "table": "toolbox", "pos": [8, 9, -50.5], "size": [0.8, 0.5, 0.5]},
-		{"id": "wagon_chest", "name": "Wagon Chest", "table": "archway_exhibit", "pos": [3, 9, -24.5], "size": [0.9, 0.6, 0.6]},
-		{"id": "supply_crate_a", "name": "Supply Crate", "table": "archway_exhibit", "pos": [-7.5, 9, -36], "size": [1.0, 0.8, 1.0]},
-		{"id": "supply_crate_b", "name": "Supply Crate", "table": "ammo_cache", "pos": [-7.5, 9, -23.5], "size": [1.0, 0.8, 1.0]},
-		{"id": "display_case_1", "name": "Display Case", "table": "archway_exhibit", "pos": [8, 9, -37], "size": [1.4, 1.0, 0.7]},
-		{"id": "mail_bags_a", "name": "Pony Express Mail Bags", "table": "archway_exhibit", "pos": [-8, 9, -13], "size": [0.9, 0.6, 0.7]},
-		{"id": "mail_bags_b", "name": "Pony Express Mail Bags", "table": "archway_exhibit", "pos": [-8, 9, -8], "size": [0.9, 0.6, 0.7]},
-		{"id": "jerky_cabinet", "name": "Jerky Cabinet", "table": "archway_diner", "pos": [7.5, 9, -3], "size": [1.2, 1.4, 0.6]},
-		{"id": "buffalo_drawer", "name": "Exhibit Drawers", "table": "junk_pile", "pos": [8, 9, -18], "size": [1.4, 0.9, 0.6]},
-		{"id": "diner_fridge", "name": "Diner Fridge", "table": "archway_diner", "pos": [-9, 9, 2], "size": [0.9, 1.9, 0.8]},
-		{"id": "diner_pantry", "name": "Diner Pantry", "table": "archway_diner", "pos": [-9, 9, 18.5], "size": [0.9, 1.9, 1.2]},
-		{"id": "diner_register", "name": "Cash Register", "table": "archway_gift_shop", "pos": [-8.7, 10.1, 10], "size": [0.5, 0.35, 0.5]},
-		{"id": "diner_booth_box", "name": "Lost & Found Box", "table": "house_cabinet", "pos": [3, 9, 18.5], "size": [0.8, 0.5, 0.6]},
-		{"id": "gift_shelf_a", "name": "Gift Shop Shelf", "table": "archway_gift_shop", "pos": [-8.6, 9, 25], "size": [0.6, 1.8, 2.5]},
-		{"id": "gift_shelf_b", "name": "Gift Shop Shelf", "table": "archway_gift_shop", "pos": [-8.6, 9, 33], "size": [0.6, 1.8, 2.5]},
-		{"id": "gift_shelf_c", "name": "Gift Shop Shelf", "table": "archway_gift_shop", "pos": [8.6, 9, 26], "size": [0.6, 1.8, 2.5]},
-		{"id": "gift_shelf_d", "name": "Gift Shop Shelf", "table": "archway_gift_shop", "pos": [8.6, 9, 34], "size": [0.6, 1.8, 2.5]},
-		{"id": "gift_register", "name": "Gift Shop Register", "table": "ammo_cache", "pos": [0, 9, 36], "size": [1.6, 1.0, 0.7]},
-		{"id": "evan_stash_a", "name": "Evan's Stash", "table": "evan_stash", "pos": [-8.5, 9, 44], "size": [1.0, 0.8, 0.8]},
-		{"id": "evan_stash_b", "name": "Evan's Other Stash", "table": "evan_stash", "pos": [8.5, 9, 50.2], "size": [1.0, 0.8, 0.8]},
-		{"id": "evan_tape_vault", "name": "Evan's Tape Vault (DO NOT)", "table": "toolbox", "pos": [8.5, 9, 42], "size": [0.8, 0.6, 0.6]},
-		{"id": "dumpster_west", "name": "Dumpster", "table": "junk_pile", "pos": [-18, 0, -47], "size": [1.8, 1.3, 1.1]},
-		{"id": "dumpster_east", "name": "Dumpster", "table": "junk_pile", "pos": [20, 0, -46], "size": [1.8, 1.3, 1.1]}
-	]
+ "note": "Great Platte River Road Archway landmark (D-049). Local metres: origin = middle of the span on the ground, x east, z south (map), from the OSM outline (way 140213931). The span crosses I-80 north-south; north tower (stairs, lobby) by the visitor centre, south tower = Evan's camp. Post-apocalyptic condition. Built by tools/landmarks/build_archway.tscn -> world/landmarks/archway.scn.",
+ "out_path": "res://world/landmarks/archway.scn",
+ "seed": 1849,
+ "materials": {
+  "brick": {
+   "texture": "brick_red",
+   "tile_m": 2.0,
+   "color": [
+    0.95,
+    0.72,
+    0.62
+   ]
+  },
+  "stone": {
+   "texture": "concrete_cracked",
+   "tile_m": 1.5,
+   "color": [
+    0.8,
+    0.72,
+    0.6
+   ]
+  },
+  "concrete": {
+   "texture": "concrete_cracked",
+   "tile_m": 3.0,
+   "color": [
+    0.8,
+    0.78,
+    0.75
+   ]
+  },
+  "copper": {
+   "color": [
+    0.3,
+    0.46,
+    0.38
+   ],
+   "metallic": 0.4,
+   "roughness": 0.55
+  },
+  "bronze": {
+   "color": [
+    0.36,
+    0.25,
+    0.14
+   ],
+   "metallic": 0.7,
+   "roughness": 0.45
+  },
+  "truss": {
+   "color": [
+    0.3,
+    0.13,
+    0.1
+   ],
+   "metallic": 0.4,
+   "roughness": 0.7
+  },
+  "steel": {
+   "color": [
+    0.2,
+    0.18,
+    0.17
+   ],
+   "metallic": 0.5,
+   "roughness": 0.7
+  },
+  "facade": {
+   "texture": "planks_weathered",
+   "tile_m": 2.5,
+   "color": [
+    1.05,
+    0.88,
+    0.7
+   ]
+  },
+  "floor": {
+   "worn": "strip_floor",
+   "color": [
+    0.4,
+    0.27,
+    0.17
+   ],
+   "tile_m": 2.6
+  },
+  "roof_metal": {
+   "color": [
+    0.42,
+    0.36,
+    0.3
+   ],
+   "metallic": 0.4,
+   "roughness": 0.6
+  },
+  "plaster": {
+   "color": [
+    0.62,
+    0.56,
+    0.48
+   ],
+   "roughness": 0.95,
+   "visible_m": 150.0
+  },
+  "glass": {
+   "color": [
+    0.16,
+    0.2,
+    0.22
+   ],
+   "metallic": 0.4,
+   "roughness": 0.1,
+   "alpha": 0.3
+  },
+  "wood": {
+   "texture": "planks_weathered",
+   "tile_m": 1.0,
+   "color": [
+    0.75,
+    0.55,
+    0.38
+   ],
+   "visible_m": 150.0
+  },
+  "canvas": {
+   "color": [
+    0.72,
+    0.66,
+    0.52
+   ],
+   "roughness": 1.0,
+   "visible_m": 150.0
+  },
+  "hide": {
+   "worn": "leather",
+   "color": [
+    0.23,
+    0.145,
+    0.09
+   ],
+   "visible_m": 150.0,
+   "roughness": 0.95,
+   "scratch": 0.1,
+   "cracks": 0.2
+  },
+  "diner_red": {
+   "worn": "leather",
+   "color": [
+    0.5,
+    0.05,
+    0.055
+   ],
+   "visible_m": 150.0,
+   "roughness": 0.4
+  },
+  "chrome": {
+   "color": [
+    0.66,
+    0.66,
+    0.66
+   ],
+   "metallic": 0.9,
+   "roughness": 0.22,
+   "visible_m": 150.0
+  },
+  "tile": {
+   "color": [
+    0.78,
+    0.74,
+    0.64
+   ],
+   "roughness": 0.6,
+   "shadows": false,
+   "visible_m": 150.0
+  },
+  "foil": {
+   "worn": "chrome",
+   "color": [
+    0.78,
+    0.78,
+    0.78
+   ],
+   "visible_m": 150.0,
+   "set": "w_leather",
+   "tile_m": 1.6,
+   "relief": 1.6,
+   "metallic": 0.92,
+   "roughness": 0.3,
+   "grain": 0,
+   "rust": 0
+  },
+  "mattress": {
+   "worn": "cloth",
+   "color": [
+    0.56,
+    0.52,
+    0.44
+   ],
+   "visible_m": 150.0
+  },
+  "cork": {
+   "worn": "cork",
+   "color": [
+    0.5,
+    0.35,
+    0.21
+   ],
+   "visible_m": 150.0
+  },
+  "paper": {
+   "color": [
+    0.85,
+    0.82,
+    0.72
+   ],
+   "roughness": 1.0,
+   "shadows": false,
+   "visible_m": 150.0
+  },
+  "string": {
+   "color": [
+    0.7,
+    0.05,
+    0.05
+   ],
+   "roughness": 1.0,
+   "shadows": false,
+   "visible_m": 150.0
+  },
+  "jerky": {
+   "color": [
+    0.3,
+    0.08,
+    0.05
+   ],
+   "roughness": 0.8,
+   "shadows": false,
+   "visible_m": 150.0
+  },
+  "fur": {
+   "worn": "rug",
+   "color": [
+    0.34,
+    0.33,
+    0.31
+   ],
+   "visible_m": 150.0
+  },
+  "sign": {
+   "color": [
+    0.28,
+    0.08,
+    0.07
+   ],
+   "roughness": 0.7
+  },
+  "timber": {
+   "worn": "wood",
+   "color": [
+    0.27,
+    0.155,
+    0.09
+   ],
+   "visible_m": 150.0,
+   "edge": 0.5
+  },
+  "wagon_wood": {
+   "worn": "wood",
+   "color": [
+    0.46,
+    0.32,
+    0.2
+   ],
+   "visible_m": 150.0
+  },
+  "iron": {
+   "worn": "steel",
+   "color": [
+    0.13,
+    0.125,
+    0.12
+   ],
+   "visible_m": 150.0,
+   "metallic": 0.5,
+   "roughness": 0.6
+  },
+  "ceiling_boards": {
+   "worn": "wood_panel",
+   "color": [
+    0.45,
+    0.33,
+    0.21
+   ],
+   "visible_m": 150.0,
+   "peel": 0,
+   "set": "w_bead"
+  },
+  "slate": {
+   "worn": "stone_tile",
+   "color": [
+    0.34,
+    0.31,
+    0.29
+   ],
+   "visible_m": 150.0,
+   "tile_m": 2.0
+  },
+  "wall_0": {
+   "worn": "plaster",
+   "color": [
+    0.26,
+    0.28,
+    0.38
+   ],
+   "visible_m": 150.0,
+   "color_b": [
+    0.17,
+    0.13,
+    0.1
+   ],
+   "dado": 1.15
+  },
+  "wall_1": {
+   "worn": "plaster",
+   "color": [
+    0.62,
+    0.5,
+    0.33
+   ],
+   "visible_m": 150.0,
+   "color_b": [
+    0.3,
+    0.17,
+    0.1
+   ],
+   "dado": 1.15
+  },
+  "wall_2": {
+   "worn": "tile",
+   "color": [
+    0.74,
+    0.8,
+    0.74
+   ],
+   "visible_m": 150.0,
+   "color_b": [
+    0.55,
+    0.09,
+    0.08
+   ],
+   "dado": 1.2
+  },
+  "wall_3": {
+   "worn": "plaster",
+   "color": [
+    0.72,
+    0.65,
+    0.5
+   ],
+   "visible_m": 150.0,
+   "color_b": [
+    0.22,
+    0.36,
+    0.36
+   ],
+   "dado": 1.15
+  },
+  "mural_night": {
+   "worn": "plaster",
+   "color": [
+    0.05,
+    0.075,
+    0.17
+   ],
+   "visible_m": 150.0,
+   "peel": 0.3,
+   "grime": 0.25
+  },
+  "hill_far": {
+   "worn": "plaster",
+   "color": [
+    0.1,
+    0.12,
+    0.22
+   ],
+   "visible_m": 150.0,
+   "peel": 0.2
+  },
+  "hill_mid": {
+   "worn": "plaster",
+   "color": [
+    0.09,
+    0.13,
+    0.14
+   ],
+   "visible_m": 150.0,
+   "peel": 0.2
+  },
+  "hill_near": {
+   "worn": "plaster",
+   "color": [
+    0.07,
+    0.08,
+    0.055
+   ],
+   "visible_m": 150.0,
+   "peel": 0.2
+  },
+  "star": {
+   "color": [
+    0.9,
+    0.88,
+    0.7
+   ],
+   "emission": [
+    0.95,
+    0.9,
+    0.7,
+    0.7
+   ],
+   "shadows": false,
+   "visible_m": 80.0
+  },
+  "lamp_glow": {
+   "color": [
+    1,
+    0.78,
+    0.45
+   ],
+   "emission": [
+    1,
+    0.72,
+    0.38,
+    2.6
+   ],
+   "shadows": false,
+   "visible_m": 120.0
+  },
+  "juke_glow": {
+   "color": [
+    1,
+    0.45,
+    0.2
+   ],
+   "emission": [
+    1,
+    0.38,
+    0.12,
+    1.8
+   ],
+   "shadows": false,
+   "visible_m": 120.0
+  },
+  "ember": {
+   "color": [
+    1,
+    0.35,
+    0.1
+   ],
+   "emission": [
+    1,
+    0.3,
+    0.05,
+    2.2
+   ],
+   "shadows": false,
+   "visible_m": 80.0
+  },
+  "earth": {
+   "worn": "soil",
+   "color": [
+    0.33,
+    0.25,
+    0.17
+   ],
+   "visible_m": 150.0
+  },
+  "log": {
+   "worn": "wood",
+   "color": [
+    0.33,
+    0.23,
+    0.15
+   ],
+   "visible_m": 150.0
+  },
+  "grass_blades": {
+   "shader": "res://shaders/wild_flowers.gdshader",
+   "visible_m": 60.0,
+   "shadows": false
+  },
+  "ox_hide": {
+   "worn": "leather",
+   "color": [
+    0.42,
+    0.27,
+    0.17
+   ],
+   "visible_m": 150.0,
+   "roughness": 0.9,
+   "scratch": 0.1,
+   "cracks": 0.2
+  },
+  "mane": {
+   "worn": "rug",
+   "color": [
+    0.1,
+    0.065,
+    0.045
+   ],
+   "visible_m": 150.0,
+   "relief": 2.0
+  },
+  "horn": {
+   "worn": "plastic",
+   "color": [
+    0.62,
+    0.55,
+    0.42
+   ],
+   "visible_m": 150.0
+  },
+  "rope": {
+   "worn": "fabric",
+   "color": [
+    0.46,
+    0.07,
+    0.07
+   ],
+   "visible_m": 150.0
+  },
+  "felt_blue": {
+   "worn": "cloth",
+   "color": [
+    0.12,
+    0.2,
+    0.34
+   ],
+   "visible_m": 150.0
+  },
+  "mustard": {
+   "worn": "cloth",
+   "color": [
+    0.68,
+    0.48,
+    0.13
+   ],
+   "visible_m": 150.0
+  },
+  "sack": {
+   "worn": "canvas",
+   "color": [
+    0.6,
+    0.5,
+    0.35
+   ],
+   "visible_m": 150.0
+  },
+  "book": {
+   "worn": "fabric",
+   "color": [
+    0.35,
+    0.2,
+    0.12
+   ],
+   "visible_m": 150.0
+  },
+  "photo_0": {
+   "worn": "paper",
+   "color": [
+    0.46,
+    0.38,
+    0.28
+   ],
+   "visible_m": 150.0,
+   "rings": 0.9
+  },
+  "photo_1": {
+   "worn": "paper",
+   "color": [
+    0.3,
+    0.27,
+    0.23
+   ],
+   "visible_m": 150.0,
+   "rings": 0.9
+  },
+  "mural_map": {
+   "worn": "paper",
+   "color": [
+    0.62,
+    0.54,
+    0.36
+   ],
+   "visible_m": 150.0,
+   "set": "plaster_wall",
+   "tint": false
+  },
+  "checker": {
+   "worn": "lino",
+   "color": [
+    0.78,
+    0.75,
+    0.66
+   ],
+   "visible_m": 150.0,
+   "color_b": [
+    0.1,
+    0.1,
+    0.11
+   ],
+   "checker_m": 0.61,
+   "roughness": 0.35
+  },
+  "diner_tile": {
+   "worn": "tile",
+   "color": [
+    0.62,
+    0.76,
+    0.7
+   ],
+   "visible_m": 150.0
+  },
+  "counter_top": {
+   "worn": "plastic",
+   "color": [
+    0.8,
+    0.77,
+    0.68
+   ],
+   "visible_m": 150.0,
+   "roughness": 0.35
+  },
+  "glass_clear": {
+   "worn": "chrome",
+   "color": [
+    0.52,
+    0.57,
+    0.56
+   ],
+   "visible_m": 150.0,
+   "metallic": 0.1,
+   "roughness": 0.1,
+   "rust": 0
+  },
+  "pane_dark": {
+   "worn": "chrome",
+   "color": [
+    0.05,
+    0.065,
+    0.07
+   ],
+   "visible_m": 150.0,
+   "metallic": 0.2,
+   "roughness": 0.12,
+   "rust": 0
+  },
+  "rust": {
+   "worn": "rust",
+   "color": [
+    0.4,
+    0.2,
+    0.11
+   ],
+   "visible_m": 150.0
+  },
+  "foil_b": {
+   "worn": "chrome",
+   "color": [
+    0.68,
+    0.67,
+    0.64
+   ],
+   "visible_m": 150.0,
+   "set": "w_leather",
+   "tile_m": 2.3,
+   "relief": 1.8,
+   "metallic": 0.92,
+   "roughness": 0.38,
+   "grain": 0,
+   "rust": 0
+  },
+  "tape": {
+   "worn": "plastic",
+   "color": [
+    0.55,
+    0.53,
+    0.48
+   ],
+   "visible_m": 150.0
+  },
+  "quilt": {
+   "worn": "fabric",
+   "color": [
+    0.3,
+    0.34,
+    0.24
+   ],
+   "visible_m": 150.0,
+   "tile_m": 0.8
+  },
+  "wax": {
+   "worn": "plastic",
+   "color": [
+    0.82,
+    0.76,
+    0.62
+   ],
+   "visible_m": 150.0
+  },
+  "rug": {
+   "worn": "rug",
+   "color": [
+    0.42,
+    0.14,
+    0.11
+   ],
+   "visible_m": 150.0
+  },
+  "skin_buffalo": {
+   "worn": "plaster",
+   "color": [
+    0.66,
+    0.54,
+    0.35
+   ],
+   "visible_m": 150.0,
+   "peel": 0.4
+  },
+  "skin_dado_b": {
+   "worn": "wood_panel",
+   "color": [
+    0.36,
+    0.26,
+    0.17
+   ],
+   "visible_m": 150.0,
+   "peel": 0.1
+  },
+  "skin_diner": {
+   "worn": "wood_panel",
+   "color": [
+    0.52,
+    0.7,
+    0.62
+   ],
+   "visible_m": 150.0,
+   "peel": 0.35
+  },
+  "skin_shop": {
+   "worn": "wood_panel",
+   "color": [
+    0.72,
+    0.65,
+    0.5
+   ],
+   "visible_m": 150.0,
+   "peel": 0.35
+  },
+  "skin_dado_s": {
+   "worn": "wood_panel",
+   "color": [
+    0.22,
+    0.36,
+    0.36
+   ],
+   "visible_m": 150.0,
+   "peel": 0.3
+  },
+  "skin_tower": {
+   "worn": "plaster",
+   "color": [
+    0.68,
+    0.6,
+    0.46
+   ],
+   "visible_m": 150.0,
+   "peel": 0.45
+  },
+  "cardboard": {
+   "worn": "paper",
+   "color": [
+    0.5,
+    0.36,
+    0.22
+   ],
+   "visible_m": 150.0
+  },
+  "glass_green": {
+   "worn": "chrome",
+   "color": [
+    0.05,
+    0.17,
+    0.07
+   ],
+   "visible_m": 150.0,
+   "metallic": 0.1,
+   "roughness": 0.12,
+   "rust": 0
+  }
+ },
+ "span": {
+  "half_width_m": 9.9,
+  "half_length_m": 40.0,
+  "deck_y": 9.0,
+  "deck_depth_m": 1.4,
+  "room_h_m": 6.2,
+  "roof_rise_m": 2.6,
+  "truss_panel_m": 8.0,
+  "partitions_z": [
+   -20,
+   0,
+   20
+  ],
+  "doors_x": [
+   -6,
+   6,
+   -6
+  ],
+  "overlook_z": [
+   4,
+   16
+  ]
+ },
+ "towers": {
+  "half_width_m": 10.5,
+  "depth_m": 12.0,
+  "north_z": -46.0,
+  "south_z": 46.0,
+  "top_y": 21.0,
+  "roof_rise_m": 8.0,
+  "base_y": -3.0,
+  "stone_to_y": 3.0
+ },
+ "visitor_centre": {
+  "lo": [
+   -27.8,
+   -89.6
+  ],
+  "hi": [
+   36.5,
+   -52.0
+  ],
+  "height_m": 6.0,
+  "roof_rise_m": 3.0
+ },
+ "signs": [
+  {
+   "text": "THE ARCHWAY",
+   "tower": "north"
+  },
+  {
+   "text": "THE ARCHWAY",
+   "tower": "south"
+  }
+ ],
+ "lights": [
+  [
+   0,
+   3,
+   -46
+  ],
+  [
+   0,
+   13,
+   -46
+  ],
+  [
+   0,
+   13.5,
+   -30
+  ],
+  [
+   0,
+   13.5,
+   -10
+  ],
+  [
+   0,
+   13.5,
+   10
+  ],
+  [
+   0,
+   13.5,
+   30
+  ],
+  [
+   0,
+   13,
+   46
+  ]
+ ],
+ "light_color": [
+  1.0,
+  0.72,
+  0.45
+ ],
+ "light_range_m": 13.0,
+ "light_energy": 1.6,
+ "evan": {
+  "npc_id": "evan",
+  "pos": [
+   2.0,
+   9.0,
+   47.5
+  ]
+ },
+ "loot": [
+  {
+   "id": "lobby_ticket_booth",
+   "name": "Ticket Booth",
+   "table": "archway_gift_shop",
+   "pos": [
+    5,
+    0,
+    -50.6
+   ],
+   "size": [
+    1.6,
+    1.1,
+    0.7
+   ]
+  },
+  {
+   "id": "lobby_lockers",
+   "name": "Staff Lockers",
+   "table": "archway_exhibit",
+   "pos": [
+    9.4,
+    0,
+    -43
+   ],
+   "size": [
+    0.6,
+    1.9,
+    1.4
+   ]
+  },
+  {
+   "id": "tower_toolbox",
+   "name": "Maintenance Toolbox",
+   "table": "toolbox",
+   "pos": [
+    8,
+    9,
+    -50.5
+   ],
+   "size": [
+    0.8,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "id": "wagon_chest",
+   "name": "Wagon Chest",
+   "table": "archway_exhibit",
+   "pos": [
+    3,
+    9,
+    -24.5
+   ],
+   "size": [
+    0.9,
+    0.6,
+    0.6
+   ]
+  },
+  {
+   "id": "supply_crate_a",
+   "name": "Supply Crate",
+   "table": "archway_exhibit",
+   "pos": [
+    -7.5,
+    9,
+    -36
+   ],
+   "size": [
+    1.0,
+    0.8,
+    1.0
+   ]
+  },
+  {
+   "id": "supply_crate_b",
+   "name": "Supply Crate",
+   "table": "ammo_cache",
+   "pos": [
+    -7.5,
+    9,
+    -23.5
+   ],
+   "size": [
+    1.0,
+    0.8,
+    1.0
+   ]
+  },
+  {
+   "id": "display_case_1",
+   "name": "Display Case",
+   "table": "archway_exhibit",
+   "pos": [
+    8,
+    9,
+    -37
+   ],
+   "size": [
+    1.4,
+    1.0,
+    0.7
+   ]
+  },
+  {
+   "id": "mail_bags_a",
+   "name": "Pony Express Mail Bags",
+   "table": "archway_exhibit",
+   "pos": [
+    -8,
+    9,
+    -13
+   ],
+   "size": [
+    0.9,
+    0.6,
+    0.7
+   ]
+  },
+  {
+   "id": "mail_bags_b",
+   "name": "Pony Express Mail Bags",
+   "table": "archway_exhibit",
+   "pos": [
+    -8,
+    9,
+    -8
+   ],
+   "size": [
+    0.9,
+    0.6,
+    0.7
+   ]
+  },
+  {
+   "id": "jerky_cabinet",
+   "name": "Jerky Cabinet",
+   "table": "archway_diner",
+   "pos": [
+    7.5,
+    9,
+    -3
+   ],
+   "size": [
+    1.2,
+    1.4,
+    0.6
+   ]
+  },
+  {
+   "id": "buffalo_drawer",
+   "name": "Exhibit Drawers",
+   "table": "junk_pile",
+   "pos": [
+    8,
+    9,
+    -18
+   ],
+   "size": [
+    1.4,
+    0.9,
+    0.6
+   ]
+  },
+  {
+   "id": "diner_fridge",
+   "name": "Diner Fridge",
+   "table": "archway_diner",
+   "pos": [
+    -9,
+    9,
+    2
+   ],
+   "size": [
+    0.9,
+    1.9,
+    0.8
+   ]
+  },
+  {
+   "id": "diner_pantry",
+   "name": "Diner Pantry",
+   "table": "archway_diner",
+   "pos": [
+    -9,
+    9,
+    18.5
+   ],
+   "size": [
+    0.9,
+    1.9,
+    1.2
+   ]
+  },
+  {
+   "id": "diner_register",
+   "name": "Cash Register",
+   "table": "archway_gift_shop",
+   "pos": [
+    -8.7,
+    10.1,
+    10
+   ],
+   "size": [
+    0.5,
+    0.35,
+    0.5
+   ]
+  },
+  {
+   "id": "diner_booth_box",
+   "name": "Lost & Found Box",
+   "table": "house_cabinet",
+   "pos": [
+    3,
+    9,
+    18.5
+   ],
+   "size": [
+    0.8,
+    0.5,
+    0.6
+   ]
+  },
+  {
+   "id": "gift_shelf_a",
+   "name": "Gift Shop Shelf",
+   "table": "archway_gift_shop",
+   "pos": [
+    -8.6,
+    9,
+    25
+   ],
+   "size": [
+    0.6,
+    1.8,
+    2.5
+   ]
+  },
+  {
+   "id": "gift_shelf_b",
+   "name": "Gift Shop Shelf",
+   "table": "archway_gift_shop",
+   "pos": [
+    -8.6,
+    9,
+    33
+   ],
+   "size": [
+    0.6,
+    1.8,
+    2.5
+   ]
+  },
+  {
+   "id": "gift_shelf_c",
+   "name": "Gift Shop Shelf",
+   "table": "archway_gift_shop",
+   "pos": [
+    8.6,
+    9,
+    26
+   ],
+   "size": [
+    0.6,
+    1.8,
+    2.5
+   ]
+  },
+  {
+   "id": "gift_shelf_d",
+   "name": "Gift Shop Shelf",
+   "table": "archway_gift_shop",
+   "pos": [
+    8.6,
+    9,
+    34
+   ],
+   "size": [
+    0.6,
+    1.8,
+    2.5
+   ]
+  },
+  {
+   "id": "gift_register",
+   "name": "Gift Shop Register",
+   "table": "ammo_cache",
+   "pos": [
+    0,
+    9,
+    36
+   ],
+   "size": [
+    1.6,
+    1.0,
+    0.7
+   ]
+  },
+  {
+   "id": "evan_stash_a",
+   "name": "Evan's Stash",
+   "table": "evan_stash",
+   "pos": [
+    -8.5,
+    9,
+    44
+   ],
+   "size": [
+    1.0,
+    0.8,
+    0.8
+   ]
+  },
+  {
+   "id": "evan_stash_b",
+   "name": "Evan's Other Stash",
+   "table": "evan_stash",
+   "pos": [
+    8.5,
+    9,
+    50.2
+   ],
+   "size": [
+    1.0,
+    0.8,
+    0.8
+   ]
+  },
+  {
+   "id": "evan_tape_vault",
+   "name": "Evan's Tape Vault (DO NOT)",
+   "table": "toolbox",
+   "pos": [
+    8.5,
+    9,
+    42
+   ],
+   "size": [
+    0.8,
+    0.6,
+    0.6
+   ]
+  },
+  {
+   "id": "dumpster_west",
+   "name": "Dumpster",
+   "table": "junk_pile",
+   "pos": [
+    -18,
+    0,
+    -47
+   ],
+   "size": [
+    1.8,
+    1.3,
+    1.1
+   ]
+  },
+  {
+   "id": "dumpster_east",
+   "name": "Dumpster",
+   "table": "junk_pile",
+   "pos": [
+    20,
+    0,
+    -46
+   ],
+   "size": [
+    1.8,
+    1.3,
+    1.1
+   ]
+  }
+ ],
+ "lights2": [
+  {
+   "pos": [
+    1,
+    5.4,
+    -47.4
+   ],
+   "color": [
+    1.0,
+    0.72,
+    0.45
+   ],
+   "energy": 2.6,
+   "range": 9.5
+  },
+  {
+   "pos": [
+    6.5,
+    5.4,
+    -44
+   ],
+   "color": [
+    1.0,
+    0.72,
+    0.45
+   ],
+   "energy": 2.34,
+   "range": 9
+  },
+  {
+   "pos": [
+    1,
+    11.4,
+    -46
+   ],
+   "color": [
+    1.0,
+    0.72,
+    0.45
+   ],
+   "energy": 2.21,
+   "range": 9
+  },
+  {
+   "pos": [
+    1,
+    12.6,
+    -33.5
+   ],
+   "color": [
+    1,
+    0.74,
+    0.48
+   ],
+   "energy": 3.38,
+   "range": 9
+  },
+  {
+   "pos": [
+    -6.5,
+    12,
+    -26
+   ],
+   "color": [
+    0.45,
+    0.55,
+    1
+   ],
+   "energy": 2.08,
+   "range": 9
+  },
+  {
+   "pos": [
+    6.5,
+    12,
+    -36
+   ],
+   "color": [
+    0.45,
+    0.55,
+    1
+   ],
+   "energy": 1.95,
+   "range": 9
+  },
+  {
+   "pos": [
+    -2.3,
+    9.7,
+    -28
+   ],
+   "color": [
+    1,
+    0.5,
+    0.2
+   ],
+   "energy": 1.56,
+   "range": 4
+  },
+  {
+   "pos": [
+    0,
+    12.6,
+    -14
+   ],
+   "color": [
+    1,
+    0.75,
+    0.5
+   ],
+   "energy": 3.38,
+   "range": 9
+  },
+  {
+   "pos": [
+    -7.5,
+    11.6,
+    -9
+   ],
+   "color": [
+    1,
+    0.68,
+    0.4
+   ],
+   "energy": 2.34,
+   "range": 7.5
+  },
+  {
+   "pos": [
+    5.8,
+    11,
+    -6.5
+   ],
+   "color": [
+    1,
+    0.5,
+    0.22
+   ],
+   "energy": 2.6,
+   "range": 7
+  },
+  {
+   "pos": [
+    7.6,
+    11.2,
+    5
+   ],
+   "color": [
+    1,
+    0.8,
+    0.55
+   ],
+   "energy": 2.47,
+   "range": 6.5
+  },
+  {
+   "pos": [
+    7.6,
+    11.2,
+    13
+   ],
+   "color": [
+    1,
+    0.8,
+    0.55
+   ],
+   "energy": 2.47,
+   "range": 6.5
+  },
+  {
+   "pos": [
+    -7,
+    12.2,
+    7
+   ],
+   "color": [
+    0.72,
+    0.95,
+    0.88
+   ],
+   "energy": 2.34,
+   "range": 8
+  },
+  {
+   "pos": [
+    -7,
+    12.2,
+    14
+   ],
+   "color": [
+    1,
+    0.55,
+    0.45
+   ],
+   "energy": 2.34,
+   "range": 8
+  },
+  {
+   "pos": [
+    -2.4,
+    10,
+    18
+   ],
+   "color": [
+    1,
+    0.42,
+    0.18
+   ],
+   "energy": 2.08,
+   "range": 5.5
+  },
+  {
+   "pos": [
+    0,
+    12.4,
+    27.5
+   ],
+   "color": [
+    1,
+    0.78,
+    0.52
+   ],
+   "energy": 3.12,
+   "range": 9
+  },
+  {
+   "pos": [
+    -6.5,
+    12,
+    34.5
+   ],
+   "color": [
+    1,
+    0.7,
+    0.42
+   ],
+   "energy": 2.21,
+   "range": 8.5
+  },
+  {
+   "pos": [
+    6,
+    12,
+    34
+   ],
+   "color": [
+    1,
+    0.7,
+    0.42
+   ],
+   "energy": 2.21,
+   "range": 8.5
+  },
+  {
+   "pos": [
+    -5.5,
+    10.7,
+    50.2
+   ],
+   "color": [
+    1,
+    0.62,
+    0.3
+   ],
+   "energy": 2.47,
+   "range": 7
+  },
+  {
+   "pos": [
+    3.5,
+    10.6,
+    49.5
+   ],
+   "color": [
+    1,
+    0.62,
+    0.3
+   ],
+   "energy": 2.34,
+   "range": 7.5
+  },
+  {
+   "pos": [
+    7.0,
+    12.4,
+    45
+   ],
+   "color": [
+    1,
+    0.8,
+    0.55
+   ],
+   "energy": 2.6,
+   "range": 7.5
+  },
+  {
+   "pos": [
+    -4,
+    12.8,
+    9
+   ],
+   "color": [
+    1,
+    0.82,
+    0.6
+   ],
+   "energy": 2.2,
+   "range": 10
+  },
+  {
+   "pos": [
+    3,
+    12.8,
+    16
+   ],
+   "color": [
+    1,
+    0.75,
+    0.5
+   ],
+   "energy": 1.8,
+   "range": 9
+  },
+  {
+   "pos": [
+    -7.5,
+    4.6,
+    -46
+   ],
+   "color": [
+    1,
+    0.78,
+    0.5
+   ],
+   "energy": 1.6,
+   "range": 8
+  },
+  {
+   "pos": [
+    -4.5,
+    12.6,
+    46
+   ],
+   "color": [
+    1,
+    0.7,
+    0.42
+   ],
+   "energy": 1.6,
+   "range": 8
+  }
+ ],
+ "indoor": [
+  {
+   "lo": [
+    -9.9,
+    8.8,
+    -40
+   ],
+   "hi": [
+    9.7,
+    15.25,
+    40
+   ],
+   "energy": 1.25,
+   "color": [
+    0.36,
+    0.27,
+    0.2
+   ]
+  },
+  {
+   "lo": [
+    -10.1,
+    -0.05,
+    -51.7
+   ],
+   "hi": [
+    10.1,
+    8.65,
+    -40.2
+   ],
+   "energy": 1.25,
+   "color": [
+    0.34,
+    0.26,
+    0.2
+   ]
+  },
+  {
+   "lo": [
+    -10.1,
+    8.8,
+    -51.7
+   ],
+   "hi": [
+    10.1,
+    15.25,
+    -40.1
+   ],
+   "energy": 1.25
+  },
+  {
+   "lo": [
+    -10.1,
+    8.8,
+    40.1
+   ],
+   "hi": [
+    10.1,
+    15.25,
+    51.7
+   ],
+   "energy": 1.25,
+   "color": [
+    0.3,
+    0.24,
+    0.2
+   ]
+  }
+ ],
+ "fill_mats": {
+  "top": "wagon_wood",
+  "leg": "timber",
+  "chair": "slat",
+  "wood": "wagon_wood",
+  "seats": [
+   "wagon_wood",
+   "timber"
+  ],
+  "cloths": [
+   "quilt",
+   "felt_blue",
+   "mustard",
+   "canvas",
+   "diner_red"
+  ],
+  "metal": "iron",
+  "paper": "paper",
+  "rubble": [
+   "ceiling_boards",
+   "stone"
+  ],
+  "plant": "grass_blades",
+  "soil": "earth",
+  "rug": [
+   "rug",
+   "quilt"
+  ],
+  "glass": [
+   "glass_green",
+   "glass_clear"
+  ],
+  "box": [
+   "cardboard",
+   "paper"
+  ],
+  "mattress": "canvas",
+  "plate": "counter_top",
+  "drum": [
+   "rust",
+   "iron"
+  ]
+ },
+ "fill": [
+  {
+   "rect": [
+    -6.6,
+    1.2,
+    5.6,
+    18.8
+   ],
+   "kinds": [
+    "tables",
+    "round",
+    "tables",
+    "chairs",
+    "cart",
+    "tables"
+   ],
+   "step": 2.6,
+   "lanes": [
+    [
+     6,
+     0,
+     6,
+     3,
+     2.4
+    ],
+    [
+     6,
+     3,
+     -6,
+     17,
+     1.6
+    ],
+    [
+     -6,
+     17,
+     -6,
+     20,
+     2.4
+    ]
+   ],
+   "mats": {
+    "top": "counter_top",
+    "leg": "chrome",
+    "legs": "pedestal",
+    "chair": "diner",
+    "seats": [
+     "diner_red"
+    ],
+    "rubble": [
+     "wall_2",
+     "ceiling_boards"
+    ]
+   }
+  },
+  {
+   "rect": [
+    -9.2,
+    20.6,
+    9.2,
+    39.4
+   ],
+   "kinds": [
+    "boxes",
+    "crates",
+    "bench",
+    "boxes",
+    "round",
+    "rug",
+    "planter",
+    "chairs"
+   ],
+   "step": 2.8,
+   "lanes": [
+    [
+     -6,
+     20,
+     -6,
+     23,
+     2.4
+    ],
+    [
+     -6,
+     23,
+     0,
+     40,
+     1.6
+    ]
+   ]
+  },
+  {
+   "rect": [
+    -9.2,
+    -39.4,
+    9.2,
+    -20.6
+   ],
+   "kinds": [
+    "crates",
+    "bench",
+    "boxes",
+    "bed",
+    "drums"
+   ],
+   "step": 3.0,
+   "lanes": [
+    [
+     0,
+     -40,
+     -6,
+     -34,
+     1.8
+    ],
+    [
+     -6,
+     -34,
+     -6,
+     -20,
+     1.8
+    ]
+   ]
+  },
+  {
+   "rect": [
+    -9.2,
+    -19.4,
+    9.2,
+    -0.6
+   ],
+   "kinds": [
+    "bench",
+    "crates",
+    "boxes",
+    "planter",
+    "drums",
+    "bed"
+   ],
+   "step": 3.0,
+   "lanes": [
+    [
+     -6,
+     -20,
+     -5,
+     -12,
+     1.8
+    ],
+    [
+     -5,
+     -12,
+     6,
+     -3,
+     1.6
+    ],
+    [
+     6,
+     -3,
+     6,
+     0,
+     2.4
+    ]
+   ]
+  },
+  {
+   "rect": [
+    -5.6,
+    -51.2,
+    9.4,
+    -40.8
+   ],
+   "y": 0.05,
+   "kinds": [
+    "bench",
+    "planter",
+    "crates",
+    "boxes",
+    "chairs"
+   ],
+   "step": 2.5,
+   "lanes": [
+    [
+     10,
+     -46,
+     -8,
+     -46,
+     2.2
+    ],
+    [
+     -9,
+     -50,
+     -9,
+     -42,
+     2.4
+    ]
+   ]
+  },
+  {
+   "rect": [
+    -5.6,
+    -51.2,
+    9.4,
+    -40.8
+   ],
+   "kinds": [
+    "bed",
+    "crates",
+    "round",
+    "bench"
+   ],
+   "step": 2.8,
+   "lanes": [
+    [
+     -8,
+     -50,
+     0,
+     -46,
+     1.8
+    ],
+    [
+     0,
+     -46,
+     0,
+     -40,
+     2.4
+    ]
+   ]
+  },
+  {
+   "rect": [
+    -9.2,
+    40.6,
+    9.2,
+    51.0
+   ],
+   "kinds": [
+    "rug",
+    "boxes",
+    "crates",
+    "round",
+    "drums"
+   ],
+   "step": 2.6,
+   "lanes": [
+    [
+     0,
+     40,
+     2,
+     47,
+     1.8
+    ]
+   ]
+  }
+ ]
 }

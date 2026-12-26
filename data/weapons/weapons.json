@@ -51,6 +51,28 @@
 		"reload_cues": [[0.1, "gun_bolt"], [0.4, "gun_mag_out"], [0.62, "gun_mag_in"], [0.9, "gun_bolt"]], "eject": "bolt",
 		"cycle": {"at": 0.6, "sound": "gun_bolt"}
 	},
+	"railgun_dorn": {
+		"name": "Q.E.D.",
+		"kind": "gun",
+		"damage": 650.0,
+		"fire_interval": 0.7,
+		"range": 320.0,
+		"mag_size": 1.0,
+		"ammo_item": "scrap_metal",
+		"reload_time": 4.6,
+		"noise_radius": 95.0,
+		"mesh": "Rifle",
+		"spread_deg": 0.0,
+		"zoom": 1.5,
+		"wear": 0.0,
+		"mod_slots": [],
+		"charge": { "seconds": 1.2, "hold_s": 3.0, "drain": 2.0 },
+		"pierce": { "wall_m": 0.45, "walls": 3.0, "wall_keep": 0.8, "width_m": 0.06 },
+		"card": "Goes through everything in its line, armor and thin walls too. Hold fire to charge, let go to shoot.",
+		"feel": { "kick": [7.5, 1.0], "pattern": [[1.0, 0.3], [1.0, -0.3]], "recover": 6.0, "bloom": [0.0, 0.0, 1.0], "ads_spread": 1.0, "ads_zoom": 1.35, "vm_kick": [0.17, 0.04, 13.0], "flash": 0.0, "ads_eye_m": 0.24, "sight": [-0.03, -0.0098] },
+		"reload_cues": [[0.1, "gun_bolt"], [0.4, "gun_mag_out"], [0.63, "gun_mag_in"], [0.9, "gun_bolt"]],
+		"eject": "none"
+	},
 	"bat_baseball": {
 		"name": "Baseball Bat", "kind": "melee", "damage": 40.0, "windup": 0.2, "swing_interval": 0.75, "range": 2.2,
 		"arc_degrees": 80.0, "noise_radius": 3.0,

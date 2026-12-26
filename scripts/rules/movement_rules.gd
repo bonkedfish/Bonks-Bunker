@@ -24,6 +24,9 @@ const SCHEMA := {
 	"swim_vertical_speed": TYPE_FLOAT,
 	"swim_buoyancy": TYPE_FLOAT,
 	"fall_rescue_seconds": TYPE_FLOAT,
+	"fall_safe_m": TYPE_FLOAT,
+	"fall_deadly_m": TYPE_FLOAT,
+	"fall_min_damage": TYPE_FLOAT,
 }
 
 enum Water { DRY, WADE, SWIM }
@@ -54,6 +57,17 @@ static func step_velocity(velocity: Vector3, wish_dir: Vector3, sprint: bool, cr
 	else:
 		vertical -= gravity * delta
 	return Vector3(horizontal.x, vertical, horizontal.z)
+
+
+# Fall damage (D-220): health lost for hitting the ground at `speed` m/s. The speed counts as the drop that gives it
+# (v^2 / 2g), so a jump down a slope or off a ladder needs no memory of where it began. Nothing up to fall_safe_m,
+# all of max_health from fall_deadly_m on.
+static func fall_damage(speed: float, gravity: float, max_health: float, t: Dictionary) -> float:
+	var drop := speed * speed / (2.0 * maxf(gravity, 0.01))
+	if drop <= float(t.fall_safe_m):
+		return 0.0
+	var k := clampf((drop - float(t.fall_safe_m)) / (float(t.fall_deadly_m) - float(t.fall_safe_m)), 0.0, 1.0)
+	return lerpf(float(t.fall_min_damage), max_health, k)
 
 
 static func water_mode(depth: float, t: Dictionary) -> Water:

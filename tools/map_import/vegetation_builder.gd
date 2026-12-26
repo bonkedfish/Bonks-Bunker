@@ -5,30 +5,29 @@
 # one prop), alpha-scissor materials. Then for each cell turns a list of placements into MultiMeshInstance3D nodes
 # per kind/variant and block_m block (so visibility ranges cull per block) plus one StaticBody3D of simple colliders.
 # Placement points are chosen by build_cells (it knows roads and buildings).
-# Colliders match the models (D-091): a tree's trunk collider runs along the trunk TreeMesh drew (its "tree_shape"
+# Colliders match the models (D-091): a tree's trunk collider runs along its mesh's own trunk (its "tree_shape"
 # metadata: lean, length, bark thickness at chest height); collide_radius_m props get a cylinder as tall as the model
 # (it used to be 3 m for everything - stumps had an invisible column that stopped players and discs).
-# Species and plants (D-098): "species" become kinds tree_<id> (TreeMesh.build_species, trunk colliders unless a
+# Species and plants (D-098): "species" become kinds tree_<id> (trunk colliders unless a
 # bush), "plants" become kinds by id (PlantMesh: tall grass, wildflowers, reeds; no collision, no shadows).
 # Vehicles (D-116): a prop with "fit" {length_m, flip} is turned so its long side runs along +Z (flip = turn it
 # round so the front faces +Z), scaled to that length, centred and stood on y = 0 - downloaded models come in
 # every unit and orientation. Its LODs are regenerated after (the other props keep the one reduced lod_ratio mesh).
-# Textured trees (D-130): with data "cards" (and the baked tools/trees/bake_tree_cards.py textures) each tree kind
-# gets two meshes per variant from the same rng draws: the textured one (photo bark + leaf / needle cards, materials
-# by the mesh's "surfaces" metadata) drawn out to cards.near_m, and the old vertex-coloured one (tree_<id>_<i>_mid.res)
-# from there to visible_m, in a second MultiMeshInstance3D named "mid_..." (disc golf reads only the "tree_..." ones).
-# Depends on: DataLoader, TreeMesh, PlantMesh, CarMesh, imported glTFs under models_dir.
+# Trees, bushes, stumps, fallen wood (D-219): the grown meshes of assets/nature/trees/, planted with their three distances by TreePlanter
+# (same as reskin_trees.tscn does in finished cells); this builder only places them and makes their colliders.
+# Depends on: DataLoader, TreePlanter, TreeReskin, PlantMesh, CarMesh, imported glTFs under models_dir.
 class_name VegetationBuilder
 extends RefCounted
 
+const TreeReskin := preload("res://tools/map_import/tree_reskin.gd")
 const DATA_PATH := "res://data/art/vegetation.json"
 
 var data: Dictionary
 var error := ""
 var holder_name := "Vegetation"
-var kinds: Dictionary = {}  # kind id -> { meshes: [Mesh], visible_m, shadows, collide_radius, collide_box, collide,
-#                                        mid: [Mesh] (textured trees' far LOD, else []), near_m }
-var _cards: Dictionary = {}  # D-130: {meta (cards.json), mats, near_m}, or {} = untextured trees
+var kinds: Dictionary = {}  # kind id -> { meshes: [Mesh], visible_m, shadows, collide_radius, collide_box, collide }
+var rust: Dictionary = {}  # D-138 decay.json "rust", set by build_cells before make_assets (clutter only)
+var _rust_mats := {}  # original material -> its vertex-colour copy
 
 
 func _init(data_path := DATA_PATH, node_name := "Vegetation") -> void:
@@ -49,17 +48,12 @@ func _init(data_path := DATA_PATH, node_name := "Vegetation") -> void:
 func make_assets() -> void:
 	var dir := str(data.out_dir)
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(dir))
-	var vc_mat := StandardMaterial3D.new()
-	vc_mat.vertex_color_use_as_albedo = true
-	vc_mat.roughness = 0.9
-	vc_mat.cull_mode = BaseMaterial3D.CULL_DISABLED
-	prepare_cards()
-	for m: String in _cards.get("mats", {}):
-		ResourceSaver.save(_cards.mats[m], "%s/tree_%s.tres" % [dir, m], ResourceSaver.FLAG_CHANGE_PATH)
-	if data.has("trees"):
-		_make_trees(dir, vc_mat)
+	var vc_mat := ShaderMaterial.new()  # D-161 vertex colour + seasons (was a StandardMaterial: same look at summer)
+	vc_mat.shader = load("res://shaders/season_vc.gdshader")
+	vc_mat.set_shader_parameter("roughness", 0.9)
+	vc_mat.set_shader_parameter("foliage", holder_name == "Vegetation")
 	if data.has("species"):
-		_make_species(dir, vc_mat)
+		_tree_kinds()
 	if data.has("plants"):
 		_make_plants(dir, vc_mat)
 	if data.has("cars"):
@@ -70,7 +64,12 @@ func make_assets() -> void:
 		var found: Array = []
 		_find_meshes(root, found)
 		var meshes: Array = []
-		if p.has("nodes"):
+		if bool(p.get("tuft", false)):  # D-219 G: from the plant atlas
+			var trng := RandomNumberGenerator.new()
+			trng.seed = 219
+			for i in int(p.get("variants", 1)):
+				meshes.append(PlantCards.clump(trng, i))
+		elif p.has("nodes"):
 			for pattern: String in p.nodes:
 				var re := RegEx.create_from_string(pattern)
 				var parts: Array = []
@@ -81,7 +80,16 @@ func make_assets() -> void:
 		else:
 			for i in mini(int(p.get("variants", 1)), found.size()):
 				meshes.append(_merged([found[i]], root, float(p.lod_ratio)))
+		if id.begins_with("car_") and data.has("vehicle_wear"):  # D-163 worn copies: faded, dirty, dented, smashed glass
+			var wrng := RandomNumberGenerator.new()
+			wrng.seed = id.hash() + 163
+			var base_n := meshes.size()
+			for k in int(data.vehicle_wear.variants):
+				meshes.append(VehicleWear.worn(meshes[k % base_n], wrng, data.vehicle_wear, _rust_mats))
+		var rust_amount := DecayMesh.rust_amount(rust, id) if not rust.is_empty() else -1.0
 		for i in meshes.size():
+			if rust_amount > 0.0:  # D-138: before the fit, which rebuilds the LODs
+				meshes[i] = DecayMesh.rusted(meshes[i], rust_amount, rust, id.hash() + i, _rust_mats)
 			if p.has("fit"):
 				meshes[i] = _fit(meshes[i], p.fit)
 			ResourceSaver.save(meshes[i], "%s/%s_%d.res" % [dir, id, i], ResourceSaver.FLAG_CHANGE_PATH)
@@ -91,136 +99,44 @@ func make_assets() -> void:
 			"collide": str(p.get("collide", ""))}
 
 
-func _make_trees(dir: String, mat: Material) -> void:
-	var t: Dictionary = data.trees
-	var bark := _color(t.bark_color)
-	ResourceSaver.save(mat, dir + "/tree.tres", ResourceSaver.FLAG_CHANGE_PATH)
-	var rng := RandomNumberGenerator.new()
-	rng.seed = 4321
-	for bare_i in 2:
-		var bare := bare_i == 1
+# Kearney species (D-098): kind "tree_<id>" per data.species entry, and the unnamed "leafy" and dead "bare" ones.
+func _tree_kinds() -> void:
+	for id: String in ["leafy", "bare"] + data.species.keys():
+		var bush := bool((data.species.get(id, {}) as Dictionary).get("bush", false))
 		var meshes: Array = []
-		var mids: Array = []
-		var n := int(t.bare_variants if bare else t.leafy_variants)
-		for i in n:
-			var leaf := _color(t.canopy_colors[i % t.canopy_colors.size()])
-			var r := rng.randf_range(float(t.trunk_radius_m[0]), float(t.trunk_radius_m[1])) / float(t.height_m[1])
-			var before := rng.state
-			var m := TreeMesh.build(rng, bare, r * 1.6, bark, leaf)
-			m.surface_set_material(0, mat)
-			var path := "%s/tree_%s_%d" % [dir, "bare" if bare else "leafy", i]
-			if _cards.is_empty():
-				ResourceSaver.save(m, path + ".res", ResourceSaver.FLAG_CHANGE_PATH)
-				meshes.append(m)
-				continue
-			var after := rng.state
-			rng.state = before
-			var near := TreeMesh.build(rng, bare, r * 1.6, bark, leaf, _look(false))
-			rng.state = after
-			_card_materials(near, false)
-			ResourceSaver.save(near, path + ".res", ResourceSaver.FLAG_CHANGE_PATH)
-			ResourceSaver.save(m, path + "_mid.res", ResourceSaver.FLAG_CHANGE_PATH)
-			meshes.append(near)
-			mids.append(m)
-		kinds["tree_bare" if bare else "tree_leafy"] = {"meshes": meshes, "visible_m": float(t.visible_m),
-			"shadows": true, "collide_radius": 0.25 if bool(t.collide) else 0.0, "collide_box": [], "collide": "",
-			"mid": mids, "near_m": float(_cards.get("near_m", 0.0))}
-
-
-# Kearney species (D-098): kind "tree_<id>" per data.species entry, variants by canopy colour.
-func _make_species(dir: String, mat: Material) -> void:
-	var rng := RandomNumberGenerator.new()
-	rng.seed = 9898
-	for id: String in data.species:
-		var sp: Dictionary = data.species[id]
-		var meshes: Array = []
-		var mids: Array = []
-		var cols: Array = sp.canopy_colors
-		var bush := bool(sp.get("bush", false))
-		for i in int(sp.variants):
-			var r := rng.randf_range(float(sp.trunk_radius_m[0]), float(sp.trunk_radius_m[1])) / float(sp.height_m[1])
-			var pair := species_meshes(rng, sp, r * 1.6, _color(sp.bark_color), _color(cols[i % cols.size()]), mat)
-			ResourceSaver.save(pair[0], "%s/tree_%s_%d.res" % [dir, id, i], ResourceSaver.FLAG_CHANGE_PATH)
-			meshes.append(pair[0])
-			if pair[1] != null and not bush:  # bushes are only drawn to 90 m: the textured mesh all the way
-				ResourceSaver.save(pair[1], "%s/tree_%s_%d_mid.res" % [dir, id, i], ResourceSaver.FLAG_CHANGE_PATH)
-				mids.append(pair[1])
-		kinds["tree_" + id] = {"meshes": meshes, "visible_m": 90.0 if bush else float(data.trees.visible_m), "shadows": not bush,
-			"collide_radius": 0.0 if bush else 0.25, "collide_box": [], "collide": "", "mid": mids,
-			"near_m": float(_cards.get("near_m", 0.0))}
-
-
-# D-130: loads the card layout and makes the textured-tree materials, unless data has no "cards" or the card
-# textures aren't baked yet (then trees stay vertex coloured). Called by make_assets; tests may call it directly.
-func prepare_cards() -> void:
-	_cards = {}
-	if not data.has("cards"):
-		return
-	var c: Dictionary = data.cards
-	if not FileAccess.file_exists(str(c.meta)):
-		push_warning("VegetationBuilder: %s missing - run tools/trees/bake_tree_cards.py; trees stay untextured" % c.meta)
-		return
-	var meta: Dictionary = DataLoader.load_json(str(c.meta))
-	var mats := {}
-	for kind: String in ["broad", "needle"]:
-		var bdir := str(c.bark[kind])
-		var bark := StandardMaterial3D.new()
-		bark.albedo_texture = load(bdir + "/albedo.jpg")
-		bark.vertex_color_use_as_albedo = true
-		bark.normal_enabled = true
-		bark.normal_texture = load(bdir + "/normal.jpg")
-		bark.roughness_texture = load(bdir + "/arm.jpg")
-		bark.roughness_texture_channel = BaseMaterial3D.TEXTURE_CHANNEL_GREEN
-		mats["bark_" + kind] = bark
-		var leaves := ShaderMaterial.new()
-		leaves.shader = load("res://shaders/tree_leaves.gdshader")
-		leaves.set_shader_parameter("albedo_tex", load(str(meta[kind].texture)))
-		leaves.set_shader_parameter("alpha_cut", float(c.alpha_cut))
-		mats["leaves_" + kind] = leaves
-	_cards = {"meta": meta, "mats": mats, "near_m": float(c.near_m)}
-
-
-# [near, mid] meshes of one species tree from the same rng draws: the textured one and the vertex-coloured one
-# (with material vc_mat) - or [vertex-coloured, null] without cards. The rng ends as one build would leave it.
-func species_meshes(rng: RandomNumberGenerator, sp: Dictionary, trunk_r: float, bark: Color, leaf: Color,
-		vc_mat: Material) -> Array:
-	var before := rng.state
-	var m := TreeMesh.build_species(rng, sp, trunk_r, bark, leaf)
-	m.surface_set_material(0, vc_mat)
-	if _cards.is_empty():
-		return [m, null]
-	var after := rng.state
-	rng.state = before
-	var needle := str(sp.get("leaf_card", "broad")) == "needle"
-	var near := TreeMesh.build_species(rng, sp, trunk_r, bark, leaf, _look(needle))
-	rng.state = after
-	_card_materials(near, needle)
-	return [near, m]
-
-
-func _look(needle: bool) -> Dictionary:
-	return {"leaf": _cards.meta["needle" if needle else "broad"], "needle": needle}
-
-
-func _card_materials(mesh: ArrayMesh, needle: bool) -> void:
-	var names: Array = mesh.get_meta("surfaces", [])
-	for i in names.size():
-		mesh.surface_set_material(i, _cards.mats["%s_%s" % [names[i], "needle" if needle else "broad"]])
+		for v in int(TreePlanter.info().species[id].variants):
+			meshes.append(TreePlanter.mesh(id, v))
+		kinds["tree_" + id] = {"meshes": meshes, "visible_m": 0.0, "shadows": true, "collide_radius": 0.0 if bush else 0.25,
+			"collide_box": [], "collide": ""}
 
 
 # Ground plants (D-098): one kind per data.plants id.
-func _make_plants(dir: String, mat: Material) -> void:
+func _make_plants(dir: String, _vc_mat: Material) -> void:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 2468
+	var wind: Dictionary = data.get("wind", {})  # D-137: plants sway (vertex colour + wind shader)
+	var mat := ShaderMaterial.new()
+	mat.shader = load("res://shaders/plant_sway.gdshader")
+	mat.set_shader_parameter("sway_m", float(wind.get("plant_sway_m", 0.12)))
+	mat.set_shader_parameter("sway_height_m", float(wind.get("plant_height_m", 0.9)))
+	ResourceSaver.save(mat, "%s/plant_sway.tres" % dir, ResourceSaver.FLAG_CHANGE_PATH)
 	for id: String in data.plants:
 		var p: Dictionary = data.plants[id]
 		var meshes: Array = []
+		var pmat := mat
+		if p.has("sway_height_m") or p.has("season_only"):  # D-160 tall crops bend over their own height
+			pmat = mat.duplicate()
+			pmat.set_shader_parameter("sway_height_m", float(p.get("sway_height_m", wind.get("plant_height_m", 0.9))))
+			pmat.set_shader_parameter("season_only", int(p.get("season_only", 0)))  # D-161 autumn-only litter
+			ResourceSaver.save(pmat, "%s/plant_sway_%s.tres" % [dir, id], ResourceSaver.FLAG_CHANGE_PATH)
 		for i in int(p.variants):
-			var m := PlantMesh.build(rng, str(p.kind), p)
-			m.surface_set_material(0, mat)
+			var m := PlantMesh.build(rng, str(p.kind), p, i)
+			if m.surface_get_material(0) == null:  # D-219 atlas plants bring their own
+				m.surface_set_material(0, pmat)
 			ResourceSaver.save(m, "%s/plant_%s_%d.res" % [dir, id, i], ResourceSaver.FLAG_CHANGE_PATH)
 			meshes.append(m)
-		kinds[id] = {"meshes": meshes, "visible_m": float(p.visible_m), "shadows": false, "collide_radius": 0.0,
+		kinds[id] = {"meshes": meshes, "visible_m": float(p.visible_m), "visible_from_m": float(p.get("visible_from_m", 0.0)),
+			"shadows": false, "collide_radius": 0.0,
 			"collide_box": [], "collide": ""}
 
 
@@ -265,7 +181,7 @@ func scale_range(kind: String) -> Vector2:
 		return Vector2(float(data.plants[kind].height_m[0]), float(data.plants[kind].height_m[1]))
 	if kind.begins_with("tree_"):
 		return Vector2(float(data.trees.height_m[0]), float(data.trees.height_m[1]))
-	if kind == "car":
+	if kind == "car" or not data.props.has(kind):  # D-138 generated decay kinds have no props entry
 		return Vector2.ONE
 	var s: Array = data.props[kind].scale
 	return Vector2(float(s[0]), float(s[1]))
@@ -299,6 +215,7 @@ func build_cell(root: Node3D, placements: Array) -> int:
 	var body := StaticBody3D.new()
 	body.name = "Colliders"
 	var groups := {}  # "kind|variant|bx|bz" -> Array of Transform3D
+	var grown: Array = []  # for TreePlanter
 	var block := float(data.block_m)
 	for pl: Array in placements:
 		var kind: String = pl[0]
@@ -308,14 +225,25 @@ func build_cell(root: Node3D, placements: Array) -> int:
 			continue
 		var s: float = pl[4]
 		var basis := Basis(Vector3.UP, pl[3])
+		if kind.begins_with("tree_"):  # session 12-11: a small lean, from the spot (so a rebuild keeps it)
+			var lr := RandomNumberGenerator.new()
+			lr.seed = hash(Vector2i(roundi(pos.x * 10.0), roundi(pos.z * 10.0)))
+			var lean := deg_to_rad(lr.randf_range(0.0, float(data.get("natural_trees", {}).get("lean_deg", 0.0))))
+			basis = Basis(Vector3.UP.cross(Vector3.FORWARD.rotated(Vector3.UP, lr.randf() * TAU)), lean) * basis
 		var xf := Transform3D(basis.scaled(Vector3.ONE * s), pos)
-		var key := "%s|%d|%d|%d" % [kind, pl[1], floori(pos.x / block), floori(pos.z / block)]
-		if not groups.has(key):
-			groups[key] = []
-		groups[key].append(xf)
+		var variant := int(pl[1])
+		var plant: Array = TreeReskin.swap(kind, xf) if holder_name == "Vegetation" else []
+		if not plant.is_empty():
+			grown.append(plant)
+			variant = int(plant[1]) if kind.begins_with("tree_") else variant
+		else:
+			var key := "%s|%d|%d|%d" % [kind, variant, floori(pos.x / block), floori(pos.z / block)]
+			if not groups.has(key):
+				groups[key] = []
+			groups[key].append(xf)
 		var k: Dictionary = kinds[kind]
-		var aabb: AABB = k.meshes[int(pl[1])].get_aabb()
-		var mesh: Mesh = k.meshes[int(pl[1])]
+		var mesh: Mesh = k.meshes[variant]
+		var aabb: AABB = mesh.get_aabb()
 		if kind.begins_with("tree_") and float(k.collide_radius) > 0.0 and mesh.has_meta("tree_shape"):
 			_add_trunk(body, mesh.get_meta("tree_shape"), basis, pos, s)
 		elif float(k.collide_radius) > 0.0:
@@ -354,6 +282,9 @@ func build_cell(root: Node3D, placements: Array) -> int:
 		mmi.multimesh = mm
 		mmi.visibility_range_end = float(k.visible_m)
 		mmi.visibility_range_end_margin = 10.0
+		if float(k.get("visible_from_m", 0.0)) > 0.0:  # D-160 far-only versions (crop strips) hand over from the near ones
+			mmi.visibility_range_begin = float(k.visible_from_m)
+			mmi.visibility_range_begin_margin = 10.0
 		mmi.visibility_range_fade_mode = GeometryInstance3D.VISIBILITY_RANGE_FADE_DISABLED
 		if not bool(k.shadows):
 			mmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
@@ -369,32 +300,12 @@ func build_cell(root: Node3D, placements: Array) -> int:
 			xf.origin -= centre
 			mm.set_instance_transform(i, xf)
 		holder.add_child(mmi)
-		add_mid_lod(holder, mmi, parts[0], int(parts[1]))
+	TreePlanter.plant(holder, grown)
 	if body.get_child_count() > 0:
 		holder.add_child(body)
 	else:
 		body.free()
 	return placements.size()
-
-
-# D-130: for a textured tree kind, ends `mmi` (already in `holder`) at cards.near_m and adds a "mid_" copy of it
-# drawing the vertex-coloured mesh from there to visible_m. Returns false (nothing done) for other kinds. Also used by
-# tools/map_import/retrofit_tree_lods.gd on already-built cells.
-func add_mid_lod(holder: Node, mmi: MultiMeshInstance3D, kind: String, variant: int) -> bool:
-	var k: Dictionary = kinds.get(kind, {})
-	var mids: Array = k.get("mid", [])
-	if mids.is_empty() or variant >= mids.size():
-		return false
-	mmi.visibility_range_end = float(k.near_m)
-	var far := mmi.duplicate() as MultiMeshInstance3D
-	far.name = "mid_" + str(mmi.name)
-	far.multimesh = mmi.multimesh.duplicate() as MultiMesh
-	far.multimesh.mesh = mids[variant]
-	far.visibility_range_begin = float(k.near_m)
-	far.visibility_range_begin_margin = 10.0
-	far.visibility_range_end = float(k.visible_m)
-	holder.add_child(far)
-	return true
 
 
 func _add_box(body: StaticBody3D, size: Vector3, xf: Transform3D) -> void:

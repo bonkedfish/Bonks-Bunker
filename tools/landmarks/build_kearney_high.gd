@@ -17,6 +17,12 @@ func _ready() -> void:
 	KearneyHigh.build(k, d, rng)
 	var msg := k.save(str(d.out_path))
 	print(msg)
+	var wanted: Dictionary = preload("res://tools/landmarks/khs/khs_props.gd").written  # flat writing: tools/khs/build_khs_ink.py draws it
+	var list := wanted.keys()
+	list.sort()
+	var o := FileAccess.open("res://tools/khs/ink_texts.json", FileAccess.WRITE)
+	o.store_string(JSON.stringify(list, "\t") + "\n")
+	o.close()
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path("res://tests/_look"))
 	var f := FileAccess.open("res://tests/_look/kearney_high_build.txt", FileAccess.WRITE)
 	f.store_string(msg)

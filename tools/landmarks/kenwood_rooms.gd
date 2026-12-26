@@ -8,6 +8,8 @@
 # Depends on: LandmarkKit.
 extends RefCounted
 
+const Smooth := preload("res://tools/landmarks/smooth_kit.gd")
+
 
 static func build(k: LandmarkKit, d: Dictionary, rng: RandomNumberGenerator) -> void:
 	var fy := float(d.dims.floor_y)
@@ -121,7 +123,7 @@ static func _music(k: LandmarkKit, lo: Vector2, hi: Vector2, fy: float, rng: Ran
 	k.box(Vector3((lo.x + hi.x) * 0.5, fy + 0.01, (lo.y + hi.y) * 0.5), Vector3(hi.x - lo.x - 0.4, 0.02, hi.y - lo.y - 0.4), "carpet", 0.0, false)
 	for i in 3:  # stepped risers against the west wall
 		k.block(Vector3(lo.x + 0.2 + i * 1.2, fy, lo.y + 1.5), Vector3(lo.x + 1.4 + i * 1.2, fy + 0.45 - i * 0.15, hi.y - 1.5), "stage")
-	k.box(Vector3(hi.x - 2.5, fy + 0.65, lo.y + 2.0), Vector3(1.6, 1.3, 0.7), "roof")
+	k.box(Vector3(hi.x - 2.5, fy + 0.65, lo.y + 2.0), Vector3(1.6, 1.3, 0.7), "piano")
 	for i in 14:
 		var p := Vector2(lerpf(lo.x + 5.0, hi.x - 3.0, (i % 5) / 4.0), lerpf(lo.y + 3.5, hi.y - 3.0, (i / 5) / 2.0))
 		k.box(Vector3(p.x, fy + 0.2, p.y), Vector3(0.38, 0.4, 0.38), "plastic_blue", rng.randf_range(-0.3, 0.3), false)
@@ -187,7 +189,8 @@ static func _gym(k: LandmarkKit, lo: Vector2, hi: Vector2, fy: float, rng: Rando
 		k.box(Vector3(hi.x - 3.0, fy + 0.1 + i * 0.12, hi.y - 2.0), Vector3(1.8, 0.11, 1.2), "mat", rng.randf_range(-0.2, 0.2), i == 0)
 	k.box(Vector3(lo.x + 2.0, fy + 0.45, hi.y - 1.5), Vector3(1.0, 0.9, 0.6), "steel")
 	for i in 12:
-		k.cylinder(Vector3(rng.randf_range(lo.x + 2, hi.x - 2), fy, rng.randf_range(lo.y + 2, hi.y - 2)), 0.12, 0.24, _pick(rng, ["plastic_red", "ball_orange"]), 6)
+		var bp := Transform3D(Basis(), Vector3(rng.randf_range(lo.x + 2, hi.x - 2), fy + 0.14, rng.randf_range(lo.y + 2, hi.y - 2)))
+		Smooth.lathe(k, bp, [[0.0, -0.12], [0.06, -0.104], [0.104, -0.06], [0.12, 0.0], [0.104, 0.06], [0.06, 0.104], [0.0, 0.12]], _pick(rng, ["ball_red", "ball_orange"]), 12)
 
 
 static func _cafeteria(k: LandmarkKit, lo: Vector2, hi: Vector2, fy: float, rng: RandomNumberGenerator) -> void:
@@ -201,15 +204,17 @@ static func _cafeteria(k: LandmarkKit, lo: Vector2, hi: Vector2, fy: float, rng:
 			var p := Vector2(lerpf(lo.x + 9.0, hi.x - 3.5, col / 2.0), lerpf(lo.y + 3.5, hi.y - 3.5, row / 3.0))
 			var roll := rng.randf()
 			if roll < 0.15:
-				k.box(Vector3(p.x, fy + 0.9, p.y), Vector3(4.0, 1.8, 0.3), "table", 0.0, true)  # folded up
+				var fx := Transform3D(Basis(), Vector3(p.x, fy + 0.95, p.y))   # folded up, two halves back to back
+				k.box_xf(fx, Vector3(4.0, 1.8, 0.3), "", true)
+				for e: float in [-1.0, 1.0]:
+					WornTrim.bx(k, fx * Transform3D(Basis(Vector3.RIGHT, e * 0.04), Vector3(0, 0, e * 0.11)), Vector3(3.9, 1.6, 0.035), "table")
+					for q: float in [-1.7, 1.7]:
+						WornTrim.bx(k, fx * Transform3D(Basis(), Vector3(q, -0.85, e * 0.1)), Vector3(0.06, 0.2, 0.06), "steel")
 				continue
 			var yaw := rng.randf_range(-0.6, 0.6) if roll < 0.3 else 0.0
-			k.box(Vector3(p.x, fy + 0.36, p.y), Vector3(4.0, 0.06, 0.75), "table", yaw, false)
-			k.box(Vector3(p.x, fy + 0.18, p.y), Vector3(3.6, 0.36, 0.3), "steel", yaw, true)
-			for s: float in [-0.65, 0.65]:
-				k.box(Vector3(p.x, fy + 0.22, p.y + s), Vector3(3.6, 0.05, 0.28), "plastic_blue", yaw, false)
+			_lunch_table(k, Transform3D(Basis(Vector3.UP, yaw), Vector3(p.x, fy, p.y)))   # D-218
 			for j in 3:  # trays and cartons left behind
-				k.box(Vector3(p.x + rng.randf_range(-1.6, 1.6), fy + 0.4, p.y + rng.randf_range(-0.2, 0.2)), Vector3(0.45, 0.02, 0.32), "plastic_yellow", rng.randf() * 0.6, false)
+				k.box(Vector3(p.x + rng.randf_range(-1.6, 1.6), fy + 0.655, p.y + rng.randf_range(-0.2, 0.2)), Vector3(0.45, 0.02, 0.32), "plastic_yellow", rng.randf() * 0.6, false)
 	# Hanging pennants.
 	for i in 10:
 		k.box(Vector3(lerpf(lo.x + 7, hi.x - 2, i / 9.0), fy + 5.8, (lo.y + hi.y) * 0.5), Vector3(0.5, 0.7, 0.01),
@@ -261,8 +266,8 @@ static func _sensory(k: LandmarkKit, lo: Vector2, hi: Vector2, fy: float, rng: R
 		var p := _wall_point(lo, hi, side, 0.15)
 		k.box(Vector3(p.x, fy + 1.0, p.y), Vector3(hi.x - lo.x - 0.4, 1.8, 0.1) if side != "e" else Vector3(0.1, 1.8, hi.y - lo.y - 0.4), "mat", 0.0, false)
 	for i in 4:  # bean bags
-		k.box(Vector3(rng.randf_range(lo.x + 1, hi.x - 1), fy + 0.3, rng.randf_range(lo.y + 1, hi.y - 1)), Vector3(0.9, 0.5, 0.9),
-			_pick(rng, ["plastic_red", "plastic_green"]), rng.randf() * TAU, false)
+		Smooth.lathe(k, Transform3D(Basis(), Vector3(rng.randf_range(lo.x + 1, hi.x - 1), fy + 0.1, rng.randf_range(lo.y + 1, hi.y - 1))), [[0.28, 0.0], [0.44, 0.05], [0.49, 0.17], [0.42, 0.30], [0.26, 0.40], [0.1, 0.48], [0.0, 0.52]],
+			_pick(rng, ["bean_red", "bean_green"]), 14)
 
 
 static func _corridor(k: LandmarkKit, lo: Vector2, hi: Vector2, fy: float, rng: RandomNumberGenerator) -> void:
@@ -275,6 +280,11 @@ static func _corridor(k: LandmarkKit, lo: Vector2, hi: Vector2, fy: float, rng: 
 			if rng.randf() < 0.45:
 				continue
 			var p := Vector2(lerpf(lo.x, hi.x, t), lo.y + 0.1 if side < 0 else hi.y - 0.1) if along_x else Vector2(lo.x + 0.1 if side < 0 else hi.x - 0.1, lerpf(lo.y, hi.y, t))
+			var blocked := false   # D-218 not across a doorway
+			for o: Array in WornDress.openings:
+				blocked = blocked or (o[0] as Vector2).distance_to(p) < 1.45 + float(o[2])
+			if blocked:
+				continue
 			# Bulletin board with paper cut-outs.
 			k.box(Vector3(p.x, fy + 1.6, p.y), Vector3(2.4, 1.0, 0.04) if along_x else Vector3(0.04, 1.0, 2.4), "corkboard", 0.0, false)
 			for j in 4:
@@ -343,3 +353,19 @@ static func _side_wall(side: String) -> String:
 
 static func _pick(rng: RandomNumberGenerator, from: Array) -> String:
 	return str(from[rng.randi_range(0, from.size() - 1)])
+
+
+# D-218 a folding lunch table for small children: two tops, steel frame on castors, eight round stools on arms.
+static func _lunch_table(k: LandmarkKit, xf: Transform3D) -> void:
+	k.box_xf(xf * Transform3D(Basis(), Vector3(0, 0.18, 0)), Vector3(3.6, 0.36, 0.3), "", true)
+	for e: float in [-1.0, 1.0]:
+		Smooth.soft_box(k, xf * Transform3D(Basis(), Vector3(e * 1.005, 0.63, 0)), Vector3(2.0, 0.035, 0.76), 0.015, "table")
+		for q: float in [0.35, 1.7]:
+			for z: float in [-1.0, 1.0]:
+				Smooth.tube(k, xf * Vector3(e * q, 0.05, z * 0.30), xf * Vector3(e * (q + (0.15 if q < 1.0 else -0.15)), 0.62, z * 0.12), 0.017, "steel", 7)
+			Smooth.tube(k, xf * Vector3(e * q, 0.06, -0.62), xf * Vector3(e * q, 0.06, 0.62), 0.02, "steel", 7)
+	for i in 4:
+		for z: float in [-1.0, 1.0]:
+			var c := xf * Transform3D(Basis(), Vector3(-1.5 + i, 0, z * 0.68))
+			Smooth.tube(k, c * Vector3(0, 0.12, -z * 0.35), c * Vector3(0, 0.36, 0), 0.016, "steel", 6)
+			Smooth.lathe(k, c, [[0.0, 0.355], [0.15, 0.36], [0.165, 0.375], [0.155, 0.392], [0.0, 0.396]], "plastic_blue", 14)

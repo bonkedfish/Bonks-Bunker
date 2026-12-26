@@ -1,0 +1,6965 @@
+{
+	"models": {
+		"ArmChair_01": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				0.0,
+				-0.03
+			],
+			"path": "res://assets/props/polyhaven/ArmChair_01/ArmChair_01.gltf",
+			"role": "chair",
+			"size": [
+				0.85,
+				1.07,
+				0.77
+			],
+			"tris": 5626
+		},
+		"BarberShopChair_01": {
+			"base": 1.0,
+			"centre": [
+				-0.02,
+				0.0,
+				0.22
+			],
+			"path": "res://assets/props/polyhaven/BarberShopChair_01/BarberShopChair_01.gltf",
+			"role": "chair",
+			"size": [
+				0.76,
+				1.49,
+				1.33
+			],
+			"tris": 4280
+		},
+		"Barrel_01": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				-0.01,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/Barrel_01/Barrel_01.gltf",
+			"role": "crate",
+			"size": [
+				0.56,
+				0.88,
+				0.56
+			],
+			"tris": 2682
+		},
+		"Barrel_02": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/Barrel_02/Barrel_02.gltf",
+			"role": "crate",
+			"size": [
+				0.49,
+				0.88,
+				0.48
+			],
+			"tris": 2688
+		},
+		"Camera_01": {
+			"base": 1.0,
+			"centre": [
+				-0.03,
+				0.0,
+				0.07
+			],
+			"path": "res://assets/props/polyhaven/Camera_01/Camera_01.gltf",
+			"role": "electronics",
+			"size": [
+				0.21,
+				0.08,
+				0.26
+			],
+			"tris": 26987
+		},
+		"CashRegister_01": {
+			"base": 1.0,
+			"centre": [
+				0.08,
+				0.0,
+				0.14
+			],
+			"path": "res://assets/props/polyhaven/CashRegister_01/CashRegister_01.gltf",
+			"role": "appliance",
+			"size": [
+				0.6,
+				0.62,
+				0.62
+			],
+			"tris": 9927
+		},
+		"Chandelier_01": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				-0.8,
+				0.01
+			],
+			"path": "res://assets/props/polyhaven/Chandelier_01/Chandelier_01.gltf",
+			"role": "ceiling",
+			"size": [
+				0.75,
+				0.8,
+				0.82
+			],
+			"tris": 26860
+		},
+		"Chandelier_02": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				0.06,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/Chandelier_02/Chandelier_02.gltf",
+			"role": "ceiling",
+			"size": [
+				0.68,
+				0.85,
+				0.62
+			],
+			"tris": 21514
+		},
+		"Chandelier_03": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				-1.04,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/Chandelier_03/Chandelier_03.gltf",
+			"role": "ceiling",
+			"size": [
+				0.78,
+				1.04,
+				0.79
+			],
+			"tris": 29301
+		},
+		"CheeseBox_01": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/CheeseBox_01/CheeseBox_01.gltf",
+			"role": "crate",
+			"size": [
+				0.24,
+				0.07,
+				0.11
+			],
+			"tris": 884
+		},
+		"ClassicConsole_01": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				0.0,
+				-0.04
+			],
+			"path": "res://assets/props/polyhaven/ClassicConsole_01/ClassicConsole_01.gltf",
+			"role": "table",
+			"size": [
+				1.54,
+				0.95,
+				0.59
+			],
+			"tris": 7566
+		},
+		"ClassicNightstand_01": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/ClassicNightstand_01/ClassicNightstand_01.gltf",
+			"role": "table",
+			"size": [
+				0.57,
+				0.7,
+				0.42
+			],
+			"tris": 2002
+		},
+		"CoffeeCart_01": {
+			"base": 1.0,
+			"centre": [
+				-0.31,
+				0.0,
+				-0.02
+			],
+			"path": "res://assets/props/polyhaven/CoffeeCart_01/CoffeeCart_01.gltf",
+			"role": "appliance",
+			"size": [
+				2.17,
+				1.72,
+				1.07
+			],
+			"tris": 27659
+		},
+		"CoffeeTable_01": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/CoffeeTable_01/CoffeeTable_01.gltf",
+			"role": "table",
+			"size": [
+				1.54,
+				0.52,
+				0.97
+			],
+			"tris": 10404
+		},
+		"Drill_01": {
+			"base": 1.0,
+			"centre": [
+				-0.04,
+				0.0,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/Drill_01/Drill_01.gltf",
+			"role": "electronics",
+			"size": [
+				0.18,
+				0.19,
+				0.05
+			],
+			"tris": 2926
+		},
+		"GothicBed_01": {
+			"base": 1.0,
+			"centre": [
+				0.04,
+				0.0,
+				-0.03
+			],
+			"path": "res://assets/props/polyhaven/GothicBed_01/GothicBed_01.gltf",
+			"role": "bed",
+			"size": [
+				1.49,
+				1.53,
+				2.04
+			],
+			"tris": 18745
+		},
+		"GothicCabinet_01": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				0.0,
+				0.11
+			],
+			"path": "res://assets/props/polyhaven/GothicCabinet_01/GothicCabinet_01.gltf",
+			"role": "storage",
+			"size": [
+				1.72,
+				2.36,
+				1.13
+			],
+			"tris": 12170
+		},
+		"GothicCommode_01": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/GothicCommode_01/GothicCommode_01.gltf",
+			"role": "storage",
+			"size": [
+				1.2,
+				1.21,
+				0.58
+			],
+			"tris": 3897
+		},
+		"GreenChair_01": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				0.0,
+				-0.05
+			],
+			"path": "res://assets/props/polyhaven/GreenChair_01/GreenChair_01.gltf",
+			"role": "chair",
+			"size": [
+				0.67,
+				1.06,
+				0.66
+			],
+			"tris": 4213
+		},
+		"Lantern_01": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/Lantern_01/Lantern_01.gltf",
+			"role": "lamp",
+			"size": [
+				0.12,
+				0.29,
+				0.1
+			],
+			"tris": 33902
+		},
+		"Megaphone_01": {
+			"base": 1.0,
+			"centre": [
+				-0.04,
+				-0.19,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/Megaphone_01/Megaphone_01.gltf",
+			"role": "electronics",
+			"size": [
+				0.37,
+				0.3,
+				0.23
+			],
+			"tris": 15814
+		},
+		"Ottoman_01": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/Ottoman_01/Ottoman_01.gltf",
+			"role": "chair",
+			"size": [
+				0.88,
+				0.62,
+				0.62
+			],
+			"tris": 4240
+		},
+		"Rockingchair_01": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				0.1,
+				0.06
+			],
+			"path": "res://assets/props/polyhaven/Rockingchair_01/Rockingchair_01.gltf",
+			"role": "chair",
+			"size": [
+				0.71,
+				0.99,
+				0.83
+			],
+			"tris": 11866
+		},
+		"SchoolChair_01": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/SchoolChair_01/SchoolChair_01.gltf",
+			"role": "chair",
+			"size": [
+				0.57,
+				1.01,
+				0.68
+			],
+			"tris": 5072
+		},
+		"SchoolDesk_01": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/SchoolDesk_01/SchoolDesk_01.gltf",
+			"role": "table",
+			"size": [
+				0.71,
+				0.88,
+				0.55
+			],
+			"tris": 4162
+		},
+		"Shelf_01": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				0.0,
+				0.13
+			],
+			"path": "res://assets/props/polyhaven/Shelf_01/Shelf_01.gltf",
+			"role": "storage",
+			"size": [
+				1.0,
+				2.08,
+				0.26
+			],
+			"tris": 182
+		},
+		"Sofa_01": {
+			"base": 1.0,
+			"centre": [
+				0.01,
+				0.0,
+				-0.03
+			],
+			"path": "res://assets/props/polyhaven/Sofa_01/Sofa_01.gltf",
+			"role": "sofa",
+			"size": [
+				1.57,
+				0.8,
+				0.66
+			],
+			"tris": 4101
+		},
+		"Television_01": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				0.0,
+				-0.02
+			],
+			"path": "res://assets/props/polyhaven/Television_01/Television_01.gltf",
+			"role": "electronics",
+			"size": [
+				0.6,
+				0.46,
+				0.47
+			],
+			"tris": 1918
+		},
+		"Ukulele_01": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/Ukulele_01/Ukulele_01.gltf",
+			"role": "tabletop",
+			"size": [
+				0.18,
+				0.53,
+				0.05
+			],
+			"tris": 8912
+		},
+		"WetFloorSign_01": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				0.0,
+				-0.01
+			],
+			"path": "res://assets/props/polyhaven/WetFloorSign_01/WetFloorSign_01.gltf",
+			"role": "wall",
+			"size": [
+				0.3,
+				0.63,
+				0.36
+			],
+			"tris": 228
+		},
+		"WoodenChair_01": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				0.0,
+				-0.04
+			],
+			"path": "res://assets/props/polyhaven/WoodenChair_01/WoodenChair_01.gltf",
+			"role": "chair",
+			"size": [
+				0.69,
+				2.27,
+				0.66
+			],
+			"tris": 19992
+		},
+		"WoodenTable_01": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/WoodenTable_01/WoodenTable_01.gltf",
+			"role": "table",
+			"size": [
+				1.8,
+				0.55,
+				0.66
+			],
+			"tris": 952
+		},
+		"WoodenTable_02": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/WoodenTable_02/WoodenTable_02.gltf",
+			"role": "table",
+			"size": [
+				0.3,
+				0.42,
+				0.3
+			],
+			"tris": 1514
+		},
+		"WoodenTable_03": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				0.0,
+				0.01
+			],
+			"path": "res://assets/props/polyhaven/WoodenTable_03/WoodenTable_03.gltf",
+			"role": "table",
+			"size": [
+				1.33,
+				0.83,
+				0.58
+			],
+			"tris": 2298
+		},
+		"adjustable_wrench": {
+			"base": 1.0,
+			"centre": [
+				-0.02,
+				-0.05,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/adjustable_wrench/adjustable_wrench.gltf",
+			"role": "tool",
+			"size": [
+				0.07,
+				0.25,
+				0.03
+			],
+			"tris": 5390
+		},
+		"all_purpose_cleaner": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/all_purpose_cleaner/all_purpose_cleaner.gltf",
+			"role": "decor_small",
+			"size": [
+				0.16,
+				0.32,
+				0.12
+			],
+			"tris": 4624
+		},
+		"american_football": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				-0.13,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/american_football/american_football.gltf",
+			"role": "decor_small",
+			"size": [
+				0.45,
+				0.26,
+				0.26
+			],
+			"tris": 4480
+		},
+		"ammo_box": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/ammo_box/ammo_box.gltf",
+			"role": "crate",
+			"size": [
+				0.09,
+				0.18,
+				0.26
+			],
+			"tris": 4382
+		},
+		"antique_ceramic_vase_01": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/antique_ceramic_vase_01/antique_ceramic_vase_01.gltf",
+			"role": "tabletop",
+			"size": [
+				0.26,
+				0.44,
+				0.26
+			],
+			"tris": 9408
+		},
+		"antique_estoc": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				-0.2,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/antique_estoc/antique_estoc.gltf",
+			"role": "decor_floor",
+			"size": [
+				0.37,
+				1.49,
+				0.15
+			],
+			"tris": 8246
+		},
+		"antique_katana_01": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				-0.31,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/antique_katana_01/antique_katana_01.gltf",
+			"role": "decor_floor",
+			"size": [
+				0.09,
+				1.0,
+				0.09
+			],
+			"tris": 6670
+		},
+		"bar_chair_round_01": {
+			"base": 1.0,
+			"centre": [
+				0.01,
+				0.0,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/bar_chair_round_01/bar_chair_round_01.gltf",
+			"role": "chair",
+			"size": [
+				0.48,
+				0.75,
+				0.49
+			],
+			"tris": 14373
+		},
+		"barrel_03": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/barrel_03/barrel_03.gltf",
+			"role": "crate",
+			"size": [
+				0.63,
+				0.93,
+				0.64
+			],
+			"tris": 1473
+		},
+		"barrel_stove": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/barrel_stove/barrel_stove.gltf",
+			"role": "appliance",
+			"size": [
+				0.59,
+				0.86,
+				0.59
+			],
+			"tris": 9216
+		},
+		"baseball_01": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				-0.04,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/baseball_01/baseball_01.gltf",
+			"role": "decor_small",
+			"size": [
+				0.07,
+				0.08,
+				0.08
+			],
+			"tris": 10848
+		},
+		"baseball_bat": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				-0.25,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/baseball_bat/baseball_bat.gltf",
+			"role": "decor_floor",
+			"size": [
+				0.06,
+				0.91,
+				0.06
+			],
+			"tris": 2672
+		},
+		"binder_notebook": {
+			"base": 1.0,
+			"centre": [
+				0.14,
+				0.0,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/binder_notebook/binder_notebook.gltf",
+			"role": "tabletop",
+			"size": [
+				0.58,
+				0.03,
+				0.2
+			],
+			"tris": 18077
+		},
+		"binoculars": {
+			"base": 1.0,
+			"centre": [
+				0.01,
+				-0.01,
+				-0.08
+			],
+			"path": "res://assets/props/polyhaven/binoculars/binoculars.gltf",
+			"role": "tool",
+			"size": [
+				0.17,
+				0.08,
+				0.29
+			],
+			"tris": 19248
+		},
+		"bleach_bottle": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/bleach_bottle/bleach_bottle.gltf",
+			"role": "decor_small",
+			"size": [
+				0.09,
+				0.29,
+				0.06
+			],
+			"tris": 4052
+		},
+		"book_encyclopedia_set_01": {
+			"base": 1.0,
+			"centre": [
+				0.26,
+				0.0,
+				0.02
+			],
+			"path": "res://assets/props/polyhaven/book_encyclopedia_set_01/book_encyclopedia_set_01.gltf",
+			"role": "skip",
+			"size": [
+				0.55,
+				0.24,
+				0.16
+			],
+			"tris": 67306
+		},
+		"boombox": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				0.0,
+				0.02
+			],
+			"path": "res://assets/props/polyhaven/boombox/boombox.gltf",
+			"role": "electronics",
+			"size": [
+				0.72,
+				0.47,
+				0.19
+			],
+			"tris": 10168
+		},
+		"brass_blowtorch": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				0.0,
+				0.02
+			],
+			"path": "res://assets/props/polyhaven/brass_blowtorch/brass_blowtorch.gltf",
+			"role": "tool",
+			"size": [
+				0.13,
+				0.21,
+				0.26
+			],
+			"tris": 11750
+		},
+		"brass_candleholders": {
+			"base": 1.0,
+			"centre": [
+				0.08,
+				0.0,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/brass_candleholders/brass_candleholders.gltf",
+			"role": "lamp",
+			"size": [
+				1.05,
+				0.84,
+				0.36
+			],
+			"tris": 41936
+		},
+		"brass_diya_lantern": {
+			"base": 1.0,
+			"centre": [
+				0.01,
+				0.0,
+				-0.01
+			],
+			"path": "res://assets/props/polyhaven/brass_diya_lantern/brass_diya_lantern.gltf",
+			"role": "lamp",
+			"size": [
+				0.12,
+				0.38,
+				0.12
+			],
+			"tris": 12742
+		},
+		"brass_goblets": {
+			"base": 1.0,
+			"centre": [
+				0.01,
+				0.0,
+				0.05
+			],
+			"path": "res://assets/props/polyhaven/brass_goblets/brass_goblets.gltf",
+			"role": "tabletop",
+			"size": [
+				0.45,
+				0.27,
+				0.3
+			],
+			"tris": 9600
+		},
+		"brass_pan_01": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				0.0,
+				-0.13
+			],
+			"path": "res://assets/props/polyhaven/brass_pan_01/brass_pan_01.gltf",
+			"role": "tabletop",
+			"size": [
+				0.19,
+				0.05,
+				0.45
+			],
+			"tris": 4340
+		},
+		"brass_pot_01": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/brass_pot_01/brass_pot_01.gltf",
+			"role": "decor_small",
+			"size": [
+				0.3,
+				0.29,
+				0.3
+			],
+			"tris": 3760
+		},
+		"brass_pot_02": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/brass_pot_02/brass_pot_02.gltf",
+			"role": "tabletop",
+			"size": [
+				0.37,
+				0.11,
+				0.3
+			],
+			"tris": 3344
+		},
+		"brass_vase_01": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/brass_vase_01/brass_vase_01.gltf",
+			"role": "tabletop",
+			"size": [
+				0.23,
+				0.69,
+				0.23
+			],
+			"tris": 21440
+		},
+		"brass_vase_02": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/brass_vase_02/brass_vase_02.gltf",
+			"role": "tabletop",
+			"size": [
+				0.21,
+				0.53,
+				0.21
+			],
+			"tris": 6890
+		},
+		"brass_vase_03": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/brass_vase_03/brass_vase_03.gltf",
+			"role": "tabletop",
+			"size": [
+				0.08,
+				0.2,
+				0.08
+			],
+			"tris": 2616
+		},
+		"brass_vase_04": {
+			"base": 1.0,
+			"centre": [
+				-0.01,
+				0.0,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/brass_vase_04/brass_vase_04.gltf",
+			"role": "tabletop",
+			"size": [
+				0.08,
+				0.17,
+				0.06
+			],
+			"tris": 2760
+		},
+		"bronze_ray_statue": {
+			"base": 1.0,
+			"centre": [
+				0.04,
+				0.0,
+				-0.05
+			],
+			"path": "res://assets/props/polyhaven/bronze_ray_statue/bronze_ray_statue.gltf",
+			"role": "decor_floor",
+			"size": [
+				0.71,
+				0.59,
+				0.54
+			],
+			"tris": 1844
+		},
+		"bronze_shark_statue": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				0.0,
+				-0.03
+			],
+			"path": "res://assets/props/polyhaven/bronze_shark_statue/bronze_shark_statue.gltf",
+			"role": "decor_floor",
+			"size": [
+				0.35,
+				0.43,
+				0.76
+			],
+			"tris": 7334
+		},
+		"bronze_whale_statue": {
+			"base": 1.0,
+			"centre": [
+				-0.04,
+				0.0,
+				-0.13
+			],
+			"path": "res://assets/props/polyhaven/bronze_whale_statue/bronze_whale_statue.gltf",
+			"role": "decor_floor",
+			"size": [
+				0.93,
+				1.07,
+				1.37
+			],
+			"tris": 3816
+		},
+		"bull_head": {
+			"base": 1.0,
+			"centre": [
+				0.01,
+				0.0,
+				-0.03
+			],
+			"path": "res://assets/props/polyhaven/bull_head/bull_head.gltf",
+			"role": "decor_small",
+			"size": [
+				0.31,
+				0.43,
+				0.28
+			],
+			"tris": 17148
+		},
+		"bunsen_burner": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/bunsen_burner/bunsen_burner.gltf",
+			"role": "tool",
+			"size": [
+				0.14,
+				0.17,
+				0.14
+			],
+			"tris": 8434
+		},
+		"caged_hanging_light": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				-0.75,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/caged_hanging_light/caged_hanging_light.gltf",
+			"role": "lamp",
+			"size": [
+				1.16,
+				0.75,
+				0.31
+			],
+			"tris": 22893
+		},
+		"can_rusted": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/can_rusted/can_rusted.gltf",
+			"role": "decor_small",
+			"size": [
+				0.12,
+				0.15,
+				0.12
+			],
+			"tris": 3520
+		},
+		"cardboard_box_01": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				-0.01,
+				0.03
+			],
+			"path": "res://assets/props/polyhaven/cardboard_box_01/cardboard_box_01.gltf",
+			"role": "crate",
+			"size": [
+				0.39,
+				0.34,
+				0.52
+			],
+			"tris": 16952
+		},
+		"carrot_cake": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/carrot_cake/carrot_cake.gltf",
+			"role": "tabletop",
+			"size": [
+				0.23,
+				0.1,
+				0.23
+			],
+			"tris": 13790
+		},
+		"carved_wooden_elephant": {
+			"base": 1.0,
+			"centre": [
+				-0.01,
+				0.0,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/carved_wooden_elephant/carved_wooden_elephant.gltf",
+			"role": "decor_small",
+			"size": [
+				0.11,
+				0.1,
+				0.06
+			],
+			"tris": 2752
+		},
+		"carved_wooden_plate": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				0.0,
+				-0.01
+			],
+			"path": "res://assets/props/polyhaven/carved_wooden_plate/carved_wooden_plate.gltf",
+			"role": "tabletop",
+			"size": [
+				0.27,
+				0.04,
+				0.27
+			],
+			"tris": 2112
+		},
+		"cassette_player": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				-0.11,
+				0.02
+			],
+			"path": "res://assets/props/polyhaven/cassette_player/cassette_player.gltf",
+			"role": "electronics",
+			"size": [
+				0.13,
+				0.24,
+				0.05
+			],
+			"tris": 4830
+		},
+		"ceiling_fan": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				-0.52,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/ceiling_fan/ceiling_fan.gltf",
+			"role": "appliance",
+			"size": [
+				1.46,
+				0.52,
+				1.46
+			],
+			"tris": 16356
+		},
+		"cement_bag": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/cement_bag/cement_bag.gltf",
+			"role": "decor_floor",
+			"size": [
+				0.46,
+				0.18,
+				0.7
+			],
+			"tris": 844
+		},
+		"ceramic_pot": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/ceramic_pot/ceramic_pot.gltf",
+			"role": "tabletop",
+			"size": [
+				0.66,
+				0.37,
+				0.5
+			],
+			"tris": 3592
+		},
+		"ceramic_vase_01": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/ceramic_vase_01/ceramic_vase_01.gltf",
+			"role": "tabletop",
+			"size": [
+				0.2,
+				0.4,
+				0.2
+			],
+			"tris": 10296
+		},
+		"ceramic_vase_02": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/ceramic_vase_02/ceramic_vase_02.gltf",
+			"role": "tabletop",
+			"size": [
+				0.22,
+				0.31,
+				0.22
+			],
+			"tris": 11128
+		},
+		"ceramic_vase_03": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/ceramic_vase_03/ceramic_vase_03.gltf",
+			"role": "tabletop",
+			"size": [
+				0.11,
+				0.41,
+				0.11
+			],
+			"tris": 11136
+		},
+		"ceramic_vase_04": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/ceramic_vase_04/ceramic_vase_04.gltf",
+			"role": "tabletop",
+			"size": [
+				0.18,
+				0.34,
+				0.18
+			],
+			"tris": 9000
+		},
+		"chemistry_set": {
+			"base": 1.0,
+			"centre": [
+				0.01,
+				-0.01,
+				-0.05
+			],
+			"path": "res://assets/props/polyhaven/chemistry_set/chemistry_set.gltf",
+			"role": "tool",
+			"size": [
+				1.08,
+				0.43,
+				0.35
+			],
+			"tris": 41958
+		},
+		"chess_set": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/chess_set/chess_set.gltf",
+			"role": "skip",
+			"size": [
+				0.55,
+				0.11,
+				0.55
+			],
+			"tris": 76920
+		},
+		"chinese_armchair": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				0.0,
+				0.01
+			],
+			"path": "res://assets/props/polyhaven/chinese_armchair/chinese_armchair.gltf",
+			"role": "chair",
+			"size": [
+				0.85,
+				1.59,
+				0.79
+			],
+			"tris": 2675
+		},
+		"chinese_cabinet": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				0.0,
+				0.02
+			],
+			"path": "res://assets/props/polyhaven/chinese_cabinet/chinese_cabinet.gltf",
+			"role": "storage",
+			"size": [
+				1.26,
+				2.87,
+				0.55
+			],
+			"tris": 15668
+		},
+		"chinese_chandelier": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				-0.75,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/chinese_chandelier/chinese_chandelier.gltf",
+			"role": "ceiling",
+			"size": [
+				0.88,
+				0.75,
+				0.88
+			],
+			"tris": 7828
+		},
+		"chinese_commode": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				0.0,
+				-0.03
+			],
+			"path": "res://assets/props/polyhaven/chinese_commode/chinese_commode.gltf",
+			"role": "skip",
+			"size": [
+				4.49,
+				2.02,
+				1.17
+			],
+			"tris": 6775
+		},
+		"chinese_console_table": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/chinese_console_table/chinese_console_table.gltf",
+			"role": "table",
+			"size": [
+				1.72,
+				0.66,
+				0.34
+			],
+			"tris": 13648
+		},
+		"chinese_screen_panels": {
+			"base": 1.0,
+			"centre": [
+				0.02,
+				0.0,
+				-0.12
+			],
+			"path": "res://assets/props/polyhaven/chinese_screen_panels/chinese_screen_panels.gltf",
+			"role": "decor_floor",
+			"size": [
+				1.29,
+				1.6,
+				0.38
+			],
+			"tris": 784
+		},
+		"chinese_sofa": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/chinese_sofa/chinese_sofa.gltf",
+			"role": "sofa",
+			"size": [
+				2.29,
+				0.86,
+				0.97
+			],
+			"tris": 704
+		},
+		"chinese_stool": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/chinese_stool/chinese_stool.gltf",
+			"role": "chair",
+			"size": [
+				0.6,
+				0.63,
+				0.51
+			],
+			"tris": 1090
+		},
+		"chinese_tea_table": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/chinese_tea_table/chinese_tea_table.gltf",
+			"role": "table",
+			"size": [
+				0.84,
+				0.5,
+				0.84
+			],
+			"tris": 2508
+		},
+		"cigarette_case": {
+			"base": 1.0,
+			"centre": [
+				0.02,
+				0.0,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/cigarette_case/cigarette_case.gltf",
+			"role": "crate",
+			"size": [
+				0.32,
+				0.02,
+				0.1
+			],
+			"tris": 16912
+		},
+		"cigarette_pack": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				0.0,
+				0.01
+			],
+			"path": "res://assets/props/polyhaven/cigarette_pack/cigarette_pack.gltf",
+			"role": "decor_small",
+			"size": [
+				0.06,
+				0.1,
+				0.03
+			],
+			"tris": 11956
+		},
+		"circuit_board": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				-0.01,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/circuit_board/circuit_board.gltf",
+			"role": "electronics",
+			"size": [
+				0.4,
+				0.08,
+				0.4
+			],
+			"tris": 14430
+		},
+		"classic_laptop": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/classic_laptop/classic_laptop.gltf",
+			"role": "electronics",
+			"size": [
+				0.65,
+				0.54,
+				0.49
+			],
+			"tris": 14450
+		},
+		"cleaner_tin_01": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/cleaner_tin_01/cleaner_tin_01.gltf",
+			"role": "tool",
+			"size": [
+				0.09,
+				0.13,
+				0.09
+			],
+			"tris": 3560
+		},
+		"clipboard": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				0.0,
+				-0.01
+			],
+			"path": "res://assets/props/polyhaven/clipboard/clipboard.gltf",
+			"role": "tabletop",
+			"size": [
+				0.23,
+				0.04,
+				0.34
+			],
+			"tris": 6176
+		},
+		"coffee_table_round_01": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/coffee_table_round_01/coffee_table_round_01.gltf",
+			"role": "table",
+			"size": [
+				1.3,
+				0.49,
+				1.3
+			],
+			"tris": 4044
+		},
+		"combination_wrench": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				-0.01,
+				-0.01
+			],
+			"path": "res://assets/props/polyhaven/combination_wrench/combination_wrench.gltf",
+			"role": "tool",
+			"size": [
+				0.06,
+				0.02,
+				0.34
+			],
+			"tris": 1986
+		},
+		"compost_bag_02": {
+			"base": 1.0,
+			"centre": [
+				-0.01,
+				-0.01,
+				0.02
+			],
+			"path": "res://assets/props/polyhaven/compost_bag_02/compost_bag_02.gltf",
+			"role": "decor_small",
+			"size": [
+				0.54,
+				0.43,
+				0.47
+			],
+			"tris": 12096
+		},
+		"compost_bags": {
+			"base": 1.0,
+			"centre": [
+				0.18,
+				-0.07,
+				0.03
+			],
+			"path": "res://assets/props/polyhaven/compost_bags/compost_bags.gltf",
+			"role": "decor_floor",
+			"size": [
+				1.85,
+				0.77,
+				0.95
+			],
+			"tris": 18708
+		},
+		"concrete_cat_statue": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				0.0,
+				-0.02
+			],
+			"path": "res://assets/props/polyhaven/concrete_cat_statue/concrete_cat_statue.gltf",
+			"role": "decor_small",
+			"size": [
+				0.15,
+				0.28,
+				0.25
+			],
+			"tris": 11950
+		},
+		"covered_car": {
+			"base": 1.0,
+			"centre": [
+				0.05,
+				0.0,
+				0.02
+			],
+			"path": "res://assets/props/polyhaven/covered_car/covered_car.gltf",
+			"role": "skip",
+			"size": [
+				1.79,
+				1.41,
+				4.38
+			],
+			"tris": 12592
+		},
+		"croissant": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				0.0,
+				0.01
+			],
+			"path": "res://assets/props/polyhaven/croissant/croissant.gltf",
+			"role": "tabletop",
+			"size": [
+				0.2,
+				0.06,
+				0.08
+			],
+			"tris": 1990
+		},
+		"cross_pein_hammer": {
+			"base": 1.0,
+			"centre": [
+				0.01,
+				-0.12,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/cross_pein_hammer/cross_pein_hammer.gltf",
+			"role": "tool",
+			"size": [
+				0.1,
+				0.3,
+				0.02
+			],
+			"tris": 2124
+		},
+		"crowbar_01": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				-0.3,
+				0.03
+			],
+			"path": "res://assets/props/polyhaven/crowbar_01/crowbar_01.gltf",
+			"role": "tool",
+			"size": [
+				0.04,
+				0.56,
+				0.13
+			],
+			"tris": 2300
+		},
+		"dartboard": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				-0.23,
+				0.02
+			],
+			"path": "res://assets/props/polyhaven/dartboard/dartboard.gltf",
+			"role": "wall",
+			"size": [
+				0.45,
+				0.45,
+				0.04
+			],
+			"tris": 6800
+		},
+		"digital_wrist_watch": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				0.0,
+				0.02
+			],
+			"path": "res://assets/props/polyhaven/digital_wrist_watch/digital_wrist_watch.gltf",
+			"role": "electronics",
+			"size": [
+				0.04,
+				0.01,
+				0.22
+			],
+			"tris": 10390
+		},
+		"dining_chair_02": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				0.0,
+				-0.04
+			],
+			"path": "res://assets/props/polyhaven/dining_chair_02/dining_chair_02.gltf",
+			"role": "chair",
+			"size": [
+				0.43,
+				0.97,
+				0.58
+			],
+			"tris": 22013
+		},
+		"dining_table": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				0.0,
+				0.02
+			],
+			"path": "res://assets/props/polyhaven/dining_table/dining_table.gltf",
+			"role": "table",
+			"size": [
+				2.26,
+				0.88,
+				1.39
+			],
+			"tris": 1048
+		},
+		"dirty_football": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/dirty_football/dirty_football.gltf",
+			"role": "decor_small",
+			"size": [
+				0.22,
+				0.22,
+				0.22
+			],
+			"tris": 19998
+		},
+		"drain_cleaner": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/drain_cleaner/drain_cleaner.gltf",
+			"role": "tool",
+			"size": [
+				0.17,
+				0.18,
+				0.06
+			],
+			"tris": 4338
+		},
+		"drawer_cabinet": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/drawer_cabinet/drawer_cabinet.gltf",
+			"role": "storage",
+			"size": [
+				1.14,
+				1.88,
+				0.49
+			],
+			"tris": 26406
+		},
+		"drill_press_01": {
+			"base": 1.0,
+			"centre": [
+				-0.02,
+				0.0,
+				-0.05
+			],
+			"path": "res://assets/props/polyhaven/drill_press_01/drill_press_01.gltf",
+			"role": "appliance",
+			"size": [
+				0.37,
+				0.9,
+				0.6
+			],
+			"tris": 58526
+		},
+		"dustpan": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				0.0,
+				-0.01
+			],
+			"path": "res://assets/props/polyhaven/dustpan/dustpan.gltf",
+			"role": "tool",
+			"size": [
+				0.33,
+				0.1,
+				0.37
+			],
+			"tris": 4332
+		},
+		"exterior_aircon_unit": {
+			"base": 1.0,
+			"centre": [
+				0.01,
+				-0.32,
+				-0.03
+			],
+			"path": "res://assets/props/polyhaven/exterior_aircon_unit/exterior_aircon_unit.gltf",
+			"role": "appliance",
+			"size": [
+				1.8,
+				0.93,
+				0.37
+			],
+			"tris": 18986
+		},
+		"fancy_picture_frame_01": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				-0.23,
+				0.01
+			],
+			"path": "res://assets/props/polyhaven/fancy_picture_frame_01/fancy_picture_frame_01.gltf",
+			"role": "wall",
+			"size": [
+				0.6,
+				0.46,
+				0.02
+			],
+			"tris": 938
+		},
+		"fancy_picture_frame_02": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				-0.39,
+				0.05
+			],
+			"path": "res://assets/props/polyhaven/fancy_picture_frame_02/fancy_picture_frame_02.gltf",
+			"role": "wall",
+			"size": [
+				0.66,
+				0.77,
+				0.09
+			],
+			"tris": 35102
+		},
+		"filmstrip_projector_8mm": {
+			"base": 1.0,
+			"centre": [
+				-0.03,
+				0.0,
+				0.02
+			],
+			"path": "res://assets/props/polyhaven/filmstrip_projector_8mm/filmstrip_projector_8mm.gltf",
+			"role": "appliance",
+			"size": [
+				0.25,
+				0.35,
+				0.6
+			],
+			"tris": 32697
+		},
+		"fire_alarm": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				-0.08,
+				0.01
+			],
+			"path": "res://assets/props/polyhaven/fire_alarm/fire_alarm.gltf",
+			"role": "wall",
+			"size": [
+				0.1,
+				0.14,
+				0.03
+			],
+			"tris": 2705
+		},
+		"fish_knife": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				-0.11,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/fish_knife/fish_knife.gltf",
+			"role": "decor_small",
+			"size": [
+				0.03,
+				0.22,
+				0.02
+			],
+			"tris": 2736
+		},
+		"fishermans_hat": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				-0.03,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/fishermans_hat/fishermans_hat.gltf",
+			"role": "decor_small",
+			"size": [
+				0.32,
+				0.12,
+				0.35
+			],
+			"tris": 10304
+		},
+		"flathead_screwdriver": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				-0.05,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/flathead_screwdriver/flathead_screwdriver.gltf",
+			"role": "tool",
+			"size": [
+				0.03,
+				0.26,
+				0.03
+			],
+			"tris": 2300
+		},
+		"flood_lights": {
+			"base": 1.0,
+			"centre": [
+				-0.14,
+				-0.02,
+				0.18
+			],
+			"path": "res://assets/props/polyhaven/flood_lights/flood_lights.gltf",
+			"role": "skip",
+			"size": [
+				4.61,
+				1.81,
+				2.11
+			],
+			"tris": 76868
+		},
+		"folding_wooden_stool": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/folding_wooden_stool/folding_wooden_stool.gltf",
+			"role": "chair",
+			"size": [
+				0.53,
+				0.44,
+				0.55
+			],
+			"tris": 6324
+		},
+		"football": {
+			"base": 1.0,
+			"centre": [
+				0.01,
+				0.0,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/football/football.gltf",
+			"role": "decor_small",
+			"size": [
+				0.51,
+				0.22,
+				0.22
+			],
+			"tris": 4296
+		},
+		"gallinera_chair": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				0.0,
+				0.04
+			],
+			"path": "res://assets/props/polyhaven/gallinera_chair/gallinera_chair.gltf",
+			"role": "chair",
+			"size": [
+				0.58,
+				1.03,
+				0.6
+			],
+			"tris": 11560
+		},
+		"gallinera_table": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/gallinera_table/gallinera_table.gltf",
+			"role": "table",
+			"size": [
+				0.83,
+				0.49,
+				0.52
+			],
+			"tris": 5528
+		},
+		"gamepad": {
+			"base": 1.0,
+			"centre": [
+				-0.01,
+				0.0,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/gamepad/gamepad.gltf",
+			"role": "decor_small",
+			"size": [
+				0.4,
+				0.02,
+				0.43
+			],
+			"tris": 9546
+		},
+		"gaming_console": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				0.0,
+				0.02
+			],
+			"path": "res://assets/props/polyhaven/gaming_console/gaming_console.gltf",
+			"role": "table",
+			"size": [
+				0.33,
+				0.1,
+				0.32
+			],
+			"tris": 31710
+		},
+		"garden_gloves_01": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				0.0,
+				0.02
+			],
+			"path": "res://assets/props/polyhaven/garden_gloves_01/garden_gloves_01.gltf",
+			"role": "decor_small",
+			"size": [
+				0.23,
+				0.08,
+				0.3
+			],
+			"tris": 6822
+		},
+		"garden_gnome": {
+			"base": 1.0,
+			"centre": [
+				-0.01,
+				0.0,
+				0.01
+			],
+			"path": "res://assets/props/polyhaven/garden_gnome/garden_gnome.gltf",
+			"role": "decor_small",
+			"size": [
+				0.26,
+				0.6,
+				0.21
+			],
+			"tris": 28858
+		},
+		"garden_sprinkler_01": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				0.0,
+				-0.02
+			],
+			"path": "res://assets/props/polyhaven/garden_sprinkler_01/garden_sprinkler_01.gltf",
+			"role": "appliance",
+			"size": [
+				0.36,
+				0.22,
+				0.25
+			],
+			"tris": 8192
+		},
+		"gothic_coffee_table": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/gothic_coffee_table/gothic_coffee_table.gltf",
+			"role": "table",
+			"size": [
+				1.44,
+				0.56,
+				1.44
+			],
+			"tris": 23836
+		},
+		"gothic_statue": {
+			"base": 1.0,
+			"centre": [
+				-0.04,
+				-0.02,
+				-0.41
+			],
+			"path": "res://assets/props/polyhaven/gothic_statue/gothic_statue.gltf",
+			"role": "decor_floor",
+			"size": [
+				1.48,
+				1.74,
+				1.56
+			],
+			"tris": 27739
+		},
+		"hamburger_buns": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				0.0,
+				0.01
+			],
+			"path": "res://assets/props/polyhaven/hamburger_buns/hamburger_buns.gltf",
+			"role": "tabletop",
+			"size": [
+				0.4,
+				0.06,
+				0.11
+			],
+			"tris": 11588
+		},
+		"hand_plane_no4": {
+			"base": 1.0,
+			"centre": [
+				0.02,
+				0.0,
+				-0.01
+			],
+			"path": "res://assets/props/polyhaven/hand_plane_no4/hand_plane_no4.gltf",
+			"role": "tool",
+			"size": [
+				0.33,
+				0.2,
+				0.08
+			],
+			"tris": 8220
+		},
+		"hand_truck": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				0.0,
+				0.25
+			],
+			"path": "res://assets/props/polyhaven/hand_truck/hand_truck.gltf",
+			"role": "decor_floor",
+			"size": [
+				0.59,
+				1.4,
+				0.69
+			],
+			"tris": 13220
+		},
+		"handsaw_wood": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				-0.08,
+				0.23
+			],
+			"path": "res://assets/props/polyhaven/handsaw_wood/handsaw_wood.gltf",
+			"role": "tool",
+			"size": [
+				0.04,
+				0.17,
+				0.63
+			],
+			"tris": 2548
+		},
+		"hanging_industrial_lamp": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				-1.34,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/hanging_industrial_lamp/hanging_industrial_lamp.gltf",
+			"role": "lamp",
+			"size": [
+				0.55,
+				1.36,
+				0.55
+			],
+			"tris": 9530
+		},
+		"hanging_picture_frame_01": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				-0.42,
+				0.01
+			],
+			"path": "res://assets/props/polyhaven/hanging_picture_frame_01/hanging_picture_frame_01.gltf",
+			"role": "wall",
+			"size": [
+				0.59,
+				0.84,
+				0.02
+			],
+			"tris": 2586
+		},
+		"hanging_picture_frame_02": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				-0.28,
+				0.02
+			],
+			"path": "res://assets/props/polyhaven/hanging_picture_frame_02/hanging_picture_frame_02.gltf",
+			"role": "wall",
+			"size": [
+				0.75,
+				0.5,
+				0.03
+			],
+			"tris": 3678
+		},
+		"hanging_picture_frame_03": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				-0.25,
+				0.02
+			],
+			"path": "res://assets/props/polyhaven/hanging_picture_frame_03/hanging_picture_frame_03.gltf",
+			"role": "wall",
+			"size": [
+				0.39,
+				0.5,
+				0.03
+			],
+			"tris": 24348
+		},
+		"hatchet": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				-0.06,
+				0.02
+			],
+			"path": "res://assets/props/polyhaven/hatchet/hatchet.gltf",
+			"role": "tool",
+			"size": [
+				0.03,
+				0.29,
+				0.1
+			],
+			"tris": 5250
+		},
+		"horse_head": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				0.0,
+				0.06
+			],
+			"path": "res://assets/props/polyhaven/horse_head/horse_head.gltf",
+			"role": "decor_small",
+			"size": [
+				0.21,
+				0.42,
+				0.33
+			],
+			"tris": 12068
+		},
+		"horse_statue_01": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/horse_statue_01/horse_statue_01.gltf",
+			"role": "decor_small",
+			"size": [
+				0.16,
+				0.22,
+				0.11
+			],
+			"tris": 22388
+		},
+		"industrial_caged_sconce": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				-0.11,
+				0.13
+			],
+			"path": "res://assets/props/polyhaven/industrial_caged_sconce/industrial_caged_sconce.gltf",
+			"role": "lamp",
+			"size": [
+				1.21,
+				0.91,
+				0.39
+			],
+			"tris": 26576
+		},
+		"industrial_coffee_table": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/industrial_coffee_table/industrial_coffee_table.gltf",
+			"role": "table",
+			"size": [
+				0.78,
+				0.64,
+				0.76
+			],
+			"tris": 41300
+		},
+		"industrial_microscope": {
+			"base": 1.0,
+			"centre": [
+				0.01,
+				0.0,
+				-0.08
+			],
+			"path": "res://assets/props/polyhaven/industrial_microscope/industrial_microscope.gltf",
+			"role": "appliance",
+			"size": [
+				0.21,
+				0.46,
+				0.5
+			],
+			"tris": 16598
+		},
+		"industrial_pastic_container": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/industrial_pastic_container/industrial_pastic_container.gltf",
+			"role": "tabletop",
+			"size": [
+				0.48,
+				0.42,
+				0.63
+			],
+			"tris": 7118
+		},
+		"industrial_pipe_lamp": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/industrial_pipe_lamp/industrial_pipe_lamp.gltf",
+			"role": "lamp",
+			"size": [
+				0.18,
+				0.36,
+				0.26
+			],
+			"tris": 8626
+		},
+		"industrial_storage_cart": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/industrial_storage_cart/industrial_storage_cart.gltf",
+			"role": "table",
+			"size": [
+				1.6,
+				1.38,
+				1.1
+			],
+			"tris": 18902
+		},
+		"industrial_wall_lamp": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				-0.21,
+				0.07
+			],
+			"path": "res://assets/props/polyhaven/industrial_wall_lamp/industrial_wall_lamp.gltf",
+			"role": "lamp",
+			"size": [
+				0.27,
+				0.43,
+				0.14
+			],
+			"tris": 4446
+		},
+		"industrial_wall_sconce": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				-0.02,
+				0.13
+			],
+			"path": "res://assets/props/polyhaven/industrial_wall_sconce/industrial_wall_sconce.gltf",
+			"role": "lamp",
+			"size": [
+				0.15,
+				0.34,
+				0.25
+			],
+			"tris": 9826
+		},
+		"jug_01": {
+			"base": 1.0,
+			"centre": [
+				-0.01,
+				0.0,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/jug_01/jug_01.gltf",
+			"role": "tabletop",
+			"size": [
+				0.28,
+				0.21,
+				0.17
+			],
+			"tris": 5770
+		},
+		"k_arcade_machine": {
+			"base": 2.5517,
+			"centre": [
+				0.0,
+				0.0,
+				0.06
+			],
+			"path": "res://assets/props/kenney/mini-arcade/arcade-machine.glb",
+			"role": "fixture",
+			"size": [
+				1.02,
+				1.85,
+				1.37
+			],
+			"tris": 392
+		},
+		"k_barrel": {
+			"base": 2.6163,
+			"centre": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"path": "res://assets/props/kenney/survival-kit/barrel.glb",
+			"role": "survival_floor",
+			"size": [
+				0.62,
+				0.9,
+				0.62
+			],
+			"tris": 412
+		},
+		"k_basketball_game": {
+			"base": 2.3125,
+			"centre": [
+				0.0,
+				0.0,
+				0.01
+			],
+			"path": "res://assets/props/kenney/mini-arcade/basketball-game.glb",
+			"role": "fixture",
+			"size": [
+				1.5,
+				1.85,
+				2.34
+			],
+			"tris": 526
+		},
+		"k_bedroll_packed": {
+			"base": 3.9028,
+			"centre": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"path": "res://assets/props/kenney/survival-kit/bedroll-packed.glb",
+			"role": "survival_floor",
+			"size": [
+				1.02,
+				0.35,
+				0.35
+			],
+			"tris": 124
+		},
+		"k_books": {
+			"base": 1.9249,
+			"centre": [
+				0.14,
+				0.0,
+				-0.09
+			],
+			"path": "res://assets/props/kenney/furniture-kit/books.glb",
+			"role": "home_table",
+			"size": [
+				0.29,
+				0.2,
+				0.18
+			],
+			"tris": 62
+		},
+		"k_box": {
+			"base": 2.0,
+			"centre": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"path": "res://assets/props/kenney/survival-kit/box.glb",
+			"role": "survival_floor",
+			"size": [
+				0.5,
+				0.5,
+				0.5
+			],
+			"tris": 124
+		},
+		"k_box_large": {
+			"base": 2.8,
+			"centre": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"path": "res://assets/props/kenney/survival-kit/box-large.glb",
+			"role": "survival_floor",
+			"size": [
+				0.7,
+				0.7,
+				1.4
+			],
+			"tris": 124
+		},
+		"k_bucket": {
+			"base": 1.8223,
+			"centre": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"path": "res://assets/props/kenney/survival-kit/bucket.glb",
+			"role": "survival_floor",
+			"size": [
+				0.26,
+				0.35,
+				0.26
+			],
+			"tris": 68
+		},
+		"k_bunk": {
+			"base": 2.0,
+			"centre": [
+				0.57,
+				0.0,
+				-1.1
+			],
+			"path": "res://assets/props/kenney/furniture-kit/bedBunk.glb",
+			"role": "fixture",
+			"size": [
+				1.14,
+				1.7,
+				2.19
+			],
+			"tris": 580
+		},
+		"k_cash_register": {
+			"base": 0.6423,
+			"centre": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"path": "res://assets/props/kenney/mini-arcade/cash-register.glb",
+			"role": "fixture",
+			"size": [
+				0.58,
+				0.35,
+				0.32
+			],
+			"tris": 262
+		},
+		"k_claw_machine": {
+			"base": 1.9474,
+			"centre": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"path": "res://assets/props/kenney/mini-arcade/claw-machine.glb",
+			"role": "fixture",
+			"size": [
+				1.27,
+				1.85,
+				1.35
+			],
+			"tris": 730
+		},
+		"k_coat_rack": {
+			"base": 2.2727,
+			"centre": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"path": "res://assets/props/kenney/furniture-kit/coatRackStanding.glb",
+			"role": "home_floor",
+			"size": [
+				0.62,
+				1.75,
+				0.62
+			],
+			"tris": 190
+		},
+		"k_coffee_machine": {
+			"base": 1.972,
+			"centre": [
+				0.19,
+				0.0,
+				-0.24
+			],
+			"path": "res://assets/props/kenney/furniture-kit/kitchenCoffeeMachine.glb",
+			"role": "home_table",
+			"size": [
+				0.37,
+				0.35,
+				0.47
+			],
+			"tris": 166
+		},
+		"k_cot": {
+			"base": 2.708,
+			"centre": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"path": "res://assets/props/kenney/survival-kit/bedroll-frame.glb",
+			"role": "fixture",
+			"size": [
+				0.74,
+				0.4,
+				1.65
+			],
+			"tris": 100
+		},
+		"k_dance_machine": {
+			"base": 1.9474,
+			"centre": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"path": "res://assets/props/kenney/mini-arcade/dance-machine.glb",
+			"role": "fixture",
+			"size": [
+				1.41,
+				1.85,
+				2.0
+			],
+			"tris": 654
+		},
+		"k_dryer": {
+			"base": 1.9149,
+			"centre": [
+				0.37,
+				0.0,
+				-0.31
+			],
+			"path": "res://assets/props/kenney/furniture-kit/dryer.glb",
+			"role": "fixture",
+			"size": [
+				0.75,
+				0.9,
+				0.73
+			],
+			"tris": 262
+		},
+		"k_fridge": {
+			"base": 1.9565,
+			"centre": [
+				0.42,
+				0.0,
+				-0.27
+			],
+			"path": "res://assets/props/kenney/furniture-kit/kitchenFridge.glb",
+			"role": "fixture",
+			"size": [
+				0.84,
+				1.8,
+				0.57
+			],
+			"tris": 250
+		},
+		"k_gambling_machine": {
+			"base": 2.3844,
+			"centre": [
+				0.09,
+				0.0,
+				0.0
+			],
+			"path": "res://assets/props/kenney/mini-arcade/gambling-machine.glb",
+			"role": "fixture",
+			"size": [
+				1.25,
+				1.85,
+				1.16
+			],
+			"tris": 626
+		},
+		"k_hand_truck": {
+			"base": 2.1955,
+			"centre": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"path": "res://assets/props/kenney/mini-shop/hand-truck.glb",
+			"role": "shop_floor",
+			"size": [
+				0.82,
+				1.2,
+				0.81
+			],
+			"tris": 334
+		},
+		"k_kart_oobi": {
+			"base": 0.5643,
+			"centre": [
+				0.0,
+				0.0,
+				0.06
+			],
+			"path": "res://assets/props/kenney/car-kit/kart-oobi.glb",
+			"role": "fixture",
+			"size": [
+				0.55,
+				0.75,
+				0.81
+			],
+			"tris": 2884
+		},
+		"k_kart_oodi": {
+			"base": 0.5643,
+			"centre": [
+				0.0,
+				0.0,
+				0.06
+			],
+			"path": "res://assets/props/kenney/car-kit/kart-oodi.glb",
+			"role": "fixture",
+			"size": [
+				0.55,
+				0.75,
+				0.81
+			],
+			"tris": 2726
+		},
+		"k_kart_ooli": {
+			"base": 0.5643,
+			"centre": [
+				0.0,
+				0.0,
+				0.06
+			],
+			"path": "res://assets/props/kenney/car-kit/kart-ooli.glb",
+			"role": "fixture",
+			"size": [
+				0.55,
+				0.75,
+				0.81
+			],
+			"tris": 2706
+		},
+		"k_kart_oopi": {
+			"base": 0.5643,
+			"centre": [
+				0.0,
+				0.0,
+				0.06
+			],
+			"path": "res://assets/props/kenney/car-kit/kart-oopi.glb",
+			"role": "fixture",
+			"size": [
+				0.55,
+				0.75,
+				0.81
+			],
+			"tris": 2726
+		},
+		"k_kart_oozi": {
+			"base": 0.5643,
+			"centre": [
+				0.0,
+				0.0,
+				0.06
+			],
+			"path": "res://assets/props/kenney/car-kit/kart-oozi.glb",
+			"role": "fixture",
+			"size": [
+				0.55,
+				0.75,
+				0.81
+			],
+			"tris": 2726
+		},
+		"k_kitchen_cabinet": {
+			"base": 2.0444,
+			"centre": [
+				0.44,
+				0.0,
+				-0.46
+			],
+			"path": "res://assets/props/kenney/furniture-kit/kitchenCabinet.glb",
+			"role": "fixture",
+			"size": [
+				0.88,
+				0.92,
+				0.92
+			],
+			"tris": 114
+		},
+		"k_kitchen_drawer": {
+			"base": 2.0444,
+			"centre": [
+				0.44,
+				0.0,
+				-0.46
+			],
+			"path": "res://assets/props/kenney/furniture-kit/kitchenCabinetDrawer.glb",
+			"role": "fixture",
+			"size": [
+				0.88,
+				0.92,
+				0.92
+			],
+			"tris": 174
+		},
+		"k_kitchen_sink": {
+			"base": 1.8776,
+			"centre": [
+				0.4,
+				0.0,
+				-0.42
+			],
+			"path": "res://assets/props/kenney/furniture-kit/kitchenSink.glb",
+			"role": "fixture",
+			"size": [
+				0.81,
+				0.92,
+				0.84
+			],
+			"tris": 318
+		},
+		"k_kitchen_stove": {
+			"base": 2.0444,
+			"centre": [
+				0.44,
+				0.0,
+				-0.46
+			],
+			"path": "res://assets/props/kenney/furniture-kit/kitchenStove.glb",
+			"role": "fixture",
+			"size": [
+				0.88,
+				0.92,
+				0.92
+			],
+			"tris": 830
+		},
+		"k_lamp_table": {
+			"base": 1.5911,
+			"centre": [
+				0.1,
+				0.0,
+				-0.1
+			],
+			"path": "res://assets/props/kenney/furniture-kit/lampRoundTable.glb",
+			"role": "home_table",
+			"size": [
+				0.24,
+				0.5,
+				0.28
+			],
+			"tris": 76
+		},
+		"k_laptop": {
+			"base": 1.545,
+			"centre": [
+				0.2,
+				0.0,
+				-0.19
+			],
+			"path": "res://assets/props/kenney/furniture-kit/laptop.glb",
+			"role": "office_table",
+			"size": [
+				0.41,
+				0.25,
+				0.37
+			],
+			"tris": 68
+		},
+		"k_microwave": {
+			"base": 1.6667,
+			"centre": [
+				0.24,
+				0.0,
+				-0.17
+			],
+			"path": "res://assets/props/kenney/furniture-kit/kitchenMicrowave.glb",
+			"role": "home_table",
+			"size": [
+				0.48,
+				0.3,
+				0.38
+			],
+			"tris": 152
+		},
+		"k_pallet": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"path": "res://assets/props/kenney/retro-urban-kit/pallet.glb",
+			"role": "survival_floor",
+			"size": [
+				1.0,
+				0.15,
+				1.0
+			],
+			"tris": 84
+		},
+		"k_radio": {
+			"base": 1.0956,
+			"centre": [
+				0.17,
+				0.0,
+				-0.05
+			],
+			"path": "res://assets/props/kenney/furniture-kit/radio.glb",
+			"role": "home_table",
+			"size": [
+				0.35,
+				0.25,
+				0.11
+			],
+			"tris": 432
+		},
+		"k_shopping_basket": {
+			"base": 1.2,
+			"centre": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"path": "res://assets/props/kenney/mini-shop/shopping-basket.glb",
+			"role": "shop_floor",
+			"size": [
+				0.42,
+				0.3,
+				0.42
+			],
+			"tris": 296
+		},
+		"k_shopping_cart": {
+			"base": 2.5919,
+			"centre": [
+				0.0,
+				0.0,
+				0.02
+			],
+			"path": "res://assets/props/kenney/mini-shop/shopping-cart.glb",
+			"role": "shop_floor",
+			"size": [
+				0.91,
+				1.0,
+				1.38
+			],
+			"tris": 480
+		},
+		"k_sink": {
+			"base": 1.5179,
+			"centre": [
+				0.26,
+				-0.61,
+				-0.22
+			],
+			"path": "res://assets/props/kenney/furniture-kit/bathroomSink.glb",
+			"role": "fixture",
+			"size": [
+				0.52,
+				0.85,
+				0.44
+			],
+			"tris": 316
+		},
+		"k_sink_square": {
+			"base": 1.4655,
+			"centre": [
+				0.32,
+				0.08,
+				-0.44
+			],
+			"path": "res://assets/props/kenney/furniture-kit/bathroomSinkSquare.glb",
+			"role": "fixture",
+			"size": [
+				0.63,
+				0.85,
+				0.44
+			],
+			"tris": 234
+		},
+		"k_stool_bar": {
+			"base": 1.7241,
+			"centre": [
+				0.23,
+				0.0,
+				-0.2
+			],
+			"path": "res://assets/props/kenney/furniture-kit/stoolBar.glb",
+			"role": "fixture",
+			"size": [
+				0.46,
+				0.75,
+				0.4
+			],
+			"tris": 176
+		},
+		"k_stool_square": {
+			"base": 1.8519,
+			"centre": [
+				0.25,
+				0.0,
+				-0.21
+			],
+			"path": "res://assets/props/kenney/furniture-kit/stoolBarSquare.glb",
+			"role": "fixture",
+			"size": [
+				0.28,
+				0.75,
+				0.27
+			],
+			"tris": 142
+		},
+		"k_ticket_machine": {
+			"base": 1.2973,
+			"centre": [
+				0.0,
+				0.0,
+				0.05
+			],
+			"path": "res://assets/props/kenney/mini-arcade/ticket-machine.glb",
+			"role": "fixture",
+			"size": [
+				0.52,
+				1.2,
+				0.51
+			],
+			"tris": 277
+		},
+		"k_toaster": {
+			"base": 1.5385,
+			"centre": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"path": "res://assets/props/kenney/furniture-kit/toaster.glb",
+			"role": "home_table",
+			"size": [
+				0.29,
+				0.2,
+				0.15
+			],
+			"tris": 220
+		},
+		"k_toilet": {
+			"base": 1.6631,
+			"centre": [
+				0.26,
+				0.0,
+				0.4
+			],
+			"path": "res://assets/props/kenney/furniture-kit/toilet.glb",
+			"role": "fixture",
+			"size": [
+				0.52,
+				0.75,
+				0.79
+			],
+			"tris": 230
+		},
+		"k_toilet_square": {
+			"base": 1.6631,
+			"centre": [
+				0.25,
+				0.0,
+				-0.32
+			],
+			"path": "res://assets/props/kenney/furniture-kit/toiletSquare.glb",
+			"role": "fixture",
+			"size": [
+				0.5,
+				0.75,
+				0.64
+			],
+			"tris": 228
+		},
+		"k_trashcan": {
+			"base": 1.1686,
+			"centre": [
+				0.0,
+				0.0,
+				0.01
+			],
+			"path": "res://assets/props/kenney/furniture-kit/trashcan.glb",
+			"role": "home_floor",
+			"size": [
+				0.24,
+				0.5,
+				0.27
+			],
+			"tris": 68
+		},
+		"k_tyre": {
+			"base": 1.1667,
+			"centre": [
+				0.0,
+				-0.35,
+				0.0
+			],
+			"path": "res://assets/props/kenney/car-kit/wheel-default.glb",
+			"role": "fixture",
+			"size": [
+				0.47,
+				0.7,
+				0.7
+			],
+			"tris": 332
+		},
+		"k_tyre_truck": {
+			"base": 1.3333,
+			"centre": [
+				0.0,
+				-0.4,
+				0.0
+			],
+			"path": "res://assets/props/kenney/car-kit/wheel-truck.glb",
+			"role": "fixture",
+			"size": [
+				0.47,
+				0.8,
+				0.8
+			],
+			"tris": 428
+		},
+		"k_vending_machine": {
+			"base": 2.4667,
+			"centre": [
+				0.0,
+				0.0,
+				0.03
+			],
+			"path": "res://assets/props/kenney/mini-arcade/vending-machine.glb",
+			"role": "fixture",
+			"size": [
+				1.23,
+				1.85,
+				1.17
+			],
+			"tris": 176
+		},
+		"k_washer": {
+			"base": 1.9149,
+			"centre": [
+				0.37,
+				0.0,
+				-0.3
+			],
+			"path": "res://assets/props/kenney/furniture-kit/washer.glb",
+			"role": "fixture",
+			"size": [
+				0.75,
+				0.9,
+				0.75
+			],
+			"tris": 720
+		},
+		"katana_stand_01": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				0.0,
+				0.03
+			],
+			"path": "res://assets/props/polyhaven/katana_stand_01/katana_stand_01.gltf",
+			"role": "decor_small",
+			"size": [
+				0.3,
+				0.18,
+				0.05
+			],
+			"tris": 3780
+		},
+		"kite_shield": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				-0.75,
+				0.02
+			],
+			"path": "res://assets/props/polyhaven/kite_shield/kite_shield.gltf",
+			"role": "decor_floor",
+			"size": [
+				0.54,
+				1.39,
+				0.13
+			],
+			"tris": 10306
+		},
+		"korean_fire_extinguisher_01": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				0.0,
+				0.06
+			],
+			"path": "res://assets/props/polyhaven/korean_fire_extinguisher_01/korean_fire_extinguisher_01.gltf",
+			"role": "decor_floor",
+			"size": [
+				0.28,
+				0.66,
+				0.37
+			],
+			"tris": 9913
+		},
+		"korean_public_payphone_01": {
+			"base": 1.0,
+			"centre": [
+				-0.06,
+				0.0,
+				0.04
+			],
+			"path": "res://assets/props/polyhaven/korean_public_payphone_01/korean_public_payphone_01.gltf",
+			"role": "decor_floor",
+			"size": [
+				0.4,
+				0.74,
+				0.3
+			],
+			"tris": 48132
+		},
+		"ladder_sectioned_01": {
+			"base": 1.0,
+			"centre": [
+				0.03,
+				0.0,
+				-0.01
+			],
+			"path": "res://assets/props/polyhaven/ladder_sectioned_01/ladder_sectioned_01.gltf",
+			"role": "tool",
+			"size": [
+				0.66,
+				2.13,
+				0.18
+			],
+			"tris": 29140
+		},
+		"lantern_chandelier_01": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				-0.87,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/lantern_chandelier_01/lantern_chandelier_01.gltf",
+			"role": "ceiling",
+			"size": [
+				0.58,
+				0.88,
+				0.57
+			],
+			"tris": 5971
+		},
+		"lateral_sea_marker": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				-1.28,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/lateral_sea_marker/lateral_sea_marker.gltf",
+			"role": "skip",
+			"size": [
+				3.0,
+				6.84,
+				3.0
+			],
+			"tris": 13014
+		},
+		"leather_cleaner_can": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/leather_cleaner_can/leather_cleaner_can.gltf",
+			"role": "decor_small",
+			"size": [
+				0.07,
+				0.17,
+				0.07
+			],
+			"tris": 2296
+		},
+		"lemon": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				-0.05,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/lemon/lemon.gltf",
+			"role": "tabletop",
+			"size": [
+				0.07,
+				0.1,
+				0.07
+			],
+			"tris": 4012
+		},
+		"life_jacket": {
+			"base": 1.0,
+			"centre": [
+				-0.01,
+				-0.46,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/life_jacket/life_jacket.gltf",
+			"role": "decor_floor",
+			"size": [
+				0.7,
+				0.99,
+				0.18
+			],
+			"tris": 8968
+		},
+		"lifebuoy": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				-0.46,
+				0.01
+			],
+			"path": "res://assets/props/polyhaven/lifebuoy/lifebuoy.gltf",
+			"role": "wall",
+			"size": [
+				0.78,
+				0.84,
+				0.16
+			],
+			"tris": 10728
+		},
+		"lightbulb_01": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				-0.02,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/lightbulb_01/lightbulb_01.gltf",
+			"role": "lamp",
+			"size": [
+				0.06,
+				0.1,
+				0.06
+			],
+			"tris": 4372
+		},
+		"lightbulb_led": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				-0.02,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/lightbulb_led/lightbulb_led.gltf",
+			"role": "electronics",
+			"size": [
+				0.06,
+				0.1,
+				0.06
+			],
+			"tris": 6420
+		},
+		"lion_head": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/lion_head/lion_head.gltf",
+			"role": "decor_small",
+			"size": [
+				0.32,
+				0.44,
+				0.21
+			],
+			"tris": 47214
+		},
+		"long_life_food": {
+			"base": 1.0,
+			"centre": [
+				-0.02,
+				0.0,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/long_life_food/long_life_food.gltf",
+			"role": "tabletop",
+			"size": [
+				0.52,
+				0.24,
+				0.11
+			],
+			"tris": 4712
+		},
+		"lubricant_spray": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/lubricant_spray/lubricant_spray.gltf",
+			"role": "tool",
+			"size": [
+				0.07,
+				0.16,
+				0.06
+			],
+			"tris": 5476
+		},
+		"machete": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				-0.21,
+				0.01
+			],
+			"path": "res://assets/props/polyhaven/machete/machete.gltf",
+			"role": "decor_floor",
+			"size": [
+				0.04,
+				0.75,
+				0.06
+			],
+			"tris": 3032
+		},
+		"magnifying_glass_01": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/magnifying_glass_01/magnifying_glass_01.gltf",
+			"role": "tool",
+			"size": [
+				0.13,
+				0.27,
+				0.03
+			],
+			"tris": 7240
+		},
+		"marble_bust_01": {
+			"base": 1.0,
+			"centre": [
+				0.01,
+				0.0,
+				0.01
+			],
+			"path": "res://assets/props/polyhaven/marble_bust_01/marble_bust_01.gltf",
+			"role": "decor_small",
+			"size": [
+				0.27,
+				0.51,
+				0.3
+			],
+			"tris": 17456
+		},
+		"measuring_tape_01": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				0.0,
+				-0.04
+			],
+			"path": "res://assets/props/polyhaven/measuring_tape_01/measuring_tape_01.gltf",
+			"role": "tool",
+			"size": [
+				0.04,
+				0.07,
+				0.17
+			],
+			"tris": 2868
+		},
+		"medical_box": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/medical_box/medical_box.gltf",
+			"role": "crate",
+			"size": [
+				0.53,
+				0.1,
+				0.35
+			],
+			"tris": 3718
+		},
+		"medical_tape": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				-0.01,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/medical_tape/medical_tape.gltf",
+			"role": "tool",
+			"size": [
+				0.05,
+				0.03,
+				0.05
+			],
+			"tris": 1408
+		},
+		"metal_detector": {
+			"base": 1.0,
+			"centre": [
+				-0.02,
+				-0.92,
+				0.13
+			],
+			"path": "res://assets/props/polyhaven/metal_detector/metal_detector.gltf",
+			"role": "electronics",
+			"size": [
+				0.29,
+				1.12,
+				1.19
+			],
+			"tris": 15518
+		},
+		"metal_jerrycan": {
+			"base": 1.0,
+			"centre": [
+				0.01,
+				0.0,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/metal_jerrycan/metal_jerrycan.gltf",
+			"role": "crate",
+			"size": [
+				0.35,
+				0.46,
+				0.17
+			],
+			"tris": 20022
+		},
+		"metal_jerrycan_green": {
+			"base": 1.0,
+			"centre": [
+				-0.01,
+				0.0,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/metal_jerrycan_green/metal_jerrycan_green.gltf",
+			"role": "crate",
+			"size": [
+				0.37,
+				0.5,
+				0.17
+			],
+			"tris": 9636
+		},
+		"metal_jug": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/metal_jug/metal_jug.gltf",
+			"role": "tabletop",
+			"size": [
+				0.2,
+				0.29,
+				0.2
+			],
+			"tris": 6040
+		},
+		"metal_office_desk": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/metal_office_desk/metal_office_desk.gltf",
+			"role": "table",
+			"size": [
+				2.0,
+				0.79,
+				0.95
+			],
+			"tris": 6898
+		},
+		"metal_stool_01": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/metal_stool_01/metal_stool_01.gltf",
+			"role": "chair",
+			"size": [
+				0.35,
+				0.88,
+				0.35
+			],
+			"tris": 8334
+		},
+		"metal_stool_02": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/metal_stool_02/metal_stool_02.gltf",
+			"role": "chair",
+			"size": [
+				0.45,
+				0.46,
+				0.47
+			],
+			"tris": 6532
+		},
+		"metal_stool_03": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/metal_stool_03/metal_stool_03.gltf",
+			"role": "chair",
+			"size": [
+				0.46,
+				1.02,
+				0.47
+			],
+			"tris": 6576
+		},
+		"metal_toolbox": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				0.0,
+				-0.03
+			],
+			"path": "res://assets/props/polyhaven/metal_toolbox/metal_toolbox.gltf",
+			"role": "tool",
+			"size": [
+				0.4,
+				0.35,
+				0.29
+			],
+			"tris": 14228
+		},
+		"metal_trash_can": {
+			"base": 1.0,
+			"centre": [
+				-0.1,
+				0.0,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/metal_trash_can/metal_trash_can.gltf",
+			"role": "decor_floor",
+			"size": [
+				1.85,
+				0.91,
+				0.56
+			],
+			"tris": 13960
+		},
+		"mid_century_lounge_chair": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				0.0,
+				-0.07
+			],
+			"path": "res://assets/props/polyhaven/mid_century_lounge_chair/mid_century_lounge_chair.gltf",
+			"role": "chair",
+			"size": [
+				1.01,
+				1.17,
+				1.19
+			],
+			"tris": 6148
+		},
+		"modern_arm_chair_01": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				0.0,
+				-0.08
+			],
+			"path": "res://assets/props/polyhaven/modern_arm_chair_01/modern_arm_chair_01.gltf",
+			"role": "chair",
+			"size": [
+				0.82,
+				1.02,
+				0.99
+			],
+			"tris": 8916
+		},
+		"modern_ceiling_lamp_01": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				0.22,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/modern_ceiling_lamp_01/modern_ceiling_lamp_01.gltf",
+			"role": "ceiling",
+			"size": [
+				0.43,
+				0.95,
+				0.43
+			],
+			"tris": 5602
+		},
+		"modern_coffee_table_01": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/modern_coffee_table_01/modern_coffee_table_01.gltf",
+			"role": "table",
+			"size": [
+				0.6,
+				0.39,
+				1.2
+			],
+			"tris": 4504
+		},
+		"modern_coffee_table_02": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/modern_coffee_table_02/modern_coffee_table_02.gltf",
+			"role": "table",
+			"size": [
+				1.2,
+				0.37,
+				1.2
+			],
+			"tris": 13645
+		},
+		"modern_wooden_cabinet": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				0.0,
+				-0.01
+			],
+			"path": "res://assets/props/polyhaven/modern_wooden_cabinet/modern_wooden_cabinet.gltf",
+			"role": "storage",
+			"size": [
+				2.44,
+				0.68,
+				0.52
+			],
+			"tris": 24976
+		},
+		"modified_thermos": {
+			"base": 1.0,
+			"centre": [
+				0.02,
+				0.0,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/modified_thermos/modified_thermos.gltf",
+			"role": "decor_small",
+			"size": [
+				0.14,
+				0.31,
+				0.1
+			],
+			"tris": 11576
+		},
+		"modular_street_seating": {
+			"base": 1.0,
+			"centre": [
+				-0.19,
+				0.0,
+				0.01
+			],
+			"path": "res://assets/props/polyhaven/modular_street_seating/modular_street_seating.gltf",
+			"role": "skip",
+			"size": [
+				4.34,
+				0.95,
+				0.77
+			],
+			"tris": 25156
+		},
+		"mounted_fluorescent_lights": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				-0.04,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/mounted_fluorescent_lights/mounted_fluorescent_lights.gltf",
+			"role": "lamp",
+			"size": [
+				0.91,
+				0.04,
+				0.65
+			],
+			"tris": 17820
+		},
+		"mousetrap": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/mousetrap/mousetrap.gltf",
+			"role": "decor_small",
+			"size": [
+				0.05,
+				0.02,
+				0.1
+			],
+			"tris": 5136
+		},
+		"multi_cleaner_5_litre": {
+			"base": 1.0,
+			"centre": [
+				-0.01,
+				0.0,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/multi_cleaner_5_litre/multi_cleaner_5_litre.gltf",
+			"role": "decor_small",
+			"size": [
+				0.22,
+				0.3,
+				0.11
+			],
+			"tris": 4332
+		},
+		"multi_cleaner_bottle": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/multi_cleaner_bottle/multi_cleaner_bottle.gltf",
+			"role": "decor_small",
+			"size": [
+				0.09,
+				0.23,
+				0.09
+			],
+			"tris": 6792
+		},
+		"ocean_buoy": {
+			"base": 1.0,
+			"centre": [
+				0.06,
+				-0.81,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/ocean_buoy/ocean_buoy.gltf",
+			"role": "decor_floor",
+			"size": [
+				1.07,
+				2.66,
+				0.95
+			],
+			"tris": 12240
+		},
+		"office_notepads": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/office_notepads/office_notepads.gltf",
+			"role": "tabletop",
+			"size": [
+				1.1,
+				0.02,
+				0.66
+			],
+			"tris": 666
+		},
+		"oil_tin": {
+			"base": 1.0,
+			"centre": [
+				-0.01,
+				0.0,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/oil_tin/oil_tin.gltf",
+			"role": "decor_small",
+			"size": [
+				0.11,
+				0.21,
+				0.15
+			],
+			"tris": 2834
+		},
+		"old_bed_frame": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/old_bed_frame/old_bed_frame.gltf",
+			"role": "bed",
+			"size": [
+				0.9,
+				1.2,
+				2.0
+			],
+			"tris": 49990
+		},
+		"old_drill_press": {
+			"base": 1.0,
+			"centre": [
+				-0.1,
+				0.0,
+				-0.12
+			],
+			"path": "res://assets/props/polyhaven/old_drill_press/old_drill_press.gltf",
+			"role": "tool",
+			"size": [
+				0.53,
+				1.05,
+				0.61
+			],
+			"tris": 21842
+		},
+		"old_gas_mask": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				-1.0,
+				0.03
+			],
+			"path": "res://assets/props/polyhaven/old_gas_mask/old_gas_mask.gltf",
+			"role": "tool",
+			"size": [
+				0.21,
+				1.13,
+				0.31
+			],
+			"tris": 18900
+		},
+		"old_military_compressor": {
+			"base": 1.0,
+			"centre": [
+				-0.42,
+				0.0,
+				-4.22
+			],
+			"path": "res://assets/props/polyhaven/old_military_compressor/old_military_compressor.gltf",
+			"role": "skip",
+			"size": [
+				0.6,
+				1.18,
+				1.68
+			],
+			"tris": 79042
+		},
+		"old_military_crate": {
+			"base": 1.0,
+			"centre": [
+				-0.01,
+				0.0,
+				-0.18
+			],
+			"path": "res://assets/props/polyhaven/old_military_crate/old_military_crate.gltf",
+			"role": "crate",
+			"size": [
+				1.82,
+				0.3,
+				0.98
+			],
+			"tris": 20952
+		},
+		"old_tyre": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				-0.3,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/old_tyre/old_tyre.gltf",
+			"role": "decor_floor",
+			"size": [
+				0.6,
+				0.6,
+				0.16
+			],
+			"tris": 2880
+		},
+		"ornate_medieval_dagger": {
+			"base": 1.0,
+			"centre": [
+				0.02,
+				-0.08,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/ornate_medieval_dagger/ornate_medieval_dagger.gltf",
+			"role": "decor_small",
+			"size": [
+				0.12,
+				0.35,
+				0.02
+			],
+			"tris": 6290
+		},
+		"ornate_medieval_mace": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				-0.1,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/ornate_medieval_mace/ornate_medieval_mace.gltf",
+			"role": "decor_floor",
+			"size": [
+				0.09,
+				0.63,
+				0.1
+			],
+			"tris": 14762
+		},
+		"ornate_mirror_01": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				-0.41,
+				0.01
+			],
+			"path": "res://assets/props/polyhaven/ornate_mirror_01/ornate_mirror_01.gltf",
+			"role": "wall",
+			"size": [
+				0.49,
+				0.74,
+				0.03
+			],
+			"tris": 14246
+		},
+		"ornate_war_hammer": {
+			"base": 1.0,
+			"centre": [
+				0.01,
+				-0.15,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/ornate_war_hammer/ornate_war_hammer.gltf",
+			"role": "decor_floor",
+			"size": [
+				0.14,
+				0.71,
+				0.03
+			],
+			"tris": 5192
+		},
+		"outdoor_table_chair_set_01": {
+			"base": 1.0,
+			"centre": [
+				-0.06,
+				-0.01,
+				0.01
+			],
+			"path": "res://assets/props/polyhaven/outdoor_table_chair_set_01/outdoor_table_chair_set_01.gltf",
+			"role": "chair",
+			"size": [
+				0.78,
+				0.86,
+				1.83
+			],
+			"tris": 9828
+		},
+		"overhead_crane": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				-3.91,
+				1.04
+			],
+			"path": "res://assets/props/polyhaven/overhead_crane/overhead_crane.gltf",
+			"role": "skip",
+			"size": [
+				12.49,
+				5.13,
+				4.0
+			],
+			"tris": 89964
+		},
+		"painted_wooden_bench": {
+			"base": 1.0,
+			"centre": [
+				0.01,
+				0.0,
+				-0.01
+			],
+			"path": "res://assets/props/polyhaven/painted_wooden_bench/painted_wooden_bench.gltf",
+			"role": "chair",
+			"size": [
+				1.16,
+				0.89,
+				0.5
+			],
+			"tris": 630
+		},
+		"painted_wooden_cabinet": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				0.0,
+				0.03
+			],
+			"path": "res://assets/props/polyhaven/painted_wooden_cabinet/painted_wooden_cabinet.gltf",
+			"role": "storage",
+			"size": [
+				1.19,
+				1.18,
+				0.62
+			],
+			"tris": 2227
+		},
+		"painted_wooden_cabinet_02": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				0.0,
+				0.04
+			],
+			"path": "res://assets/props/polyhaven/painted_wooden_cabinet_02/painted_wooden_cabinet_02.gltf",
+			"role": "storage",
+			"size": [
+				1.0,
+				2.57,
+				0.73
+			],
+			"tris": 966
+		},
+		"painted_wooden_chair_01": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				0.0,
+				-0.03
+			],
+			"path": "res://assets/props/polyhaven/painted_wooden_chair_01/painted_wooden_chair_01.gltf",
+			"role": "chair",
+			"size": [
+				0.43,
+				0.96,
+				0.54
+			],
+			"tris": 724
+		},
+		"painted_wooden_chair_02": {
+			"base": 1.0,
+			"centre": [
+				-0.02,
+				0.0,
+				-0.03
+			],
+			"path": "res://assets/props/polyhaven/painted_wooden_chair_02/painted_wooden_chair_02.gltf",
+			"role": "chair",
+			"size": [
+				0.64,
+				1.26,
+				0.66
+			],
+			"tris": 1246
+		},
+		"painted_wooden_nightstand": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				0.0,
+				0.01
+			],
+			"path": "res://assets/props/polyhaven/painted_wooden_nightstand/painted_wooden_nightstand.gltf",
+			"role": "table",
+			"size": [
+				0.5,
+				0.62,
+				0.51
+			],
+			"tris": 470
+		},
+		"painted_wooden_shelves": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				0.0,
+				0.18
+			],
+			"path": "res://assets/props/polyhaven/painted_wooden_shelves/painted_wooden_shelves.gltf",
+			"role": "storage",
+			"size": [
+				0.51,
+				1.13,
+				0.37
+			],
+			"tris": 524
+		},
+		"painted_wooden_sofa": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				0.0,
+				-0.02
+			],
+			"path": "res://assets/props/polyhaven/painted_wooden_sofa/painted_wooden_sofa.gltf",
+			"role": "sofa",
+			"size": [
+				2.45,
+				1.28,
+				0.79
+			],
+			"tris": 5826
+		},
+		"painted_wooden_stool": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				0.0,
+				0.01
+			],
+			"path": "res://assets/props/polyhaven/painted_wooden_stool/painted_wooden_stool.gltf",
+			"role": "chair",
+			"size": [
+				0.38,
+				0.58,
+				0.41
+			],
+			"tris": 676
+		},
+		"painted_wooden_table": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/painted_wooden_table/painted_wooden_table.gltf",
+			"role": "table",
+			"size": [
+				2.41,
+				0.96,
+				1.14
+			],
+			"tris": 600
+		},
+		"pastic_torch_6v": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				-0.07,
+				0.02
+			],
+			"path": "res://assets/props/polyhaven/pastic_torch_6v/pastic_torch_6v.gltf",
+			"role": "electronics",
+			"size": [
+				0.14,
+				0.14,
+				0.22
+			],
+			"tris": 4352
+		},
+		"picke_dirty_01": {
+			"base": 1.0,
+			"centre": [
+				0.01,
+				-0.35,
+				0.01
+			],
+			"path": "res://assets/props/polyhaven/picke_dirty_01/picke_dirty_01.gltf",
+			"role": "tool",
+			"size": [
+				0.55,
+				1.12,
+				0.07
+			],
+			"tris": 6196
+		},
+		"pipe_wrench": {
+			"base": 1.0,
+			"centre": [
+				-0.02,
+				-0.2,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/pipe_wrench/pipe_wrench.gltf",
+			"role": "tool",
+			"size": [
+				0.08,
+				0.4,
+				0.03
+			],
+			"tris": 10746
+		},
+		"planter_box_01": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/planter_box_01/planter_box_01.gltf",
+			"role": "plant",
+			"size": [
+				0.91,
+				0.42,
+				0.41
+			],
+			"tris": 8094
+		},
+		"planter_box_02": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/planter_box_02/planter_box_02.gltf",
+			"role": "plant",
+			"size": [
+				1.25,
+				0.45,
+				0.47
+			],
+			"tris": 10944
+		},
+		"planter_box_03": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/planter_box_03/planter_box_03.gltf",
+			"role": "plant",
+			"size": [
+				0.91,
+				0.86,
+				0.66
+			],
+			"tris": 13112
+		},
+		"planter_pot_clay": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				0.0,
+				0.01
+			],
+			"path": "res://assets/props/polyhaven/planter_pot_clay/planter_pot_clay.gltf",
+			"role": "plant",
+			"size": [
+				0.27,
+				0.22,
+				0.26
+			],
+			"tris": 3080
+		},
+		"plastic_bottle_gallon": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/plastic_bottle_gallon/plastic_bottle_gallon.gltf",
+			"role": "decor_small",
+			"size": [
+				0.17,
+				0.27,
+				0.13
+			],
+			"tris": 13728
+		},
+		"plastic_broom": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				0.0,
+				-0.24
+			],
+			"path": "res://assets/props/polyhaven/plastic_broom/plastic_broom.gltf",
+			"role": "tool",
+			"size": [
+				0.42,
+				1.2,
+				0.57
+			],
+			"tris": 18736
+		},
+		"plastic_container": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/plastic_container/plastic_container.gltf",
+			"role": "decor_floor",
+			"size": [
+				0.9,
+				0.43,
+				0.63
+			],
+			"tris": 4070
+		},
+		"plastic_crate_01": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/plastic_crate_01/plastic_crate_01.gltf",
+			"role": "crate",
+			"size": [
+				0.3,
+				0.26,
+				0.41
+			],
+			"tris": 18320
+		},
+		"plastic_crate_02": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/plastic_crate_02/plastic_crate_02.gltf",
+			"role": "crate",
+			"size": [
+				0.51,
+				0.25,
+				0.41
+			],
+			"tris": 5840
+		},
+		"plastic_crate_03": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/plastic_crate_03/plastic_crate_03.gltf",
+			"role": "crate",
+			"size": [
+				0.48,
+				0.27,
+				0.26
+			],
+			"tris": 21740
+		},
+		"plastic_jerrycan": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/plastic_jerrycan/plastic_jerrycan.gltf",
+			"role": "crate",
+			"size": [
+				0.27,
+				0.32,
+				0.34
+			],
+			"tris": 7348
+		},
+		"plastic_monobloc_chair_01": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				0.0,
+				-0.02
+			],
+			"path": "res://assets/props/polyhaven/plastic_monobloc_chair_01/plastic_monobloc_chair_01.gltf",
+			"role": "chair",
+			"size": [
+				0.64,
+				0.88,
+				0.63
+			],
+			"tris": 3356
+		},
+		"plastic_thermos": {
+			"base": 1.0,
+			"centre": [
+				-0.02,
+				0.0,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/plastic_thermos/plastic_thermos.gltf",
+			"role": "decor_small",
+			"size": [
+				0.14,
+				0.32,
+				0.11
+			],
+			"tris": 5514
+		},
+		"pliers": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				-0.13,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/pliers/pliers.gltf",
+			"role": "tool",
+			"size": [
+				0.06,
+				0.18,
+				0.02
+			],
+			"tris": 4540
+		},
+		"plunger": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/plunger/plunger.gltf",
+			"role": "tool",
+			"size": [
+				0.17,
+				0.42,
+				0.17
+			],
+			"tris": 3278
+		},
+		"pocket_watch": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				-0.03,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/pocket_watch/pocket_watch.gltf",
+			"role": "decor_small",
+			"size": [
+				0.06,
+				0.08,
+				0.02
+			],
+			"tris": 15615
+		},
+		"portable_cassette_player": {
+			"base": 1.0,
+			"centre": [
+				0.02,
+				-0.06,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/portable_cassette_player/portable_cassette_player.gltf",
+			"role": "electronics",
+			"size": [
+				0.17,
+				0.13,
+				0.04
+			],
+			"tris": 13307
+		},
+		"portable_generator": {
+			"base": 1.0,
+			"centre": [
+				-0.01,
+				0.0,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/portable_generator/portable_generator.gltf",
+			"role": "appliance",
+			"size": [
+				0.82,
+				0.58,
+				0.56
+			],
+			"tris": 26419
+		},
+		"portable_searchlight": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				-0.08,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/portable_searchlight/portable_searchlight.gltf",
+			"role": "electronics",
+			"size": [
+				0.17,
+				0.19,
+				0.25
+			],
+			"tris": 18802
+		},
+		"portable_welding_cart": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				0.0,
+				-0.06
+			],
+			"path": "res://assets/props/polyhaven/portable_welding_cart/portable_welding_cart.gltf",
+			"role": "decor_floor",
+			"size": [
+				0.84,
+				1.56,
+				0.65
+			],
+			"tris": 29418
+		},
+		"postcard_set_01": {
+			"base": 1.0,
+			"centre": [
+				0.25,
+				-0.27,
+				0.22
+			],
+			"path": "res://assets/props/polyhaven/postcard_set_01/postcard_set_01.gltf",
+			"role": "decor_floor",
+			"size": [
+				0.68,
+				0.54,
+				0.0
+			],
+			"tris": 2720
+		},
+		"pot_enamel_01": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/pot_enamel_01/pot_enamel_01.gltf",
+			"role": "tabletop",
+			"size": [
+				0.26,
+				0.18,
+				0.18
+			],
+			"tris": 11416
+		},
+		"pp_atm": {
+			"base": 3.1082,
+			"centre": [
+				-0.02,
+				0.0,
+				0.01
+			],
+			"path": "res://assets/props/polypizza/pp_atm.glb",
+			"role": "vending",
+			"size": [
+				0.69,
+				1.7,
+				0.71
+			],
+			"tris": 702
+		},
+		"pp_backpack": {
+			"base": 0.1603,
+			"centre": [
+				0.0,
+				-0.23,
+				0.04
+			],
+			"path": "res://assets/props/polypizza/pp_backpack.glb",
+			"role": "survival_floor",
+			"size": [
+				0.54,
+				0.5,
+				0.28
+			],
+			"tris": 1748
+		},
+		"pp_barbell": {
+			"base": 0.5383,
+			"centre": [
+				0.0,
+				0.01,
+				0.0
+			],
+			"path": "res://assets/props/polypizza/pp_barbell.glb",
+			"role": "gym",
+			"size": [
+				2.58,
+				0.45,
+				0.46
+			],
+			"tris": 3774
+		},
+		"pp_bicycle": {
+			"base": 0.4737,
+			"centre": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"path": "res://assets/props/polypizza/pp_bicycle.glb",
+			"role": "home_floor",
+			"size": [
+				1.71,
+				1.0,
+				0.59
+			],
+			"tris": 1714
+		},
+		"pp_boxing_gloves": {
+			"base": 0.4597,
+			"centre": [
+				0.0,
+				-0.08,
+				-0.04
+			],
+			"path": "res://assets/props/polypizza/pp_boxing_gloves.glb",
+			"role": "gym_table",
+			"size": [
+				0.18,
+				0.15,
+				0.12
+			],
+			"tris": 800
+		},
+		"pp_computer": {
+			"base": 0.0016,
+			"centre": [
+				0.15,
+				0.0,
+				0.01
+			],
+			"path": "res://assets/props/polypizza/pp_computer.glb",
+			"role": "office_table",
+			"size": [
+				0.96,
+				0.45,
+				0.87
+			],
+			"tris": 2592
+		},
+		"pp_container_shelf": {
+			"base": 0.0238,
+			"centre": [
+				0.0,
+				-0.9,
+				-0.01
+			],
+			"path": "res://assets/props/polypizza/pp_container_shelf.glb",
+			"role": "survival_floor",
+			"size": [
+				1.23,
+				1.8,
+				0.63
+			],
+			"tris": 416
+		},
+		"pp_cooler": {
+			"base": 1.542,
+			"centre": [
+				0.0,
+				-0.38,
+				0.0
+			],
+			"path": "res://assets/props/polypizza/pp_cooler.glb",
+			"role": "survival_floor",
+			"size": [
+				0.76,
+				0.45,
+				0.42
+			],
+			"tris": 3360
+		},
+		"pp_drawer": {
+			"base": 0.5314,
+			"centre": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"path": "res://assets/props/polypizza/pp_drawer.glb",
+			"role": "office_floor",
+			"size": [
+				1.48,
+				1.1,
+				0.59
+			],
+			"tris": 464
+		},
+		"pp_dumbbell": {
+			"base": 0.9431,
+			"centre": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"path": "res://assets/props/polypizza/pp_dumbbell.glb",
+			"role": "gym",
+			"size": [
+				0.44,
+				0.15,
+				0.17
+			],
+			"tris": 492
+		},
+		"pp_first_aid": {
+			"base": 0.1175,
+			"centre": [
+				0.0,
+				-0.07,
+				0.0
+			],
+			"path": "res://assets/props/polypizza/pp_first_aid.glb",
+			"role": "survival_table",
+			"size": [
+				0.22,
+				0.15,
+				0.08
+			],
+			"tris": 268
+		},
+		"pp_gas_can": {
+			"base": 0.0,
+			"centre": [
+				-0.56,
+				0.0,
+				0.01
+			],
+			"path": "res://assets/props/polypizza/pp_gas_can.glb",
+			"role": "survival_floor",
+			"size": [
+				0.23,
+				0.35,
+				0.34
+			],
+			"tris": 844
+		},
+		"pp_golf_cart": {
+			"base": 0.9491,
+			"centre": [
+				0.2,
+				-0.81,
+				-0.02
+			],
+			"path": "res://assets/props/polypizza/pp_golf_cart.glb",
+			"role": "fixture",
+			"size": [
+				2.34,
+				1.8,
+				1.53
+			],
+			"tris": 1750
+		},
+		"pp_keg": {
+			"base": 0.7712,
+			"centre": [
+				1.8,
+				-0.3,
+				-0.05
+			],
+			"path": "res://assets/props/polypizza/pp_keg.glb",
+			"role": "bar_floor",
+			"size": [
+				0.59,
+				0.6,
+				0.83
+			],
+			"tris": 528
+		},
+		"pp_lawn_mower": {
+			"base": 0.0145,
+			"centre": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"path": "res://assets/props/polypizza/pp_lawn_mower.glb",
+			"role": "home_floor",
+			"size": [
+				0.75,
+				1.0,
+				1.74
+			],
+			"tris": 2628
+		},
+		"pp_locker": {
+			"base": 2.3796,
+			"centre": [
+				0.24,
+				0.0,
+				-0.01
+			],
+			"path": "res://assets/props/polypizza/pp_locker.glb",
+			"role": "fixture",
+			"size": [
+				0.65,
+				1.9,
+				0.59
+			],
+			"tris": 542
+		},
+		"pp_office_chair": {
+			"base": 0.9312,
+			"centre": [
+				0.0,
+				0.0,
+				-0.04
+			],
+			"path": "res://assets/props/polypizza/pp_office_chair.glb",
+			"role": "office_floor",
+			"size": [
+				0.67,
+				1.05,
+				0.75
+			],
+			"tris": 2116
+		},
+		"pp_piano": {
+			"base": 0.1173,
+			"centre": [
+				0.0,
+				-0.01,
+				0.04
+			],
+			"path": "res://assets/props/polypizza/pp_piano.glb",
+			"role": "fixture",
+			"size": [
+				1.49,
+				1.25,
+				1.24
+			],
+			"tris": 1936
+		},
+		"pp_punching_bag": {
+			"base": 0.38,
+			"centre": [
+				0.0,
+				-0.17,
+				0.0
+			],
+			"path": "res://assets/props/polypizza/pp_punching_bag.glb",
+			"role": "gym",
+			"size": [
+				0.39,
+				1.8,
+				0.39
+			],
+			"tris": 408
+		},
+		"pp_punching_bag_b": {
+			"base": 0.9907,
+			"centre": [
+				0.0,
+				-0.56,
+				0.0
+			],
+			"path": "res://assets/props/polypizza/pp_punching_bag_b.glb",
+			"role": "gym",
+			"size": [
+				0.64,
+				1.8,
+				0.64
+			],
+			"tris": 300
+		},
+		"pp_punching_bag_c": {
+			"base": 0.4003,
+			"centre": [
+				0.01,
+				-1.21,
+				0.0
+			],
+			"path": "res://assets/props/polypizza/pp_punching_bag_c.glb",
+			"role": "gym",
+			"size": [
+				0.35,
+				1.8,
+				0.35
+			],
+			"tris": 2456
+		},
+		"pp_record_player": {
+			"base": 0.0002,
+			"centre": [
+				0.23,
+				0.0,
+				0.17
+			],
+			"path": "res://assets/props/polypizza/pp_record_player.glb",
+			"role": "home_table",
+			"size": [
+				0.19,
+				0.2,
+				0.19
+			],
+			"tris": 5602
+		},
+		"pp_red_locker": {
+			"base": 2.0879,
+			"centre": [
+				-0.02,
+				-0.99,
+				0.29
+			],
+			"path": "res://assets/props/polypizza/pp_red_locker.glb",
+			"role": "fixture",
+			"size": [
+				1.02,
+				1.9,
+				0.84
+			],
+			"tris": 308
+		},
+		"pp_safe": {
+			"base": 3.7012,
+			"centre": [
+				0.08,
+				0.0,
+				-0.19
+			],
+			"path": "res://assets/props/polypizza/pp_safe.glb",
+			"role": "office_floor",
+			"size": [
+				0.9,
+				0.9,
+				0.98
+			],
+			"tris": 222
+		},
+		"pp_sewing_machine": {
+			"base": 0.024,
+			"centre": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"path": "res://assets/props/polypizza/pp_sewing_machine.glb",
+			"role": "home_table",
+			"size": [
+				0.43,
+				0.35,
+				0.11
+			],
+			"tris": 606
+		},
+		"pp_treadmill": {
+			"base": 1.544,
+			"centre": [
+				0.0,
+				0.07,
+				-0.01
+			],
+			"path": "res://assets/props/polypizza/pp_treadmill.glb",
+			"role": "gym",
+			"size": [
+				0.99,
+				1.4,
+				1.91
+			],
+			"tris": 220
+		},
+		"pp_vending": {
+			"base": 0.576,
+			"centre": [
+				0.0,
+				-0.03,
+				0.05
+			],
+			"path": "res://assets/props/polypizza/pp_vending.glb",
+			"role": "vending",
+			"size": [
+				1.25,
+				1.85,
+				0.63
+			],
+			"tris": 2383
+		},
+		"pp_vending_b": {
+			"base": 0.6578,
+			"centre": [
+				-0.04,
+				-1.02,
+				0.16
+			],
+			"path": "res://assets/props/polypizza/pp_vending_b.glb",
+			"role": "vending",
+			"size": [
+				0.85,
+				1.85,
+				0.71
+			],
+			"tris": 3360
+		},
+		"projector_screen": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				0.0,
+				-0.15
+			],
+			"path": "res://assets/props/polyhaven/projector_screen/projector_screen.gltf",
+			"role": "tabletop",
+			"size": [
+				1.09,
+				1.8,
+				0.92
+			],
+			"tris": 8727
+		},
+		"propane_tank": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/propane_tank/propane_tank.gltf",
+			"role": "decor_small",
+			"size": [
+				0.34,
+				0.55,
+				0.34
+			],
+			"tris": 5238
+		},
+		"propane_torch": {
+			"base": 1.0,
+			"centre": [
+				-0.01,
+				0.0,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/propane_torch/propane_torch.gltf",
+			"role": "tool",
+			"size": [
+				0.07,
+				0.33,
+				0.06
+			],
+			"tris": 4848
+		},
+		"propane_torch_02": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/propane_torch_02/propane_torch_02.gltf",
+			"role": "tool",
+			"size": [
+				0.07,
+				0.4,
+				0.07
+			],
+			"tris": 2960
+		},
+		"pull_chain_light_socket": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				-0.17,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/pull_chain_light_socket/pull_chain_light_socket.gltf",
+			"role": "lamp",
+			"size": [
+				0.11,
+				0.17,
+				0.11
+			],
+			"tris": 10902
+		},
+		"retro_multimeter": {
+			"base": 1.0,
+			"centre": [
+				-0.03,
+				0.0,
+				0.07
+			],
+			"path": "res://assets/props/polyhaven/retro_multimeter/retro_multimeter.gltf",
+			"role": "electronics",
+			"size": [
+				0.22,
+				0.28,
+				0.2
+			],
+			"tris": 8948
+		},
+		"round_spectacles": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				-0.02,
+				-0.07
+			],
+			"path": "res://assets/props/polyhaven/round_spectacles/round_spectacles.gltf",
+			"role": "decor_small",
+			"size": [
+				0.16,
+				0.05,
+				0.15
+			],
+			"tris": 11810
+		},
+		"round_wooden_table_01": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/round_wooden_table_01/round_wooden_table_01.gltf",
+			"role": "table",
+			"size": [
+				1.4,
+				1.01,
+				1.4
+			],
+			"tris": 8640
+		},
+		"round_wooden_table_02": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/round_wooden_table_02/round_wooden_table_02.gltf",
+			"role": "table",
+			"size": [
+				0.8,
+				0.75,
+				0.8
+			],
+			"tris": 4254
+		},
+		"rubber_boots": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/rubber_boots/rubber_boots.gltf",
+			"role": "decor_floor",
+			"size": [
+				0.89,
+				0.37,
+				0.27
+			],
+			"tris": 56128
+		},
+		"rubber_duck_toy": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/rubber_duck_toy/rubber_duck_toy.gltf",
+			"role": "decor_small",
+			"size": [
+				0.21,
+				0.29,
+				0.3
+			],
+			"tris": 4288
+		},
+		"russian_food_cans_01": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/russian_food_cans_01/russian_food_cans_01.gltf",
+			"role": "tabletop",
+			"size": [
+				0.14,
+				0.08,
+				0.05
+			],
+			"tris": 1348
+		},
+		"rusted_hacksaw": {
+			"base": 1.0,
+			"centre": [
+				0.01,
+				-0.04,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/rusted_hacksaw/rusted_hacksaw.gltf",
+			"role": "tool",
+			"size": [
+				0.5,
+				0.11,
+				0.03
+			],
+			"tris": 6546
+		},
+		"rusted_spade_01": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				-0.5,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/rusted_spade_01/rusted_spade_01.gltf",
+			"role": "tool",
+			"size": [
+				0.17,
+				1.1,
+				0.05
+			],
+			"tris": 11436
+		},
+		"rusted_wheel_rim_01": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				-0.2,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/rusted_wheel_rim_01/rusted_wheel_rim_01.gltf",
+			"role": "decor_small",
+			"size": [
+				0.4,
+				0.4,
+				0.15
+			],
+			"tris": 16440
+		},
+		"rusted_wheel_rim_02": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				-0.17,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/rusted_wheel_rim_02/rusted_wheel_rim_02.gltf",
+			"role": "decor_small",
+			"size": [
+				0.34,
+				0.34,
+				0.12
+			],
+			"tris": 15256
+		},
+		"scandinavian_masonry_heater": {
+			"base": 1.0,
+			"centre": [
+				-0.13,
+				0.0,
+				0.19
+			],
+			"path": "res://assets/props/polyhaven/scandinavian_masonry_heater/scandinavian_masonry_heater.gltf",
+			"role": "appliance",
+			"size": [
+				1.17,
+				2.36,
+				1.34
+			],
+			"tris": 9350
+		},
+		"screwdriver": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				-0.07,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/screwdriver/screwdriver.gltf",
+			"role": "tool",
+			"size": [
+				0.03,
+				0.21,
+				0.03
+			],
+			"tris": 3412
+		},
+		"screwdrivers_02": {
+			"base": 1.0,
+			"centre": [
+				-0.04,
+				-0.01,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/screwdrivers_02/screwdrivers_02.gltf",
+			"role": "tool",
+			"size": [
+				0.1,
+				0.03,
+				0.27
+			],
+			"tris": 3548
+		},
+		"seadogs_compass": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				0.0,
+				-0.01
+			],
+			"path": "res://assets/props/polyhaven/seadogs_compass/seadogs_compass.gltf",
+			"role": "tool",
+			"size": [
+				0.08,
+				0.09,
+				0.15
+			],
+			"tris": 11645
+		},
+		"security_light": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				-0.36,
+				0.18
+			],
+			"path": "res://assets/props/polyhaven/security_light/security_light.gltf",
+			"role": "lamp",
+			"size": [
+				0.32,
+				0.53,
+				0.42
+			],
+			"tris": 4668
+		},
+		"seeding_tray_01": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/seeding_tray_01/seeding_tray_01.gltf",
+			"role": "decor_small",
+			"size": [
+				0.22,
+				0.06,
+				0.22
+			],
+			"tris": 8334
+		},
+		"side_table_01": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/side_table_01/side_table_01.gltf",
+			"role": "table",
+			"size": [
+				0.55,
+				0.55,
+				0.45
+			],
+			"tris": 2756
+		},
+		"side_table_tall_01": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/side_table_tall_01/side_table_tall_01.gltf",
+			"role": "table",
+			"size": [
+				0.38,
+				0.76,
+				0.38
+			],
+			"tris": 6408
+		},
+		"signal_flashlight": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/signal_flashlight/signal_flashlight.gltf",
+			"role": "electronics",
+			"size": [
+				0.07,
+				0.15,
+				0.04
+			],
+			"tris": 9730
+		},
+		"sledgehammer_01": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				-0.75,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/sledgehammer_01/sledgehammer_01.gltf",
+			"role": "tool",
+			"size": [
+				0.21,
+				1.01,
+				0.09
+			],
+			"tris": 2596
+		},
+		"small_lpg_tank": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/small_lpg_tank/small_lpg_tank.gltf",
+			"role": "decor_floor",
+			"size": [
+				0.41,
+				0.64,
+				0.41
+			],
+			"tris": 15042
+		},
+		"small_oil_can_01": {
+			"base": 1.0,
+			"centre": [
+				0.04,
+				0.0,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/small_oil_can_01/small_oil_can_01.gltf",
+			"role": "tool",
+			"size": [
+				0.27,
+				0.24,
+				0.1
+			],
+			"tris": 16746
+		},
+		"small_plastic_torch": {
+			"base": 1.0,
+			"centre": [
+				0.02,
+				-0.03,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/small_plastic_torch/small_plastic_torch.gltf",
+			"role": "tool",
+			"size": [
+				0.1,
+				0.06,
+				0.23
+			],
+			"tris": 13252
+		},
+		"small_wooden_table_01": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/small_wooden_table_01/small_wooden_table_01.gltf",
+			"role": "table",
+			"size": [
+				0.92,
+				0.53,
+				0.44
+			],
+			"tris": 3410
+		},
+		"sofa_02": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				0.0,
+				-0.07
+			],
+			"path": "res://assets/props/polyhaven/sofa_02/sofa_02.gltf",
+			"role": "sofa",
+			"size": [
+				1.81,
+				0.71,
+				0.82
+			],
+			"tris": 2728
+		},
+		"sofa_03": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/sofa_03/sofa_03.gltf",
+			"role": "sofa",
+			"size": [
+				2.73,
+				1.12,
+				0.93
+			],
+			"tris": 8004
+		},
+		"spinning_wheel_01": {
+			"base": 1.0,
+			"centre": [
+				0.02,
+				0.0,
+				0.04
+			],
+			"path": "res://assets/props/polyhaven/spinning_wheel_01/spinning_wheel_01.gltf",
+			"role": "tool",
+			"size": [
+				0.49,
+				0.97,
+				1.02
+			],
+			"tris": 52023
+		},
+		"spray_paint_bottles": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/spray_paint_bottles/spray_paint_bottles.gltf",
+			"role": "decor_small",
+			"size": [
+				0.16,
+				0.23,
+				0.07
+			],
+			"tris": 5040
+		},
+		"spray_paint_bottles_02": {
+			"base": 1.0,
+			"centre": [
+				0.01,
+				0.0,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/spray_paint_bottles_02/spray_paint_bottles_02.gltf",
+			"role": "tool",
+			"size": [
+				0.2,
+				0.22,
+				0.08
+			],
+			"tris": 6576
+		},
+		"standing_chalkboard_01": {
+			"base": 1.0,
+			"centre": [
+				0.01,
+				0.0,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/standing_chalkboard_01/standing_chalkboard_01.gltf",
+			"role": "decor_floor",
+			"size": [
+				0.92,
+				1.51,
+				0.76
+			],
+			"tris": 2372
+		},
+		"standing_picture_frame_01": {
+			"base": 1.0,
+			"centre": [
+				-0.01,
+				0.0,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/standing_picture_frame_01/standing_picture_frame_01.gltf",
+			"role": "wall",
+			"size": [
+				0.1,
+				0.25,
+				0.2
+			],
+			"tris": 1634
+		},
+		"standing_picture_frame_02": {
+			"base": 1.0,
+			"centre": [
+				-0.01,
+				0.0,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/standing_picture_frame_02/standing_picture_frame_02.gltf",
+			"role": "wall",
+			"size": [
+				0.1,
+				0.27,
+				0.22
+			],
+			"tris": 2986
+		},
+		"stationery_supplies": {
+			"base": 1.0,
+			"centre": [
+				-0.01,
+				-0.07,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/stationery_supplies/stationery_supplies.gltf",
+			"role": "tabletop",
+			"size": [
+				0.3,
+				0.16,
+				0.08
+			],
+			"tris": 4412
+		},
+		"steel_frame_shelves_01": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				-0.01,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/steel_frame_shelves_01/steel_frame_shelves_01.gltf",
+			"role": "skip",
+			"size": [
+				10.97,
+				21.41,
+				5.02
+			],
+			"tris": 4348
+		},
+		"steel_frame_shelves_02": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/steel_frame_shelves_02/steel_frame_shelves_02.gltf",
+			"role": "storage",
+			"size": [
+				0.59,
+				2.14,
+				0.5
+			],
+			"tris": 4348
+		},
+		"steel_frame_shelves_03": {
+			"base": 1.0,
+			"centre": [
+				0.13,
+				0.0,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/steel_frame_shelves_03/steel_frame_shelves_03.gltf",
+			"role": "storage",
+			"size": [
+				2.35,
+				2.31,
+				0.72
+			],
+			"tris": 8396
+		},
+		"strawberry_chocolate_cake": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				0.0,
+				-0.01
+			],
+			"path": "res://assets/props/polyhaven/strawberry_chocolate_cake/strawberry_chocolate_cake.gltf",
+			"role": "tabletop",
+			"size": [
+				0.24,
+				0.08,
+				0.24
+			],
+			"tris": 27054
+		},
+		"street_lamp_01": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/street_lamp_01/street_lamp_01.gltf",
+			"role": "skip",
+			"size": [
+				0.7,
+				3.87,
+				0.39
+			],
+			"tris": 30610
+		},
+		"street_lamp_02": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				-0.39,
+				0.4
+			],
+			"path": "res://assets/props/polyhaven/street_lamp_02/street_lamp_02.gltf",
+			"role": "lamp",
+			"size": [
+				0.39,
+				1.68,
+				0.81
+			],
+			"tris": 20338
+		},
+		"sungka_board": {
+			"base": 1.0,
+			"centre": [
+				0.02,
+				0.0,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/sungka_board/sungka_board.gltf",
+			"role": "decor_floor",
+			"size": [
+				0.14,
+				0.04,
+				0.6
+			],
+			"tris": 7304
+		},
+		"sungka_board_02": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				0.0,
+				-0.02
+			],
+			"path": "res://assets/props/polyhaven/sungka_board_02/sungka_board_02.gltf",
+			"role": "decor_floor",
+			"size": [
+				0.93,
+				0.03,
+				0.18
+			],
+			"tris": 42558
+		},
+		"tea_set_01": {
+			"base": 1.0,
+			"centre": [
+				0.02,
+				0.0,
+				-0.04
+			],
+			"path": "res://assets/props/polyhaven/tea_set_01/tea_set_01.gltf",
+			"role": "tabletop",
+			"size": [
+				0.92,
+				0.16,
+				0.48
+			],
+			"tris": 40296
+		},
+		"television_02": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				0.0,
+				-0.05
+			],
+			"path": "res://assets/props/polyhaven/television_02/television_02.gltf",
+			"role": "electronics",
+			"size": [
+				0.4,
+				0.41,
+				0.35
+			],
+			"tris": 2310
+		},
+		"throw_pillows_01": {
+			"base": 1.0,
+			"centre": [
+				0.01,
+				0.0,
+				0.07
+			],
+			"path": "res://assets/props/polyhaven/throw_pillows_01/throw_pillows_01.gltf",
+			"role": "decor_floor",
+			"size": [
+				1.02,
+				0.45,
+				0.63
+			],
+			"tris": 6362
+		},
+		"tire_pump": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				0.0,
+				-0.01
+			],
+			"path": "res://assets/props/polyhaven/tire_pump/tire_pump.gltf",
+			"role": "tool",
+			"size": [
+				0.25,
+				0.58,
+				0.1
+			],
+			"tris": 6572
+		},
+		"tongue_groove_pliers": {
+			"base": 1.0,
+			"centre": [
+				0.01,
+				-0.01,
+				0.07
+			],
+			"path": "res://assets/props/polyhaven/tongue_groove_pliers/tongue_groove_pliers.gltf",
+			"role": "tool",
+			"size": [
+				0.06,
+				0.01,
+				0.24
+			],
+			"tris": 2694
+		},
+		"tool_cart": {
+			"base": 1.0,
+			"centre": [
+				-0.02,
+				0.0,
+				-0.01
+			],
+			"path": "res://assets/props/polyhaven/tool_cart/tool_cart.gltf",
+			"role": "table",
+			"size": [
+				1.27,
+				0.96,
+				0.75
+			],
+			"tris": 29394
+		},
+		"trashbag": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				0.0,
+				-0.01
+			],
+			"path": "res://assets/props/polyhaven/trashbag/trashbag.gltf",
+			"role": "decor_small",
+			"size": [
+				0.53,
+				0.57,
+				0.46
+			],
+			"tris": 4482
+		},
+		"treasure_chest": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/treasure_chest/treasure_chest.gltf",
+			"role": "skip",
+			"size": [
+				0.96,
+				0.62,
+				0.52
+			],
+			"tris": 103330
+		},
+		"trowel_01": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				-0.05,
+				0.03
+			],
+			"path": "res://assets/props/polyhaven/trowel_01/trowel_01.gltf",
+			"role": "tool",
+			"size": [
+				0.1,
+				0.1,
+				0.35
+			],
+			"tris": 5242
+		},
+		"vintage_binocular": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				-0.03,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/vintage_binocular/vintage_binocular.gltf",
+			"role": "tabletop",
+			"size": [
+				0.19,
+				0.07,
+				0.2
+			],
+			"tris": 19362
+		},
+		"vintage_cabinet_01": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				0.0,
+				0.06
+			],
+			"path": "res://assets/props/polyhaven/vintage_cabinet_01/vintage_cabinet_01.gltf",
+			"role": "skip",
+			"size": [
+				2.02,
+				2.24,
+				0.67
+			],
+			"tris": 61096
+		},
+		"vintage_crutches_01": {
+			"base": 1.0,
+			"centre": [
+				0.06,
+				-0.01,
+				-0.05
+			],
+			"path": "res://assets/props/polyhaven/vintage_crutches_01/vintage_crutches_01.gltf",
+			"role": "decor_floor",
+			"size": [
+				0.4,
+				1.61,
+				0.22
+			],
+			"tris": 10628
+		},
+		"vintage_day_bed": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				0.0,
+				-0.04
+			],
+			"path": "res://assets/props/polyhaven/vintage_day_bed/vintage_day_bed.gltf",
+			"role": "bed",
+			"size": [
+				1.97,
+				1.13,
+				0.85
+			],
+			"tris": 2715
+		},
+		"vintage_electric_kettle": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/vintage_electric_kettle/vintage_electric_kettle.gltf",
+			"role": "appliance",
+			"size": [
+				0.32,
+				0.3,
+				0.25
+			],
+			"tris": 14838
+		},
+		"vintage_flashlight": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/vintage_flashlight/vintage_flashlight.gltf",
+			"role": "electronics",
+			"size": [
+				0.1,
+				0.14,
+				0.31
+			],
+			"tris": 10562
+		},
+		"vintage_lighter": {
+			"base": 1.0,
+			"centre": [
+				-0.02,
+				-0.03,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/vintage_lighter/vintage_lighter.gltf",
+			"role": "tool",
+			"size": [
+				0.08,
+				0.07,
+				0.01
+			],
+			"tris": 3366
+		},
+		"vintage_microscope": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				0.0,
+				0.01
+			],
+			"path": "res://assets/props/polyhaven/vintage_microscope/vintage_microscope.gltf",
+			"role": "tabletop",
+			"size": [
+				0.11,
+				0.4,
+				0.18
+			],
+			"tris": 20631
+		},
+		"vintage_microwave": {
+			"base": 1.0,
+			"centre": [
+				0.03,
+				0.0,
+				0.01
+			],
+			"path": "res://assets/props/polyhaven/vintage_microwave/vintage_microwave.gltf",
+			"role": "appliance",
+			"size": [
+				1.07,
+				0.53,
+				0.75
+			],
+			"tris": 8120
+		},
+		"vintage_oil_lamp": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/vintage_oil_lamp/vintage_oil_lamp.gltf",
+			"role": "lamp",
+			"size": [
+				0.22,
+				0.8,
+				0.22
+			],
+			"tris": 7208
+		},
+		"vintage_pocket_watch": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				-0.03,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/vintage_pocket_watch/vintage_pocket_watch.gltf",
+			"role": "decor_small",
+			"size": [
+				0.06,
+				0.08,
+				0.01
+			],
+			"tris": 16098
+		},
+		"vintage_radio_transceiver": {
+			"base": 1.0,
+			"centre": [
+				-0.05,
+				0.0,
+				0.07
+			],
+			"path": "res://assets/props/polyhaven/vintage_radio_transceiver/vintage_radio_transceiver.gltf",
+			"role": "electronics",
+			"size": [
+				0.62,
+				0.43,
+				0.42
+			],
+			"tris": 42350
+		},
+		"vintage_spacecraft_instrument": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				-0.13,
+				0.02
+			],
+			"path": "res://assets/props/polyhaven/vintage_spacecraft_instrument/vintage_spacecraft_instrument.gltf",
+			"role": "electronics",
+			"size": [
+				0.41,
+				0.27,
+				0.2
+			],
+			"tris": 13279
+		},
+		"vintage_stapler": {
+			"base": 1.0,
+			"centre": [
+				0.01,
+				-0.01,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/vintage_stapler/vintage_stapler.gltf",
+			"role": "tabletop",
+			"size": [
+				0.21,
+				0.1,
+				0.05
+			],
+			"tris": 4370
+		},
+		"vintage_suitcase": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				0.0,
+				-0.01
+			],
+			"path": "res://assets/props/polyhaven/vintage_suitcase/vintage_suitcase.gltf",
+			"role": "decor_floor",
+			"size": [
+				1.61,
+				0.57,
+				0.24
+			],
+			"tris": 16474
+		},
+		"vintage_telephone_wall_clock": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				-0.07,
+				0.1
+			],
+			"path": "res://assets/props/polyhaven/vintage_telephone_wall_clock/vintage_telephone_wall_clock.gltf",
+			"role": "wall",
+			"size": [
+				0.34,
+				0.5,
+				0.19
+			],
+			"tris": 15864
+		},
+		"vintage_video_camera": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				0.0,
+				0.02
+			],
+			"path": "res://assets/props/polyhaven/vintage_video_camera/vintage_video_camera.gltf",
+			"role": "electronics",
+			"size": [
+				0.07,
+				0.14,
+				0.13
+			],
+			"tris": 18682
+		},
+		"vintage_wooden_drawer_01": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				0.0,
+				0.06
+			],
+			"path": "res://assets/props/polyhaven/vintage_wooden_drawer_01/vintage_wooden_drawer_01.gltf",
+			"role": "storage",
+			"size": [
+				1.72,
+				1.09,
+				1.01
+			],
+			"tris": 5184
+		},
+		"wall_clock": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				-0.16,
+				0.02
+			],
+			"path": "res://assets/props/polyhaven/wall_clock/wall_clock.gltf",
+			"role": "wall",
+			"size": [
+				0.32,
+				0.32,
+				0.05
+			],
+			"tris": 3658
+		},
+		"watering_can_metal_01": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				0.0,
+				0.05
+			],
+			"path": "res://assets/props/polyhaven/watering_can_metal_01/watering_can_metal_01.gltf",
+			"role": "tool",
+			"size": [
+				0.19,
+				0.2,
+				0.45
+			],
+			"tris": 11837
+		},
+		"wheelchair_01": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				0.01,
+				0.06
+			],
+			"path": "res://assets/props/polyhaven/wheelchair_01/wheelchair_01.gltf",
+			"role": "decor_floor",
+			"size": [
+				0.82,
+				1.1,
+				1.09
+			],
+			"tris": 40252
+		},
+		"wicker_basket_01": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/wicker_basket_01/wicker_basket_01.gltf",
+			"role": "decor_small",
+			"size": [
+				0.38,
+				0.12,
+				0.3
+			],
+			"tris": 22276
+		},
+		"wicker_basket_02": {
+			"base": 1.0,
+			"centre": [
+				0.08,
+				0.0,
+				-0.03
+			],
+			"path": "res://assets/props/polyhaven/wicker_basket_02/wicker_basket_02.gltf",
+			"role": "decor_small",
+			"size": [
+				0.37,
+				0.22,
+				0.27
+			],
+			"tris": 17850
+		},
+		"wine_barrel_01": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				0.0,
+				0.01
+			],
+			"path": "res://assets/props/polyhaven/wine_barrel_01/wine_barrel_01.gltf",
+			"role": "crate",
+			"size": [
+				0.74,
+				0.87,
+				0.76
+			],
+			"tris": 10820
+		},
+		"wine_bottles_01": {
+			"base": 1.0,
+			"centre": [
+				0.3,
+				0.0,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/wine_bottles_01/wine_bottles_01.gltf",
+			"role": "tabletop",
+			"size": [
+				0.68,
+				0.33,
+				0.08
+			],
+			"tris": 28848
+		},
+		"wooden_axe": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				-0.22,
+				0.07
+			],
+			"path": "res://assets/props/polyhaven/wooden_axe/wooden_axe.gltf",
+			"role": "decor_floor",
+			"size": [
+				0.05,
+				0.63,
+				0.21
+			],
+			"tris": 3348
+		},
+		"wooden_axe_02": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				-0.28,
+				0.07
+			],
+			"path": "res://assets/props/polyhaven/wooden_axe_02/wooden_axe_02.gltf",
+			"role": "decor_floor",
+			"size": [
+				0.05,
+				0.7,
+				0.23
+			],
+			"tris": 2218
+		},
+		"wooden_axe_03": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				-0.22,
+				0.04
+			],
+			"path": "res://assets/props/polyhaven/wooden_axe_03/wooden_axe_03.gltf",
+			"role": "tool",
+			"size": [
+				0.05,
+				0.63,
+				0.16
+			],
+			"tris": 3886
+		},
+		"wooden_barrels_01": {
+			"base": 1.0,
+			"centre": [
+				-0.11,
+				-0.04,
+				-0.26
+			],
+			"path": "res://assets/props/polyhaven/wooden_barrels_01/wooden_barrels_01.gltf",
+			"role": "skip",
+			"size": [
+				4.44,
+				0.96,
+				3.34
+			],
+			"tris": 33142
+		},
+		"wooden_bookshelf_worn": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/wooden_bookshelf_worn/wooden_bookshelf_worn.gltf",
+			"role": "storage",
+			"size": [
+				1.37,
+				2.06,
+				0.58
+			],
+			"tris": 10106
+		},
+		"wooden_bowl_01": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/wooden_bowl_01/wooden_bowl_01.gltf",
+			"role": "tabletop",
+			"size": [
+				0.31,
+				0.09,
+				0.31
+			],
+			"tris": 14122
+		},
+		"wooden_bowl_02": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/wooden_bowl_02/wooden_bowl_02.gltf",
+			"role": "tabletop",
+			"size": [
+				0.13,
+				0.07,
+				0.12
+			],
+			"tris": 4666
+		},
+		"wooden_broom": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				-0.12,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/wooden_broom/wooden_broom.gltf",
+			"role": "tool",
+			"size": [
+				0.49,
+				1.45,
+				0.11
+			],
+			"tris": 14258
+		},
+		"wooden_bucket_01": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/wooden_bucket_01/wooden_bucket_01.gltf",
+			"role": "crate",
+			"size": [
+				0.37,
+				0.55,
+				0.34
+			],
+			"tris": 5116
+		},
+		"wooden_bucket_02": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/wooden_bucket_02/wooden_bucket_02.gltf",
+			"role": "crate",
+			"size": [
+				0.62,
+				0.35,
+				0.62
+			],
+			"tris": 7252
+		},
+		"wooden_candlestick": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/wooden_candlestick/wooden_candlestick.gltf",
+			"role": "skip",
+			"size": [
+				0.1,
+				0.22,
+				0.1
+			],
+			"tris": 212992
+		},
+		"wooden_crate_01": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				-0.01,
+				0.01
+			],
+			"path": "res://assets/props/polyhaven/wooden_crate_01/wooden_crate_01.gltf",
+			"role": "crate",
+			"size": [
+				0.83,
+				0.35,
+				0.41
+			],
+			"tris": 6576
+		},
+		"wooden_crate_02": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				-0.01,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/wooden_crate_02/wooden_crate_02.gltf",
+			"role": "crate",
+			"size": [
+				0.53,
+				0.46,
+				1.17
+			],
+			"tris": 5176
+		},
+		"wooden_cutting_board": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/wooden_cutting_board/wooden_cutting_board.gltf",
+			"role": "tabletop",
+			"size": [
+				0.45,
+				0.04,
+				0.25
+			],
+			"tris": 3520
+		},
+		"wooden_display_shelves_01": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/wooden_display_shelves_01/wooden_display_shelves_01.gltf",
+			"role": "storage",
+			"size": [
+				0.37,
+				1.56,
+				1.08
+			],
+			"tris": 3174
+		},
+		"wooden_hammer_01": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				-0.12,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/wooden_hammer_01/wooden_hammer_01.gltf",
+			"role": "tool",
+			"size": [
+				0.11,
+				0.28,
+				0.02
+			],
+			"tris": 3617
+		},
+		"wooden_handle_saber": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				-0.1,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/wooden_handle_saber/wooden_handle_saber.gltf",
+			"role": "decor_floor",
+			"size": [
+				0.03,
+				0.94,
+				0.12
+			],
+			"tris": 4031
+		},
+		"wooden_ladder": {
+			"base": 1.0,
+			"centre": [
+				-0.01,
+				0.0,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/wooden_ladder/wooden_ladder.gltf",
+			"role": "tool",
+			"size": [
+				0.96,
+				1.33,
+				0.5
+			],
+			"tris": 8492
+		},
+		"wooden_ladder_02": {
+			"base": 1.0,
+			"centre": [
+				-0.04,
+				0.0,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/wooden_ladder_02/wooden_ladder_02.gltf",
+			"role": "tool",
+			"size": [
+				0.99,
+				1.72,
+				0.62
+			],
+			"tris": 6126
+		},
+		"wooden_lantern_01": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				-0.01,
+				0.01
+			],
+			"path": "res://assets/props/polyhaven/wooden_lantern_01/wooden_lantern_01.gltf",
+			"role": "lamp",
+			"size": [
+				0.22,
+				0.53,
+				0.23
+			],
+			"tris": 8321
+		},
+		"wooden_military_crate": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/wooden_military_crate/wooden_military_crate.gltf",
+			"role": "crate",
+			"size": [
+				1.24,
+				0.46,
+				0.52
+			],
+			"tris": 22986
+		},
+		"wooden_picnic_table": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				0.0,
+				0.01
+			],
+			"path": "res://assets/props/polyhaven/wooden_picnic_table/wooden_picnic_table.gltf",
+			"role": "table",
+			"size": [
+				2.24,
+				0.75,
+				3.02
+			],
+			"tris": 10210
+		},
+		"wooden_spoon": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				-0.02,
+				-0.05
+			],
+			"path": "res://assets/props/polyhaven/wooden_spoon/wooden_spoon.gltf",
+			"role": "tabletop",
+			"size": [
+				0.09,
+				0.03,
+				0.28
+			],
+			"tris": 6576
+		},
+		"wooden_stool_01": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/wooden_stool_01/wooden_stool_01.gltf",
+			"role": "chair",
+			"size": [
+				0.43,
+				0.44,
+				0.44
+			],
+			"tris": 10946
+		},
+		"wooden_stool_02": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/wooden_stool_02/wooden_stool_02.gltf",
+			"role": "chair",
+			"size": [
+				0.27,
+				0.18,
+				0.18
+			],
+			"tris": 11146
+		},
+		"wooden_table_02": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/wooden_table_02/wooden_table_02.gltf",
+			"role": "table",
+			"size": [
+				1.13,
+				0.8,
+				0.71
+			],
+			"tris": 196
+		},
+		"worn_metal_rack": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/worn_metal_rack/worn_metal_rack.gltf",
+			"role": "storage",
+			"size": [
+				0.92,
+				1.9,
+				0.6
+			],
+			"tris": 6372
+		},
+		"yellow_onion": {
+			"base": 1.0,
+			"centre": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"path": "res://assets/props/polyhaven/yellow_onion/yellow_onion.gltf",
+			"role": "tabletop",
+			"size": [
+				0.07,
+				0.09,
+				0.07
+			],
+			"tris": 5444
+		}
+	},
+	"note": "Generated by tools/assets/build_prop_catalog (do not edit by hand): every downloaded interior model, its role, size (m), centre (x, bottom y, z) and triangles."
+}

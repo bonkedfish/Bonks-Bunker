@@ -1,0 +1,21 @@
+{
+	"note": "What fit_outfits.py does to each clothing export. body: which body_<body>.fbx it is worn by. export: the MakeHuman export it starts from (default: the same name). garments: mesh = the clothing mesh in the export; made_for 'neutral' = the export's clothes were still fitted to MakeHuman's start-up body (D-212), 'own' = to this body; parts in dressing order, innermost first: pick = which piece ('sleeved' = the pieces with sleeves, 'rest' = everything not picked yet, or a UV rect [u0,v0,u1,v1], a 5th number = only below that share of the body's height), recipe = how that piece is fitted ('drop' = leave the piece out). A garment from a community pack: mesh = its new name, like = the clothing mesh in the export it is cloned from, mhclo = its file, diffuse / normal = its textures in makehuman_parts/textures.",
+	"recipes": {
+		"tee": {"drape": true, "subdivide": 1, "span": 12, "shoulder_in_m": 0.007, "shoulder_round": 5, "shoulder_cling": 0.1, "straight": 0.8, "gap_m": 0.005, "hem_gap_m": 0.007, "length_m": 0.055, "waist_scale": 1.05, "bend": 0.00005, "friction": 0.15, "smooth": 8, "collar_pin": 0.5, "cut_under_m": 0.045},
+		"trousers": {"drape": false, "gap_m": 0.004, "smooth": 2},
+		"shirt": {"drape": true, "subdivide": 0, "gap_m": 0.005, "hold": 0.04, "waist_scale": 0.92, "tuck_band_m": 0.13, "shoulder_in_m": 0.003, "shoulder_cling": 0.05, "bend": 0.0001, "smooth": 8, "collar_pin": 0.5},
+		"under_tee": {"drape": true, "subdivide": 1, "gap_m": 0.004, "hem_pin": 1.0, "smooth": 8, "collar_pin": 0.5},
+		"shoes": {"drape": false, "gap_m": 0.0, "smooth": 1},
+		"overalls": {"drape": false, "gap_m": 0.007, "smooth": 8, "cut_under_m": 0.025}
+	},
+	"outfits": {
+		"outfit_casual_female_avg": {"body": "female_avg", "garments": [{"mesh": "female_casualsuit01", "made_for": "neutral", "parts": [{"pick": "rest", "recipe": "trousers"}, {"pick": "sleeved", "recipe": "tee"}]}]},
+		"outfit_casual_female_heavy": {"body": "female_heavy", "garments": [{"mesh": "female_casualsuit01", "made_for": "neutral", "parts": [{"pick": "rest", "recipe": "trousers"}, {"pick": "sleeved", "recipe": "tee"}]}, {"mesh": "shoes01", "made_for": "neutral", "parts": [{"pick": "rest", "recipe": "shoes"}]}]},
+		"outfit_shorts_female_avg": {"body": "female_avg", "garments": [{"mesh": "female_casualsuit02", "made_for": "own", "parts": [{"pick": "rest", "recipe": "trousers"}, {"pick": "sleeved", "recipe": "tee", "change": {"length_m": 0.02, "gap_m": 0.006, "hem_gap_m": 0.01, "waist_scale": 1.09, "friction": 0.05}}]}]},
+		"outfit_shorts_female_heavy": {"body": "female_heavy", "garments": [{"mesh": "female_casualsuit02", "made_for": "neutral", "parts": [{"pick": "rest", "recipe": "trousers"}, {"pick": "sleeved", "recipe": "tee", "change": {"length_m": 0.02, "gap_m": 0.006, "hem_gap_m": 0.01, "waist_scale": 1.09, "friction": 0.05}}]}, {"mesh": "shoes01", "made_for": "neutral", "parts": [{"pick": "rest", "recipe": "shoes"}]}]},
+		"outfit_casual_male_avg": {"body": "male_avg", "garments": [{"mesh": "male_casualsuit01", "made_for": "own", "parts": [{"pick": [0.33, 0.0, 0.72, 1.0, 0.65], "recipe": "trousers"}, {"pick": "rest", "recipe": "shirt"}]}]},
+		"outfit_casual_male_heavy": {"body": "male_heavy", "garments": [{"mesh": "male_casualsuit01", "made_for": "own", "parts": [{"pick": [0.33, 0.0, 0.72, 1.0, 0.65], "recipe": "trousers"}, {"pick": "rest", "recipe": "shirt"}]}]},
+		"outfit_work_male_avg": {"body": "male_avg", "garments": [{"mesh": "male_worksuit01", "made_for": "own", "parts": [{"pick": "sleeved", "recipe": "under_tee"}, {"pick": "rest", "recipe": "overalls"}]}]},
+		"outfit_work_male_heavy": {"body": "male_heavy", "garments": [{"mesh": "male_worksuit01", "made_for": "own", "parts": [{"pick": "sleeved", "recipe": "under_tee"}, {"pick": "rest", "recipe": "overalls"}]}]}
+	}
+}

@@ -48,6 +48,10 @@ func _ready() -> void:
 	m._host_toggle()
 	await get_tree().physics_frame
 	_check("hopped on", m.net_riding)
+	await get_tree().create_timer(0.5).timeout
+	_check("D-205: gun put away, fists out (holding '%s', armed %s, first-person weapon '%s')" % [_p.weapons.net_weapon,
+		_p.weapons.net_armed, _p.viewmodel._weapon_id], str(_p.weapons.net_weapon) == "fists" and not _p.weapons.net_armed \
+		and str(_p.viewmodel._weapon_id) == "fists")
 	var ride := await _speed()
 	_check("speed walking %.1f m/s, riding %.1f m/s" % [walk, ride], ride > walk * 2.0)
 	Input.action_press("sprint")
@@ -62,13 +66,16 @@ func _ready() -> void:
 	await get_tree().create_timer(0.6).timeout
 	Input.action_release("fire")
 	await get_tree().create_timer(0.3).timeout
-	_check("no shooting while riding (mag %d -> %d)" % [mag0, _p.weapons.net_mag], _p.weapons.net_mag == mag0)
+	_check("no shooting while riding - a punch instead (mag %d -> %d)" % [mag0, _p.weapons.net_mag], _p.weapons.net_mag == mag0)
 	var b0 := m._level
 	await _speed()
 	_check("battery drains while rolling: %.2f -> %.2f (30 min per charge)" % [b0, m._level], m._level < b0 and b0 - m._level < 0.5)
 	_p.health.apply_damage(20.0, 99)
 	await get_tree().physics_frame
 	_check("20 damage knocks you off", not m.net_riding)
+	await get_tree().create_timer(0.6).timeout
+	_check("D-205: off the board the gun comes back ('%s', armed %s)" % [_p.weapons.net_weapon, _p.weapons.net_armed],
+		str(_p.weapons.net_weapon) != "fists" and _p.weapons.net_armed)
 	m._level = 50.0
 	m.net_battery = 50.0
 	_p.global_position = dock.global_position + Vector3(-1.2, 0.3, 0)

@@ -6,9 +6,10 @@
 # Depends on: HudIcons, EffectRules (effect names).
 extends Control
 
-const CHIP_H := 34.0
-const ICON := 22.0
-const GAP := 6.0
+const CHIP_H := 24.0  # D-207: about 30% smaller (was 34 / 22 / 6, text 18)
+const ICON := 15.0
+const GAP := 4.0
+const FONT := 13
 
 var _hp := 100.0
 var _food := 100
@@ -58,25 +59,25 @@ func _draw() -> void:
 	for id: String in _effects:  # effects get their own row above, so they never run into the weapon/ammo text
 		ex = _chip(ex, y - CHIP_H - GAP, id, "%ds" % int(_effects[id]), -1.0, HudIcons.color_of(id), true)
 	if _warn != "":
-		draw_string_outline(_font, Vector2(x + 4.0, y + CHIP_H * 0.68), _warn, HORIZONTAL_ALIGNMENT_LEFT, -1, 16, 5, Color(0, 0, 0, 0.9))
-		draw_string(_font, Vector2(x + 4.0, y + CHIP_H * 0.68), _warn, HORIZONTAL_ALIGNMENT_LEFT, -1, 16, Color(1.0, 0.55, 0.3))
+		draw_string_outline(_font, Vector2(x + 4.0, y + CHIP_H * 0.68), _warn, HORIZONTAL_ALIGNMENT_LEFT, -1, 12, 4, Color(0, 0, 0, 0.9))
+		draw_string(_font, Vector2(x + 4.0, y + CHIP_H * 0.68), _warn, HORIZONTAL_ALIGNMENT_LEFT, -1, 12, Color(1.0, 0.55, 0.3))
 
 
 # One chip at (x, y): backdrop, icon, value text, optional fill bar (fill < 0 = none) and highlight border.
 # Returns the x after it.
 func _chip(x: float, y: float, icon: String, text: String, fill: float, col: Color, highlight := false) -> float:
-	var tw := _font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, 18).x
-	var w := ICON + 14.0 + tw + 8.0
+	var tw := _font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, FONT).x
+	var w := ICON + 10.0 + tw + 6.0
 	var r := Rect2(x, y, w, CHIP_H)
 	draw_style_box(_bg, r)
 	if highlight:
 		draw_rect(r.grow(-1.0), Color(col, 0.9), false, 2.0)
-	HudIcons.draw(self, icon, Vector2(x + 6.0 + ICON * 0.5, y + CHIP_H * 0.5 - (2.0 if fill >= 0.0 else 0.0)), ICON)
-	var tx := x + ICON + 12.0
-	draw_string_outline(_font, Vector2(tx, y + CHIP_H * 0.66), text, HORIZONTAL_ALIGNMENT_LEFT, -1, 18, 4, Color(0, 0, 0, 0.85))
-	draw_string(_font, Vector2(tx, y + CHIP_H * 0.66), text, HORIZONTAL_ALIGNMENT_LEFT, -1, 18, Color(1, 1, 1))
+	HudIcons.draw(self, icon, Vector2(x + 4.0 + ICON * 0.5, y + CHIP_H * 0.5 - (1.5 if fill >= 0.0 else 0.0)), ICON)
+	var tx := x + ICON + 8.0
+	draw_string_outline(_font, Vector2(tx, y + CHIP_H * 0.66), text, HORIZONTAL_ALIGNMENT_LEFT, -1, FONT, 3, Color(0, 0, 0, 0.85))
+	draw_string(_font, Vector2(tx, y + CHIP_H * 0.66), text, HORIZONTAL_ALIGNMENT_LEFT, -1, FONT, Color(1, 1, 1))
 	if fill >= 0.0:
-		var bar := Rect2(x + 5.0, y + CHIP_H - 6.0, w - 10.0, 3.0)
+		var bar := Rect2(x + 4.0, y + CHIP_H - 4.5, w - 8.0, 2.0)
 		draw_rect(bar, Color(0, 0, 0, 0.6))
 		draw_rect(Rect2(bar.position, Vector2(bar.size.x * clampf(fill, 0.0, 1.0), bar.size.y)), col.lightened(0.15) if fill > 0.25 else Color(1.0, 0.3, 0.2))
 	return x + w + GAP

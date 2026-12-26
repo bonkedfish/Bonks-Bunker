@@ -1,0 +1,24 @@
+{
+	"note": "D-159 landmark silhouettes added by the map import (tools/map_import/skyline_builder.gd) on top of real OSM features: a steeple on each place of worship big enough to be a church, a belfry and cap on bell towers, tall silos with a cone top, water towers on legs, lattice radio masts. Each rule matches OSM tags (all listed tags must match; a value of '*' = any). Near detail goes into the cell's roof mesh and collision (no extra draw call); a cheap far version (far_sides) into the cell's far shell, so the silhouette shows from across town. An OSM 'height' tag wins over height_m; a steeple rises above_roof_m over the church's own roof (at least roof_m). extra_sources are read if present (skipped if the file is missing). Landmark footprints (skip_ways / exclusion circles) are left alone.",
+	"extra_sources": ["res://data/map/source/kearney_skyline.osm.json"],
+	"far_sides": 5,
+	"rules": [
+		{"id": "church_steeple", "match": {"amenity": "place_of_worship"}, "min_area_m2": 200.0, "kind": "steeple"},
+		{"id": "bell_tower", "match": {"tower:type": "bell_tower"}, "kind": "bell_tower"},
+		{"id": "silo", "match": {"man_made": "silo"}, "kind": "silo"},
+		{"id": "water_tower", "match": {"man_made": "water_tower"}, "kind": "water_tower"},
+		{"id": "mast", "match": {"man_made": "mast"}, "kind": "radio_tower"},
+		{"id": "communication_tower", "match": {"man_made": "tower", "tower:type": "communication"}, "kind": "radio_tower"}
+	],
+	"kinds": {
+		"steeple": {"tower_w_m": [3.2, 4.6], "roof_m": 6.0, "above_roof_m": [5.0, 8.0], "spire_m": [8.0, 12.0], "belfry_m": 2.4,
+			"color": [0.72, 0.68, 0.6], "belfry_color": [0.12, 0.11, 0.1], "spire_color": [0.3, 0.32, 0.3]},
+		"bell_tower": {"height_m": 22.0, "w_m": 5.0, "belfry_m": 3.0, "cap_m": 4.0,
+			"color": [0.6, 0.42, 0.34], "belfry_color": [0.1, 0.09, 0.08], "spire_color": [0.3, 0.36, 0.32]},
+		"silo": {"height_m": 14.0, "cap_m": 2.0, "sides": 14, "color": [0.66, 0.64, 0.6], "rust_color": [0.45, 0.3, 0.2]},
+		"water_tower": {"height_m": 36.0, "tank_r_m": 6.5, "tank_h_m": 7.0, "legs": 6, "leg_w_m": 0.55, "riser_r_m": 1.0,
+			"sides": 16, "color": [0.72, 0.73, 0.71], "leg_color": [0.5, 0.5, 0.48], "rust_color": [0.48, 0.32, 0.22]},
+		"radio_tower": {"height_m": 80.0, "base_w_m": 2.6, "top_w_m": 1.2, "section_m": 6.0, "leg_w_m": 0.22,
+			"color": [0.62, 0.3, 0.24], "alt_color": [0.75, 0.74, 0.72]}
+	}
+}

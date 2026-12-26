@@ -1,0 +1,229 @@
+{
+	"note": "D-193 single models from Poly Pizza, fetched by tools/assets/fetch_polypizza.tscn into assets/props/polypizza/<id>.glb (credits there in CREDITS.txt). Used through data/art/interior_props.json extra_models.",
+	"models": {
+		"pp_locker": {
+			"page": "https://poly.pizza/m/aGmZ4jQD2y",
+			"glb": "https://static.poly.pizza/ede85a90-fbe0-4a1a-a8d7-cd8dd56ee9b2.glb",
+			"title": "Locker",
+			"author": "J-Toastie",
+			"license": "CC-BY"
+		},
+		"pp_red_locker": {
+			"page": "https://poly.pizza/m/03FiPUcjhSl",
+			"glb": "https://static.poly.pizza/4ea04427-0173-41d4-94d1-ef2cfc819d4c.glb",
+			"title": "Red Locker",
+			"author": "TRASH - TANUKI",
+			"license": "CC-BY"
+		},
+		"pp_golf_cart": {
+			"page": "https://poly.pizza/m/cHsYy--qKC0",
+			"glb": "https://static.poly.pizza/b31a4271-8979-4da4-ba99-dfb7f7e71ae9.glb",
+			"title": "Golf cart",
+			"author": "Eric Wilson",
+			"license": "CC-BY"
+		},
+		"pp_piano": {
+			"page": "https://poly.pizza/m/7U-93vxPOER",
+			"glb": "https://static.poly.pizza/c217645d-d51f-4b36-8237-7bffe0e49029.glb",
+			"title": "Piano",
+			"author": "jeremy",
+			"license": "CC-BY"
+		},
+		"pp_container_shelf": {
+			"page": "https://poly.pizza/m/cvmkDWTTL8",
+			"glb": "https://static.poly.pizza/c320a3b0-1f89-4b23-9126-a084bc8d353c.glb",
+			"title": "Container Shelf",
+			"author": "MilkAndBanana",
+			"license": "CC0"
+		},
+		"pp_drawer": {
+			"page": "https://poly.pizza/m/8xZQEZL2w3",
+			"glb": "https://static.poly.pizza/cdfd3731-8e0a-46d6-bb00-11f64a90e03f.glb",
+			"title": "Drawer",
+			"author": "Quaternius",
+			"license": "CC0"
+		},
+		"pp_dumbbell": {
+			"page": "https://poly.pizza/m/PW9q10xh5g",
+			"glb": "https://static.poly.pizza/a9b5fb20-6ecb-4f20-996f-88743f2519da.glb",
+			"title": "Dumbbell",
+			"author": "CreativeTrio",
+			"license": "CC0"
+		},
+		"pp_computer": {
+			"page": "https://poly.pizza/m/2EHvZLax4Y3",
+			"glb": "https://static.poly.pizza/4fd289d6-e578-4466-863c-8f6f3a5e6a9d.glb",
+			"title": "Computer",
+			"author": "Poly by Google",
+			"license": "CC-BY"
+		},
+		"pp_office_chair": {
+			"page": "https://poly.pizza/m/UfKvrZBK6C",
+			"glb": "https://static.poly.pizza/ac2301f3-af86-435a-885a-d8f1a32f9f76.glb",
+			"title": "Office Chair",
+			"author": "Quaternius",
+			"license": "CC0"
+		},
+		"pp_treadmill": {
+			"page": "https://poly.pizza/m/9hYy4Zmk67",
+			"glb": "https://static.poly.pizza/3e287848-b63e-4856-9aa8-f42fc18f9226.glb",
+			"title": "Treadmill",
+			"author": "CreativeTrio",
+			"license": "CC0"
+		},
+		"pp_barbell": {
+			"page": "https://poly.pizza/m/S3myL1W9d7",
+			"glb": "https://static.poly.pizza/49e1f458-3b13-44da-9b54-230c8860a08e.glb",
+			"title": "Barbell",
+			"author": "J-Toastie",
+			"license": "CC-BY"
+		},
+		"pp_safe": {
+			"page": "https://poly.pizza/m/N4egHD2Vms",
+			"glb": "https://static.poly.pizza/79de7384-1cf1-4dcb-8d2a-282b3ec94a43.glb",
+			"title": "Safe",
+			"author": "CreativeTrio",
+			"license": "CC0"
+		},
+		"pp_bicycle": {
+			"page": "https://poly.pizza/m/19VoUuA2pcN",
+			"glb": "https://static.poly.pizza/6048701b-fa87-426b-9242-c786ca25fa3a.glb",
+			"title": "Bicycle",
+			"author": "Poly by Google",
+			"license": "CC-BY"
+		},
+		"pp_lawn_mower": {
+			"page": "https://poly.pizza/m/1pdSPagFCub",
+			"glb": "https://static.poly.pizza/53112885-4635-40f0-abf0-0356e2a8e490.glb",
+			"title": "Lawn mower",
+			"author": "Poly by Google",
+			"license": "CC-BY"
+		},
+		"pp_cooler": {
+			"page": "https://poly.pizza/m/2sX5RyEluoW",
+			"glb": "https://static.poly.pizza/3be22236-3c13-45e9-a275-0cd88fb66752.glb",
+			"title": "Blue Cooler, Closed",
+			"author": "S. Paul Michael",
+			"license": "CC-BY"
+		},
+		"pp_keg": {
+			"page": "https://poly.pizza/m/uaTAOcUXa4",
+			"glb": "https://static.poly.pizza/45a4421d-b266-4392-908f-472cc0db79d0.glb",
+			"title": "Keg",
+			"author": "Don Carson",
+			"license": "CC0"
+		},
+		"pp_first_aid": {
+			"page": "https://poly.pizza/m/Hp80p6148W",
+			"glb": "https://static.poly.pizza/41249676-0965-40df-8dd7-eee79dd9e6cf.glb",
+			"title": "First Aid Kit",
+			"author": "Quaternius",
+			"license": "CC0"
+		},
+		"pp_backpack": {
+			"page": "https://poly.pizza/m/2g9Jm7kvIU",
+			"glb": "https://static.poly.pizza/0d29cdc2-0baf-4bf7-835f-075b34c70b61.glb",
+			"title": "Backpack",
+			"author": "Quaternius",
+			"license": "CC0"
+		},
+		"pp_record_player": {
+			"page": "https://poly.pizza/m/4-d0cvpHjpS",
+			"glb": "https://static.poly.pizza/62d90933-fdf6-48df-a0e0-f79a0920fdc4.glb",
+			"title": "Record player",
+			"author": "Poly by Google",
+			"license": "CC-BY"
+		},
+		"pp_sewing_machine": {
+			"page": "https://poly.pizza/m/dwLFqHHYBxB",
+			"glb": "https://static.poly.pizza/537a5491-524f-4388-ac30-f5e76e36cab2.glb",
+			"title": "Sewing machine",
+			"author": "Poly by Google",
+			"license": "CC-BY"
+		},
+		"pp_gas_can": {
+			"page": "https://poly.pizza/m/bOjbK_rGqRA",
+			"glb": "https://static.poly.pizza/91d9002d-6382-4cd0-8eae-3961ca4f7357.glb",
+			"title": "Gas can",
+			"author": "Poly by Google",
+			"license": "CC-BY"
+		},
+		"pp_punching_bag": {
+			"page": "https://poly.pizza/m/aODw_lbKxQP",
+			"glb": "https://static.poly.pizza/90587b18-dc2a-4e7f-ab90-c20fd8fced09.glb",
+			"title": "Punching bag",
+			"author": "Poly by Google",
+			"license": "CC-BY"
+		},
+		"pp_punching_bag_b": {
+			"page": "https://poly.pizza/m/4VgbuuhY8j",
+			"glb": "https://static.poly.pizza/751254de-5536-472f-8565-8584bbd28ca8.glb",
+			"title": "Punching Bag",
+			"author": "Zsky",
+			"license": "CC-BY"
+		},
+		"pp_punching_bag_c": {
+			"page": "https://poly.pizza/m/asZNAvVX_7t",
+			"glb": "https://static.poly.pizza/6753f9af-0891-4768-91fd-0345268253b8.glb",
+			"title": "Punching Bag",
+			"author": "Jarlan Perez",
+			"license": "CC-BY"
+		},
+		"pp_atm": {
+			"page": "https://poly.pizza/m/p4U0tSF5WN",
+			"glb": "https://static.poly.pizza/8236cdb0-a301-4534-9000-0f8619225918.glb",
+			"title": "ATM",
+			"author": "J-Toastie",
+			"license": "CC-BY"
+		},
+		"pp_vending": {
+			"page": "https://poly.pizza/m/ZhziWexNWk",
+			"glb": "https://static.poly.pizza/152bc3fe-fb39-4f38-b464-3c5d1fdcad49.glb",
+			"title": "Vending Machine",
+			"author": "J-Toastie",
+			"license": "CC-BY"
+		},
+		"pp_vending_b": {
+			"page": "https://poly.pizza/m/0CX6wj64Swu",
+			"glb": "https://static.poly.pizza/f12c4236-7a2b-4b50-aa1f-fa2575fab9ae.glb",
+			"title": "Vending Machine",
+			"author": "Don Carson",
+			"license": "CC-BY"
+		},
+		"pp_boxing_gloves": {
+			"page": "https://poly.pizza/m/l2S6HNEpey",
+			"glb": "https://static.poly.pizza/85d9b6fb-50f8-4548-98f9-d889475f341d.glb",
+			"title": "Boxing Gloves",
+			"author": "Zsky",
+			"license": "CC-BY"
+		},
+		"dino_trex": {
+			"page": "https://poly.pizza/m/UYtneO5FpF",
+			"glb": "https://static.poly.pizza/34eed102-48f0-43dd-bc6f-ef7a6dfddfbb.glb",
+			"title": "T-Rex",
+			"author": "Quaternius",
+			"license": "CC0"
+		},
+		"dino_raptor": {
+			"page": "https://poly.pizza/m/cnlGH2UcDd",
+			"glb": "https://static.poly.pizza/c1f0c4cb-c84f-415c-8323-d8cb871a2126.glb",
+			"title": "Velociraptor",
+			"author": "Quaternius",
+			"license": "CC0"
+		},
+		"dino_triceratops": {
+			"page": "https://poly.pizza/m/IGvrUqGrRM",
+			"glb": "https://static.poly.pizza/6aa1f3ff-b9b3-4bb5-9d85-b2ffa514f0cc.glb",
+			"title": "Triceratops",
+			"author": "Quaternius",
+			"license": "CC0"
+		},
+		"dino_stegosaurus": {
+			"page": "https://poly.pizza/m/eFcNbOlpvl",
+			"glb": "https://static.poly.pizza/6f8f4ac6-f9e8-488d-97a8-220b9b2fd02a.glb",
+			"title": "Stegosaurus",
+			"author": "Quaternius",
+			"license": "CC0"
+		}
+	}
+}

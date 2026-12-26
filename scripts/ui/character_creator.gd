@@ -22,6 +22,13 @@ var _swatches: Dictionary = {}  # key -> ColorRect
 var _viewport: SubViewport
 var _pivot: Node3D
 var _preview: CharacterAnimator
+var _warm_task := -2  # session 12-11: -2 = not prepared yet, -1 = started (12-12: on the main thread, a body a frame)
+var prepare_ms := 0  # the longest single frame of _prepare so far (tests)
+var prepared := false  # every body built + the shown body's fits warmed (the loading screen waits for this; tests too)
+var bodies_built := false  # every body x outfit made
+var fit_ms := 0  # the longest single warm fit (tests)
+var _tried_body := false
+var _last_press := 0
 var _dragging := false
 var _rng := RandomNumberGenerator.new()
 
@@ -99,24 +106,40 @@ func _build_preview() -> Control:
 	_viewport.transparent_bg = true
 	_viewport.render_target_update_mode = SubViewport.UPDATE_WHEN_VISIBLE
 	frame.add_child(_viewport)
-	var env := WorldEnvironment.new()
+	var env := WorldEnvironment.new()  # D-168: daylight-like (sky ambient, filmic, key + cool fill + rim), not flat
 	env.environment = Environment.new()
 	env.environment.background_mode = Environment.BG_CLEAR_COLOR
-	env.environment.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
-	env.environment.ambient_light_color = Color(0.55, 0.55, 0.6)
+	var sky := Sky.new()
+	sky.sky_material = ProceduralSkyMaterial.new()
+	env.environment.sky = sky
+	env.environment.ambient_light_source = Environment.AMBIENT_SOURCE_SKY
+	env.environment.ambient_light_energy = 0.8
+	env.environment.tonemap_mode = Environment.TONE_MAPPER_FILMIC
 	_viewport.add_child(env)
 	var sun := DirectionalLight3D.new()
 	sun.rotation_degrees = Vector3(-35, 30, 0)
-	sun.light_energy = 1.2
+	sun.light_energy = 1.3
+	sun.light_color = Color(1.0, 0.95, 0.88)
 	_viewport.add_child(sun)
+	var fill := DirectionalLight3D.new()
+	fill.rotation_degrees = Vector3(-10, -60, 0)
+	fill.light_energy = 0.35
+	fill.light_color = Color(0.75, 0.82, 1.0)
+	_viewport.add_child(fill)
+	var rim := DirectionalLight3D.new()
+	rim.rotation_degrees = Vector3(-20, 170, 0)
+	rim.light_energy = 0.6
+	_viewport.add_child(rim)
 	var cam := Camera3D.new()
 	var eye := Vector3(0, 1.05, 3.1)
 	cam.transform = Transform3D(Basis.looking_at(Vector3(0, 0.95, 0) - eye), eye)  # look_at needs the tree; this doesn't
 	cam.fov = 38.0
 	_viewport.add_child(cam)
 	_pivot = Node3D.new()
+	_pivot.rotation.y = PI  # face the camera to start with (models face -Z)
 	_viewport.add_child(_pivot)
 	_preview = CharacterAnimator.new()
+	_preview.keep_models = true  # session 12-11: arrow presses swap only what changed
 	_pivot.add_child(_preview)
 	return frame
 
@@ -155,6 +178,7 @@ func open(player: Node, char_name := "", start_look := {}) -> void:
 	_player = player
 	_field.text = char_name
 	_set_look(AppearanceRules.sanitize(start_look) if not start_look.is_empty() else AppearanceRules.random_look(_rng))
+	_prepare()
 	show()
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	_field.grab_focus()
@@ -171,6 +195,9 @@ func submit(typed := "") -> void:
 
 
 func _step(key: String, dir: int) -> void:
+	_last_press = Time.get_ticks_msec()
+	if key == "body" or key == "outfit":
+		_tried_body = true  # D-204: now warm the other bodies' fits (_prepare)
 	var opts := AppearanceRules.choices(key, look)
 	var i := opts.find(look[key])
 	var next := look.duplicate()
@@ -205,3 +232,74 @@ func _on_preview_input(event: InputEvent) -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if visible and event.is_action_pressed("ui_cancel"):
 		get_viewport().set_input_as_handled()  # no pause menu over the creator
+
+
+# Session 12-11: everything an arrow press can ask for, made once when the creator first opens - every body x
+# outfit built and kept (the preview swaps between them), the hair sources read, and the hair / hat / extra fits
+# computed. 12-12: no longer on a worker thread - it held CharacterFit.mutex while loading hat / goggle models, and a
+# player being dressed on the main thread meanwhile waited on that mutex: joining clients froze for seconds or for
+# good (D-186). 12-19: spread over frames - one body a frame (the preview put straight back to the current look in
+# the same frame, so nothing flickers), then the fits a dress at a time in a 4 ms budget - and only while the creator
+# is open (it opens under the loading screen, where building it all at once froze the screen for ~5 s; the loading
+# screen now stays up until the bodies are built and - D-204 - the shown body's fits warmed, so the creator spins
+# smoothly; other bodies' fits wait until the player tries another body).
+func _prepare() -> void:
+	if _warm_task != -2:
+		return
+	_warm_task = -1
+	var start: Dictionary = look.duplicate()
+	prepare_ms = 0
+	var looks: Array = []
+	for b: Variant in AppearanceRules.choices("body", start):
+		var l: Dictionary = start.duplicate()
+		l.body = b
+		for o: Variant in AppearanceRules.choices("outfit", l):
+			l.outfit = o
+			looks.append(l.duplicate())
+	for l: Dictionary in looks:
+		await get_tree().process_frame
+		if not visible:
+			return
+		var t0 := Time.get_ticks_msec()
+		_preview.set_model(AppearanceRules.model_of(l), false, AppearanceRules.dress(l))
+		_set_look(look)  # back to what is on show (a kept body: a cheap swap)
+		prepare_ms = maxi(prepare_ms, Time.get_ticks_msec() - t0)  # tests: the worst single frame
+	bodies_built = true
+	var dresses: Array = []
+	for h: Variant in AppearanceRules.choices("hair", start):
+		for k: String in ["hat", "extra"]:
+			for v: Variant in AppearanceRules.choices(k, start):
+				var l: Dictionary = start.duplicate()
+				l.hair = h
+				l[k] = v
+				dresses.append(AppearanceRules.dress(l))
+	await get_tree().process_frame
+	if not visible:
+		return
+	_preview.load_parts(dresses)
+	# D-204: the body on show first, behind the loading screen (the loading screen waits for this much: `prepared`);
+	# the other bodies' fits only once the player tries another body - warming all eight added ~5 s to every load-in.
+	var t := Time.get_ticks_usec()
+	var m0: Node3D = _preview._model
+	for d: Dictionary in dresses:
+		var budget := 30000 if get_tree().get_first_node_in_group("loading_screen") else 4000
+		if Time.get_ticks_usec() - t > budget:
+			await get_tree().process_frame
+			t = Time.get_ticks_usec()
+		if not visible or not is_instance_valid(m0):
+			return
+		var f0 := Time.get_ticks_msec()
+		CharacterAnimator.warm_fits(m0, [d])
+		fit_ms = maxi(fit_ms, Time.get_ticks_msec() - f0)
+	prepared = true
+	while visible and not _tried_body:
+		await get_tree().process_frame
+	for m: Node3D in _preview.kept_models():
+		for d: Dictionary in dresses:
+			# a single fit can take 250 ms: only while the player isn't pressing anything (idle 1.5 s)
+			while visible and (Time.get_ticks_usec() - t > 4000 or Time.get_ticks_msec() - _last_press < 1500):
+				await get_tree().process_frame
+				t = Time.get_ticks_usec()
+			if not visible or not is_instance_valid(m):
+				return
+			CharacterAnimator.warm_fits(m, [d])

@@ -1,0 +1,14 @@
+{
+	"note": "D-160 ground clutter and farmland, placed by the map import (tools/map_import/ground_nature.gd, after the buildings and vegetation, own seed per cell so nothing already placed moves). litter: per-cell counts of twigs / rocks / dead-grass patches in open ground; under each tree (not bushes) leaf litter with leaf_chance and a fallen branch with branch_chance; D-161 plus autumn_litter_per_tree drifts of autumn_litter (only drawn in autumn) under deciduous trees. fields: cells with at most rural_max_buildings buildings are farmland - split into square_m squares, each one corn / soy / fallow by weight; rows row_spacing_m apart run N-S or E-W per square, row strips (vegetation.json plants corn / soy, plus their *_far strips) only where the ground is clear of roads (road_clear_m), buildings (building_clear_m), water and landmarks; weedy edges (edge_plants every edge_step_m) round every square; windbreak tree lines (farm mix) on windbreak_chance of squares; a center-pivot irrigation line (towers every span_m, length up to arm_m) on pivot_chance of crop squares; an abandoned tractor at the edge of tractor_chance of squares. Pivots and tractors are built into the cell's roof mesh + building collision (no extra draw call).",
+	"litter": {"twigs": 40, "rocks": 25, "dead_grass_patches": 8, "patch_size": [4, 9], "patch_radius_m": 5.0,
+		"leaf_chance": 0.5, "leaves_per_tree": [2, 4], "leaf_ring_m": [0.8, 3.5], "branch_chance": 0.15, "clear_m": 0.6,
+		"autumn_litter_per_tree": [3, 6], "autumn_ring_m": [0.5, 5.0]},
+	"fields": {"rural_max_buildings": 2, "square_m": 128.0, "edge_margin_m": 4.0, "row_spacing_m": 1.5,
+		"crops": {"corn": 45, "soy": 35, "fallow": 20}, "far": {"corn": "corn_far", "soy": "soy_far"},
+		"road_clear_m": 7.0, "building_clear_m": 20.0, "edge_plants": ["tall_grass", "dead_grass", "wildflowers"], "edge_step_m": 3.0,
+		"edge_chance": 0.6, "windbreak_chance": 0.3, "windbreak_step_m": 6.5},
+	"pivot": {"pivot_chance": 0.5, "arm_m": 58.0, "span_m": 18.0, "pipe_h_m": 3.8, "sag_m": 1.1, "leg_spread_m": 1.8,
+		"pipe_w_m": 0.22, "leg_w_m": 0.14, "wheel_d_m": 1.1, "color": [0.6, 0.62, 0.6], "rust_color": [0.45, 0.32, 0.22]},
+	"tractor": {"tractor_chance": 0.12, "paints": [[0.55, 0.16, 0.12], [0.22, 0.38, 0.2], [0.62, 0.5, 0.2]], "fade": 0.45,
+		"rust_color": [0.42, 0.28, 0.18], "tyre_color": [0.08, 0.08, 0.08]}
+}

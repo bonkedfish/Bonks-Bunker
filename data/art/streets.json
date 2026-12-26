@@ -1,8 +1,11 @@
 {
 	"textures_dir": "res://assets/textures",
-	"ground": {"texture": "grass_dry", "tile_m": 3.0, "tint": [1.0, 1.0, 1.0], "variation": 0.25,
+	"ground": {"texture": "grass_dry", "tile_m": 3.0, "tint": [0.7, 0.72, 0.54], "variation": 0.25,
+		"mottle": {"note": "D-166 (user: the ground looked unreal) tint above pulled the pink-beige photo toward olive straw; mottle = clump light / dark swing (mottle_m across), green_mottle = how green the greener patches get (green_mottle_m across, green_tint)", "mottle": 0.55, "mottle_m": 1.6, "green_mottle": 0.9, "green_mottle_m": 9.0, "green_tint": [0.72, 1.0, 0.55]},
 		"layers": {"grass2": "grass_dirt", "grass2_tile_m": 4.0, "grass2_amount": 0.4, "dirt": "dirt", "dirt_tile_m": 3.0,
 			"dirt_amount": 0.12, "patch_m": 24.0, "slope_dirt": 0.3, "layer_tint": [1.0, 1.0, 1.0]},
+		"mud": {"note": "D-136: bare dirt patches as mud - damp = how muddy with no rain, wetter in rain (shaders/ground.gdshader)", "color": [0.23, 0.17, 0.11], "damp": 0.25},
+		"shoulder": {"note": "D-141: worn edge of the ground beside paving - a band of gravel, then trampled dirt (shaders/ground.gdshader; needs the D-141 cell bake for the distance-to-paving vertex colour)", "texture": "gravel_shoulder", "tile_m": 2.5, "width_m": 0.9, "dirt_m": 1.0, "tint": [0.72, 0.7, 0.66]},
 		"far": {"start_m": 20.0, "end_m": 90.0, "tile_mult": 7.0, "amount": 0.8, "macro_m": 70.0, "macro": 0.35, "macro_hue": 0.25}},
 	"pitched_roof": {"texture": "roof_shingles", "tile_m": 2.0},
 	"surfaces": {
@@ -21,10 +24,13 @@
 	"default_surface": {"drivable": "asphalt", "alley": "gravel", "service": "concrete", "path": "sidewalk"},
 	"centre_line": {"primary": 1.0, "secondary": 1.0, "tertiary": 0.5},
 	"line_wear": 0.55,
+	"paint_chips": 0.35,
 	"decay": {"note": "D-115: five years abandoned. Each surface's 'decay' sets street_surface.gdshader's abandonment uniforms (missing = 0 = off); edge_texture is the dirt/gravel drifted onto edges and showing in potholes.",
 		"edge_texture": "gravel_shoulder", "edge_tile_m": 2.5, "weed_color": [0.3, 0.34, 0.13]},
 	"sidewalk_kinds": ["residential", "living_street", "tertiary", "secondary", "primary"],
 	"sidewalk": {"parkway_m": 2.0, "width_m": 1.5, "lift_m": 0.1, "curb_height_m": 0.15, "curb_width_m": 0.15},
 	"intersection_min_angle_deg": 30.0,
-	"intersection_margin_m": 1.0
+	"intersection_margin_m": 1.0,
+	"terrain_sink": {"note": "D-134: the visible ground mesh (not its collider) drops depth_m under every road, curb, sidewalk and path, plus pad_m round them, so the ground never shows through the road. D-166: skirt_m - every paving edge (curb back, both sidewalk edges, bare road / path edges) has a face down to skirt_m below the ground, so standing beside it there is no gap under the slab; depth 0.3 -> 0.22 and pad 0.75 -> 0.3 make the dip beside the paving shallower and narrower.", "depth_m": 0.22, "pad_m": 0.3, "skirt_m": 0.35},
+	"solid": {"note": "D-214 (tools/map_import/solid_ground.gd): roads, curbs, sidewalks and paint are solid as drawn. run = metres of ramp per metre of height at every edge (3 = 18 deg; nobody can step up), at most max_run_m long; paint_run = the same for painted surfaces (golf greens, worn paths: a ball or disc rolls over the edge); bank_drop_m = the earth banked against a slab ends this much under its top", "run": 3.0, "paint_run": 10.0, "max_run_m": 1.2, "bank_drop_m": 0.015}
 }

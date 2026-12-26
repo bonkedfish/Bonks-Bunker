@@ -9,6 +9,8 @@
 class_name MeepoRider
 extends Node3D
 
+const DECK_TOP_M := 0.115  # over the board's own origin
+
 var net_riding := false
 var net_battery := 100.0
 var _level := 100.0  # host: exact battery level; net_battery publishes it in 0.5 steps

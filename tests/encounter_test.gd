@@ -128,7 +128,7 @@ func _sites() -> void:
 	for id: String in cases:
 		var slot: int = _enc.debug_force(id, _me)
 		_check(slot >= 0, "force-open '%s'" % id)
-		await _wait(0.4)
+		await _wait(1.5)  # D-216 the person comes once its files are read
 		var site: Node = _enc.sites.get(slot)
 		_check(site != null, "'%s' built a site" % id)
 		if site == null:
@@ -152,7 +152,7 @@ func _sites() -> void:
 
 func _actions() -> void:
 	var slot: int = _enc.debug_force("pool_champion", _me)
-	await _wait(0.4)
+	await _wait(1.5)
 	var site: Node = _enc.sites.get(slot)
 	var npc: Node = site.get_node_or_null("Npc") if site else null
 	_check(npc != null, "Fast Eddie is at his table")
@@ -169,7 +169,7 @@ func _actions() -> void:
 	_enc.host_close(slot)
 	# the toll: paying it closes the roadblock
 	slot = _enc.debug_force("roadblock", _me)
-	await _wait(0.4)
+	await _wait(1.5)
 	site = _enc.sites.get(slot)
 	npc = site.get_node_or_null("Npc") if site else null
 	if npc:

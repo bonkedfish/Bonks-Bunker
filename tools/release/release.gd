@@ -9,7 +9,8 @@
 # release.json "force_version" rebuilds THAT version instead of picking the next one: if the release already
 # exists its assets are replaced (gh release upload --clobber) and its notes are left alone, which is how a
 # broken build gets fixed without burning a version number. Clear force_version afterwards.
-# Log: tests/_look/release_result.txt.
+# The page text: data/release/notes/<version>.md (if there is one), then the install commands with this release's file names.
+# Log: tests/_look/release_result.txt (written after every step).
 # Depends on: data/release/release.json, export_presets.cfg (a "Windows Desktop" and a "macOS" preset),
 # Godot export templates, Git and GitHub CLI (gh, logged in) on this PC.
 extends Node
@@ -94,11 +95,15 @@ func _run() -> bool:
 
 	var exists: bool = int(_exec(_gh, ["release", "view", ver]).code) == 0
 	var args: Array = []
+	var notes := out_dir + "/notes.md"  # a file: the hand-written part has quotes, which the Windows command line breaks
+	var nf := FileAccess.open(notes, FileAccess.WRITE)
+	nf.store_string(FileAccess.get_file_as_string("res://data/release/notes/%s.md" % ver) + "\n" + _notes(ver, exe, assets))
+	nf.close()
 	if exists:  # the release is already up: swap its files, leave its title and notes as they are
 		args = ["release", "upload", ver, "--clobber"]
 	else:
 		args = ["release", "create", ver, "--target", "main", "--prerelease",
-			"--title", "%s %s" % [cfg.title, ver], "--notes", _notes(ver, exe, assets)]
+			"--title", "%s %s" % [cfg.title, ver], "--notes-file", notes]
 	args.append_array(Array(assets))
 	var t0 := Time.get_ticks_msec()
 	var r := _exec(_gh, args)
@@ -392,11 +397,16 @@ func _mb(path: String) -> float:
 func _say(s: String) -> void:
 	print("RELEASE: " + s)
 	_log.append(s)
+	_write_log()
 
 
-func _done() -> void:
+func _write_log() -> void:
 	DirAccess.make_dir_recursive_absolute("res://tests/_look")
 	var f := FileAccess.open("res://tests/_look/release_result.txt", FileAccess.WRITE)
 	f.store_string("\n".join(_log))
 	f.close()
+
+
+func _done() -> void:
+	_write_log()
 	get_tree().quit()

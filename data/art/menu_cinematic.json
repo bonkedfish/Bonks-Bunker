@@ -1,0 +1,152 @@
+{
+	"note": "D-195 main-menu background (scripts/ui/menu_cinematic.gd): the camera orbits one landmark per shot, slowly, then fades to black and moves on. at = landmark node name; radius / height (m above the ground there) / look_y (m above the landmark origin); deg = start and end of the orbit (0 = north, clockwise); hour = time of day for the shot. fade_s = fade in / out, settle_s = most time to wait in black for the map around the shot to load.",
+	"fade_s": 1.6,
+	"settle_s": 6.0,
+	"shuffle": true,
+	"shots": [
+		{
+			"at": "archway",
+			"radius": 95,
+			"height": 30,
+			"look_y": 18,
+			"deg": [
+				200,
+				238
+			],
+			"seconds": 16,
+			"hour": 18.4
+		},
+		{
+			"at": "chillers_hq",
+			"radius": 115,
+			"height": 32,
+			"look_y": 6,
+			"deg": [
+				120,
+				150
+			],
+			"seconds": 14,
+			"hour": 9.0
+		},
+		{
+			"at": "cope_stadium",
+			"radius": 110,
+			"height": 35,
+			"look_y": 5,
+			"deg": [
+				10,
+				45
+			],
+			"seconds": 16,
+			"hour": 17.6
+		},
+		{
+			"at": "kearney_high",
+			"radius": 160,
+			"height": 45,
+			"look_y": 6,
+			"deg": [
+				300,
+				330
+			],
+			"seconds": 14,
+			"hour": 14.5
+		},
+		{
+			"at": "centennial_pool",
+			"radius": 45,
+			"height": 14,
+			"look_y": 0,
+			"deg": [
+				60,
+				95
+			],
+			"seconds": 13,
+			"hour": 13.0
+		},
+		{
+			"at": "big_apple",
+			"radius": 75,
+			"height": 24,
+			"look_y": 5,
+			"deg": [
+				160,
+				190
+			],
+			"seconds": 14,
+			"hour": 19.2
+		},
+		{
+			"at": "brix",
+			"radius": 45,
+			"height": 12,
+			"look_y": 5,
+			"deg": [
+				80,
+				110
+			],
+			"seconds": 14,
+			"hour": 16.5
+		},
+		{
+			"at": "yanney_tower",
+			"radius": 60,
+			"height": 20,
+			"look_y": 12,
+			"deg": [
+				220,
+				260
+			],
+			"seconds": 15,
+			"hour": 10.0
+		},
+		{
+			"at": "country_club",
+			"radius": 80,
+			"height": 22,
+			"look_y": 4,
+			"deg": [
+				30,
+				60
+			],
+			"seconds": 14,
+			"hour": 15.0
+		},
+		{
+			"at": "merryman",
+			"radius": 55,
+			"height": 18,
+			"look_y": 6,
+			"deg": [
+				250,
+				280
+			],
+			"seconds": 13,
+			"hour": 11.0
+		},
+		{
+			"at": "rv_park",
+			"radius": 70,
+			"height": 20,
+			"look_y": 2,
+			"deg": [
+				100,
+				130
+			],
+			"seconds": 13,
+			"hour": 18.8
+		},
+		{
+			"at": "bonk_house",
+			"radius": 35,
+			"height": 10,
+			"look_y": 3,
+			"deg": [
+				150,
+				185
+			],
+			"seconds": 14,
+			"hour": 20.2
+		}
+	]
+}

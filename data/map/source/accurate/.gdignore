@@ -1,0 +1,1 @@
+# D-197: raw LiDAR / NAIP / OSM downloads for tools/map_import/accurate (read by Python, not Godot) - keep them out of the import and the pck.

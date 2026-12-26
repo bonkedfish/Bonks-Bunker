@@ -3,7 +3,7 @@
 	"display_name": "Cone King Randy",
 	"dialogue_tree": "odd_cone_king_talk",
 	"bark_prefix": "enccone_",
-	"model": "ubc_punk_f",
+	"model": "ev_cone_king",
 	"talk_range": 3.2,
 	"subtitle_range": 18.0,
 	"greet_range": 12.0,

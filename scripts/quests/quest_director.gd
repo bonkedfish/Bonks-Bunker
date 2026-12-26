@@ -3,10 +3,11 @@
 # it changes (and to a peer when it joins). Host: host_set_flag / host_add_count (dialogue nodes, boss deaths, kill
 # counters), and twice a second it checks the watched objectives: "reach_m" (a living player near the objective's
 # landmark point) and "have" (a player carrying the items). When a quest's objectives are all met the host hands the
-# reward to every player, sets "<quest>_done" (which starts the next quests) and announces it; new quests and
+# reward and its caps (D-156) to every player, sets "<quest>_done" (which starts the next quests) and announces it; new quests and
 # finished objectives are announced as HUD toasts on every peer. Saved as world.quests (flags) by SaveDirector.
 # Every peer: `flags` + flags_changed for the quest book, HUD tracker and NPCs; objective_position() for markers.
 # Depends on: QuestRules, Players (group "players": inventory, health), Landmarks node, HUD (group "hud").
+# An objective's "who" (a companion id) puts the marker on him while he is away from home (D-217).
 # An objective's "at" is { landmark, offset } or { map: [x, z] }; "reach_m" is measured flat, ignoring height.
 extends Node
 
@@ -19,6 +20,9 @@ var flags: Dictionary = {}
 
 var _timer := 0.0
 var _landmarks: Node
+var _companions: Node:
+	get:
+		return get_tree().get_first_node_in_group("companion_director")
 
 
 func _ready() -> void:
@@ -38,6 +42,23 @@ func host_set_flag(flag: String) -> void:
 func host_add_count(flag: String, n := 1) -> void:
 	if flag != "" and multiplayer.is_server():
 		_host_change(flag, int(flags.get(flag, 0)) + n)
+
+
+# Several at once, also back to 0 (companions, D-217). One sync, new quests announced as usual.
+func host_set_flags(values: Dictionary) -> void:
+	if not multiplayer.is_server():
+		return
+	var before := flags.duplicate()
+	for f: String in values:
+		flags[f] = int(values[f])
+	if flags.hash() == before.hash():
+		return
+	_host_settle(before, true)
+	_sync.rpc(flags)
+
+
+func host_announce(text: String) -> void:
+	_announce.rpc(text)
 
 
 func host_save_state() -> Dictionary:
@@ -73,10 +94,13 @@ func _host_settle(before: Dictionary, announce: bool) -> void:
 				flags[id + "_done"] = 1
 				changed = true
 				var reward: Dictionary = q.get("reward", {})
+				var caps := QuestRules.caps(q)  # D-156 paid by the host to every player in the party
 				for p in get_tree().get_nodes_in_group("players"):
 					if p.peer_id > 0:
 						for item: String in reward:
 							p.inventory.host_add(item, int(reward[item]))
+						if caps > 0:
+							p.inventory.host_add("bottle_cap", caps)
 	if not announce:
 		return
 	for id: String in QuestRules.order():
@@ -84,7 +108,8 @@ func _host_settle(before: Dictionary, announce: bool) -> void:
 		var was := QuestRules.status(q, before)
 		var now := QuestRules.status(q, flags)
 		if now == QuestRules.Status.DONE and was != QuestRules.Status.DONE:
-			_announce.rpc("QUEST COMPLETE:  %s" % q.name)
+			var caps := QuestRules.caps(q)
+			_announce.rpc("QUEST COMPLETE:  %s%s" % [q.name, "   +%d caps" % caps if caps > 0 else ""])
 		elif now == QuestRules.Status.ACTIVE and was == QuestRules.Status.LOCKED:
 			_announce.rpc("NEW QUEST:  %s   (J = quest book)" % q.name)
 		elif now == QuestRules.Status.ACTIVE and QuestRules.current(q, flags) != QuestRules.current(q, before):
@@ -128,6 +153,10 @@ func _on_peer_connected(id: int) -> void:
 
 # World position of an objective's "at" (landmark origin + offset, or a raw map [x, z]), or Vector3.INF if none.
 func objective_position(o: Dictionary) -> Vector3:
+	if o.has("who"):  # D-217 a companion who isn't at home: the marker is on him
+		var c: Node3D = _companions.body(str(o.who)) if _companions else null
+		if c and c.mode != CompanionRules.Mode.HOME:
+			return c.global_position
 	if not o.has("at"):
 		return Vector3.INF
 	if o.at.has("map"):  # D-105: encounter / oddity objectives sit at map coordinates, not at a landmark

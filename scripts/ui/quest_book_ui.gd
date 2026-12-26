@@ -205,8 +205,11 @@ func _show_selected() -> void:
 			else:
 				t += "  [ ]  %s\n" % text
 		var reward: Dictionary = q.get("reward", {})
-		if not reward.is_empty():
+		var caps := QuestRules.caps(q)  # D-156
+		if not reward.is_empty() or caps > 0:
 			var parts := PackedStringArray()
+			if caps > 0:
+				parts.append("%d caps" % caps)
 			for item: String in reward:
 				parts.append("%d x %s" % [int(reward[item]), ItemDB.get_item(item).get("name", item)])
 			t += "\n[color=#b0a070]REWARD (each player)[/color]\n  %s\n" % ", ".join(parts)

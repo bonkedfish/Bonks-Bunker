@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" path="res://scenes/loot_container.tscn" id="2_container"]
 [ext_resource type="PackedScene" path="res://scenes/workbench.tscn" id="3_workbench"]
 [ext_resource type="Script" path="res://scripts/world/meepo_dock.gd" id="4_meepo_dock"]
+[ext_resource type="Script" path="res://scripts/world/bunk_bed.gd" id="5_bunk_bed"]
 
 [sub_resource type="StandardMaterial3D" id="Mat_concrete"]
 albedo_color = Color(0.5, 0.5, 0.48, 1)
@@ -484,19 +485,11 @@ transform = Transform3D(1.000000, -0.000000, 0, 0.000000, 1.000000, 0, 0, 0, 1, 
 [node name="Shape" type="CollisionShape3D" parent="BunkLow_42"]
 shape = SubResource("Shape_30")
 
-[node name="Mesh" type="MeshInstance3D" parent="BunkLow_42"]
-mesh = SubResource("Mesh_31")
-surface_material_override/0 = SubResource("Mat_fabric")
-
 [node name="BunkHigh_43" type="StaticBody3D" parent="."]
 transform = Transform3D(1.000000, -0.000000, 0, 0.000000, 1.000000, 0, 0, 0, 1, -5.900, -2.500, -3.600)
 
 [node name="Shape" type="CollisionShape3D" parent="BunkHigh_43"]
 shape = SubResource("Shape_32")
-
-[node name="Mesh" type="MeshInstance3D" parent="BunkHigh_43"]
-mesh = SubResource("Mesh_33")
-surface_material_override/0 = SubResource("Mat_fabric")
 
 [node name="BunkPost_44" type="StaticBody3D" parent="."]
 transform = Transform3D(1.000000, -0.000000, 0, 0.000000, 1.000000, 0, 0, 0, 1, -4.950, -3.150, -3.200)
@@ -504,19 +497,11 @@ transform = Transform3D(1.000000, -0.000000, 0, 0.000000, 1.000000, 0, 0, 0, 1, 
 [node name="Shape" type="CollisionShape3D" parent="BunkPost_44"]
 shape = SubResource("Shape_34")
 
-[node name="Mesh" type="MeshInstance3D" parent="BunkPost_44"]
-mesh = SubResource("Mesh_35")
-surface_material_override/0 = SubResource("Mat_metal")
-
 [node name="BunkLow_45" type="StaticBody3D" parent="."]
 transform = Transform3D(1.000000, -0.000000, 0, 0.000000, 1.000000, 0, 0, 0, 1, -5.900, -3.775, 3.600)
 
 [node name="Shape" type="CollisionShape3D" parent="BunkLow_45"]
 shape = SubResource("Shape_30")
-
-[node name="Mesh" type="MeshInstance3D" parent="BunkLow_45"]
-mesh = SubResource("Mesh_31")
-surface_material_override/0 = SubResource("Mat_fabric")
 
 [node name="BunkHigh_46" type="StaticBody3D" parent="."]
 transform = Transform3D(1.000000, -0.000000, 0, 0.000000, 1.000000, 0, 0, 0, 1, -5.900, -2.500, 3.600)
@@ -524,19 +509,20 @@ transform = Transform3D(1.000000, -0.000000, 0, 0.000000, 1.000000, 0, 0, 0, 1, 
 [node name="Shape" type="CollisionShape3D" parent="BunkHigh_46"]
 shape = SubResource("Shape_32")
 
-[node name="Mesh" type="MeshInstance3D" parent="BunkHigh_46"]
-mesh = SubResource("Mesh_33")
-surface_material_override/0 = SubResource("Mat_fabric")
-
 [node name="BunkPost_47" type="StaticBody3D" parent="."]
 transform = Transform3D(1.000000, -0.000000, 0, 0.000000, 1.000000, 0, 0, 0, 1, -4.950, -3.150, 4.000)
 
 [node name="Shape" type="CollisionShape3D" parent="BunkPost_47"]
 shape = SubResource("Shape_34")
 
-[node name="Mesh" type="MeshInstance3D" parent="BunkPost_47"]
-mesh = SubResource("Mesh_35")
-surface_material_override/0 = SubResource("Mat_metal")
+[node name="BunkBedA" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.9, -4.0, -3.6)
+script = ExtResource("5_bunk_bed")
+
+[node name="BunkBedB" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.9, -4.0, 3.6)
+script = ExtResource("5_bunk_bed")
+guard_side = -1
 
 [node name="Shelf_48" type="StaticBody3D" parent="."]
 transform = Transform3D(1.000000, -0.000000, 0, 0.000000, 1.000000, 0, 0, 0, 1, 6.600, -3.000, 3.200)

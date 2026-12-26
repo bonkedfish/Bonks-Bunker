@@ -1,0 +1,159 @@
+{
+	"note": "D-217 fights of a quest: hold a place against waves; shape in scripts/quests/quest_waves.gd.",
+	"fights": {
+		"dorn_broadcast": {"requires": ["sq_dorn_on"], "at": {"landmark": "bunge_elevator", "offset": [11.0, 0.05, -12.0]}, "start_m": 70.0, "wake_m": 130.0, "lead_s": 40.0, "per_player": 0.45, "max_enemies": 26, "spots": [[16, 0, 42], [23, 0, -44], [20, 0, 38], [19, 0, -41], [41, 0, -2], [12, 0, 46], [27, 0, -47]], "waves": [{"zombie_shambler": 6, "zombie_runner": 2}, {"zombie_shambler": 5, "zombie_runner": 3, "suit_guard": 2}, {"suit_guard": 3, "suit_retriever": 2, "zombie_runner": 3, "zombie_bloater": 1}], "pause_s": 6.0, "wave_max_s": 180.0, "flag": "sq_dorn_held", "broadcast": {"seconds": 135.0, "jam_m": 7.0, "mast": [4.4, 57.3, -39.3], "npc": "dorn"}, "start_say": "The mast is warming up: about forty seconds. The cable box is at the foot of the ladder.", "wave_say": "They're coming", "lines": [[0.02, "Dorn, on every radio:  \"Good evening, Nebraska. This is the weather.\""], [0.2, "Dorn, on every radio:  \"Tuesday, clear. Wednesday, clear. Thursday, from the south-west, eleven at night. Go below ground.\""], [0.45, "Dorn, on every radio:  \"If the sky turns green before supper, it will be the short kind. Count to ninety.\""], [0.7, "Dorn, on every radio:  \"Somebody is asking me to stop. They're asking very politely. I have declined.\""], [0.92, "Dorn, on every radio:  \"This will be repeated tomorrow. There will be a tomorrow. I've checked.\""]]},
+		"bonk_lawn": {
+			"requires": [
+				"cq_bonk3_start"
+			],
+			"at": {
+				"landmark": "bonk_house",
+				"offset": [
+					14,
+					0,
+					0
+				]
+			},
+			"start_m": 22.0,
+			"spots": [
+				[
+					16,
+					0,
+					-26
+				],
+				[
+					20,
+					0,
+					24
+				],
+				[
+					22,
+					0,
+					-10
+				],
+				[
+					24,
+					0,
+					10
+				]
+			],
+			"waves": [
+				{
+					"zombie_shambler": 4
+				},
+				{
+					"zombie_shambler": 5,
+					"zombie_runner": 1
+				}
+			],
+			"pause_s": 5.0,
+			"wave_max_s": 120.0,
+			"flag": "cq_bonk3_held",
+			"start_say": "Something is coming up 17th Avenue",
+			"wave_say": "They're on the lawn"
+		},
+		"evan_drop": {
+			"requires": [
+				"cq_evan2_found"
+			],
+			"at": {
+				"map": [
+					4579,
+					1351
+				]
+			},
+			"start_m": 60.0,
+			"spots": [
+				[
+					-4,
+					0,
+					3
+				],
+				[
+					4,
+					0,
+					-3
+				],
+				[
+					5,
+					0,
+					5
+				],
+				[
+					-6,
+					0,
+					-5
+				]
+			],
+			"waves": [
+				{
+					"suit_guard": 3,
+					"suit_retriever": 1
+				}
+			],
+			"pause_s": 1.0,
+			"wave_max_s": 600.0,
+			"flag": "cq_evan2_clear"
+		},
+		"evan_312": {
+			"requires": [
+				"cq_evan3_up"
+			],
+			"at": {
+				"landmark": "archway",
+				"offset": [
+					4,
+					0,
+					-100
+				]
+			},
+			"start_m": 35.0,
+			"spots": [
+				[
+					-26,
+					0,
+					-22
+				],
+				[
+					26,
+					0,
+					-22
+				],
+				[
+					0,
+					0,
+					-34
+				],
+				[
+					-32,
+					0,
+					-4
+				],
+				[
+					32,
+					0,
+					-4
+				]
+			],
+			"waves": [
+				{
+					"zombie_shambler": 6
+				},
+				{
+					"zombie_shambler": 6,
+					"zombie_runner": 3
+				},
+				{
+					"zombie_shambler": 7,
+					"zombie_runner": 3,
+					"zombie_bloater": 1
+				}
+			],
+			"pause_s": 8.0,
+			"wave_max_s": 150.0,
+			"flag": "cq_evan3_held",
+			"start_say": "The hum starts. Everything dead along the interstate turns its head.",
+			"wave_say": "3:12  -  wave"
+		}
+	}
+}

@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://tests/bonk_revive_test.gd" id="1"]
+
+[node name="BonkReviveTest" type="Node"]
+script = ExtResource("1")

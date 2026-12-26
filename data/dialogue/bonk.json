@@ -132,6 +132,16 @@
 			"Is that a MEEPO? Five years in a bunker and that thing still holds a charge? Legend.",
 			"Hey! Wait up! Some of us run on legs and beans!",
 			"Do a kickflip! ...Please don't do a kickflip."
+		],
+		"home_idle": [
+			"Dale says hi. Dale's the water heater.",
+			"I can see the whole street from here. It's a good street. It's just quiet.",
+			"I'm not waiting for anybody. I'm just standing near the door.",
+			"Mom's couch. Five years and it still smells like popcorn.",
+			"If you're going to the store, get anything."
+		],
+		"heading_home": [
+			"Okay, I'm off. Don't die without me."
 		]
 	},
 	"trees": {
@@ -142,6 +152,70 @@
 					"speaker": "Bonk",
 					"text": "Five years. FIVE. Years. And we're out. What's up? Talk to me. I've been talking to a water heater.",
 					"choices": [
+						{
+							"text": "Come with me, Bonk.",
+							"next": "join",
+							"requires": [
+								"companion_bonk",
+								"!with_bonk"
+							]
+						},
+						{
+							"text": "Come with me, Bonk.",
+							"next": "not_yet",
+							"requires": [
+								"!companion_bonk"
+							]
+						},
+						{
+							"text": "Anything bothering you, Bonk?",
+							"next": "b1_offer",
+							"requires": [
+								"!cq_bonk1_start"
+							]
+						},
+						{
+							"text": "Gerald is running again.",
+							"next": "b1_done",
+							"requires": [
+								"cq_bonk1_gerald",
+								"!cq_bonk1_told"
+							]
+						},
+						{
+							"text": "What else is on the list?",
+							"next": "b2_offer",
+							"requires": [
+								"cq_bonk1_done",
+								"!cq_bonk2_start"
+							]
+						},
+						{
+							"text": "[Mail] I went to the good mailboxes.",
+							"next": "b2_done",
+							"requires": [
+								"cq_bonk2_mail1",
+								"cq_bonk2_mail2",
+								"cq_bonk2_mail3",
+								"!cq_bonk2_told"
+							]
+						},
+						{
+							"text": "Anything left on the list?",
+							"next": "b3_offer",
+							"requires": [
+								"cq_bonk2_done",
+								"!cq_bonk3_start"
+							]
+						},
+						{
+							"text": "The lawn is yours again.",
+							"next": "b3_done",
+							"requires": [
+								"cq_bonk3_held",
+								"!cq_bonk3_done"
+							]
+						},
 						{
 							"text": "Bonk, focus. What's the plan?",
 							"next": "plan"
@@ -167,8 +241,25 @@
 							]
 						},
 						{
+							"text": "Head home for now, Bonk.",
+							"next": "leave",
+							"requires": [
+								"with_bonk"
+							]
+						},
+						{
 							"text": "Later.",
-							"next": "bye"
+							"next": "bye",
+							"requires": [
+								"with_bonk"
+							]
+						},
+						{
+							"text": "See you later, Bonk.",
+							"next": "bye_home",
+							"requires": [
+								"!with_bonk"
+							]
 						}
 					]
 				},
@@ -288,6 +379,70 @@
 					"text": "Anything else? I've got thoughts. So many thoughts.",
 					"choices": [
 						{
+							"text": "Come with me, Bonk.",
+							"next": "join",
+							"requires": [
+								"companion_bonk",
+								"!with_bonk"
+							]
+						},
+						{
+							"text": "Come with me, Bonk.",
+							"next": "not_yet",
+							"requires": [
+								"!companion_bonk"
+							]
+						},
+						{
+							"text": "Anything bothering you, Bonk?",
+							"next": "b1_offer",
+							"requires": [
+								"!cq_bonk1_start"
+							]
+						},
+						{
+							"text": "Gerald is running again.",
+							"next": "b1_done",
+							"requires": [
+								"cq_bonk1_gerald",
+								"!cq_bonk1_told"
+							]
+						},
+						{
+							"text": "What else is on the list?",
+							"next": "b2_offer",
+							"requires": [
+								"cq_bonk1_done",
+								"!cq_bonk2_start"
+							]
+						},
+						{
+							"text": "[Mail] I went to the good mailboxes.",
+							"next": "b2_done",
+							"requires": [
+								"cq_bonk2_mail1",
+								"cq_bonk2_mail2",
+								"cq_bonk2_mail3",
+								"!cq_bonk2_told"
+							]
+						},
+						{
+							"text": "Anything left on the list?",
+							"next": "b3_offer",
+							"requires": [
+								"cq_bonk2_done",
+								"!cq_bonk3_start"
+							]
+						},
+						{
+							"text": "The lawn is yours again.",
+							"next": "b3_done",
+							"requires": [
+								"cq_bonk3_held",
+								"!cq_bonk3_done"
+							]
+						},
+						{
 							"text": "What's the plan again?",
 							"next": "plan"
 						},
@@ -312,8 +467,25 @@
 							]
 						},
 						{
+							"text": "Head home for now, Bonk.",
+							"next": "leave",
+							"requires": [
+								"with_bonk"
+							]
+						},
+						{
 							"text": "Let's move.",
-							"next": "bye"
+							"next": "bye",
+							"requires": [
+								"with_bonk"
+							]
+						},
+						{
+							"text": "See you later, Bonk.",
+							"next": "bye_home",
+							"requires": [
+								"!with_bonk"
+							]
 						}
 					]
 				},
@@ -573,6 +745,159 @@
 						},
 						{
 							"text": "Never mind.",
+							"next": "more"
+						}
+					]
+				},
+				"bye_home": {
+					"speaker": "Bonk",
+					"text": "I'll be here. I've got a couch and a view of a raccoon. That's more than most people.",
+					"end": true
+				},
+				"not_yet": {
+					"speaker": "Bonk",
+					"text": "Out there? With you? Yes. Big yes. Soon. I've got a couple of things that would bother me the whole way. It's a list. It's a short list.",
+					"choices": [
+						{
+							"text": "Okay. What's on the list?",
+							"next": "b1_offer",
+							"requires": "!cq_bonk1_start"
+						},
+						{
+							"text": "Let me see what I can do.",
+							"next": "more"
+						}
+					]
+				},
+				"join": {
+					"speaker": "Bonk",
+					"text": "Finally. I packed a bag in case you'd ask. It's mostly bat.",
+					"companion": {
+						"join": "bonk"
+					},
+					"end": true
+				},
+				"leave": {
+					"speaker": "Bonk",
+					"text": "Home it is. 17th Avenue, blue sky, no notes. Knock when you need me. Loud, I'll have the harmonica going.",
+					"companion": {
+						"leave": "bonk"
+					},
+					"end": true
+				},
+				"b1_offer": {
+					"speaker": "Bonk",
+					"text": "Me? No. ...Yes. Gerald, the generator. He's down in the bunker in the dark, not running, and it's my fault. I can't go anywhere with that in my head. His fan belt went. There's one in my garage, on the workbench.",
+					"choices": [
+						{
+							"text": "I'll fix your generator.",
+							"next": "b1_go"
+						},
+						{
+							"text": "Not now.",
+							"next": "more"
+						}
+					]
+				},
+				"b1_go": {
+					"speaker": "Bonk",
+					"text": "He bites a little on the left side. Tell him I said hi. Don't tell him I'm sorry, I want to do that myself.",
+					"flag": "cq_bonk1_start",
+					"choices": [
+						{
+							"text": "On it.",
+							"next": "bye_home"
+						}
+					]
+				},
+				"b1_done": {
+					"speaker": "Bonk",
+					"text": "I heard him! Through the floor! Did he say anything? ...He wouldn't. He's proud. Okay. Okay, that's one thing off the list.",
+					"flag": "cq_bonk1_told",
+					"choices": [
+						{
+							"text": "There's a list?",
+							"next": "more"
+						}
+					]
+				},
+				"b2_offer": {
+					"speaker": "Bonk",
+					"text": "You know my model? The town, out of bean cans? I built this whole street from memory. I built the good mailboxes. And I don't know if anybody's in those houses. Go look in three of them for me. If there's mail nobody took in, then I know. And then I can stop building it.",
+					"choices": [
+						{
+							"text": "I'll check the mail.",
+							"next": "b2_go"
+						},
+						{
+							"text": "Later.",
+							"next": "more"
+						}
+					]
+				},
+				"b2_go": {
+					"speaker": "Bonk",
+					"text": "Petersens, Kowalskis, and the one at the end with the flag. Don't read it out loud on the street. That's private.",
+					"flag": "cq_bonk2_start",
+					"choices": [
+						{
+							"text": "Got it.",
+							"next": "bye_home"
+						}
+					]
+				},
+				"b2_done": {
+					"speaker": "Bonk",
+					"text": "Petersens, no. Kowalskis, no. ...'The kid at 810 who waves at everyone.' That's me. I'm 810. She said thanks for waving. ...I waved because I couldn't remember her name.",
+					"flag": "cq_bonk2_told",
+					"choices": [
+						{
+							"text": "You waved. That's what counts.",
+							"next": "b2_done_2"
+						}
+					]
+				},
+				"b2_done_2": {
+					"speaker": "Bonk",
+					"text": "I'm keeping this one. Right next to the bat.",
+					"choices": [
+						{
+							"text": "Good place for it.",
+							"next": "more"
+						}
+					]
+				},
+				"b3_offer": {
+					"speaker": "Bonk",
+					"text": "Last thing. Gerald's pretty loud, for a guy who's been asleep for years. And something's been standing at the end of the street, listening to him. Several somethings. I'm not leaving my mom's house with that on the lawn.",
+					"choices": [
+						{
+							"text": "Then we clear the lawn.",
+							"next": "b3_go"
+						},
+						{
+							"text": "Give me a minute.",
+							"next": "more"
+						}
+					]
+				},
+				"b3_go": {
+					"speaker": "Bonk",
+					"text": "You take the front yard, I'll take the window. Moral support. Very loud moral support.",
+					"flag": "cq_bonk3_start",
+					"end": true
+				},
+				"b3_done": {
+					"speaker": "Bonk",
+					"text": "That was the best thing I ever saw from behind a curtain. Okay. I'm in. For real. You need me, you say so, and I come along. You need a break from me, also fine, I live here.",
+					"flag": "companion_bonk",
+					"choices": [
+						{
+							"text": "Come with me, Bonk.",
+							"next": "join"
+						},
+						{
+							"text": "I'll come get you when I need you.",
 							"next": "more"
 						}
 					]

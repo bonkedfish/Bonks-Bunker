@@ -1,0 +1,892 @@
+{
+	"note": "D-217 things and people a quest puts into the world; shape in scripts/quests/quest_sites.gd. A site exists while its \"requires\" flags hold.",
+	"sites": {
+		"dorn_roof": {"landmark": "bunge_elevator", "offset": [12.4, 36.72, -40.6], "npc": {"id": "dorn", "at": [0, 0, 0], "yaw": 0}, "yaw": -90},
+		"dorn_spot_1": {"landmark": "yanney_tower", "offset": [4.93, 18.3, -3.74], "yaw": 30, "requires": ["sq_dorn_start", "!sq_dorn_r1"], "props": [{"cyl": [0, 0.09, 0, 0.055, 0.18], "mat": "rust", "collide": false}, {"cyl": [0, 0.2, 0, 0.022, 0.05], "mat": "orange", "emit": 3.0, "collide": false}], "uses": [{"label": "Set up Dorn's relay and switch it on", "at": [0, 0.5, 0], "size": [0.9, 1.2, 0.9], "flag": "sq_dorn_r1", "say": "The switch clicks up. Five notes, one after another. Below you the whole park is listening.", "sound": "relay_on"}]},
+		"dorn_relay_1": {"landmark": "yanney_tower", "offset": [4.93, 18.3, -3.74], "yaw": 30, "requires": ["sq_dorn_r1"], "props": [{"mesh": "res://assets/props/dorn/relay.glb", "glow": 1.0, "at": [0, 0, 0]}]},
+		"dorn_spot_2": {"landmark": "cope_stadium", "offset": [-63.8, 8.15, 28.5], "yaw": -90, "requires": ["sq_dorn_start", "!sq_dorn_r2"], "props": [{"cyl": [0, 0.09, 0, 0.055, 0.18], "mat": "rust", "collide": false}, {"cyl": [0, 0.2, 0, 0.022, 0.05], "mat": "orange", "emit": 3.0, "collide": false}], "uses": [{"label": "Set up Dorn's relay and switch it on", "at": [0, 0.5, 0], "size": [0.9, 1.2, 0.9], "flag": "sq_dorn_r2", "say": "Up is on. Five notes go out over an empty field that used to hold five thousand people.", "sound": "relay_on"}]},
+		"dorn_relay_2": {"landmark": "cope_stadium", "offset": [-63.8, 8.15, 28.5], "yaw": -90, "requires": ["sq_dorn_r2"], "props": [{"mesh": "res://assets/props/dorn/relay.glb", "glow": 1.0, "at": [0, 0, 0]}]},
+		"dorn_spot_3": {"landmark": "archway", "offset": [4.5, 9.0, 44.0], "yaw": 0, "requires": ["sq_dorn_start", "!sq_dorn_r3"], "props": [{"cyl": [0, 0.09, 0, 0.055, 0.18], "mat": "rust", "collide": false}, {"cyl": [0, 0.2, 0, 0.022, 0.05], "mat": "orange", "emit": 3.0, "collide": false}], "uses": [{"label": "Set up Dorn's relay and switch it on", "at": [0, 0.5, 0], "size": [0.9, 1.2, 0.9], "flag": "sq_dorn_r3", "say": "Five notes. Under the floor something hums, stops, and hums again. It has noticed.", "sound": "relay_on"}]},
+		"dorn_relay_3": {"landmark": "archway", "offset": [4.5, 9.0, 44.0], "yaw": 0, "requires": ["sq_dorn_r3"], "props": [{"mesh": "res://assets/props/dorn/relay.glb", "glow": 1.0, "at": [0, 0, 0]}]},
+		"dorn_gun": {"landmark": "bunge_elevator", "offset": [11.0, 37.62, -46.3], "yaw": 90, "requires": ["!sq_dorn_gun"], "props": [{"mesh": "res://assets/weapons/real/railgun_dorn.glb", "glow": 0.0, "at": [0, 0.045, -0.25], "roll": 90}]},
+		"bonk_belt": {
+			"landmark": "bonk_house",
+			"offset": [
+				4.1,
+				0.95,
+				8.4
+			],
+			"requires": [
+				"cq_bonk1_start",
+				"!cq_bonk1_belt"
+			],
+			"props": [
+				{
+					"cyl": [
+						0,
+						0.03,
+						0,
+						0.16,
+						0.05
+					],
+					"mat": "tyre",
+					"collide": false
+				}
+			],
+			"uses": [
+				{
+					"label": "Take the fan belt",
+					"at": [
+						0,
+						0.05,
+						0
+					],
+					"size": [
+						0.5,
+						0.4,
+						0.5
+					],
+					"flag": "cq_bonk1_belt",
+					"say": "One fan belt, only slightly chewed. Gerald takes this size."
+				}
+			]
+		},
+		"bonk_gerald": {
+			"landmark": "bonk_bunker",
+			"offset": [
+				4.5,
+				-3.4,
+				-3.3
+			],
+			"requires": [
+				"cq_bonk1_belt",
+				"!cq_bonk1_gerald"
+			],
+			"uses": [
+				{
+					"label": "Put the fan belt on Gerald",
+					"at": [
+						0,
+						0,
+						0
+					],
+					"size": [
+						1.8,
+						1.3,
+						1.4
+					],
+					"flag": "cq_bonk1_gerald",
+					"say": "Gerald coughs, spits, and runs. There is a wrench-shaped dent in his side. He seems to have let it go."
+				}
+			]
+		},
+		"bonk_mail_1": {
+			"map": [
+				1.8,
+				-62
+			],
+			"yaw": 90,
+			"requires": [
+				"cq_bonk2_start",
+				"!cq_bonk2_mail1"
+			],
+			"props": [
+				{
+					"box": [
+						0,
+						0.5,
+						0,
+						0.09,
+						1.0,
+						0.09
+					],
+					"mat": "wood"
+				},
+				{
+					"box": [
+						0,
+						1.1,
+						0,
+						0.22,
+						0.24,
+						0.46
+					],
+					"mat": "steel"
+				}
+			],
+			"uses": [
+				{
+					"label": "Open the Petersens' mailbox",
+					"at": [
+						0,
+						1.1,
+						0
+					],
+					"size": [
+						0.6,
+						0.6,
+						0.7
+					],
+					"flag": "cq_bonk2_mail1",
+					"say": "A water bill, five years overdue, and a birthday card with ten dollars in it. Nobody opened it."
+				}
+			]
+		},
+		"bonk_mail_2": {
+			"map": [
+				-1.2,
+				58
+			],
+			"yaw": 90,
+			"requires": [
+				"cq_bonk2_start",
+				"!cq_bonk2_mail2"
+			],
+			"props": [
+				{
+					"box": [
+						0,
+						0.5,
+						0,
+						0.09,
+						1.0,
+						0.09
+					],
+					"mat": "wood"
+				},
+				{
+					"box": [
+						0,
+						1.1,
+						0,
+						0.22,
+						0.24,
+						0.46
+					],
+					"mat": "steel"
+				}
+			],
+			"uses": [
+				{
+					"label": "Open the Kowalskis' mailbox",
+					"at": [
+						0,
+						1.1,
+						0
+					],
+					"size": [
+						0.6,
+						0.6,
+						0.7
+					],
+					"flag": "cq_bonk2_mail2",
+					"say": "A seed catalog. Somebody circled every kind of tomato."
+				}
+			]
+		},
+		"bonk_mail_3": {
+			"map": [
+				-1.2,
+				104
+			],
+			"yaw": 90,
+			"requires": [
+				"cq_bonk2_start",
+				"!cq_bonk2_mail3"
+			],
+			"props": [
+				{
+					"box": [
+						0,
+						0.5,
+						0,
+						0.09,
+						1.0,
+						0.09
+					],
+					"mat": "wood"
+				},
+				{
+					"box": [
+						0,
+						1.1,
+						0,
+						0.22,
+						0.24,
+						0.46
+					],
+					"mat": "steel"
+				},
+				{
+					"box": [
+						0.13,
+						1.24,
+						0.05,
+						0.02,
+						0.2,
+						0.08
+					],
+					"mat": "red",
+					"collide": false
+				}
+			],
+			"uses": [
+				{
+					"label": "Open the mailbox with the flag up",
+					"at": [
+						0,
+						1.1,
+						0
+					],
+					"size": [
+						0.6,
+						0.6,
+						0.7
+					],
+					"flag": "cq_bonk2_mail3",
+					"say": "One letter, going out, never picked up: \"To the kid at 810 who waves at everyone.\""
+				}
+			]
+		},
+		"evan_dish": {
+			"map": [
+				3041,
+				1160
+			],
+			"requires": [
+				"cq_evan1_start",
+				"!cq_evan1_dish"
+			],
+			"props": [
+				{
+					"kit": "lawn_chair",
+					"at": [
+						1.2,
+						0,
+						0.4
+					],
+					"yaw": 200
+				},
+				{
+					"cyl": [
+						0,
+						0.5,
+						0,
+						0.04,
+						1.0
+					],
+					"mat": "steel"
+				},
+				{
+					"cyl": [
+						0,
+						1.05,
+						0,
+						0.42,
+						0.06
+					],
+					"mat": "white"
+				}
+			],
+			"uses": [
+				{
+					"label": "Unbolt the satellite dish",
+					"at": [
+						0,
+						0.9,
+						0
+					],
+					"size": [
+						1.0,
+						1.0,
+						1.0
+					],
+					"flag": "cq_evan1_dish",
+					"say": "The dish comes loose. Somebody watched a lot of football through this."
+				}
+			]
+		},
+		"evan_coil": {
+			"map": [
+				1219,
+				560
+			],
+			"requires": [
+				"cq_evan1_start",
+				"!cq_evan1_coil"
+			],
+			"props": [
+				{
+					"box": [
+						0,
+						0.35,
+						0,
+						0.8,
+						0.7,
+						0.5
+					],
+					"mat": "steel"
+				},
+				{
+					"box": [
+						0,
+						0.35,
+						0.26,
+						0.4,
+						0.3,
+						0.02
+					],
+					"mat": "yellow",
+					"collide": false
+				}
+			],
+			"uses": [
+				{
+					"label": "Pull out the sign transformer",
+					"at": [
+						0,
+						0.5,
+						0
+					],
+					"size": [
+						1.1,
+						1.0,
+						0.9
+					],
+					"flag": "cq_evan1_coil",
+					"say": "Fifteen thousand volts of bowling alley. It's off. You check twice."
+				}
+			]
+		},
+		"evan_rod": {
+			"map": [
+				3381,
+				-1262
+			],
+			"requires": [
+				"cq_evan1_start",
+				"!cq_evan1_rod"
+			],
+			"props": [
+				{
+					"kit": "barrel",
+					"at": [
+						0.9,
+						0,
+						0.3
+					],
+					"yaw": 0
+				},
+				{
+					"cyl": [
+						0,
+						1.2,
+						0,
+						0.025,
+						2.4
+					],
+					"mat": "orange"
+				}
+			],
+			"uses": [
+				{
+					"label": "Pull up the copper rod",
+					"at": [
+						0,
+						0.9,
+						0
+					],
+					"size": [
+						0.8,
+						1.6,
+						0.8
+					],
+					"flag": "cq_evan1_rod",
+					"say": "Two and a half metres of copper. If a storm comes, hold it away from your body."
+				}
+			]
+		},
+		"evan_drop": {
+			"map": [
+				4579,
+				1351
+			],
+			"requires": [
+				"cq_evan2_start",
+				"!cq_evan2_told"
+			],
+			"props": [
+				{
+					"box": [
+						0,
+						0.55,
+						0,
+						1.7,
+						1.1,
+						1.2
+					],
+					"mat": "dark"
+				},
+				{
+					"box": [
+						0,
+						1.13,
+						0,
+						1.76,
+						0.08,
+						1.26
+					],
+					"mat": "steel"
+				},
+				{
+					"box": [
+						0,
+						0.55,
+						0.62,
+						1.2,
+						0.12,
+						0.03
+					],
+					"mat": "yellow",
+					"collide": false
+				},
+				{
+					"kit": "crate",
+					"at": [
+						2.3,
+						0,
+						0.8
+					],
+					"yaw": 25
+				},
+				{
+					"kit": "sandbag_wall",
+					"at": [
+						-2.8,
+						0,
+						-1.4
+					],
+					"yaw": 20
+				},
+				{
+					"kit": "tarp_canopy",
+					"at": [
+						0,
+						0,
+						-4.4
+					],
+					"yaw": 0
+				}
+			]
+		},
+		"evan_clip": {
+			"map": [
+				4579,
+				1351
+			],
+			"requires": [
+				"cq_evan2_clear",
+				"!cq_evan2_clip"
+			],
+			"uses": [
+				{
+					"label": "Take the clipboard",
+					"at": [
+						0,
+						1.0,
+						0
+					],
+					"size": [
+						1.9,
+						0.9,
+						1.5
+					],
+					"flag": "cq_evan2_clip",
+					"say": "SITE GRANARY - WEEKLY. Eggs, bleach, shirts (white, 200), and under Local Assets: \"Jenkins, E. Maintenance. Leave in place.\""
+				}
+			]
+		},
+		"evan_antenna_spot": {
+			"landmark": "archway",
+			"offset": [
+				4,
+				0,
+				-100
+			],
+			"drop": true,
+			"requires": [
+				"cq_evan3_start",
+				"!cq_evan3_up"
+			],
+			"props": [
+				{
+					"kit": "traffic_cone",
+					"at": [
+						0,
+						0,
+						0
+					],
+					"yaw": 0
+				}
+			],
+			"uses": [
+				{
+					"label": "Set up Evan's antenna",
+					"at": [
+						0,
+						0.5,
+						0
+					],
+					"size": [
+						1.2,
+						1.2,
+						1.2
+					],
+					"flag": "cq_evan3_up"
+				}
+			]
+		},
+		"evan_antenna": {
+			"landmark": "archway",
+			"offset": [
+				4,
+				0,
+				-100
+			],
+			"drop": true,
+			"requires": [
+				"cq_evan3_up"
+			],
+			"props": [
+				{
+					"cyl": [
+						0,
+						1.6,
+						0,
+						0.05,
+						3.2
+					],
+					"mat": "steel"
+				},
+				{
+					"box": [
+						0,
+						3.0,
+						0,
+						1.5,
+						0.04,
+						0.04
+					],
+					"mat": "rust",
+					"collide": false
+				},
+				{
+					"box": [
+						0,
+						2.6,
+						0,
+						1.1,
+						0.04,
+						0.04
+					],
+					"mat": "rust",
+					"collide": false
+				},
+				{
+					"box": [
+						0,
+						2.2,
+						0,
+						0.7,
+						0.04,
+						0.04
+					],
+					"mat": "rust",
+					"collide": false
+				},
+				{
+					"box": [
+						0.6,
+						0.3,
+						0,
+						0.6,
+						0.6,
+						0.45
+					],
+					"mat": "dark"
+				},
+				{
+					"box": [
+						0.6,
+						0.45,
+						0.235,
+						0.12,
+						0.06,
+						0.02
+					],
+					"mat": "green",
+					"emit": 2.0,
+					"collide": false
+				}
+			]
+		},
+		"colin": {
+			"landmark": "casino",
+			"offset": [
+				-8.0,
+				0.12,
+				6.5
+			],
+			"yaw": -90,
+			"npc": {
+				"id": "colin",
+				"at": [
+					0,
+					0,
+					0
+				],
+				"yaw": 0
+			}
+		},
+		"colin_slim": {
+			"landmark": "casino",
+			"offset": [
+				9.7,
+				0.12,
+				1.2
+			],
+			"yaw": 90,
+			"npc": {
+				"id": "colin_slim",
+				"at": [
+					0,
+					0,
+					0
+				],
+				"yaw": 0
+			}
+		},
+		"colin_odette": {
+			"landmark": "casino",
+			"offset": [
+				6.85,
+				0.12,
+				10.6
+			],
+			"yaw": -90,
+			"npc": {
+				"id": "colin_odette",
+				"at": [
+					0,
+					0,
+					0
+				],
+				"yaw": 0
+			}
+		},
+		"colin_doc": {
+			"landmark": "casino",
+			"offset": [
+				-9.3,
+				0.12,
+				1.6
+			],
+			"yaw": -90,
+			"npc": {
+				"id": "colin_doc",
+				"at": [
+					0,
+					0,
+					0
+				],
+				"yaw": 0
+			}
+		},
+		"colin_clue_cards": {
+			"landmark": "casino",
+			"offset": [
+				-13.1,
+				0.12,
+				-5.2
+			],
+			"yaw": 20,
+			"requires": [
+				"cq_colin_start",
+				"!cq_colin_cards"
+			],
+			"props": [
+				{
+					"cyl": [
+						0,
+						0.3,
+						0,
+						0.2,
+						0.6
+					],
+					"mat": "steel"
+				},
+				{
+					"kit": "playing_card",
+					"at": [
+						0.05,
+						0.61,
+						0.02
+					],
+					"yaw": 30,
+					"collide": false
+				},
+				{
+					"kit": "playing_card",
+					"at": [
+						-0.06,
+						0.62,
+						-0.03
+					],
+					"yaw": -20,
+					"collide": false
+				}
+			],
+			"uses": [
+				{
+					"label": "Look through the bin",
+					"at": [
+						0,
+						0.45,
+						0
+					],
+					"size": [
+						0.7,
+						1.0,
+						0.7
+					],
+					"flag": "cq_colin_cards",
+					"say": "Four aces, each with a tiny nick in the corner. All the nicks are where a LEFT thumb would sit."
+				}
+			]
+		},
+		"colin_clue_candy": {
+			"landmark": "casino",
+			"offset": [
+				-6.3,
+				0.12,
+				11.7
+			],
+			"yaw": 0,
+			"requires": [
+				"cq_colin_start",
+				"!cq_colin_candy"
+			],
+			"props": [
+				{
+					"box": [
+						0,
+						0.012,
+						0,
+						0.07,
+						0.01,
+						0.05
+					],
+					"mat": "green",
+					"collide": false
+				},
+				{
+					"box": [
+						0.12,
+						0.012,
+						0.08,
+						0.06,
+						0.01,
+						0.05
+					],
+					"mat": "white",
+					"collide": false
+				},
+				{
+					"box": [
+						-0.1,
+						0.012,
+						0.1,
+						0.06,
+						0.01,
+						0.04
+					],
+					"mat": "green",
+					"collide": false
+				}
+			],
+			"uses": [
+				{
+					"label": "Pick up the wrappers",
+					"at": [
+						0,
+						0.2,
+						0
+					],
+					"size": [
+						0.7,
+						0.5,
+						0.7
+					],
+					"flag": "cq_colin_candy",
+					"say": "Peppermint wrappers, a small pile, right behind the winning chair. Somebody was nervous."
+				}
+			]
+		},
+		"colin_clue_tab": {
+			"landmark": "casino",
+			"offset": [
+				12.35,
+				1.225,
+				-3.4
+			],
+			"yaw": 0,
+			"requires": [
+				"cq_colin_start",
+				"!cq_colin_tab"
+			],
+			"props": [
+				{
+					"box": [
+						0,
+						0.012,
+						0,
+						0.16,
+						0.02,
+						0.24
+					],
+					"mat": "dark",
+					"collide": false
+				},
+				{
+					"box": [
+						0,
+						0.025,
+						0,
+						0.13,
+						0.006,
+						0.2
+					],
+					"mat": "white",
+					"collide": false
+				}
+			],
+			"uses": [
+				{
+					"label": "Read the bar tabs",
+					"at": [
+						0,
+						0.05,
+						0
+					],
+					"size": [
+						0.6,
+						0.4,
+						0.6
+					],
+					"flag": "cq_colin_tab",
+					"say": "Every winning night has the same tab: nine soda waters. Nobody in this building drinks soda water."
+				}
+			]
+		}
+	}
+}

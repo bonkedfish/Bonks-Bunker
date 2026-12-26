@@ -1,0 +1,32 @@
+{
+	"note": "D-219 how plants answer to bodies, shots and blasts (PlantReactor, looks only, every peer for itself). tiers: map = texels a side of the trample map (0.25 m each; 0 = no trails, plants still part round bodies), bodies = how many bodies are followed, bits = flying bits at once, sound = rustling on / off. Trails: plants stay flat for hold_s and stand again after gone_s; body.flat = how flat a step leaves them (0..1), body.radius_m = half a trail's width; run_mps / run_flat = faster than this flattens more; ride_mps = faster still = a longboard or car: ride_radius_m wide. Corn: every pass adds crush_walk (a zombie crush_zombie, a runner crush_run, a rider crush_ride) to a map of what is broken; a stalk snaps once that passes its own limit (shader: 0.3 to 0.9), so one walk only breaks a few and a horde or a runner mows it. shot_step_m = how close together a bullet breaks things along its way, shot_reach_m = how far. rustle_*: metres a body moves between two rustles, and the most rustles a second.",
+	"texel_m": 0.25,
+	"tiers": {
+		"low": {"map": 0, "bodies": 12, "bits": 0, "sound": true},
+		"medium": {"map": 192, "bodies": 40, "bits": 96, "sound": true},
+		"high": {"map": 256, "bodies": 64, "bits": 192, "sound": true}
+	},
+	"hold_s": 45.0,
+	"gone_s": 115.0,
+	"upload_s": 0.05,
+	"list_s": 0.5,
+	"reach_m": 36.0,
+	"body": {"radius_m": 0.3, "flat": 0.62, "step_m": 0.22},
+	"run_mps": 4.6,
+	"run_flat": 0.85,
+	"ride_mps": 7.5,
+	"ride_radius_m": 0.5,
+	"push": {"person": 1.0, "zombie": 1.0, "ride": 1.5, "animal": 0.55},
+	"crush_walk": 0.1,
+	"crush_zombie": 0.2,
+	"crush_run": 0.42,
+	"crush_ride": 1.0,
+	"broken_max": 24000,
+	"shot_step_m": 0.4,
+	"shot_reach_m": 28.0,
+	"shot_gap_s": 0.05,
+	"rustle_step_m": 1.1,
+	"rustle_per_s": 9.0,
+	"rustle_near_m": 17.0,
+	"events": {"grass": "rustle_grass", "corn": "rustle_corn", "bush": "rustle_bush", "snap": "corn_snap"}
+}

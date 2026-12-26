@@ -38,6 +38,7 @@ var _trails: BallTrails
 
 
 func _ready() -> void:
+	add_to_group("activities")  # D-202: Player.busy_activity() asks has_player
 	add_to_group("course_golf")
 	course = DataLoader.load_json(DATA_PATH)
 	if course.is_empty():
@@ -371,3 +372,8 @@ func aim_slope() -> Vector2:
 func aim_ground(p: Vector3) -> Vector3:
 	var g := _probe().ground(p + Vector3.UP * 2.0)
 	return p if g.is_empty() else g.pos
+
+
+# D-202: is this peer playing here (no weapons meanwhile)?
+func has_player(peer: int) -> bool:
+	return cards.has(peer) and not bool(cards[peer].done)

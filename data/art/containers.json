@@ -1,0 +1,30 @@
+{
+	"note": "Session 12-11 job 3: how loot containers look (ContainerMesh, built when a LootContainer with a Mesh child loads). kinds: the first kind in order whose words appear in the container's name (lower case) builds it, else default; palette = paint colours one is picked from by the placement's seed (container_id), wear / rust / dirt = ranges for the shader (shaders/prop_wear.gdshader); open / close = [sound event, pitch, dB] played where it stands; open_s = how long the door / lid takes (eased, with a little overshoot); open_sync_m = players this close see it swing open while anyone loots it (12-12). A container's own data can name its kind with \"kind\" to override the words. contents = colour palettes for the things on shelves / in boxes. The model's front faces away from the nearest wall (rays to front_probe_m on each side).",
+	"order": ["fridge", "safe", "toolbox", "machine", "locker", "shelf", "desk", "crate", "bin", "bag", "plain", "cabinet"],
+	"default": "cabinet",
+	"front_probe_m": 1.2,
+	"open_s": 0.45,
+	"open_sync_m": 60.0,
+	"kinds": {
+		"fridge": {"words": ["fridge", "cooler", "freezer", "warmer"], "palette": [[0.86, 0.86, 0.82], [0.9, 0.88, 0.8], [0.72, 0.73, 0.74], [0.55, 0.62, 0.55]], "wear": [0.15, 0.45], "rust": [0.05, 0.35], "dirt": [0.2, 0.6], "open": ["revolver_open", 0.55, -6.0], "close": ["door_slam", 1.4, -10.0]},
+		"safe": {"words": ["safe", "strongbox", "vault"], "palette": [[0.16, 0.17, 0.17], [0.22, 0.27, 0.22], [0.3, 0.12, 0.1]], "wear": [0.2, 0.6], "rust": [0.1, 0.4], "dirt": [0.2, 0.5], "open": ["gun_bolt", 0.6, -4.0], "close": ["door_slam", 0.8, -6.0]},
+		"toolbox": {"words": ["toolbox", "tool box", "parts bin", "supplies"], "palette": [[0.62, 0.1, 0.08], [0.12, 0.22, 0.45], [0.1, 0.1, 0.1], [0.72, 0.55, 0.1]], "wear": [0.3, 0.8], "rust": [0.1, 0.5], "dirt": [0.3, 0.7], "open": ["gun_mag_out", 0.7, -6.0], "close": ["can_hit", 0.7, -8.0]},
+		"machine": {"words": ["vending", "machine", "token"], "palette": [[0.55, 0.08, 0.06], [0.1, 0.25, 0.5], [0.15, 0.15, 0.16]], "wear": [0.2, 0.5], "rust": [0.05, 0.3], "dirt": [0.3, 0.6], "open": ["prop_thud", 0.8, -8.0], "close": ["prop_thud", 0.9, -10.0]},
+		"locker": {"words": ["locker", "lockers", "cubbies", "cage", "gun locker"], "palette": [[0.32, 0.38, 0.45], [0.38, 0.42, 0.36], [0.55, 0.52, 0.45], [0.6, 0.32, 0.12], [0.18, 0.28, 0.5]], "wear": [0.3, 0.75], "rust": [0.1, 0.5], "dirt": [0.2, 0.6], "open": ["revolver_open", 0.45, -4.0], "close": ["door_slam", 1.6, -8.0]},
+		"shelf": {"words": ["shelf", "rack", "counter", "display", "bookcase", "trophy case", "shop case"], "palette": [[0.5, 0.5, 0.48], [0.25, 0.26, 0.28], [0.45, 0.33, 0.22]], "wear": [0.2, 0.6], "rust": [0.05, 0.4], "dirt": [0.3, 0.7], "open": ["prop_thud", 1.2, -14.0], "close": ["prop_thud", 1.3, -16.0]},
+		"desk": {"words": ["desk", "drawer", "drawers", "register", "credenza", "sideboard", "cash box", "book drop", "table"], "palette": [[0.42, 0.3, 0.19], [0.55, 0.42, 0.28], [0.3, 0.22, 0.15], [0.5, 0.5, 0.48]], "wear": [0.2, 0.6], "rust": [0.0, 0.2], "dirt": [0.2, 0.5], "open": ["prop_thud", 1.5, -10.0], "close": ["prop_thud", 1.2, -8.0]},
+		"crate": {"words": ["crate", "trunk", "chest", "footlocker", "box", "road case", "stash", "purse", "hatch"], "palette": [[0.32, 0.35, 0.22], [0.3, 0.3, 0.3], [0.5, 0.38, 0.24]], "wear": [0.3, 0.8], "rust": [0.1, 0.5], "dirt": [0.3, 0.7], "open": ["prop_thud", 0.8, -6.0], "close": ["prop_thud", 0.7, -4.0]},
+		"bin": {"words": ["bin", "dumpster", "hopper", "lost & found"], "palette": [[0.15, 0.35, 0.2], [0.2, 0.25, 0.45], [0.35, 0.35, 0.36]], "wear": [0.3, 0.8], "rust": [0.2, 0.6], "dirt": [0.4, 0.8], "open": ["can_hit", 0.6, -6.0], "close": ["door_slam", 0.7, -8.0]},
+		"bag": {"words": ["bag", "bags", "duffel", "sleeping"], "palette": [[0.3, 0.3, 0.24]], "wear": [0.3, 0.7], "rust": [0.0, 0.0], "dirt": [0.3, 0.7], "open": ["bandage", 0.7, -6.0], "close": ["bandage", 0.8, -8.0]},
+		"plain": {"words": ["ambulance", "van", "suv", "truck", "trailer"], "palette": [[0.85, 0.85, 0.85], [0.1, 0.1, 0.1], [0.6, 0.6, 0.62]], "wear": [0.3, 0.7], "rust": [0.2, 0.6], "dirt": [0.3, 0.7], "open": ["door_slam", 1.2, -10.0], "close": ["door_slam", 1.0, -6.0]},
+		"cabinet": {"words": ["cabinet", "pantry", "closet"], "palette": [[0.55, 0.55, 0.52], [0.42, 0.32, 0.22], [0.62, 0.6, 0.55], [0.3, 0.36, 0.32]], "wear": [0.2, 0.6], "rust": [0.05, 0.35], "dirt": [0.2, 0.6], "open": ["revolver_open", 0.7, -8.0], "close": ["door_slam", 1.5, -10.0]}
+	},
+	"contents": {
+		"bottles": [[0.75, 0.2, 0.15], [0.9, 0.85, 0.7], [0.2, 0.45, 0.25], [0.85, 0.6, 0.15], [0.6, 0.65, 0.7]],
+		"tools": [[0.7, 0.7, 0.72], [0.6, 0.15, 0.1], [0.15, 0.15, 0.15], [0.8, 0.6, 0.1]],
+		"boxes": [[0.55, 0.45, 0.32], [0.35, 0.38, 0.25], [0.6, 0.55, 0.45], [0.25, 0.25, 0.22]],
+		"goods": [[0.8, 0.2, 0.15], [0.9, 0.75, 0.2], [0.2, 0.4, 0.7], [0.85, 0.85, 0.8], [0.3, 0.6, 0.3], [0.55, 0.42, 0.3]],
+		"papers": [[0.88, 0.86, 0.8], [0.75, 0.72, 0.6], [0.5, 0.6, 0.75]],
+		"junk": [[0.4, 0.38, 0.33], [0.6, 0.55, 0.45], [0.3, 0.32, 0.36], [0.5, 0.2, 0.15]]
+	}
+}

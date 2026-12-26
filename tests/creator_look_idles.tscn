@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://tests/creator_look.gd" id="1"]
+
+[node name="CreatorLook" type="Node3D"]
+script = ExtResource("1")
+tag = "idles"
+IDLE_TRY = {2: "Idle_Talking", 3: "Sword_Idle", 6: "Spell_Simple_Idle", 1: "Pistol_Idle"}

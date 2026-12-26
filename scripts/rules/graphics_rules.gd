@@ -5,10 +5,29 @@ class_name GraphicsRules
 extends RefCounted
 
 const DATA_PATH := "res://data/tuning/graphics.json"
-const FILE_SCHEMA := {"tiers": TYPE_DICTIONARY, "auto": TYPE_DICTIONARY, "budgets": TYPE_DICTIONARY, "perf_log": TYPE_DICTIONARY}
+const FILE_SCHEMA := {"note": TYPE_STRING, "tiers": TYPE_DICTIONARY, "auto": TYPE_DICTIONARY, "budgets": TYPE_DICTIONARY, "perf_log": TYPE_DICTIONARY}
 const TIER_SCHEMA := {
 	"render_scale": TYPE_FLOAT, "shadows": TYPE_BOOL, "shadow_distance": TYPE_FLOAT, "shadow_atlas": TYPE_FLOAT,
 	"msaa": TYPE_FLOAT, "fxaa": TYPE_BOOL, "ssao": TYPE_BOOL, "view_distance": TYPE_FLOAT, "max_fps": TYPE_FLOAT,
+	"shadow_splits": TYPE_FLOAT, "soft_shadows": TYPE_STRING, "light_shafts": TYPE_STRING,  # D-135
+	"volumetric_size": TYPE_FLOAT, "volumetric_depth": TYPE_FLOAT,
+	"wet_puddles": TYPE_BOOL, "foliage_flutter": TYPE_BOOL,  # D-136 / D-137
+	"detail_grain": TYPE_BOOL, "map_decal_m": TYPE_FLOAT, "bullet_holes": TYPE_FLOAT,  # D-141
+	"interior_probes": TYPE_BOOL, "ssao_quality": TYPE_STRING,  # D-144
+	"ambient_particles": TYPE_FLOAT,  # D-145
+	"animals": TYPE_FLOAT,  # D-152
+	"wall_art_m": TYPE_FLOAT,  # D-158
+	"footprints": TYPE_FLOAT,  # D-161
+	"screen_rain": TYPE_BOOL,  # D-162
+	"smooth_lod": TYPE_BOOL,  # D-165
+	"contact_shadows": TYPE_FLOAT,  # D-165
+	"interior_fade_s": TYPE_FLOAT,  # D-165
+	"cloth_wobble": TYPE_BOOL,  # D-164
+	"fx_fires": TYPE_FLOAT, "fx_lights": TYPE_FLOAT, "fx_smoke": TYPE_BOOL, "fx_steam": TYPE_FLOAT, "fx_drips": TYPE_FLOAT,  # D-154
+	"light_shadows": TYPE_FLOAT, "light_shadow_atlas": TYPE_FLOAT, "light_soft_shadows": TYPE_STRING,  # D-171
+	"smaa": TYPE_BOOL, "eye_adapt": TYPE_BOOL, "shadow_split_at": TYPE_ARRAY,  # D-172
+	"street_lights": TYPE_FLOAT,  # D-173
+	"fx_heat": TYPE_FLOAT,  # D-174
 }
 const TIER_ORDER := ["low", "medium", "high"]
 

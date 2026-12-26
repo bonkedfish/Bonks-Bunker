@@ -1,0 +1,48 @@
+{
+	"note": "D-212 how people are lit (CharacterShading; shaders/character_shading.gdshaderinc explains the cs_* numbers). kinds: shader numbers per surface kind. The world's photo textures average 0.13-0.23 linear brightness and little saturation, so cloth is eased under cs_lum_knee / cs_sat_knee (soft: hues stay, creator colours stay recognisable). cs_dust / cs_dust_top: ground dust on shoes and trouser legs; cs_soil: blotches; cs_fade: sun-bleached. cs_ao_*: baked occlusion (tests/bake_char_ao). gains: [colour texture regex, linear brightness x], first match. looks: [colour texture regex, {shader numbers}] put over the kind's, first match (D-216). surfaces: bare FBX materials, first match by mesh / texture name -> kind, gloss = the atlas' gloss map file beside it, any other key overrides the kind. normals: colour texture -> normal map file when it isn't <name>_normal.png (the MakeHuman exports lost the link).",
+	"hair_tip_h": 0.76,
+	"kinds": {
+		"cloth": {"roughness": 0.9, "gloss_rough": 0.55, "specular": 0.35, "normal_scale": 1.0, "cs_fuzz_amount": 0.35, "cs_fade": 0.12, "cs_soil": 0.12, "cs_dust": 0.22, "cs_dust_top": 0.22, "cs_sat_knee": 0.5, "cs_sat_slope": 0.5, "cs_lum_knee": 0.2, "cs_lum_slope": 0.45, "cs_ao_power": 1.2, "cs_ao_min": 0.1, "cs_ao_light": 0.2},
+		"skin": {"roughness": 0.52, "specular": 0.45, "sss": 0.25, "pore_strength": 0.45, "oil_uv": [0.845, 0.515, 0.075, 0.045], "oil": 0.1, "dirt": 0.35, "cs_soil": 0.12, "cs_dust": 0.4, "cs_dust_top": 0.2, "cs_ao_power": 1.2, "cs_ao_min": 0.12, "cs_ao_light": 0.2, "skin_only": 1.0, "skin_rough": 0.52},
+		"mixed": {"roughness": 0.9, "gloss_rough": 0.45, "specular": 0.4, "skin_auto": 1.0, "skin_rough": 0.52, "cs_fuzz_amount": 0.25, "cs_fade": 0.12, "cs_soil": 0.12, "cs_dust": 0.22, "cs_dust_top": 0.22, "cs_sat_knee": 0.5, "cs_sat_slope": 0.5, "cs_lum_knee": 0.22, "cs_lum_slope": 0.5, "cs_ao_power": 1.2, "cs_ao_min": 0.1, "cs_ao_light": 0.2},
+		"body": {"cs_fuzz_amount": 0.2, "cs_soil": 0.12, "cs_dust": 0.22, "cs_dust_top": 0.22, "cs_sat_knee": 0.5, "cs_sat_slope": 0.5, "cs_ao_power": 1.2, "cs_ao_min": 0.1, "cs_ao_light": 0.2},
+		"hair": {"gain": 1.5, "roughness": 0.52, "specular": 0.25, "strand_vary": 0.4, "inner_dark": 0.6, "cs_ao_power": 1.0, "cs_ao_min": 0.15},
+		"eye": {"roughness": 0.12, "specular": 0.5, "dirt": 0.0, "gain": 0.58, "cs_sat_knee": 1.0, "cs_lum_knee": 0.4, "cs_ao_power": 1.0, "cs_ao_min": 0.05, "cs_ao_light": 0.4},
+		"lash": {"roughness": 0.8, "specular": 0.2, "dirt": 0.0, "cs_sat_knee": 1.0, "cs_lum_knee": 1.0}
+	},
+	"gains": [
+		["young_lightskinned_male", 0.72],
+		["young_lightskinned", 0.74],
+		["young_darkskinned", 1.45]
+	],
+	"looks": [
+		["^ppl_skin_m_colin", {"sss": 0.05}],
+		["^ppl_gear", {"cs_sat_knee": 0.9, "cs_sat_slope": 0.8, "cs_lum_knee": 0.45, "cs_lum_slope": 0.5, "cs_dust": 0.12, "cs_soil": 0.06, "cs_fade": 0.05, "cs_fuzz_amount": 0.1, "specular": 0.5}],
+		["^ppl_cas", {"cs_sat_knee": 0.75, "cs_sat_slope": 0.6, "cs_lum_knee": 0.36, "cs_lum_slope": 0.5, "cs_dust": 0.03, "cs_soil": 0.03, "cs_fade": 0.03}],
+		["^ppl_ev", {"cs_sat_knee": 0.75, "cs_sat_slope": 0.6, "cs_lum_knee": 0.34, "cs_lum_slope": 0.5, "cs_dust": 0.2, "cs_soil": 0.08}]
+	],
+	"surfaces": [
+		{"mesh_re": "^Gear", "kind": "cloth", "gloss": "ppl_gear_gloss.jpg", "gloss_rough": 0.3},
+		{"mesh_re": "(?i)eyebrow|eyelash", "kind": "lash"},
+		{"mesh_re": "(?i)high-poly|^eyes$", "kind": "eye"},
+		{"tex_re": "^Remy_alpha_0", "kind": "hair", "alpha_cut": 0.25, "inner_dark": 0.2, "cs_ao_min": 0.4},
+		{"mesh_re": "(?i)hair|beard|^(long|bob|ponytail|short|afro|braid)\\d", "kind": "hair"},
+		{"mesh_re": "Ch31_Body", "kind": "mixed", "gloss": "Ch31_nonPBR_2.png"},
+		{"tex_re": "^Ch31_nonPBR_0", "kind": "cloth", "gloss": "Ch31_nonPBR_2.png"},
+		{"tex_re": "^Ch12_nonPBR_0", "kind": "mixed", "gloss": "Ch12_nonPBR_2.png", "alpha_cut": 0.62},
+		{"tex_re": "^Remy_17", "kind": "skin", "gain": 0.8},
+		{"tex_re": "^Ch08_nonPBR_0", "kind": "skin", "gain": 0.8},
+		{"tex_re": "^Ch08_nonPBR_8", "kind": "hair", "alpha_cut": 0.3, "inner_dark": 0.2, "cs_ao_min": 0.4},
+		{"tex_re": "^Ch23_nonPBR_0", "kind": "mixed", "gloss": "Ch23_nonPBR_2.png"},
+		{"tex_re": "^Ch23_nonPBR_4", "kind": "hair", "alpha_cut": 0.3, "inner_dark": 0.2, "cs_ao_min": 0.4},
+		{"tex_re": "young_(light|dark)skinned|_skin_", "kind": "skin"},
+		{"kind": "cloth"}
+	],
+	"normals": {
+		"romper.png": "romper_normals.png",
+		"straplessbodysuit.png": "straplessbodysuit_normals.png",
+		"microshorttex2.png": "shortsnormals2.png",
+		"bratex2.png": "branormals2.png",
+		"bootiesUV.png": "bootiesNORM.png"
+	}
+}

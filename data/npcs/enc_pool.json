@@ -3,7 +3,7 @@
 	"display_name": "Fast Eddie",
 	"dialogue_tree": "enc_pool_talk",
 	"bark_prefix": "encpool_",
-	"model": "ubc_mechanic_m",
+	"model": "ev_pool",
 	"talk_range": 3.2,
 	"subtitle_range": 18.0,
 	"greet_range": 10.0,

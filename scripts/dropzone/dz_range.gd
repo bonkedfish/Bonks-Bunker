@@ -28,6 +28,7 @@ var _trails: BallTrails
 
 
 func _ready() -> void:
+	add_to_group("activities")  # D-202: Player.busy_activity() asks has_player
 	_t = GolfBallRules.tuning()
 	_play = BallPlayback.new()
 	_play.radius = 0.05
@@ -244,3 +245,8 @@ func _show(peer: int, path: PackedVector3Array) -> void:
 @rpc("authority", "call_local", "reliable")
 func _say(text: String) -> void:
 	DropZone.toast(self, text)
+
+
+# D-202: is this peer playing here (no weapons meanwhile)?
+func has_player(peer: int) -> bool:
+	return games.has(peer)

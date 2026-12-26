@@ -23,3 +23,12 @@
 /assets/vehicles/
 # D-127: the raw Sketchfab weapon downloads (baked into assets/weapons/real/ by tools/weapons/bake_real_weapons.py)
 /assets/weapons/incoming/
+# D-220: numbers baked per vertex from the Mixamo bodies (tests/bake_char_ao): same licence, same rule
+/assets/characters/ao/
+# D-220: backups of generated files, and raw downloads anybody can fetch again (USGS lidar, CC0 plant scans)
+/world/generated/cells_before_*/
+/world/generated/plants_before/
+/data/map/source/accurate/*.laz
+/assets/nature_src/
+__pycache__/
+/dummy_note.txt

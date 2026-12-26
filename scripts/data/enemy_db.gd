@@ -18,26 +18,37 @@ const SCHEMA := {
 	"models": TYPE_ARRAY,  # CharacterAnimator model IDs (data/art/character_models.json), picked per pool slot
 }
 const OPTIONAL := ["scale", "tint", "boss", "armed", "ranged", "enrage", "drops", "bark_prefix", "subtitle_range",
-	"faction", "weapon_slot", "kill_count_as", "armor", "burst", "hearing_mult", "rush_noise", "drop_table"]
+	"faction", "weapon_slot", "kill_count_as", "armor", "burst", "hearing_mult", "rush_noise", "drop_table",
+	"hit_width"]  # D-140 hit_width: hit capsule radius multiplier (bulky types)
 
 static var _enemies: Dictionary = {}
 static var _loaded := false
 
 
 static func get_enemy(id: String) -> Dictionary:
-	if not _loaded:
-		_loaded = true
-		var raw := DataLoader.load_json(PATH)
-		for key: String in raw:
-			var entry: Variant = raw[key]
-			if typeof(entry) != TYPE_DICTIONARY:
-				continue
-			var core: Dictionary = entry.duplicate()
-			for k: String in OPTIONAL:
-				core.erase(k)
-			if DataLoader.validate(core, SCHEMA, "%s:%s" % [PATH, key]):
-				_enemies[key] = entry
+	_load()
 	if not _enemies.has(id):
 		push_error("EnemyDB: unknown enemy id '%s'" % id)
 		return {}
 	return _enemies[id]
+
+
+static func all_ids() -> Array:
+	_load()
+	return _enemies.keys()
+
+
+static func _load() -> void:
+	if _loaded:
+		return
+	_loaded = true
+	var raw := DataLoader.load_json(PATH)
+	for key: String in raw:
+		var entry: Variant = raw[key]
+		if typeof(entry) != TYPE_DICTIONARY:
+			continue
+		var core: Dictionary = entry.duplicate()
+		for k: String in OPTIONAL:
+			core.erase(k)
+		if DataLoader.validate(core, SCHEMA, "%s:%s" % [PATH, key]):
+			_enemies[key] = entry

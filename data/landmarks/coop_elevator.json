@@ -549,7 +549,8 @@
 				0.2,
 				0.15
 			],
-			"visible_m": 600.0
+			"visible_m": 600.0,
+			"style": "stencil"
 		},
 		{
 			"text": "SCALE\nDRIVE SLOW",
@@ -565,7 +566,8 @@
 				0.15,
 				0.15
 			],
-			"visible_m": 40.0
+			"visible_m": 40.0,
+			"style": "warning"
 		}
 	],
 	"lights": [

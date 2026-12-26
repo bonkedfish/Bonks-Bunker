@@ -9,6 +9,8 @@ const WORLD := "zz save test"
 var _failures := 0
 
 
+var _log := PackedStringArray()  # -> tests/_look/save_test.txt
+
 func _ready() -> void:
 	var main: Node = load("res://scenes/main.tscn").instantiate()
 	add_child(main)
@@ -20,6 +22,7 @@ func _ready() -> void:
 	var saves: Node = main.saves
 	var slug: String = saves.world_slug
 	var me: Node3D = get_tree().get_first_node_in_group("local_player")
+	get_tree().get_first_node_in_group("quests").host_set_flags({"companion_bonk": 1, "with_bonk": 1, "away_bonk": 1})  # D-217 he travels with you
 	var bonk: Node3D = get_tree().get_first_node_in_group("bonk")
 	var crate: Node = main.get_node("Landmarks/bonk_bunker/Loot/AmmoCrate")
 	var shelf: Node = main.get_node("Landmarks/bonk_bunker/Loot/Toolbox")
@@ -65,11 +68,15 @@ func _ready() -> void:
 	SaveStore.delete(slug)
 	_check("test world deleted", not FileAccess.file_exists("user://saves/%s.json" % slug))
 	print("SAVE TESTS: %s (%d failures)" % ["ALL PASS" if _failures == 0 else "FAILED", _failures])
-	await get_tree().create_timer(20.0).timeout
+	_log.append("%d failure(s)" % _failures)
+	var f := FileAccess.open("res://tests/_look/save_test.txt", FileAccess.WRITE)
+	f.store_string("\n".join(_log))
+	f.close()
 	get_tree().quit()
 
 
 func _check(label: String, ok: bool) -> void:
 	if not ok:
 		_failures += 1
-	print(("PASS  " if ok else "FAIL  ") + label)
+	_log.append(("PASS  " if ok else "FAIL  ") + label)
+	print(_log[-1])

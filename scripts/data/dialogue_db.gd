@@ -9,7 +9,7 @@ extends RefCounted
 
 const FILES := ["res://data/dialogue/bonk.json", "res://data/dialogue/evan.json", "res://data/dialogue/meekachu.json", "res://data/dialogue/school.json",
 	"res://data/dialogue/raiders.json", "res://data/dialogue/john_pork.json", "res://data/dialogue/act2.json",
-	"res://data/dialogue/encounters.json"]
+	"res://data/dialogue/encounters.json", "res://data/dialogue/colin.json", "res://data/dialogue/dorn.json"]
 
 static var _data: Dictionary = {}
 static var _valid := false

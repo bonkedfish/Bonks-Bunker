@@ -11,9 +11,13 @@
 # swing, judged by how high up the body the shot landed; a blocked body shot pings (armor_ping) where it hit.
 # Gun feel (D-122): host_fire takes the shot's real cone (spread + bloom, tighter aiming, from WeaponHolder); every
 # drawn shot also gets a pooled muzzle flash and casing from GunFx.
-# Depends on: CombatRules, NetClock (group "net_clock"), TracerPool (group "tracers"), HUD (group "hud"),
-#             GunFx (group "gun_fx"),
-#             ZombieDirector (group "zombie_director", for attack noise), Sfx (shot / melee-hit sounds, D-077).
+# Bullet holes (D-141): every peer marks the world surface a drawn shot ends on with a pooled BulletHoles decal.
+# Blood (session 12-11): every peer notes each shot / swing end with BloodFx, so a body that loses health bleeds there.
+# D-219: a gun with "pierce" (Dorn's railgun) hits every body on its line, armor or not, through thin walls (PierceRay); RailFx draws it.
+# Depends on: PierceRay, RailFx, CombatRules, NetClock (group "net_clock"), TracerPool (group "tracers"), HUD (group "hud"),
+#             GunFx (group "gun_fx"), BulletHoles (D-141), AnimalDirector (group "animals", D-152 scare),
+#             PhysPropDirector (group "phys_props", D-153 host_shot),
+#             ZombieDirector (group "zombie_director", for attack noise), Sfx (shot / melee-hit sounds, D-077), BloodFx.
 extends Node3D
 
 const WORLD_MASK := 1   # static level geometry
@@ -80,6 +84,10 @@ func host_fire(shooter: Node, weapon: Dictionary, origin: Vector3, dir: Vector3,
 					ping = origin + d_dir * best_dist
 			dmg_by[best] = float(dmg_by.get(best, 0.0)) + float(weapon.damage) * mult
 		ends.append(origin + d_dir * best_dist)
+	var props := get_tree().get_first_node_in_group("phys_props")  # D-153 shots push props, break glass
+	if props:
+		for e in ends:
+			props.host_shot(origin, e)
 	var killed := false
 	for t: Node in dmg_by:
 		killed = _damage(t, shooter, dmg_by[t]) or killed
@@ -89,6 +97,34 @@ func host_fire(shooter: Node, weapon: Dictionary, origin: Vector3, dir: Vector3,
 		_fx_pellets.rpc(origin, ends, shooter.peer_id, "%s_fire" % weapon.get("id", "gun"))
 	if ping != Vector3.INF:
 		_fx_melee_hit.rpc(ping, "armor_ping")
+	return killed
+
+
+# D-219 one shot through everything in its line. Returns true on a kill.
+func host_pierce(shooter: Node, weapon: Dictionary, origin: Vector3, dir: Vector3, view_tick: float) -> bool:
+	var tick := _clock.rewind_tick(view_tick, _tuning.max_rewind_seconds)
+	_make_noise(origin, weapon)
+	var p: Dictionary = weapon.pierce
+	var ray := PierceRay.cast(get_world_3d().direct_space_state, origin, dir, float(weapon.range), p)
+	var killed := false
+	var hits := PackedVector3Array()
+	for target in get_tree().get_nodes_in_group("hittable"):
+		if target == shooter or target.health.is_dead():
+			continue
+		var cap: Vector4 = target.hit_capsule_at(tick)
+		var d := CombatRules.ray_vs_capsule(origin, dir, ray.dist, Vector3(cap.x, cap.y, cap.z), target.hit_radius + float(p.get("width_m", 0.0)), cap.w)
+		if d < 0.0 or d >= ray.dist:
+			continue
+		var share := 1.0
+		for w: float in ray.walls:
+			if w < d:
+				share *= float(p.get("wall_keep", 0.8))
+		hits.append(origin + dir * d)
+		killed = _damage(target, shooter, float(weapon.damage) * share) or killed
+	var props := get_tree().get_first_node_in_group("phys_props")
+	if props:
+		props.host_shot(origin, ray.end)
+	_fx_rail.rpc(origin, ray.end, ray.marks, hits, shooter.peer_id, "%s_fire" % weapon.get("id", "gun"))
 	return killed
 
 
@@ -175,11 +211,45 @@ func local_tracer(player: Node, weapon: Dictionary, spread_deg := -1.0) -> void:
 		var hit := get_world_3d().direct_space_state.intersect_ray(query)
 		if not hit.is_empty():
 			end = hit.position
+			if hit.collider is CollisionObject3D and (hit.collider as CollisionObject3D).collision_layer & WORLD_MASK \
+					and not (hit.collider as Node).is_in_group("hittable"):
+				BulletHoles.of(get_tree()).add(hit.position, hit.normal)  # D-141
 		_tracers.show_tracer(player.muzzle_position(), end)
+
+
+# D-219 the owner's own beam at once (a client; the host's comes with _fx_rail).
+func local_pierce(player: Node, weapon: Dictionary) -> void:
+	var from: Vector3 = player.eye_position()
+	var ray := PierceRay.cast(get_world_3d().direct_space_state, from, -player.camera.global_basis.z, float(weapon.range), weapon.pierce)
+	RailFx.of(get_tree()).shot(player.muzzle_position(), ray.end, ray.marks)
+
+
+@rpc("authority", "call_local", "reliable")
+func _fx_rail(from: Vector3, to: Vector3, marks: PackedVector3Array, hits: PackedVector3Array, shooter_peer: int, sound: String) -> void:
+	get_tree().call_group("animals", "scare", from)
+	for h in hits:
+		_note_blood(from, h)
+	if shooter_peer == multiplayer.get_unique_id():
+		if not multiplayer.is_server():
+			return  # already drawn and heard (local_pierce)
+		var me := get_tree().get_first_node_in_group("local_player")
+		if me:
+			from = me.muzzle_position()
+		Sfx.play_local(sound)
+	else:
+		Sfx.play_at(sound, from)
+		var who := _thrower(shooter_peer)
+		var tip: Vector3 = who.body.weapon_tip((to - from).normalized()) if who and "body" in who else Vector3.INF
+		if tip != Vector3.INF:
+			from = tip
+		_body_kick(shooter_peer)
+	RailFx.of(get_tree()).shot(from, to, marks)
 
 
 @rpc("authority", "call_local", "unreliable")
 func _fx_shot(from: Vector3, to: Vector3, shooter_peer: int, sound: String) -> void:
+	get_tree().call_group("animals", "scare", from)  # D-152 birds and strays bolt at gunfire (decoration, every peer)
+	_note_blood(from, to)
 	if shooter_peer == multiplayer.get_unique_id():
 		if not multiplayer.is_server():
 			return  # already drawn and heard locally (local_tracer, WeaponHolder.client_step)
@@ -192,11 +262,15 @@ func _fx_shot(from: Vector3, to: Vector3, shooter_peer: int, sound: String) -> v
 		Sfx.play_at(sound, from)
 		_gun_shot_fx(sound.trim_suffix("_fire"), from, (to - from).cross(Vector3.UP), from.y - 1.45)
 		_body_kick(shooter_peer)
+		_hole_at(from, to)
 	_tracers.show_tracer(from, to)
 
 
 @rpc("authority", "call_local", "unreliable")
 func _fx_pellets(from: Vector3, ends: PackedVector3Array, shooter_peer: int, sound: String) -> void:
+	get_tree().call_group("animals", "scare", from)  # D-152
+	for e in ends:
+		_note_blood(from, e, "pellets")
 	if shooter_peer == multiplayer.get_unique_id():
 		if not multiplayer.is_server():
 			return
@@ -212,6 +286,18 @@ func _fx_pellets(from: Vector3, ends: PackedVector3Array, shooter_peer: int, sou
 			_gun_shot_fx(sound.trim_suffix("_fire"), from, (ends[0] - from).cross(Vector3.UP), from.y - 1.45)
 	for e in ends:
 		_tracers.show_tracer(from, e)
+		if shooter_peer != multiplayer.get_unique_id():
+			_hole_at(from, e)
+
+
+# D-141: a bullet hole where someone else's drawn shot ends, if it ends on the world (the shooter's own peer marked
+# its holes in local_tracer). A short world-only ray round the end point finds the surface and its normal.
+func _hole_at(from: Vector3, to: Vector3) -> void:
+	var dir := (to - from).normalized()
+	var q := PhysicsRayQueryParameters3D.create(to - dir * 0.1, to + dir * 0.1, WORLD_MASK)
+	var hit := get_world_3d().direct_space_state.intersect_ray(q)
+	if not hit.is_empty():
+		BulletHoles.of(get_tree()).add(hit.position, hit.normal)
 
 
 # Another player's shot (D-123): their body's gun kicks.
@@ -234,12 +320,25 @@ func _gun_shot_fx(weapon_id: String, muzzle: Vector3, right: Vector3, floor_y: f
 @rpc("authority", "call_local", "unreliable")
 func _fx_melee_hit(at: Vector3, sound: String) -> void:
 	Sfx.play_at(sound, at)
+	var bf := BloodFx.of(get_tree())
+	if bf and sound != "armor_ping":  # D-214 F: the ping comes on top of the shot's own note
+		bf.note_point(at)
+
+
+# Session 12-11: every peer tells BloodFx where the host's shot ended, so a body that then loses health bleeds there.
+func _note_blood(from: Vector3, to: Vector3, kind := "shot") -> void:
+	var bf := BloodFx.of(get_tree())
+	if bf:
+		bf.note_shot(from, to, kind)
 
 
 @rpc("authority", "call_local", "reliable")
 func _hit_confirm(killed: bool) -> void:
 	if _hud:
 		_hud.show_hit_marker(killed)
+	var me := get_tree().get_first_node_in_group("local_player")
+	if me != null:
+		me.viewmodel.hit_jolt()  # D-213: a melee blow jars the weapon in your hands
 
 
 # --- thrown (D-088: the Golden Ace) ----------------------------------------------------------

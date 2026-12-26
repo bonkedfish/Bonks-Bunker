@@ -3,7 +3,7 @@
 	"display_name": "Sandy",
 	"dialogue_tree": "enc_tourist_talk",
 	"bark_prefix": "enctour_",
-	"model": "ubc_medic_f",
+	"model": "ev_tourist",
 	"talk_range": 3.2,
 	"subtitle_range": 18.0,
 	"greet_range": 10.0,

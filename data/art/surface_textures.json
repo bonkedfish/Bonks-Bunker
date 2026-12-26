@@ -1,0 +1,230 @@
+{
+	"note": "D-205 photo textures for surfaces that were flat colours (user: interiors were 'just 1 color'). SurfaceTextures looks a material up here: hand-built landmark scenes (StaticMeshMerger) by the material's sub-resource id without 'Mat_' in scenes.<scene file name>, then houses; kit landmarks (LandmarkKit, at build time) by material id in kit. texture = assets/textures/<key> (data/art/textures.json), tile_m = metres per repeat (world triplanar, no UVs needed), gain = how much the old flat colour is brightened so the darker photo comes out about as bright as before (1 / the photo's mean brightness, at most 2.5).",
+	"houses": {
+		"inner": {
+			"texture": "wallpaper_old",
+			"tile_m": 1.8,
+			"gain": 2.35
+		},
+		"floor": {
+			"texture": "wood_floor",
+			"tile_m": 2.0,
+			"gain": 2.3
+		},
+		"carpet": {
+			"texture": "carpet_dirty",
+			"tile_m": 1.6,
+			"gain": 2.5
+		},
+		"tile": {
+			"texture": "floor_tiles",
+			"tile_m": 1.2,
+			"gain": 2.2
+		},
+		"siding": {
+			"texture": "siding_painted",
+			"tile_m": 2.0,
+			"gain": 2.5
+		},
+		"wood": {
+			"texture": "planks_weathered",
+			"tile_m": 1.2,
+			"gain": 2.3
+		}
+	},
+	"scenes": {
+		"bonk_bunker": {
+			"concrete": {
+				"worn": "concrete",
+				"color": [
+					0.6,
+					0.58,
+					0.52
+				],
+				"color_b": [
+					0.24,
+					0.33,
+					0.27
+				],
+				"dado": 1.2,
+				"floors": [
+					-4.0,
+					0.0
+				]
+			},
+			"bunker_floor": {
+				"worn": "concrete",
+				"set": "concrete_floor_worn",
+				"tile_m": 3.0,
+				"color": [
+					0.4,
+					0.38,
+					0.34
+				],
+				"floors": [
+					-4.0,
+					0.0
+				],
+				"trod": 0.7
+			},
+			"steps": {
+				"worn": "concrete",
+				"color": [
+					0.46,
+					0.45,
+					0.42
+				],
+				"floors": [
+					-4.0,
+					0.0
+				]
+			},
+			"metal": {
+				"worn": "paint_metal",
+				"color": [
+					0.26,
+					0.32,
+					0.27
+				],
+				"rust": 0.35,
+				"floors": [
+					-4.0,
+					0.0
+				]
+			},
+			"wood": {
+				"worn": "wood",
+				"floors": [
+					-4.0,
+					0.0
+				]
+			},
+			"fabric": {
+				"worn": "cloth",
+				"floors": [
+					-4.0,
+					0.0
+				]
+			}
+		},
+		"bonk_house": {
+			"siding": {
+				"worn": "lap_siding"
+			},
+			"trim": {
+				"worn": "wood_painted",
+				"peel": 0.2
+			},
+			"stone": {
+				"worn": "stone",
+				"set": "pavement",
+				"tile_m": 1.4,
+				"tint": false
+			},
+			"roof": {
+				"worn": "shingles"
+			},
+			"inner": {
+				"worn": "plaster",
+				"peel": 0.3
+			},
+			"floor": {
+				"worn": "strip_floor",
+				"color": [
+					0.4,
+					0.25,
+					0.15
+				]
+			},
+			"carpet": {
+				"worn": "carpet",
+				"color": [
+					0.42,
+					0.37,
+					0.3
+				]
+			},
+			"tile": {
+				"worn": "tile"
+			},
+			"wood": {
+				"worn": "wood"
+			},
+			"fabric": {
+				"worn": "fabric"
+			},
+			"appliance": {
+				"worn": "plastic"
+			},
+			"fence": {
+				"worn": "wood_painted",
+				"set": "w_bead",
+				"tile_m": [
+					1.2,
+					1.2
+				],
+				"grain": 0,
+				"peel": 0.05
+			},
+			"door": {
+				"worn": "wood_painted"
+			},
+			"car": {
+				"worn": "paint_metal"
+			},
+			"glass": {
+				"worn": "chrome",
+				"color": [
+					0.07,
+					0.09,
+					0.1
+				],
+				"metallic": 0.2,
+				"roughness": 0.12,
+				"rust": 0
+			}
+		}
+	},
+	"kit": {
+		"plaster": {
+			"texture": "plaster_wall",
+			"tile_m": 2.0,
+			"gain": 1.95
+		},
+		"wall": {
+			"texture": "plaster_wall",
+			"tile_m": 2.0,
+			"gain": 1.95
+		},
+		"plaster_dark": {
+			"texture": "plaster_wall",
+			"tile_m": 2.0,
+			"gain": 1.95
+		},
+		"ceiling": {
+			"texture": "ceiling_plaster",
+			"tile_m": 2.0,
+			"gain": 1.9
+		},
+		"carpet": {
+			"texture": "carpet_dirty",
+			"tile_m": 1.6,
+			"gain": 2.5
+		},
+		"carpet_dark": {
+			"texture": "carpet_dirty",
+			"tile_m": 1.6,
+			"gain": 2.5
+		},
+		"house_floor": {
+			"texture": "wood_floor",
+			"tile_m": 2.0,
+			"gain": 2.3
+		},
+		"tile": {
+			"texture": "floor_tiles",
+			"tile_m": 1.2,
+			"gain": 2.2
+		}
+	}
+}

@@ -59,6 +59,7 @@ var _land_timer := 0.0
 
 
 func _ready() -> void:
+	add_to_group("activities")  # D-202: Player.busy_activity() asks has_player
 	_p = PickleballRules.tuning()
 	_half = PickleballRules.half_size(dz().data.court_size)
 	var c: Array = dz().data.courts[index].c
@@ -424,3 +425,8 @@ func _show(delta: float) -> void:
 @rpc("authority", "call_local", "reliable")
 func _say(text: String) -> void:
 	DropZone.toast(self, text, 2.0)
+
+
+# D-202: is this peer playing here (no weapons meanwhile)?
+func has_player(peer: int) -> bool:
+	return player_peer == peer

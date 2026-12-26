@@ -72,8 +72,8 @@ func _pure() -> void:
 	for hat: String in AppearanceRules.choices("hat"):
 		for extra: String in AppearanceRules.choices("extra"):
 			var d := AppearanceRules.dress({"hat": hat, "extra": extra})
-			for g: Dictionary in d.gear:
-				all_ok = all_ok and typeof(g.color) == TYPE_ARRAY
+			for w: Dictionary in d.wear:  # D-169 fitted wear: a colour and a shape for every pick
+				all_ok = all_ok and typeof(w.color) == TYPE_ARRAY and w.has("bone") and w.has("build")
 	var dressed := AppearanceRules.dress({"body": "male_heavy", "outfit": "work", "hair": "long", "hat": "cap"})
 	var files_ok := true
 	for body: String in AppearanceRules.choices("body"):
@@ -82,9 +82,9 @@ func _pure() -> void:
 	for hair: String in AppearanceRules.choices("hair"):
 		for p: Dictionary in AppearanceRules.dress({"hair": hair}).parts:
 			files_ok = files_ok and ResourceLoader.exists(str(p.from))
-	_check(all_ok and files_ok and (dressed.parts as Array).size() == 1 and (dressed.gear as Array).size() == 2
+	_check(all_ok and files_ok and (dressed.parts as Array).size() == 1 and (dressed.wear as Array).size() == 1
 		and str(dressed.path).ends_with("outfit_work_male_heavy.fbx"),
-		"dress: body + outfit file, hair part, cap = 2 pieces, every hat / extra colour resolved, every file there")
+		"dress: body + outfit file, hair part, cap = 1 fitted wear, every hat / extra shaped and coloured, every file there")
 
 
 # Six looks side by side in their own little lit world (no walls in the way): every hat and extra at least once.

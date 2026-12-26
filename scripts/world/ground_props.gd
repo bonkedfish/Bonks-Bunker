@@ -9,7 +9,7 @@
 #   flags  PackedVector2Array (x, z)      signs  Array of [x, z, yaw_deg, text]
 #   bits   Array of [kind, x, z, yaw_rad] - course furniture (D-098): tee_marker, bench, washer (ball washer),
 #          yard_post (150 yd), ob_stake; each kind is a few simple parts (BIT_PARTS), one MultiMesh per part
-# Depends on: WorldStreamer (group "world_streamer") for cell_loaded.
+# Depends on: WorldStreamer (group "world_streamer") for cell_loaded, SignMaker (font).
 extends Node3D
 
 const GROUND_MASK := 17  # world + water bed
@@ -64,6 +64,7 @@ func _ready() -> void:
 		_todo.append(Vector3i(1, i, 0))
 		var l := Label3D.new()
 		l.text = str(signs[i][3])
+		l.font = SignMaker.font("oswald")  # D-197: tee-sign lettering
 		l.font_size = 28
 		l.pixel_size = 0.01
 		l.modulate = Color(0.95, 0.95, 0.9)

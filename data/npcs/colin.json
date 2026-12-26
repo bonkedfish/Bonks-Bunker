@@ -1,0 +1,15 @@
+{
+	"note": "D-217 Colin's quest in the Golden Loper. Lines in data/dialogue/colin.json.",
+	"display_name": "Colin \"McGoat\"",
+	"dialogue_tree": "colin_talk",
+	"bark_prefix": "colin_",
+	"model": "colin",
+	"talk_range": 3.0,
+	"subtitle_range": 12.0,
+	"greet_range": 6.0,
+	"face_range": 5.0,
+	"turn_speed": 3.5,
+	"bark_cooldown": 8.0,
+	"idle_bark_min": 35.0,
+	"idle_bark_max": 80.0
+}

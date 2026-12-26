@@ -1,4 +1,9 @@
 {
+	"display_name": "Bonk",
+	"short_name": "Bonk",
+	"dialogue_tree": "bonk_talk",
+	"bark_prefix": "",
+	"home": {"landmark": "bonk_house", "offset": [-4.0, 0.05, -3.8], "yaw": 180.0, "name": "his house on 17th Avenue"},
 	"max_health": 150.0,
 	"walk_speed": 4.2,
 	"run_speed": 6.2,
@@ -21,6 +26,7 @@
 	"weapon": "pistol_9mm",
 	"melee_weapon": "bat_baseball",
 	"self_revive_seconds": 20.0,
+	"revive_search_m": 15.0,
 	"revive_health": 60.0,
 	"talk_range": 3.0,
 	"subtitle_range": 25.0,

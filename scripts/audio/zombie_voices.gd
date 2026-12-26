@@ -2,7 +2,10 @@
 # Only the nearest `budget` zombies with scare traits within groan_m get a voice (so a horde never steals the
 # voices gunfire needs); each groans every groan_gap_min_s..max_s, and one within breath_m rasps instead.
 # The groan gets louder as it closes in because it is a 3D sound at the zombie. Presentation only, every peer.
-# Depends on: ZombieScare (tuning), Sfx; group "hittable".
+# D-140: voices follow body size (data/tuning/zombie_body.json "sound"): groans are pitched groan_pitch x
+# (1 / size)^groan_pitch_exp and louder for bigger bodies, from head height, and a zombie within rumble_m adds a deep
+# throat rumble under its groan so close ones sound big.
+# Depends on: ZombieScare (tuning), Sfx, ZombieGait.tuning; group "hittable".
 class_name ZombieVoices
 extends Node
 
@@ -59,10 +62,16 @@ func _process(delta: float) -> void:
 			continue
 		if now < float(_next[id]):
 			continue
-		var at: Vector3 = z.global_position + Vector3.UP * 1.5
+		var sd: Dictionary = ZombieGait.tuning().sound
+		var size: float = z.size
+		var at: Vector3 = z.global_position + Vector3.UP * 1.5 * size
+		var pitch := float(sd.groan_pitch) * pow(1.0 / size, float(sd.groan_pitch_exp))
+		var louder := (size - 1.0) * float(sd.groan_db_per_size)
 		if _near_d[i] < breath_sq:
-			Sfx.play_at("zombie_breath", at)
+			Sfx.play_at("zombie_breath", at, pitch, louder)
 			_next[id] = now + float(_v.breath_gap_s)
 		else:
-			Sfx.play_at("zombie_groan", at)
+			Sfx.play_at("zombie_groan", at, pitch, louder)
+			if _near_d[i] < float(sd.rumble_m) * float(sd.rumble_m) and randf() < float(sd.rumble_chance):
+				Sfx.play_at("zombie_rumble", at, pitch, louder)
 			_next[id] = now + randf_range(float(_v.groan_gap_min_s), float(_v.groan_gap_max_s))

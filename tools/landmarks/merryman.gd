@@ -7,12 +7,17 @@
 extends RefCounted
 
 const Parts := preload("res://tools/landmarks/landmark_parts.gd")
+const Finish := preload("res://tools/landmarks/merryman_finish.gd")  # D-218
 
 
 static func build(k: LandmarkKit, d: Dictionary, _rng: RandomNumberGenerator) -> void:
 	var fy := float(d.dims.floor_y)
+	k.floors = [fy, 6.2]   # D-218
+	k.cell_m = 180.0
 	Parts.build_all(k, d, "merryman", fy)
+	Finish.build(k, d, fy)
 	_stage(k, d.stage, fy)
+	Parts.fills(k, d, fy)
 
 
 static func _stage(k: LandmarkKit, s: Dictionary, fy: float) -> void:

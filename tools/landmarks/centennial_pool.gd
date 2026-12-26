@@ -157,17 +157,8 @@ static func _deck(k: LandmarkKit, d: Dictionary) -> void:
 	for r: Array in d.deck.get("ramps", []):  # ground -> deck edge
 		k.ramp(Vector3(r[0], -0.15, r[1]), Vector3(r[2], top, r[3]), float(r[4]), 0.3, "deck")
 	for t: Array in d.deck.text:  # painted depth markers / NO DIVING on the deck: [text, x, z, yaw_deg, size]
-		var l := Label3D.new()
-		l.name = "Deck_" + str(t[0]).replace(" ", "_")
-		l.text = str(t[0])
-		l.font_size = int(t[4])
-		l.pixel_size = 0.01
-		l.modulate = Color(0.08, 0.12, 0.3)
-		l.shaded = true
-		l.position = Vector3(t[1], top + 0.012, t[2])
-		l.rotation = Vector3(deg_to_rad(-90.0), deg_to_rad(float(t[3])), 0.0)
-		l.visibility_range_end = 40.0
-		k.root.add_child(l)
+		SignMaker.make(k.root, {"text": str(t[0]), "pos": [t[1], top + 0.012, t[2]], "pitch_deg": -90.0, "yaw_deg": float(t[3]),
+			"size": int(t[4]), "visible_m": 40.0}, "Deck_" + str(t[0]).replace(" ", "_"), "deck_paint")  # D-197
 
 
 # --- bathhouse ------------------------------------------------------------------------------------
@@ -408,21 +399,7 @@ static func _place(k: LandmarkKit, d: Dictionary) -> void:
 	var fy := float(d.dims.deck_y)
 	var i := 0
 	for s: Dictionary in d.signs:
-		var p: Array = s.pos
-		var c: Array = s.color
-		var l := Label3D.new()
-		l.name = "Sign_%d" % i
-		l.text = str(s.text)
-		l.font_size = int(s.size)
-		l.pixel_size = 0.01
-		l.outline_size = 8
-		l.modulate = Color(c[0], c[1], c[2])
-		l.shaded = true
-		l.double_sided = false
-		l.position = Vector3(p[0], p[1], p[2])
-		l.rotation.y = deg_to_rad(float(s.yaw_deg))
-		l.visibility_range_end = float(s.get("visible_m", 60.0))
-		k.root.add_child(l)
+		SignMaker.make(k.root, s, "Sign_%d" % i, "institution")  # D-197
 		i += 1
 	i = 0
 	for ld: Dictionary in d.lights:

@@ -11,7 +11,13 @@ const BarBuilding := preload("res://tools/landmarks/bar_building.gd")
 func _ready() -> void:
 	var d := DataLoader.load_json(DATA_PATH)
 	var lines := PackedStringArray()
+	var only := ""  # D-216: -- --only=sweet_sensations builds just that one
+	for a in OS.get_cmdline_user_args():
+		if a.begins_with("--only="):
+			only = a.trim_prefix("--only=")
 	for id: String in d.bars:
+		if only != "" and id != only:
+			continue
 		var bar: Dictionary = d.bars[id]
 		var rng := RandomNumberGenerator.new()
 		rng.seed = hash(id) + int(d.seed)

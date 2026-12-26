@@ -1,0 +1,690 @@
+{
+	"barks": {
+		"colin_idle": [
+			"Hit me. No, YOU hit me. No, not like that.",
+			"Watch this. Watch this. ...Don't watch that one.",
+			"I've got a system. The system is me.",
+			"They should name a table after me. Or a roof.",
+			"Double down. Always double down. Don't ask my cousin."
+		],
+		"colin_greet": [
+			"Yo! Over here! You look like somebody who appreciates greatness.",
+			"Step up, step up. McGoat's warming up."
+		],
+		"colin_busy": [
+			"Hang on, I'm in the middle of being famous."
+		],
+		"colin_slim_idle": [
+			"That machine owes me a mule.",
+			"You ever smell rain? I miss it bein' just rain."
+		],
+		"colin_slim_busy": [
+			"One at a time, pardner."
+		],
+		"colin_odette_idle": [
+			"Somebody dust the pronghorn, he looks tired.",
+			"I give this evening a seven."
+		],
+		"colin_odette_busy": [
+			"Do wait your turn, darling."
+		],
+		"colin_doc_idle": [
+			"Sixteen against a ten. Sad. Statistically sad.",
+			"Mint? No? Hm."
+		],
+		"colin_doc_busy": [
+			"One moment, please."
+		]
+	},
+	"trees": {
+		"colin_slim_talk": {
+			"start": "start",
+			"nodes": {
+				"start": {
+					"speaker": "Slim",
+					"text": "Evenin'. If this is about the horse on the roof, that was before my time.",
+					"choices": [
+						{
+							"text": "Do you play left-handed?",
+							"next": "a0",
+							"requires": [
+								"cq_colin_start",
+								"!cq_colin_caught"
+							]
+						},
+						{
+							"text": "Peppermint?",
+							"next": "a1",
+							"requires": [
+								"cq_colin_start",
+								"!cq_colin_caught"
+							]
+						},
+						{
+							"text": "What are you drinking?",
+							"next": "a2",
+							"requires": [
+								"cq_colin_start",
+								"!cq_colin_caught"
+							]
+						},
+						{
+							"text": "You're the one with the marked cards.",
+							"next": "accuse",
+							"requires": [
+								"cq_colin_cards",
+								"cq_colin_candy",
+								"cq_colin_tab",
+								"!cq_colin_caught",
+								"!cq_colin_wrong_slim"
+							]
+						},
+						{
+							"text": "Excuse me.",
+							"next": "bye"
+						}
+					]
+				},
+				"a0": {
+					"speaker": "Slim",
+					"text": "Left hand? Look at it. Three fingers. Baler took the rest in '09. I can hold a glass with it, that's all.",
+					"choices": [
+						{
+							"text": "One more thing.",
+							"next": "start"
+						},
+						{
+							"text": "Thanks.",
+							"next": "bye"
+						}
+					]
+				},
+				"a1": {
+					"speaker": "Slim",
+					"text": "Love 'em. Carry 'em for the horses. There are no horses. I eat 'em myself.",
+					"choices": [
+						{
+							"text": "One more thing.",
+							"next": "start"
+						},
+						{
+							"text": "Thanks.",
+							"next": "bye"
+						}
+					]
+				},
+				"a2": {
+					"speaker": "Slim",
+					"text": "Whiskey. What they CALL whiskey. I have not had a glass of water since the bombs and I feel fantastic.",
+					"choices": [
+						{
+							"text": "One more thing.",
+							"next": "start"
+						},
+						{
+							"text": "Thanks.",
+							"next": "bye"
+						}
+					]
+				},
+				"bye": {
+					"speaker": "Slim",
+					"text": "Good luck at the tables.",
+					"end": true
+				},
+				"accuse": {
+					"speaker": "Slim",
+					"text": "Me? Marked CARDS? Friend, I can't even shuffle.",
+					"flag": "cq_colin_wrong_slim",
+					"choices": [
+						{
+							"text": "Sorry. Here, 25 chips for the trouble.",
+							"next": "paid",
+							"cost": {
+								"casino_chip": 25
+							},
+							"cost_fail": "broke"
+						},
+						{
+							"text": "Sorry. My mistake.",
+							"next": "broke"
+						}
+					]
+				},
+				"paid": {
+					"speaker": "Slim",
+					"text": "That's how you apologise. Now go find your real cheat.",
+					"end": true
+				},
+				"broke": {
+					"speaker": "Slim",
+					"text": "You had better be right the next time. People here have long memories and short evenings.",
+					"end": true
+				}
+			}
+		},
+		"colin_odette_talk": {
+			"start": "start",
+			"nodes": {
+				"start": {
+					"speaker": "Miss Odette",
+					"text": "You may stand there, darling, you're not blocking anything I like.",
+					"choices": [
+						{
+							"text": "Do you play left-handed?",
+							"next": "a0",
+							"requires": [
+								"cq_colin_start",
+								"!cq_colin_caught"
+							]
+						},
+						{
+							"text": "Peppermint?",
+							"next": "a1",
+							"requires": [
+								"cq_colin_start",
+								"!cq_colin_caught"
+							]
+						},
+						{
+							"text": "What are you drinking?",
+							"next": "a2",
+							"requires": [
+								"cq_colin_start",
+								"!cq_colin_caught"
+							]
+						},
+						{
+							"text": "You're the one with the marked cards.",
+							"next": "accuse",
+							"requires": [
+								"cq_colin_cards",
+								"cq_colin_candy",
+								"cq_colin_tab",
+								"!cq_colin_caught",
+								"!cq_colin_wrong_odette"
+							]
+						},
+						{
+							"text": "Excuse me.",
+							"next": "bye"
+						}
+					]
+				},
+				"a0": {
+					"speaker": "Miss Odette",
+					"text": "Left for the cards, right for the drink. A lady keeps both hands busy and nobody asks about the third ace. That was a joke, darling.",
+					"choices": [
+						{
+							"text": "One more thing.",
+							"next": "start"
+						},
+						{
+							"text": "Thanks.",
+							"next": "bye"
+						}
+					]
+				},
+				"a1": {
+					"speaker": "Miss Odette",
+					"text": "Ugh. It tastes like a dentist apologising. No.",
+					"choices": [
+						{
+							"text": "One more thing.",
+							"next": "start"
+						},
+						{
+							"text": "Thanks.",
+							"next": "bye"
+						}
+					]
+				},
+				"a2": {
+					"speaker": "Miss Odette",
+					"text": "Champagne. Well, it's cider. Well, it was apples.",
+					"choices": [
+						{
+							"text": "One more thing.",
+							"next": "start"
+						},
+						{
+							"text": "Thanks.",
+							"next": "bye"
+						}
+					]
+				},
+				"bye": {
+					"speaker": "Miss Odette",
+					"text": "Good luck at the tables.",
+					"end": true
+				},
+				"accuse": {
+					"speaker": "Miss Odette",
+					"text": "How thrilling. I haven't been accused of anything since the old world. Sadly, no.",
+					"flag": "cq_colin_wrong_odette",
+					"choices": [
+						{
+							"text": "Sorry. Here, 25 chips for the trouble.",
+							"next": "paid",
+							"cost": {
+								"casino_chip": 25
+							},
+							"cost_fail": "broke"
+						},
+						{
+							"text": "Sorry. My mistake.",
+							"next": "broke"
+						}
+					]
+				},
+				"paid": {
+					"speaker": "Miss Odette",
+					"text": "That's how you apologise. Now go find your real cheat.",
+					"end": true
+				},
+				"broke": {
+					"speaker": "Miss Odette",
+					"text": "You had better be right the next time. People here have long memories and short evenings.",
+					"end": true
+				}
+			}
+		},
+		"colin_doc_talk": {
+			"start": "start",
+			"nodes": {
+				"start": {
+					"speaker": "Doc Renner",
+					"text": "Hm? Yes. Good evening. I'm only watching. I find the odds... soothing.",
+					"choices": [
+						{
+							"text": "Do you play left-handed?",
+							"next": "a0",
+							"requires": [
+								"cq_colin_start",
+								"!cq_colin_caught"
+							]
+						},
+						{
+							"text": "Peppermint?",
+							"next": "a1",
+							"requires": [
+								"cq_colin_start",
+								"!cq_colin_caught"
+							]
+						},
+						{
+							"text": "What are you drinking?",
+							"next": "a2",
+							"requires": [
+								"cq_colin_start",
+								"!cq_colin_caught"
+							]
+						},
+						{
+							"text": "You're the one with the marked cards.",
+							"next": "accuse",
+							"requires": [
+								"cq_colin_cards",
+								"cq_colin_candy",
+								"cq_colin_tab",
+								"!cq_colin_caught",
+								"!cq_colin_wrong_doc"
+							]
+						},
+						{
+							"text": "Excuse me.",
+							"next": "bye"
+						}
+					]
+				},
+				"a0": {
+					"speaker": "Doc Renner",
+					"text": "I, ah, I write with the left. Most surgeons are... that is, some are. Why do you ask?",
+					"choices": [
+						{
+							"text": "One more thing.",
+							"next": "start"
+						},
+						{
+							"text": "Thanks.",
+							"next": "bye"
+						}
+					]
+				},
+				"a1": {
+					"speaker": "Doc Renner",
+					"text": "For the breath. Professional habit. I must go through a bag a night. Would you like one? No? More for me.",
+					"choices": [
+						{
+							"text": "One more thing.",
+							"next": "start"
+						},
+						{
+							"text": "Thanks.",
+							"next": "bye"
+						}
+					]
+				},
+				"a2": {
+					"speaker": "Doc Renner",
+					"text": "Soda water. One has to keep a clear head. For the... watching.",
+					"choices": [
+						{
+							"text": "One more thing.",
+							"next": "start"
+						},
+						{
+							"text": "Thanks.",
+							"next": "bye"
+						}
+					]
+				},
+				"bye": {
+					"speaker": "Doc Renner",
+					"text": "Good luck at the tables.",
+					"end": true
+				},
+				"accuse": {
+					"speaker": "Doc Renner",
+					"text": "I beg your... The nicks are on the... How would you even know which thumb? ...Oh. Oh, dear.",
+					"choices": [
+						{
+							"text": "Nine soda waters, Doc.",
+							"next": "caught"
+						}
+					]
+				},
+				"caught": {
+					"speaker": "Doc Renner",
+					"text": "I was a dentist. There are no teeth left worth fixing. I only wanted to be good at something again. ...Take the deck. Tell the boy with the goat I'm sorry. I'll see myself out.",
+					"flag": "cq_colin_caught",
+					"end": true
+				}
+			}
+		},
+		"colin_talk": {
+			"start": "start",
+			"starts": [
+				{
+					"requires": "cq_colin_paid",
+					"node": "after"
+				},
+				{
+					"requires": "cq_colin_caught",
+					"node": "caught"
+				},
+				{
+					"requires": "cq_colin_start",
+					"node": "hub"
+				}
+			],
+			"nodes": {
+				"start": {
+					"speaker": "Colin",
+					"text": "Hey. HEY. You know who you're talking to? Colin McGoat. Greatest of all time. Cards, darts, parallel parking, whatever you got.",
+					"choices": [
+						{
+							"text": "McGoat?",
+							"next": "name"
+						},
+						{
+							"text": "Greatest at what, exactly?",
+							"next": "best"
+						},
+						{
+							"text": "You don't look like you're winning.",
+							"next": "losing",
+							"requires": [
+								"!cq_colin_start"
+							]
+						},
+						{
+							"text": "Good luck, Colin.",
+							"next": "bye"
+						}
+					]
+				},
+				"hub": {
+					"speaker": "Colin",
+					"text": "Talk to me. Quick, my luck's about to turn.",
+					"choices": [
+						{
+							"text": "Who should I be looking at?",
+							"next": "who"
+						},
+						{
+							"text": "What have we got so far?",
+							"next": "clues"
+						},
+						{
+							"text": "Tell me about the tattoos.",
+							"next": "ink"
+						},
+						{
+							"text": "I'm on it.",
+							"next": "bye"
+						}
+					]
+				},
+				"caught": {
+					"speaker": "Colin",
+					"text": "I SAW that. The whole pit saw that! He folded like a lawn chair! So I was never losing. I was being ROBBED. That's completely different. That's a compliment!",
+					"choices": [
+						{
+							"text": "You owe me, Colin.",
+							"next": "pay"
+						}
+					]
+				},
+				"pay": {
+					"speaker": "Colin",
+					"text": "Five hundred chips. Yours. I pay my debts. Ask anybody, except my cousin.",
+					"flag": "cq_colin_paid",
+					"choices": [
+						{
+							"text": "Pleasure doing business.",
+							"next": "after"
+						}
+					]
+				},
+				"after": {
+					"speaker": "Colin",
+					"text": "There they are! The second greatest of all time. Stand next to me, it's good for my image.",
+					"choices": [
+						{
+							"text": "Still winning?",
+							"next": "winning"
+						},
+						{
+							"text": "Tell me about the tattoos.",
+							"next": "ink"
+						},
+						{
+							"text": "McGoat?",
+							"next": "name"
+						},
+						{
+							"text": "See you around, Colin.",
+							"next": "bye"
+						}
+					]
+				},
+				"winning": {
+					"speaker": "Colin",
+					"text": "Every hand I don't lose. ...I'm up eleven chips. Don't look at it as eleven. Look at it as not zero.",
+					"choices": [
+						{
+							"text": "Respect.",
+							"next": "after"
+						}
+					]
+				},
+				"name": {
+					"speaker": "Colin",
+					"text": "G. O. A. T. Greatest Of All Time. I put a Mc on it so it's legal. It's on my neck, it's on my arm, it's on this chain. You think a guy gets that done three times and he's wrong?",
+					"choices": [
+						{
+							"text": "What do the others mean?",
+							"next": "ink"
+						},
+						{
+							"text": "Okay, McGoat.",
+							"next": "back"
+						}
+					]
+				},
+				"best": {
+					"speaker": "Colin",
+					"text": "Blackjack mostly. I once hit on nineteen and got a two. Nobody hits on nineteen. You know why? They're not me.",
+					"choices": [
+						{
+							"text": "That's just luck.",
+							"next": "luck"
+						},
+						{
+							"text": "Okay.",
+							"next": "back"
+						}
+					]
+				},
+				"luck": {
+					"speaker": "Colin",
+					"text": "'Just' luck. You hear that, everybody? World ends, I'm in a walk-in freezer looking for curly fries. Everybody else is gone. And this guy says 'just'.",
+					"choices": [
+						{
+							"text": "...Fair point.",
+							"next": "back"
+						}
+					]
+				},
+				"ink": {
+					"speaker": "Colin",
+					"text": "Left arm's luck. Aces, dice, a horseshoe. Right arm's the truth: that's a goat, that's a crown, and that says G.O.A.T. in case anybody's slow. I had the horseshoe done before I knew it was talent.",
+					"choices": [
+						{
+							"text": "It suits you.",
+							"next": "back"
+						}
+					]
+				},
+				"back": {
+					"speaker": "Colin",
+					"text": "So. You playing, or are you standing there making me look tall?",
+					"choices": [
+						{
+							"text": "You don't look like you're winning.",
+							"next": "losing",
+							"requires": [
+								"!cq_colin_start"
+							]
+						},
+						{
+							"text": "About that cheater.",
+							"next": "hub",
+							"requires": [
+								"cq_colin_start",
+								"!cq_colin_caught"
+							]
+						},
+						{
+							"text": "See you, Colin.",
+							"next": "bye"
+						}
+					]
+				},
+				"losing": {
+					"speaker": "Colin",
+					"text": "Okay, keep it down. ...I'm on a streak. The bad kind. Three weeks. Me! That can't happen. That's not math. So either I'm not the greatest, or somebody in here's got marked cards. And I AM the greatest, so.",
+					"choices": [
+						{
+							"text": "I'll find your cheater. What's it worth?",
+							"next": "offer"
+						},
+						{
+							"text": "Maybe you're just losing.",
+							"next": "just_losing"
+						}
+					]
+				},
+				"just_losing": {
+					"speaker": "Colin",
+					"text": "Take that back. ...No, seriously, take it back, I can't sleep.",
+					"choices": [
+						{
+							"text": "Fine. What's it worth to you?",
+							"next": "offer"
+						},
+						{
+							"text": "Good night, Colin.",
+							"next": "bye"
+						}
+					]
+				},
+				"offer": {
+					"speaker": "Colin",
+					"text": "Five hundred chips. Everything I have that isn't on my skin. They toss the old decks over by the broken slots, the Slot Hospital. Somebody keeps winning from the same chair in the blackjack pit. And the bar writes down everything. Everything.",
+					"choices": [
+						{
+							"text": "Deal.",
+							"next": "deal"
+						},
+						{
+							"text": "Let me think.",
+							"next": "bye"
+						}
+					]
+				},
+				"deal": {
+					"speaker": "Colin",
+					"text": "My man! Don't call anybody out until you're sure. Slim, Miss Odette, Doc Renner, they've all been here every night. One of them's bleeding me. Find out who.",
+					"flag": "cq_colin_start",
+					"choices": [
+						{
+							"text": "I'll be back.",
+							"next": "bye"
+						}
+					]
+				},
+				"who": {
+					"speaker": "Colin",
+					"text": "Slim's at the bar, big hat. Odette stands by the Salt Lick like she owns it. And Doc Renner's over by the slots, real quiet guy. Ask them stuff. What they drink, what they eat, which hand. People love talking about their hands.",
+					"choices": [
+						{
+							"text": "And then?",
+							"next": "who_2"
+						}
+					]
+				},
+				"who_2": {
+					"speaker": "Colin",
+					"text": "Then you look 'em in the eye and say it. If you're wrong, buy them a drink's worth of chips. If you're right... oh, man. I want to see their face.",
+					"choices": [
+						{
+							"text": "Got it.",
+							"next": "bye"
+						}
+					]
+				},
+				"clues": {
+					"speaker": "Colin",
+					"text": "You tell me! Cards by the Slot Hospital, the floor behind that lucky chair, the tabs on the bar. Find all three, then it's one name.",
+					"choices": [
+						{
+							"text": "Who are they again?",
+							"next": "who"
+						},
+						{
+							"text": "I'm on it.",
+							"next": "bye"
+						}
+					]
+				},
+				"bye": {
+					"speaker": "Colin",
+					"text": "Stay great. Well. Second.",
+					"end": true
+				}
+			}
+		}
+	}
+}

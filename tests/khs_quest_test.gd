@@ -118,7 +118,8 @@ func _ready() -> void:
 				_player.life.host_set_alive()
 			boss.health.apply_damage(boss.health.max_health * 0.6, 1)
 			await get_tree().create_timer(0.5).timeout
-			_check("enraged below half", boss._enraged)
+			_check("he left phase 1 (D-218 DetentionFight)", main.get_node("DetentionFight").stage >= HunterFightRules.Stage.CUT)
+			boss.health.invulnerable = false
 			boss.health.apply_damage(boss.health.max_health, 1)
 			await get_tree().create_timer(1.0).timeout
 			_check("boss_hunter_conner_dead set", QuestRules.flag_met(_q.flags, "boss_hunter_conner_dead"))

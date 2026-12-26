@@ -2,7 +2,13 @@
 	"models_dir": "res://assets/models",
 	"out_dir": "res://world/generated/clutter",
 	"block_m": 64.0,
-	"vehicles_note": "D-116: props car_* are Sketchfab CC-BY models (credited in CREDITS.md) in assets/models/vehicles, turned / scaled / stood on the ground by fit {length_m, flip = front faces +Z}. Placement: placement.car_kinds weights per context (driveway, parking, traffic, crashed); jams every jam_spacing_m on jam_kinds; parking stalls along OSM parking aisles; driveway cars in front of houses. The old curb and lone street cars are off (chances 0).",
+	"vehicles_note": "D-116: props car_* are Sketchfab CC-BY models (credited in CREDITS.md) in assets/models/vehicles, turned / scaled / stood on the ground by fit {length_m, flip = front faces +Z}. Placement: placement.car_kinds weights per context (driveway, parking, traffic, crashed); jams every jam_spacing_m on jam_kinds; parking stalls along OSM parking aisles; driveway cars in front of houses. The old curb and lone street cars are off (chances 0). 12-12: driveway, parking and jam chances cut 40 % (0.35 / 0.35 / 0.55 -> 0.21 / 0.21 / 0.33) at the user's ask after crashes near car-heavy spots.",
+	"vehicle_wear": {"note": "D-163 tools/map_import/vehicle_wear.gd: `variants` worn copies of every car_ prop (fade = sun-faded tops, dirt = road dirt low down and in splotches, dents per body [min, max] of dent_radius_m / dent_depth_m, broken_glass = chance a glass surface is smashed, broken_share = how much of it goes); per placed car: vine_chance of vines climbing it (vine_props), trunk_chance of an open trunk (lid lid_len_m long raised lid_open_deg, trunk height = trunk_h_share of the car's height) with spill_props behind. Flat tyres: the D-116 / D-138 sunk cars, kept.",
+		"variants": 3, "fade": 0.45, "dirt": 0.5, "dirt_color": [0.36, 0.3, 0.22], "dents": [1, 4], "dent_radius_m": [0.25, 0.6],
+		"dent_depth_m": [0.04, 0.12], "broken_glass": 0.5, "broken_share": 0.45,
+		"vine_chance": 0.2, "vine_props": ["vine_stub"], "trunk_chance": 0.12, "trunk_h_share": 0.62,
+		"lid_len_m": 1.0, "lid_inset_m": 0.15, "lid_open_deg": 65.0, "lid_color": [0.3, 0.29, 0.27],
+		"spill_props": ["cardboard_box", "litter_heap", "litter_paper"]},
 	"cars": {
 		"bodies": ["sedan", "pickup", "suv"],
 		"variants_per_body": 3,
@@ -68,9 +74,9 @@
 			"parking": {"car_sedan_a": 4, "car_sedan_b": 4, "car_cadillac": 1, "car_pickup_blue": 2, "car_rusty_truck": 2},
 			"traffic": {"car_sedan_a": 4, "car_sedan_b": 4, "car_cadillac": 1, "car_pickup_blue": 3, "car_rusty_truck": 3, "car_crashed_car": 1, "car_crashed_truck": 1, "car_bus": 0.4},
 			"crashed": {"car_crashed_car": 1, "car_crashed_truck": 1}},
-		"driveway_car_chance_per_house": 0.35, "driveway_offset_m": 5.4, "driveway_flat_chance": 0.3, "driveway_flat_sink_m": 0.12,
-		"parking_stall_m": 2.8, "parking_depth_m": 2.7, "parking_fill": 0.35, "loot_parking_chance": 0.12,
-		"jam_kinds": ["motorway", "trunk", "primary", "secondary"], "jam_spacing_m": 380.0, "jam_chance": 0.55, "jam_cars": [3, 9],
+		"driveway_car_chance_per_house": 0.21, "driveway_offset_m": 5.4, "driveway_flat_chance": 0.3, "driveway_flat_sink_m": 0.12,
+		"parking_stall_m": 2.8, "parking_depth_m": 2.7, "parking_fill": 0.21, "loot_parking_chance": 0.12,
+		"jam_kinds": ["motorway", "trunk", "primary", "secondary"], "jam_spacing_m": 380.0, "jam_chance": 0.33, "jam_cars": [3, 9],
 		"jam_gap_m": [5.4, 8.0], "jam_both_lanes_chance": 0.4, "jam_crash_chance": 0.3, "jam_skew": 0.14, "loot_traffic_chance": 0.25, "loot_car_chance": 0.5, "loot_trash_chance": 0.5, "porch_loot_chance": 0.2, "loot_debris_chance": 0.35
 	}
 }

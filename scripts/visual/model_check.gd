@@ -5,6 +5,8 @@
 # `parent`) and fails it if fewer clips came through retargeting than its animation set lists.
 # Used twice by tools/release/release.gd: in the editor before exporting (fast fail), and inside the packaged exe
 # after exporting (`exe -- --check-models`: main.gd prints "MODELS: OK" or "MODELS: MISSING" + the list, then quits).
+# D-201: a model marked "optional" (the club dancers - Mixamo files the user adds when they like, any dance clips
+# they find) passes while its file is missing, and when present only has to load (no clip count).
 # Depends on: DataLoader, CharacterAnimator.
 class_name ModelCheck
 extends RefCounted
@@ -23,11 +25,14 @@ static func check(parent: Node, models := {}, anim_sets := {}) -> PackedStringAr
 		var def: Dictionary = models[id]
 		if not def.has("fallback") or not def.has("path"):
 			continue
+		var optional := bool(def.get("optional", false))
 		if not ResourceLoader.exists(str(def.path)):
+			if optional:
+				continue
 			problems.append("%s: model file missing - %s" % [id, def.path])
 			continue
 		var files := {}
-		if def.has("anim_set"):
+		if def.has("anim_set") and not optional:
 			var anim_set: Dictionary = anim_sets.get(str(def.anim_set), {})
 			files = (anim_set.get("files", {}) as Dictionary).duplicate()
 			files.merge(def.get("anim_override", {}), true)

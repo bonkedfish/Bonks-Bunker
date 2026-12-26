@@ -3,7 +3,7 @@
 	"display_name": "Marla",
 	"dialogue_tree": "enc_driver_talk",
 	"bark_prefix": "encdriver_",
-	"model": "ubc_ranger_f",
+	"model": "ev_driver",
 	"talk_range": 3.2,
 	"subtitle_range": 18.0,
 	"greet_range": 10.0,

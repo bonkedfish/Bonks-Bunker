@@ -1,0 +1,978 @@
+{
+	"note": "12-12 real interior props (Poly Haven CC0 models in assets/props/polyhaven, catalogued with sizes in prop_catalog.json by tools/assets/build_prop_catalog). roles: a model takes the first role whose words appear in its id / name, else the first whose categories it has, else decor_small / decor_floor by size. Used by LandmarkKit (furniture boxes -> models, see box_roles) and InteriorLook (scattered decor, see scatter). box_roles values may be one rule or a list (first match wins); min_xz / max_xz bound the box's smaller / larger footprint side (m). D-189: a group longer than row_ratio x its width is a row and only uses models under row_max_tris; every pick is nudged toward lighter models by tri_weight per 1000 tris. D-191: a box_roles rule may list ids (only those models); a furniture box whose bottom rests on nothing (within ground_tol_m of a floor, counter or other furniture top) stays a box. D-192: extra_models are Kenney CC0 kits (assets/props/kenney) added to the catalog by build_prop_catalog with role 'fixture' (never picked as decor, only by ids) and scaled to height_m. D-193: Poly Pizza models (data/art/polypizza_models.json) join extra_models too; their roles (gym, office_floor, office_table, survival_floor, survival_table, bar_floor, home_floor, home_table, shop_floor) are only used by interiors.json decor sets.",
+	"roles": {
+		"sofa": {
+			"words": [
+				"sofa",
+				"couch",
+				"settee",
+				"loveseat"
+			]
+		},
+		"bed": {
+			"words": [
+				"bed",
+				"bunk",
+				"daybed"
+			],
+			"categories": [
+				"bed"
+			]
+		},
+		"chair": {
+			"words": [
+				"chair",
+				"stool",
+				"ottoman",
+				"bench",
+				"seat",
+				"pouf"
+			],
+			"categories": [
+				"seating"
+			]
+		},
+		"table": {
+			"words": [
+				"table",
+				"desk",
+				"console",
+				"nightstand",
+				"workbench"
+			],
+			"categories": [
+				"table"
+			]
+		},
+		"storage": {
+			"words": [
+				"shelf",
+				"shelves",
+				"cabinet",
+				"commode",
+				"drawer",
+				"wardrobe",
+				"bookcase",
+				"dresser",
+				"cupboard",
+				"locker",
+				"rack"
+			],
+			"categories": [
+				"shelves"
+			]
+		},
+		"appliance": {
+			"words": [
+				"fridge",
+				"stove",
+				"oven",
+				"washing",
+				"microwave",
+				"register",
+				"dryer",
+				"heater",
+				"fan"
+			],
+			"categories": [
+				"appliances"
+			]
+		},
+		"electronics": {
+			"words": [
+				"tv",
+				"television",
+				"radio",
+				"boombox",
+				"computer",
+				"monitor",
+				"speaker",
+				"phone",
+				"camera"
+			],
+			"categories": [
+				"electronics"
+			]
+		},
+		"ceiling": {
+			"words": [
+				"chandelier",
+				"ceiling"
+			]
+		},
+		"lamp": {
+			"words": [
+				"lamp",
+				"lantern",
+				"candle"
+			],
+			"categories": [
+				"lighting"
+			]
+		},
+		"plant": {
+			"categories": [
+				"potted plants"
+			],
+			"words": [
+				"potted",
+				"planter"
+			]
+		},
+		"wall": {
+			"categories": [
+				"wall decoration"
+			],
+			"words": [
+				"painting",
+				"frame",
+				"poster",
+				"clock",
+				"mirror",
+				"sign"
+			]
+		},
+		"crate": {
+			"words": [
+				"crate",
+				"barrel",
+				"box",
+				"case",
+				"chest",
+				"bucket",
+				"bin",
+				"jerrycan",
+				"canister",
+				"drum"
+			]
+		},
+		"tabletop": {
+			"categories": [
+				"dishes",
+				"food",
+				"books",
+				"vases",
+				"office",
+				"instrument"
+			]
+		},
+		"tool": {
+			"categories": [
+				"tools"
+			]
+		}
+	},
+	"box_roles_note": "LandmarkKit: a box of one of these materials, with height in [min_h, max_h] m, becomes part of a furniture group of that role (touching boxes of one role merge) and is drawn as a real model; its collision box stays. Rebuild the landmark (tools/landmarks/build_*) to apply.",
+	"box_roles": {
+		"desk": {
+			"role": "table",
+			"min_h": 0.3,
+			"max_h": 1.3
+		},
+		"table": {
+			"role": "table",
+			"min_h": 0.3,
+			"max_h": 1.3
+		},
+		"chair": {
+			"role": "chair",
+			"min_h": 0.15,
+			"max_h": 1.4
+		},
+		"chair_red": {
+			"role": "chair",
+			"min_h": 0.15,
+			"max_h": 1.4
+		},
+		"seat": {
+			"role": "chair",
+			"min_h": 0.15,
+			"max_h": 1.4
+		},
+		"settee": {
+			"role": "sofa",
+			"min_h": 0.15,
+			"max_h": 1.4
+		},
+		"booth": {
+			"role": "sofa",
+			"min_h": 0.15,
+			"max_h": 1.6
+		},
+		"lounger": {
+			"role": "sofa",
+			"min_h": 0.15,
+			"max_h": 1.2
+		},
+		"beanbag": {
+			"role": "chair",
+			"min_h": 0.15,
+			"max_h": 1.0
+		},
+		"shelf": {
+			"role": "storage",
+			"min_h": 0.5,
+			"max_h": 2.4
+		},
+		"tv": {
+			"role": "electronics",
+			"min_h": 0.1,
+			"max_h": 1.5,
+			"ids": [
+				"Television_01",
+				"television_02"
+			]
+		},
+		"monitor": {
+			"role": "electronics",
+			"min_h": 0.1,
+			"max_h": 1.0,
+			"ids": [
+				"Television_01",
+				"television_02",
+				"classic_laptop"
+			]
+		},
+		"appliance": {
+			"role": "appliance",
+			"min_h": 0.3,
+			"max_h": 2.2
+		},
+		"mattress": {
+			"role": "bed",
+			"min_h": 0.1,
+			"max_h": 1.2
+		},
+		"crate": {
+			"role": "crate",
+			"min_h": 0.2,
+			"max_h": 1.6
+		},
+		"plastic_blue": {
+			"role": "chair",
+			"min_h": 0.3,
+			"max_h": 0.55,
+			"min_xz": 0.3,
+			"max_xz": 0.6
+		},
+		"plastic_red": {
+			"role": "chair",
+			"min_h": 0.3,
+			"max_h": 0.55,
+			"min_xz": 0.3,
+			"max_xz": 0.6
+		},
+		"plastic_yellow": {
+			"role": "chair",
+			"min_h": 0.3,
+			"max_h": 0.55,
+			"min_xz": 0.3,
+			"max_xz": 0.6
+		},
+		"leather_black": {
+			"role": "sofa",
+			"min_h": 0.4,
+			"max_h": 1.0,
+			"min_xz": 0.4,
+			"max_xz": 2.4
+		},
+		"leather_red": {
+			"role": "sofa",
+			"min_h": 0.4,
+			"max_h": 1.0,
+			"min_xz": 0.4,
+			"max_xz": 2.4
+		},
+		"wood_dark": {
+			"role": "storage",
+			"min_h": 1.2,
+			"max_h": 2.2,
+			"max_xz": 1.2
+		},
+		"metal_dark": [
+			{
+				"role": "storage",
+				"min_h": 1.5,
+				"max_h": 2.2,
+				"max_xz": 2.5
+			},
+			{
+				"role": "appliance",
+				"min_h": 0.9,
+				"max_h": 1.45,
+				"max_xz": 1.0
+			}
+		],
+		"wood": [
+			{
+				"role": "crate",
+				"min_h": 0.5,
+				"max_h": 1.05,
+				"min_xz": 0.5,
+				"max_xz": 1.05
+			},
+			{
+				"role": "table",
+				"min_h": 0.6,
+				"max_h": 0.85,
+				"min_xz": 0.7,
+				"max_xz": 2.0
+			}
+		],
+		"steel": [
+			{
+				"role": "storage",
+				"min_h": 1.4,
+				"max_h": 2.2,
+				"max_xz": 1.0
+			},
+			{
+				"role": "fixture",
+				"min_h": 0.3,
+				"max_h": 0.5,
+				"max_xz": 0.5,
+				"ids": [
+					"k_stool_bar",
+					"k_stool_square"
+				]
+			}
+		],
+		"couch_a": {
+			"role": "sofa",
+			"min_h": 0.3,
+			"max_h": 1.0,
+			"min_xz": 0.3,
+			"max_xz": 2.6
+		},
+		"couch_b": {
+			"role": "sofa",
+			"min_h": 0.3,
+			"max_h": 1.0,
+			"min_xz": 0.3,
+			"max_xz": 2.6
+		},
+		"couch_c": {
+			"role": "sofa",
+			"min_h": 0.3,
+			"max_h": 1.0,
+			"min_xz": 0.3,
+			"max_xz": 2.6
+		},
+		"porcelain": [
+			{
+				"role": "fixture",
+				"min_h": 0.3,
+				"max_h": 0.9,
+				"ids": [
+					"k_toilet",
+					"k_toilet_square"
+				]
+			}
+		],
+		"cabinet": {
+			"role": "fixture",
+			"min_h": 1.4,
+			"max_h": 2.2,
+			"ids": [
+				"k_arcade_machine",
+				"k_claw_machine",
+				"k_gambling_machine",
+				"k_vending_machine",
+				"k_dance_machine",
+				"k_basketball_game"
+			]
+		},
+		"console": {
+			"role": "fixture",
+			"min_h": 0.7,
+			"max_h": 1.4,
+			"ids": [
+				"k_ticket_machine"
+			]
+		},
+		"kart": {
+			"role": "fixture",
+			"min_h": 0.2,
+			"max_h": 1.2,
+			"ids": [
+				"k_kart_oobi",
+				"k_kart_oodi",
+				"k_kart_ooli",
+				"k_kart_oopi",
+				"k_kart_oozi"
+			]
+		},
+		"tyre": {
+			"role": "fixture",
+			"min_h": 0.5,
+			"max_h": 1.0,
+			"max_xz": 1.0,
+			"ids": [
+				"k_tyre",
+				"k_tyre_truck"
+			]
+		},
+		"cot": {
+			"role": "fixture",
+			"min_h": 0.2,
+			"max_h": 0.6,
+			"ids": [
+				"k_cot"
+			]
+		},
+		"chair_black": {
+			"role": "chair",
+			"min_h": 0.6,
+			"max_h": 1.1,
+			"max_xz": 0.6
+		},
+		"charred": {
+			"role": "fixture",
+			"min_h": 1.4,
+			"max_h": 2.2,
+			"ids": [
+				"k_arcade_machine",
+				"k_claw_machine",
+				"k_gambling_machine",
+				"k_vending_machine",
+				"k_dance_machine",
+				"k_basketball_game"
+			]
+		},
+		"locker": {
+			"role": "fixture",
+			"min_h": 1.5,
+			"max_h": 2.2,
+			"ids": [
+				"pp_locker",
+				"pp_red_locker"
+			]
+		},
+		"cart_white": {
+			"role": "fixture",
+			"min_h": 0.3,
+			"max_h": 2.1,
+			"ids": [
+				"pp_golf_cart"
+			]
+		},
+		"piano": {
+			"role": "fixture",
+			"min_h": 0.25,
+			"max_h": 1.6,
+			"ids": [
+				"pp_piano"
+			]
+		},
+		"machine": {
+			"role": "fixture",
+			"min_h": 1.2,
+			"max_h": 2.2,
+			"ids": [
+				"k_claw_machine",
+				"k_gambling_machine",
+				"pp_vending",
+				"pp_vending_b"
+			]
+		}
+	},
+	"pick_from_best": 4,
+	"scale_range": [
+		0.7,
+		1.35
+	],
+	"yaw_jitter_deg": {
+		"chair": 25.0,
+		"crate": 20.0,
+		"table": 4.0,
+		"sofa": 3.0,
+		"storage": 1.0,
+		"electronics": 12.0,
+		"appliance": 2.0,
+		"bed": 2.0
+	},
+	"visible_m": {
+		"table": 45.0,
+		"storage": 45.0,
+		"sofa": 45.0,
+		"bed": 40.0,
+		"appliance": 40.0,
+		"chair": 35.0,
+		"electronics": 30.0,
+		"crate": 40.0,
+		"decor": 22.0
+	},
+	"shadow_min_m": 0.9,
+	"max_dim_m": 3.2,
+	"max_tris": 60000,
+	"name_roles_note": "InteriorLook (hand-made scenes): a direct child of the landmark named <key> or <key>_<n> keeps its collision, its box mesh is hidden and PropFit stands real models of `role` (only `ids`, if given) in its place.",
+	"name_roles": {
+		"Desk": {
+			"role": "table",
+			"ids": [
+				"metal_office_desk",
+				"SchoolDesk_01",
+				"WoodenTable_03"
+			],
+			"tile": false
+		},
+		"DiningTable": {
+			"role": "table",
+			"ids": [
+				"dining_table",
+				"painted_wooden_table",
+				"round_wooden_table_01",
+				"wooden_table_02"
+			],
+			"tile": false
+		},
+		"Bed2": {
+			"role": "bed",
+			"tile": false
+		},
+		"MasterBed": {
+			"role": "bed",
+			"tile": false
+		},
+		"TV": {
+			"role": "electronics",
+			"ids": [
+				"Television_01",
+				"television_02"
+			],
+			"tile": false
+		},
+		"Shelf": {
+			"role": "storage",
+			"ids": [
+				"steel_frame_shelves_02",
+				"steel_frame_shelves_03"
+			]
+		},
+		"FuelDrum": {
+			"role": "crate",
+			"ids": [
+				"Barrel_01",
+				"Barrel_02",
+				"barrel_03"
+			]
+		},
+		"Generator": {
+			"role": "appliance",
+			"ids": [
+				"portable_generator"
+			],
+			"tile": false
+		},
+		"Washer": {
+			"role": "fixture",
+			"ids": [
+				"k_washer"
+			],
+			"tile": false
+		},
+		"Dryer": {
+			"role": "fixture",
+			"ids": [
+				"k_dryer"
+			],
+			"tile": false
+		}
+	},
+	"stream": {
+		"load_m": 45.0,
+		"unload_m": 70.0,
+		"per_frame": 3,
+		"check_s": 0.5,
+		"note": "D-189 PropStream: models build within load_m of the building (camera to the box round its props), free past unload_m; per_frame models added per frame while loading in."
+	},
+	"row_ratio": 3.0,
+	"row_max_tris": 2500,
+	"tri_weight": 0.06,
+	"ground_tol_m": 0.06,
+	"no_row_roles": [
+		"chair"
+	],
+	"extra_models": {
+		"k_toilet": {
+			"path": "res://assets/props/kenney/furniture-kit/toilet.glb",
+			"role": "fixture",
+			"height_m": 0.75
+		},
+		"k_toilet_square": {
+			"path": "res://assets/props/kenney/furniture-kit/toiletSquare.glb",
+			"role": "fixture",
+			"height_m": 0.75
+		},
+		"k_sink": {
+			"path": "res://assets/props/kenney/furniture-kit/bathroomSink.glb",
+			"role": "fixture",
+			"height_m": 0.85
+		},
+		"k_sink_square": {
+			"path": "res://assets/props/kenney/furniture-kit/bathroomSinkSquare.glb",
+			"role": "fixture",
+			"height_m": 0.85
+		},
+		"k_washer": {
+			"path": "res://assets/props/kenney/furniture-kit/washer.glb",
+			"role": "fixture",
+			"height_m": 0.9
+		},
+		"k_dryer": {
+			"path": "res://assets/props/kenney/furniture-kit/dryer.glb",
+			"role": "fixture",
+			"height_m": 0.9
+		},
+		"k_stool_bar": {
+			"path": "res://assets/props/kenney/furniture-kit/stoolBar.glb",
+			"role": "fixture",
+			"height_m": 0.75
+		},
+		"k_stool_square": {
+			"path": "res://assets/props/kenney/furniture-kit/stoolBarSquare.glb",
+			"role": "fixture",
+			"height_m": 0.75
+		},
+		"k_arcade_machine": {
+			"path": "res://assets/props/kenney/mini-arcade/arcade-machine.glb",
+			"role": "fixture",
+			"height_m": 1.85
+		},
+		"k_claw_machine": {
+			"path": "res://assets/props/kenney/mini-arcade/claw-machine.glb",
+			"role": "fixture",
+			"height_m": 1.85
+		},
+		"k_gambling_machine": {
+			"path": "res://assets/props/kenney/mini-arcade/gambling-machine.glb",
+			"role": "fixture",
+			"height_m": 1.85
+		},
+		"k_vending_machine": {
+			"path": "res://assets/props/kenney/mini-arcade/vending-machine.glb",
+			"role": "fixture",
+			"height_m": 1.85
+		},
+		"k_dance_machine": {
+			"path": "res://assets/props/kenney/mini-arcade/dance-machine.glb",
+			"role": "fixture",
+			"height_m": 1.85
+		},
+		"k_basketball_game": {
+			"path": "res://assets/props/kenney/mini-arcade/basketball-game.glb",
+			"role": "fixture",
+			"height_m": 1.85
+		},
+		"k_ticket_machine": {
+			"path": "res://assets/props/kenney/mini-arcade/ticket-machine.glb",
+			"role": "fixture",
+			"height_m": 1.2
+		},
+		"k_cash_register": {
+			"path": "res://assets/props/kenney/mini-arcade/cash-register.glb",
+			"role": "fixture",
+			"height_m": 0.35
+		},
+		"k_kart_oobi": {
+			"path": "res://assets/props/kenney/car-kit/kart-oobi.glb",
+			"role": "fixture",
+			"height_m": 0.75
+		},
+		"k_kart_oodi": {
+			"path": "res://assets/props/kenney/car-kit/kart-oodi.glb",
+			"role": "fixture",
+			"height_m": 0.75
+		},
+		"k_kart_ooli": {
+			"path": "res://assets/props/kenney/car-kit/kart-ooli.glb",
+			"role": "fixture",
+			"height_m": 0.75
+		},
+		"k_kart_oopi": {
+			"path": "res://assets/props/kenney/car-kit/kart-oopi.glb",
+			"role": "fixture",
+			"height_m": 0.75
+		},
+		"k_kart_oozi": {
+			"path": "res://assets/props/kenney/car-kit/kart-oozi.glb",
+			"role": "fixture",
+			"height_m": 0.75
+		},
+		"k_tyre": {
+			"path": "res://assets/props/kenney/car-kit/wheel-default.glb",
+			"role": "fixture",
+			"height_m": 0.7
+		},
+		"k_tyre_truck": {
+			"path": "res://assets/props/kenney/car-kit/wheel-truck.glb",
+			"role": "fixture",
+			"height_m": 0.8
+		},
+		"k_cot": {
+			"path": "res://assets/props/kenney/survival-kit/bedroll-frame.glb",
+			"role": "fixture",
+			"height_m": 0.4
+		},
+		"k_bunk": {
+			"path": "res://assets/props/kenney/furniture-kit/bedBunk.glb",
+			"role": "fixture",
+			"height_m": 1.7
+		},
+		"k_kitchen_cabinet": {
+			"path": "res://assets/props/kenney/furniture-kit/kitchenCabinet.glb",
+			"role": "fixture",
+			"height_m": 0.92
+		},
+		"k_kitchen_drawer": {
+			"path": "res://assets/props/kenney/furniture-kit/kitchenCabinetDrawer.glb",
+			"role": "fixture",
+			"height_m": 0.92
+		},
+		"k_kitchen_sink": {
+			"path": "res://assets/props/kenney/furniture-kit/kitchenSink.glb",
+			"role": "fixture",
+			"height_m": 0.92
+		},
+		"k_kitchen_stove": {
+			"path": "res://assets/props/kenney/furniture-kit/kitchenStove.glb",
+			"role": "fixture",
+			"height_m": 0.92
+		},
+		"k_fridge": {
+			"path": "res://assets/props/kenney/furniture-kit/kitchenFridge.glb",
+			"role": "fixture",
+			"height_m": 1.8
+		},
+		"pp_locker": {
+			"path": "res://assets/props/polypizza/pp_locker.glb",
+			"role": "fixture",
+			"height_m": 1.9
+		},
+		"pp_red_locker": {
+			"path": "res://assets/props/polypizza/pp_red_locker.glb",
+			"role": "fixture",
+			"height_m": 1.9
+		},
+		"pp_golf_cart": {
+			"path": "res://assets/props/polypizza/pp_golf_cart.glb",
+			"role": "fixture",
+			"height_m": 1.8
+		},
+		"pp_piano": {
+			"path": "res://assets/props/polypizza/pp_piano.glb",
+			"role": "fixture",
+			"height_m": 1.25
+		},
+		"pp_container_shelf": {
+			"path": "res://assets/props/polypizza/pp_container_shelf.glb",
+			"role": "survival_floor",
+			"height_m": 1.8
+		},
+		"pp_drawer": {
+			"path": "res://assets/props/polypizza/pp_drawer.glb",
+			"role": "office_floor",
+			"height_m": 1.1
+		},
+		"pp_dumbbell": {
+			"path": "res://assets/props/polypizza/pp_dumbbell.glb",
+			"role": "gym",
+			"height_m": 0.15
+		},
+		"pp_computer": {
+			"path": "res://assets/props/polypizza/pp_computer.glb",
+			"role": "office_table",
+			"height_m": 0.45
+		},
+		"pp_office_chair": {
+			"path": "res://assets/props/polypizza/pp_office_chair.glb",
+			"role": "office_floor",
+			"height_m": 1.05
+		},
+		"pp_treadmill": {
+			"path": "res://assets/props/polypizza/pp_treadmill.glb",
+			"role": "gym",
+			"height_m": 1.4
+		},
+		"pp_barbell": {
+			"path": "res://assets/props/polypizza/pp_barbell.glb",
+			"role": "gym",
+			"height_m": 0.45
+		},
+		"pp_safe": {
+			"path": "res://assets/props/polypizza/pp_safe.glb",
+			"role": "office_floor",
+			"height_m": 0.9
+		},
+		"pp_bicycle": {
+			"path": "res://assets/props/polypizza/pp_bicycle.glb",
+			"role": "home_floor",
+			"height_m": 1.0
+		},
+		"pp_lawn_mower": {
+			"path": "res://assets/props/polypizza/pp_lawn_mower.glb",
+			"role": "home_floor",
+			"height_m": 1.0
+		},
+		"pp_cooler": {
+			"path": "res://assets/props/polypizza/pp_cooler.glb",
+			"role": "survival_floor",
+			"height_m": 0.45
+		},
+		"pp_keg": {
+			"path": "res://assets/props/polypizza/pp_keg.glb",
+			"role": "bar_floor",
+			"height_m": 0.6
+		},
+		"pp_first_aid": {
+			"path": "res://assets/props/polypizza/pp_first_aid.glb",
+			"role": "survival_table",
+			"height_m": 0.15
+		},
+		"pp_backpack": {
+			"path": "res://assets/props/polypizza/pp_backpack.glb",
+			"role": "survival_floor",
+			"height_m": 0.5
+		},
+		"pp_record_player": {
+			"path": "res://assets/props/polypizza/pp_record_player.glb",
+			"role": "home_table",
+			"height_m": 0.2
+		},
+		"pp_sewing_machine": {
+			"path": "res://assets/props/polypizza/pp_sewing_machine.glb",
+			"role": "home_table",
+			"height_m": 0.35
+		},
+		"pp_gas_can": {
+			"path": "res://assets/props/polypizza/pp_gas_can.glb",
+			"role": "survival_floor",
+			"height_m": 0.35
+		},
+		"k_box": {
+			"path": "res://assets/props/kenney/survival-kit/box.glb",
+			"role": "survival_floor",
+			"height_m": 0.5
+		},
+		"k_box_large": {
+			"path": "res://assets/props/kenney/survival-kit/box-large.glb",
+			"role": "survival_floor",
+			"height_m": 0.7
+		},
+		"k_barrel": {
+			"path": "res://assets/props/kenney/survival-kit/barrel.glb",
+			"role": "survival_floor",
+			"height_m": 0.9
+		},
+		"k_bucket": {
+			"path": "res://assets/props/kenney/survival-kit/bucket.glb",
+			"role": "survival_floor",
+			"height_m": 0.35
+		},
+		"k_bedroll_packed": {
+			"path": "res://assets/props/kenney/survival-kit/bedroll-packed.glb",
+			"role": "survival_floor",
+			"height_m": 0.35
+		},
+		"k_books": {
+			"path": "res://assets/props/kenney/furniture-kit/books.glb",
+			"role": "home_table",
+			"height_m": 0.2
+		},
+		"k_radio": {
+			"path": "res://assets/props/kenney/furniture-kit/radio.glb",
+			"role": "home_table",
+			"height_m": 0.25
+		},
+		"k_lamp_table": {
+			"path": "res://assets/props/kenney/furniture-kit/lampRoundTable.glb",
+			"role": "home_table",
+			"height_m": 0.5
+		},
+		"k_laptop": {
+			"path": "res://assets/props/kenney/furniture-kit/laptop.glb",
+			"role": "office_table",
+			"height_m": 0.25
+		},
+		"k_trashcan": {
+			"path": "res://assets/props/kenney/furniture-kit/trashcan.glb",
+			"role": "home_floor",
+			"height_m": 0.5
+		},
+		"k_coat_rack": {
+			"path": "res://assets/props/kenney/furniture-kit/coatRackStanding.glb",
+			"role": "home_floor",
+			"height_m": 1.75
+		},
+		"k_microwave": {
+			"path": "res://assets/props/kenney/furniture-kit/kitchenMicrowave.glb",
+			"role": "home_table",
+			"height_m": 0.3
+		},
+		"k_toaster": {
+			"path": "res://assets/props/kenney/furniture-kit/toaster.glb",
+			"role": "home_table",
+			"height_m": 0.2
+		},
+		"k_coffee_machine": {
+			"path": "res://assets/props/kenney/furniture-kit/kitchenCoffeeMachine.glb",
+			"role": "home_table",
+			"height_m": 0.35
+		},
+		"k_shopping_cart": {
+			"path": "res://assets/props/kenney/mini-shop/shopping-cart.glb",
+			"role": "shop_floor",
+			"height_m": 1.0
+		},
+		"k_hand_truck": {
+			"path": "res://assets/props/kenney/mini-shop/hand-truck.glb",
+			"role": "shop_floor",
+			"height_m": 1.2
+		},
+		"k_shopping_basket": {
+			"path": "res://assets/props/kenney/mini-shop/shopping-basket.glb",
+			"role": "shop_floor",
+			"height_m": 0.3
+		},
+		"k_pallet": {
+			"path": "res://assets/props/kenney/retro-urban-kit/pallet.glb",
+			"role": "survival_floor",
+			"height_m": 0.15
+		},
+		"pp_punching_bag": {
+			"path": "res://assets/props/polypizza/pp_punching_bag.glb",
+			"role": "gym",
+			"height_m": 1.8
+		},
+		"pp_punching_bag_b": {
+			"path": "res://assets/props/polypizza/pp_punching_bag_b.glb",
+			"role": "gym",
+			"height_m": 1.8
+		},
+		"pp_punching_bag_c": {
+			"path": "res://assets/props/polypizza/pp_punching_bag_c.glb",
+			"role": "gym",
+			"height_m": 1.8
+		},
+		"pp_atm": {
+			"path": "res://assets/props/polypizza/pp_atm.glb",
+			"role": "vending",
+			"height_m": 1.7
+		},
+		"pp_vending": {
+			"path": "res://assets/props/polypizza/pp_vending.glb",
+			"role": "vending",
+			"height_m": 1.85
+		},
+		"pp_vending_b": {
+			"path": "res://assets/props/polypizza/pp_vending_b.glb",
+			"role": "vending",
+			"height_m": 1.85
+		},
+		"pp_boxing_gloves": {
+			"path": "res://assets/props/polypizza/pp_boxing_gloves.glb",
+			"role": "gym_table",
+			"height_m": 0.15
+		}
+	}
+}

@@ -1,7 +1,8 @@
 # RefreshStreetMaterials — one-run tool (run this scene directly) (D-115): re-saves the shared ground and
 # street_<surface> materials in world/generated/cells/materials/ from data/art/streets.json, exactly as
 # build_cells does, so a change to how ground or streets look reaches the baked cells without a re-bake.
-# Log: tests/_look/refresh_street_materials.txt. Depends on: StreetLooks, data/map/import_config.json.
+# D-143: the water material too (data/map/water.json "shader", WaterBuilder.make_material).
+# Log: tests/_look/refresh_street_materials.txt. Depends on: StreetLooks, WaterBuilder, data/map/import_config.json.
 extends Node
 
 
@@ -12,7 +13,8 @@ func _ready() -> void:
 		log.append("STOPPED: " + looks.error)
 	else:
 		var dir := str(DataLoader.load_json("res://data/map/import_config.json").cells_dir) + "/materials"
-		var mats := {"ground": looks.make_ground_material()}
+		var mats := {"ground": looks.make_ground_material(),
+			"water": WaterBuilder.make_material(DataLoader.load_json(WaterBuilder.DATA_PATH).shader)}
 		for id: String in looks.surface_ids():
 			mats["street_" + id] = looks.make_surface_material(id)
 		for mat_name: String in mats:

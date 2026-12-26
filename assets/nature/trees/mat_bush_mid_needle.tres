@@ -1,0 +1,23 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/tree.gdshader" id="1_qu06e"]
+[ext_resource type="CompressedTexture2DArray" path="res://assets/nature/trees/bark.png" id="2_xhj1c"]
+[ext_resource type="CompressedTexture2DArray" path="res://assets/nature/trees/bark_n.png" id="3_uewct"]
+[ext_resource type="Texture2D" path="res://assets/nature/trees/tree_cards.png" id="4_sdec3"]
+[ext_resource type="Texture2D" path="res://assets/nature/trees/tree_cards_n.png" id="5_12fmc"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_qu06e")
+shader_parameter/part = 2
+shader_parameter/deciduous = false
+shader_parameter/cards = ExtResource("4_sdec3")
+shader_parameter/cards_n = ExtResource("5_12fmc")
+shader_parameter/bark = ExtResource("2_xhj1c")
+shader_parameter/bark_n = ExtResource("3_uewct")
+shader_parameter/alpha_cut = null
+shader_parameter/backlight = null
+shader_parameter/sway_m = 0.1
+shader_parameter/limb_sway_m = 0.25
+shader_parameter/flutter_m = null
+shader_parameter/push_r = 0.95

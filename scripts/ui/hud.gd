@@ -1,4 +1,4 @@
-# HUD — reload progress bar under the ammo line (D-122); crosshair, health + food/water (D-046) + active effects with seconds left (D-052), weapon/ammo, hit marker, and a status line (downed / bleed-out /
+# HUD — D-156 bottle caps on change (bottom right, with a clink); reload progress bar under the ammo line (D-122); crosshair, health + food/water (D-046) + active effects with seconds left (D-052), weapon/ammo, hit marker, and a status line (downed / bleed-out /
 # revive / respawning, "Hold E to revive" near a downed teammate, or "Using Bandage 40%") for the local player.
 # Polls the local player's replicated state each frame but only rebuilds text when a value changes.
 # Also shows short notes from the host ("Game saved", quest news) via show_toast() (queued, one at a time), the
@@ -38,10 +38,14 @@ var _book: Node
 var status: Control
 var _reload_bg: ColorRect    # reload progress under the ammo line (D-122)
 var _reload_fill: ColorRect
+var _caps: Label             # D-156 bottle caps, shown for a few seconds when the count changes
+var _caps_left := 0.0
+var _last_caps := -1
 
 
 func _ready() -> void:
 	add_to_group("hud")
+	add_to_group("bottom_prompts")  # D-211 captions move above it
 	hit_marker.hide()
 	death_label.hide()
 	health_label.hide()
@@ -73,9 +77,10 @@ func _ready() -> void:
 	_toast.hide()
 	add_child(_toast)
 	# Tracked quest (top right) and the boss bar (top centre, under the toast line).
-	_tracker = _outlined_label(16)
+	_tracker = _outlined_label(10)  # D-202: 40% smaller (was 16)
+	_tracker.add_theme_constant_override("outline_size", 4)
 	_tracker.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
-	_tracker.offset_top = 40.0
+	_tracker.offset_top = 30.0
 	_tracker.offset_right = -16.0
 	_tracker.grow_horizontal = Control.GROW_DIRECTION_BEGIN
 	_tracker.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
@@ -88,6 +93,16 @@ func _ready() -> void:
 	_boss.add_theme_color_override("font_color", Color(1.0, 0.45, 0.35))
 	_boss.hide()
 	add_child(_boss)
+	_caps = _outlined_label(18)
+	_caps.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_RIGHT)
+	_caps.offset_right = -16.0
+	_caps.offset_bottom = -50.0
+	_caps.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+	_caps.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	_caps.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	_caps.add_theme_color_override("font_color", Color(1.0, 0.85, 0.45))
+	_caps.hide()
+	add_child(_caps)
 	_quests = get_tree().get_first_node_in_group("quests")
 	_book = get_tree().get_first_node_in_group("quest_book")
 
@@ -159,6 +174,7 @@ func _process(delta: float) -> void:
 		_scan_timer = 0.1  # rescan for a downed teammate 10x/sec, not every frame
 		_revive_target = _nearest_downed_teammate(player)
 	_update_status(player)
+	_update_caps(player, delta)
 
 	var w: WeaponHolder = player.weapons
 	var slot: int = player.selected_slot
@@ -178,6 +194,8 @@ func _process(delta: float) -> void:
 				text += "   RELOADING"
 		ammo_label.text = text
 	var rp: float = w.reload_progress() if w.net_slot == slot else -1.0
+	if rp < 0.0 and w.charge_share() > 0.0:  # D-219 the same bar fills while a railgun charges
+		rp = w.charge_share()
 	_reload_bg.visible = rp >= 0.0
 	if rp >= 0.0:
 		_reload_bg.position = Vector2(0.0, ammo_label.size.y + 2.0)
@@ -185,12 +203,31 @@ func _process(delta: float) -> void:
 		_reload_fill.size = Vector2(ammo_label.size.x * rp, 5.0)
 
 
+# D-156 bottle caps: when the local player's count changes, "+N caps  (total)" for a few seconds, and a clink
+# when it went up. Not shown for the first reading (loading in).
+func _update_caps(player: Node, delta: float) -> void:
+	var caps: int = player.inventory.count("bottle_cap")
+	if caps != _last_caps:
+		if _last_caps >= 0:
+			var d := caps - _last_caps
+			_caps.text = "%s%d caps   (%d)" % ["+" if d > 0 else "", d, caps]
+			_caps.show()
+			_caps_left = 3.0
+			if d > 0:
+				Sfx.play_local("cap_pickup")
+		_last_caps = caps
+	if _caps_left > 0.0:
+		_caps_left -= delta
+		if _caps_left <= 0.0:
+			_caps.hide()
+
+
 # Status line (the "Death" label): downed / bleed-out / being revived, dead, or reviving a teammate.
 func _update_status(player: Node) -> void:
 	var life: LifeState = player.life
 	var kind := 0  # 0 none, 1 downed, 2 dead, 3 revive hint, 4 reviving, 5 search prompt, 6 talk prompt, 7 using,
 	# 8 take a dropped item, 9 use the workbench, 10 disc golf course box (a: 0 start, 1 join, 2 playing),
-	# 11 Drop Zone spot (a = its instance id)
+	# 11 Drop Zone spot (a = its instance id), 12 a ladder, 13 at the top of one (D-219)
 	var a := 0
 	var b := 0
 	if life.net_state == LifeState.DOWNED:
@@ -226,6 +263,10 @@ func _update_status(player: Node) -> void:
 	elif player.looked_sport_spot != null and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		kind = 11
 		a = player.looked_sport_spot.get_instance_id()
+	elif player.climb.active() and player.climb.at_top():  # D-219 ladders
+		kind = 13
+	elif player.looked_ladder != null and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
+		kind = 12
 	var line_state := Vector4i(kind, a, b, 0)
 	if line_state == _last_status:
 		return
@@ -258,6 +299,10 @@ func _update_status(player: Node) -> void:
 			death_label.text = ["E  Start a round at %s" % course, "E  Join the round (from hole 1)", "Round in progress - Q for the scorecard"][a]
 		11:
 			death_label.text = "E  %s" % str(player.looked_sport_spot.get_meta("display_name", ""))
+		12:
+			death_label.text = "E  Climb the ladder"
+		13:
+			death_label.text = "E  Step off     Space  Let go"
 
 
 # 0 fine, 1 overweight (slowed, no sprint), 2 stuck.
@@ -316,4 +361,12 @@ func _update_tracker(player: Node) -> void:
 	_boss.visible = boss != null and not (_book and _book.visible)
 	if boss:
 		var n := clampi(ceili(boss.health.current / boss.health.max_health * 30.0), 0, 30)
-		_boss.text = "%s\n%s%s" % [str(boss.display_name).to_upper(), "|".repeat(n), ".".repeat(30 - n)]
+		_boss.text = "%s\n%s%s" % [str(boss.display_name).to_upper() + (" - " + str(boss.boss_line) if boss.boss_line != "" else ""), "|".repeat(n), ".".repeat(30 - n)]
+
+
+# The "E  Search ..." / downed line under the crosshair.
+func prompt_rects() -> Array[Rect2]:
+	if not death_label.visible:
+		return []
+	var r := death_label.get_global_rect()
+	return [Rect2(r.position, Vector2(r.size.x, death_label.get_minimum_size().y))]

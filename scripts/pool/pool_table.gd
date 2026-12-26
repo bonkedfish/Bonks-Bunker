@@ -51,6 +51,7 @@ static var _ball_mats: Array[StandardMaterial3D] = []
 
 
 func _ready() -> void:
+	add_to_group("activities")  # D-202: Player.busy_activity() asks has_player
 	_t = PoolRules.tuning()
 	add_to_group("pool_tables")
 	add_to_group("no_merge")  # its balls move
@@ -305,7 +306,7 @@ func _sign_text() -> String:
 	var names: Array = state.get("names", ["", ""])
 	var n := PoolRules.players(state)
 	if n == 0:
-		return "POOL\nE to play"
+		return ""  # D-197 idle: the HUD shows "E  Play pool" when you look at the table
 	var lines := PackedStringArray()
 	if n == 2:
 		var groups: Array = state.groups
@@ -531,15 +532,40 @@ func _build() -> void:
 	_cue.mesh = cue_mesh
 	_cue.visible = false
 	add_child(_cue)
+	# D-197 the score is chalked on a little board on a stand at the foot of the table (was a floating billboard).
+	var stand := Node3D.new()
+	stand.name = "ScoreBoard"
+	stand.position = Vector3(float(_t.length) * 0.5 + RAIL + FRAME + 0.55, 0.0, 0.0)
+	stand.rotation.y = -PI * 0.5  # its front (+Z) looks back along the table (-X)
+	add_child(stand)
+	var post := MeshInstance3D.new()
+	var pm := BoxMesh.new()
+	pm.size = Vector3(0.05, 1.3, 0.05)
+	post.mesh = pm
+	post.position = Vector3(0, 0.65, -0.02)
+	stand.add_child(post)
+	var slate := MeshInstance3D.new()
+	var sm := BoxMesh.new()
+	sm.size = Vector3(0.7, 0.45, 0.03)
+	slate.mesh = sm
+	slate.position = Vector3(0, 1.35, 0)
+	var chalk := StandardMaterial3D.new()
+	chalk.albedo_color = Color(0.07, 0.09, 0.08)
+	chalk.roughness = 1.0
+	slate.material_override = chalk
+	stand.add_child(slate)
 	_sign = Label3D.new()
-	_sign.billboard = BaseMaterial3D.BILLBOARD_ENABLED
-	_sign.font_size = 34
-	_sign.pixel_size = 0.004
-	_sign.outline_size = 8
-	_sign.position = Vector3(0, 1.75, 0)
+	_sign.font = SignMaker.font("marker")
+	_sign.font_size = 22
+	_sign.pixel_size = 0.0035
+	_sign.outline_size = 0
+	_sign.width = 0.66 / 0.0035
+	_sign.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_sign.position = Vector3(0, 1.35, 0.02)
+	_sign.double_sided = false
 	_sign.visibility_range_end = 14.0
-	_sign.text = "POOL\nE to play"
-	add_child(_sign)
+	_sign.text = ""
+	stand.add_child(_sign)
 
 
 static func _make_table_mesh(t: Dictionary) -> ArrayMesh:
@@ -616,3 +642,8 @@ static func _box(st: SurfaceTool, c: Vector3, s: Vector3, col: Color) -> void:
 			q.append(c + p[k] * h)
 		for v: Vector3 in [q[0], q[1], q[2], q[0], q[2], q[3]]:
 			st.add_vertex(v)
+
+
+# D-202: is this peer playing here (no weapons meanwhile)?
+func has_player(peer: int) -> bool:
+	return (state.get("seats", []) as Array).has(peer)

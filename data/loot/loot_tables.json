@@ -20,7 +20,7 @@
 		]
 	},
 	"hunter_locker": {
-		"rolls_min": 4.0, "rolls_max": 6.0,
+		"rolls_min": 4.0, "rolls_max": 6.0, "caps": {"chance": 0.6, "min": 10.0, "max": 30.0},
 		"entries": [
 			{ "item": "rifle_hunting", "weight": 0.8, "min": 1.0, "max": 1.0 },
 			{ "item": "ammo_308", "weight": 2.0, "min": 4.0, "max": 10.0 },
@@ -33,7 +33,7 @@
 		]
 	},
 	"chiller_stash": {
-		"rolls_min": 2.0, "rolls_max": 4.0,
+		"rolls_min": 2.0, "rolls_max": 4.0, "caps": {"chance": 0.7, "min": 20.0, "max": 50.0},
 		"entries": [
 			{ "item": "kush_joint", "weight": 3.0, "min": 1.0, "max": 3.0 },
 			{ "item": "magic_mushrooms", "weight": 1.5, "min": 1.0, "max": 2.0 },
@@ -57,7 +57,7 @@
 		]
 	},
 	"archway_gift_shop": {
-		"rolls_min": 2.0, "rolls_max": 4.0,
+		"rolls_min": 2.0, "rolls_max": 4.0, "caps": {"chance": 0.8, "min": 15.0, "max": 40.0},
 		"entries": [
 			{ "item": "water_bottle", "weight": 3.0, "min": 1.0, "max": 3.0 },
 			{ "item": "canned_beans", "weight": 2.0, "min": 1.0, "max": 2.0 },
@@ -67,7 +67,7 @@
 		]
 	},
 	"archway_diner": {
-		"rolls_min": 2.0, "rolls_max": 4.0,
+		"rolls_min": 2.0, "rolls_max": 4.0, "caps": {"chance": 0.6, "min": 5.0, "max": 20.0},
 		"entries": [
 			{ "item": "canned_beans", "weight": 3.0, "min": 1.0, "max": 3.0 },
 			{ "item": "water_bottle", "weight": 3.0, "min": 1.0, "max": 3.0 },
@@ -75,7 +75,7 @@
 		]
 	},
 	"evan_stash": {
-		"rolls_min": 3.0, "rolls_max": 5.0,
+		"rolls_min": 3.0, "rolls_max": 5.0, "caps": {"chance": 0.7, "min": 15.0, "max": 40.0},
 		"entries": [
 			{ "item": "revolver_44", "weight": 0.4, "min": 1.0, "max": 1.0 },
 			{ "item": "ammo_44", "weight": 1.5, "min": 4.0, "max": 10.0 },
@@ -89,7 +89,7 @@
 		]
 	},
 	"house_cabinet": {
-		"rolls_min": 1.0, "rolls_max": 3.0,
+		"rolls_min": 1.0, "rolls_max": 3.0, "caps": {"chance": 0.35, "min": 1.0, "max": 8.0},
 		"entries": [
 			{ "item": "ammo_shells", "weight": 0.5, "min": 2.0, "max": 6.0 },
 			{ "item": "revolver_44", "weight": 0.15, "min": 1.0, "max": 1.0 },
@@ -113,7 +113,7 @@
 		]
 	},
 	"toolbox": {
-		"rolls_min": 2.0, "rolls_max": 3.0,
+		"rolls_min": 2.0, "rolls_max": 3.0, "caps": {"chance": 0.2, "min": 1.0, "max": 6.0},
 		"entries": [
 			{ "item": "mod_compensator", "weight": 0.3, "min": 1.0, "max": 1.0 },
 			{ "item": "mod_red_dot", "weight": 0.2, "min": 1.0, "max": 1.0 },
@@ -125,7 +125,7 @@
 		]
 	},
 	"ammo_cache": {
-		"rolls_min": 1.0, "rolls_max": 2.0,
+		"rolls_min": 1.0, "rolls_max": 2.0, "caps": {"chance": 0.3, "min": 5.0, "max": 15.0},
 		"entries": [
 			{ "item": "ammo_44", "weight": 3.0, "min": 4.0, "max": 10.0 },
 			{ "item": "ammo_shells", "weight": 3.0, "min": 4.0, "max": 10.0 },
@@ -138,7 +138,7 @@
 		]
 	},
 	"junk_pile": {
-		"rolls_min": 3.0, "rolls_max": 5.0,
+		"rolls_min": 3.0, "rolls_max": 5.0, "caps": {"chance": 0.25, "min": 1.0, "max": 6.0},
 		"entries": [
 			{ "item": "car_battery", "weight": 2.0, "min": 1.0, "max": 1.0 },
 			{ "item": "cinder_block", "weight": 3.0, "min": 1.0, "max": 2.0 },
@@ -147,7 +147,7 @@
 		]
 	},
 	"poi_gas": {
-		"rolls_min": 1.0, "rolls_max": 3.0,
+		"rolls_min": 1.0, "rolls_max": 3.0, "caps": {"chance": 0.6, "min": 8.0, "max": 25.0},
 		"entries": [
 			{ "item": "ammo_shells", "weight": 0.3, "min": 2.0, "max": 6.0 },
 			{ "item": "water_bottle", "weight": 3.0, "min": 1.0, "max": 2.0 },
@@ -160,7 +160,7 @@
 		]
 	},
 	"poi_store": {
-		"rolls_min": 1.0, "rolls_max": 3.0,
+		"rolls_min": 1.0, "rolls_max": 3.0, "caps": {"chance": 0.6, "min": 8.0, "max": 30.0},
 		"entries": [
 			{ "item": "helmet_hockey", "weight": 0.3, "min": 1.0, "max": 1.0 },
 			{ "item": "canned_beans", "weight": 4.0, "min": 1.0, "max": 3.0 },
@@ -171,7 +171,7 @@
 		]
 	},
 	"poi_pharmacy": {
-		"rolls_min": 1.0, "rolls_max": 3.0,
+		"rolls_min": 1.0, "rolls_max": 3.0, "caps": {"chance": 0.5, "min": 5.0, "max": 20.0},
 		"entries": [
 			{ "item": "bandage", "weight": 4.0, "min": 1.0, "max": 3.0 },
 			{ "item": "painkillers", "weight": 3.0, "min": 1.0, "max": 2.0 },
@@ -180,7 +180,7 @@
 		]
 	},
 	"poi_diner": {
-		"rolls_min": 1.0, "rolls_max": 2.0,
+		"rolls_min": 1.0, "rolls_max": 2.0, "caps": {"chance": 0.6, "min": 5.0, "max": 25.0},
 		"entries": [
 			{ "item": "canned_beans", "weight": 3.0, "min": 1.0, "max": 2.0 },
 			{ "item": "water_bottle", "weight": 3.0, "min": 1.0, "max": 2.0 },
@@ -205,7 +205,7 @@
 		]
 	},
 	"porch": {
-		"rolls_min": 1.0, "rolls_max": 1.0,
+		"rolls_min": 1.0, "rolls_max": 1.0, "caps": {"chance": 0.2, "min": 1.0, "max": 5.0},
 		"entries": [
 			{ "item": "canned_beans", "weight": 1.0, "min": 1.0, "max": 1.0 },
 			{ "item": "water_bottle", "weight": 1.0, "min": 1.0, "max": 1.0 },
@@ -215,7 +215,7 @@
 		]
 	},
 	"trash": {
-		"rolls_min": 1.0, "rolls_max": 2.0,
+		"rolls_min": 1.0, "rolls_max": 2.0, "caps": {"chance": 0.15, "min": 1.0, "max": 3.0},
 		"entries": [
 			{ "item": "scrap_metal", "weight": 3.0, "min": 1.0, "max": 2.0 },
 			{ "item": "duct_tape", "weight": 1.0, "min": 1.0, "max": 1.0 },
@@ -224,7 +224,7 @@
 		]
 	},
 	"car_trunk": {
-		"rolls_min": 1.0, "rolls_max": 2.0,
+		"rolls_min": 1.0, "rolls_max": 2.0, "caps": {"chance": 0.3, "min": 2.0, "max": 12.0},
 		"entries": [
 			{ "item": "ammo_shells", "weight": 0.8, "min": 2.0, "max": 6.0 },
 			{ "item": "shotgun_pump", "weight": 0.25, "min": 1.0, "max": 1.0 },
@@ -242,7 +242,7 @@
 		]
 	},
 	"bar_register": {
-		"rolls_min": 1.0, "rolls_max": 2.0,
+		"rolls_min": 1.0, "rolls_max": 2.0, "caps": {"chance": 0.9, "min": 20.0, "max": 60.0},
 		"entries": [
 			{ "item": "ammo_9mm", "weight": 2.0, "min": 3.0, "max": 8.0 },
 			{ "item": "duct_tape", "weight": 1.0, "min": 1.0, "max": 1.0 },
@@ -251,7 +251,7 @@
 		]
 	},
 	"bar_shelf": {
-		"rolls_min": 1.0, "rolls_max": 3.0,
+		"rolls_min": 1.0, "rolls_max": 3.0, "caps": {"chance": 0.2, "min": 1.0, "max": 5.0},
 		"entries": [
 			{ "item": "water_bottle", "weight": 3.0, "min": 1.0, "max": 2.0 },
 			{ "item": "canned_beans", "weight": 1.0, "min": 1.0, "max": 1.0 },
@@ -261,7 +261,7 @@
 		]
 	},
 	"bar_merch": {
-		"rolls_min": 1.0, "rolls_max": 2.0,
+		"rolls_min": 1.0, "rolls_max": 2.0, "caps": {"chance": 0.3, "min": 2.0, "max": 8.0},
 		"entries": [
 			{ "item": "duct_tape", "weight": 2.0, "min": 1.0, "max": 1.0 },
 			{ "item": "scrap_metal", "weight": 2.0, "min": 1.0, "max": 2.0 },
@@ -271,7 +271,7 @@
 		]
 	},
 	"raider_stash": {
-		"rolls_min": 2.0, "rolls_max": 4.0,
+		"rolls_min": 2.0, "rolls_max": 4.0, "caps": {"chance": 0.9, "min": 30.0, "max": 80.0},
 		"entries": [
 			{ "item": "smg_9mm", "weight": 0.35, "min": 1.0, "max": 1.0 },
 			{ "item": "shotgun_pump", "weight": 0.3, "min": 1.0, "max": 1.0 },
@@ -305,7 +305,7 @@
 		]
 	},
 	"copperhead_stash": {
-		"rolls_min": 4.0, "rolls_max": 6.0,
+		"rolls_min": 4.0, "rolls_max": 6.0, "caps": {"chance": 0.9, "min": 40.0, "max": 100.0},
 		"entries": [
 			{ "item": "rifle_sniper", "weight": 0.6, "min": 1.0, "max": 1.0 },
 			{ "item": "rifle_ar", "weight": 0.6, "min": 1.0, "max": 1.0 },
@@ -352,7 +352,7 @@
 		]
 	},
 	"arcade_prizes": {
-		"rolls_min": 2.0, "rolls_max": 4.0,
+		"rolls_min": 2.0, "rolls_max": 4.0, "caps": {"chance": 0.6, "min": 5.0, "max": 20.0},
 		"entries": [
 			{ "item": "scrap_metal", "weight": 3.0, "min": 1.0, "max": 3.0 },
 			{ "item": "duct_tape", "weight": 2.0, "min": 1.0, "max": 2.0 },
@@ -362,7 +362,7 @@
 		]
 	},
 	"bowling_counter": {
-		"rolls_min": 2.0, "rolls_max": 3.0,
+		"rolls_min": 2.0, "rolls_max": 3.0, "caps": {"chance": 0.8, "min": 10.0, "max": 30.0},
 		"entries": [
 			{ "item": "water_bottle", "weight": 2.0, "min": 1.0, "max": 2.0 },
 			{ "item": "canned_beans", "weight": 2.0, "min": 1.0, "max": 2.0 },
@@ -373,7 +373,7 @@
 		]
 	},
 	"concessions": {
-		"rolls_min": 2.0, "rolls_max": 4.0,
+		"rolls_min": 2.0, "rolls_max": 4.0, "caps": {"chance": 0.8, "min": 10.0, "max": 35.0},
 		"entries": [
 			{ "item": "canned_beans", "weight": 4.0, "min": 1.0, "max": 3.0 },
 			{ "item": "water_bottle", "weight": 4.0, "min": 1.0, "max": 3.0 },
@@ -381,7 +381,7 @@
 		]
 	},
 	"box_office": {
-		"rolls_min": 1.0, "rolls_max": 3.0,
+		"rolls_min": 1.0, "rolls_max": 3.0, "caps": {"chance": 0.9, "min": 20.0, "max": 50.0},
 		"entries": [
 			{ "item": "bandage", "weight": 2.0, "min": 1.0, "max": 2.0 },
 			{ "item": "water_bottle", "weight": 2.0, "min": 1.0, "max": 2.0 },
@@ -391,7 +391,7 @@
 		]
 	},
 	"theater_backstage": {
-		"rolls_min": 2.0, "rolls_max": 4.0,
+		"rolls_min": 2.0, "rolls_max": 4.0, "caps": {"chance": 0.3, "min": 2.0, "max": 12.0},
 		"entries": [
 			{ "item": "duct_tape", "weight": 3.0, "min": 1.0, "max": 2.0 },
 			{ "item": "scrap_metal", "weight": 2.0, "min": 1.0, "max": 3.0 },
@@ -403,7 +403,7 @@
 		]
 	},
 	"locker_room": {
-		"rolls_min": 2.0, "rolls_max": 4.0,
+		"rolls_min": 2.0, "rolls_max": 4.0, "caps": {"chance": 0.4, "min": 2.0, "max": 10.0},
 		"entries": [
 			{ "item": "helmet_hockey", "weight": 1.0, "min": 1.0, "max": 1.0 },
 			{ "item": "axe_fire", "weight": 0.3, "min": 1.0, "max": 1.0 },
@@ -416,7 +416,7 @@
 		]
 	},
 	"press_box": {
-		"rolls_min": 2.0, "rolls_max": 4.0,
+		"rolls_min": 2.0, "rolls_max": 4.0, "caps": {"chance": 0.4, "min": 3.0, "max": 12.0},
 		"entries": [
 			{ "item": "helmet_moto", "weight": 0.3, "min": 1.0, "max": 1.0 },
 			{ "item": "mod_red_dot", "weight": 0.2, "min": 1.0, "max": 1.0 },
@@ -429,7 +429,7 @@
 		]
 	},
 	"pro_shop": {
-		"rolls_min": 2.0, "rolls_max": 3.0,
+		"rolls_min": 2.0, "rolls_max": 3.0, "caps": {"chance": 0.8, "min": 15.0, "max": 40.0},
 		"entries": [
 			{ "item": "water_bottle", "weight": 2.0, "min": 1.0, "max": 2.0 },
 			{ "item": "canned_beans", "weight": 1.0, "min": 1.0, "max": 2.0 },
@@ -440,7 +440,7 @@
 		]
 	},
 	"zombie_riot": {
-		"rolls_min": 1.0, "rolls_max": 1.0,
+		"rolls_min": 1.0, "rolls_max": 1.0, "caps": {"chance": 0.25, "min": 1.0, "max": 6.0},
 		"entries": [
 			{ "item": "", "weight": 4.0, "min": 0.0, "max": 0.0 },
 			{ "item": "ammo_9mm", "weight": 3.0, "min": 5.0, "max": 12.0 },
@@ -451,21 +451,21 @@
 		]
 	},
 	"zombie_bloater": {
-		"rolls_min": 1.0, "rolls_max": 1.0,
+		"rolls_min": 1.0, "rolls_max": 1.0, "caps": {"chance": 0.4, "min": 2.0, "max": 10.0},
 		"entries": [
 			{ "item": "", "weight": 3.0, "min": 0.0, "max": 0.0 },
 			{ "item": "caustic_bile", "weight": 5.0, "min": 1.0, "max": 2.0 }
 		]
 	},
 	"zombie_spitter": {
-		"rolls_min": 1.0, "rolls_max": 1.0,
+		"rolls_min": 1.0, "rolls_max": 1.0, "caps": {"chance": 0.3, "min": 1.0, "max": 8.0},
 		"entries": [
 			{ "item": "", "weight": 4.0, "min": 0.0, "max": 0.0 },
 			{ "item": "caustic_bile", "weight": 4.0, "min": 1.0, "max": 1.0 }
 		]
 	},
 	"suit_truck": {
-		"rolls_min": 2.0, "rolls_max": 3.0,
+		"rolls_min": 2.0, "rolls_max": 3.0, "caps": {"chance": 0.8, "min": 30.0, "max": 75.0},
 		"entries": [
 			{ "item": "ammo_9mm", "weight": 3.0, "min": 10.0, "max": 24.0 },
 			{ "item": "ammo_556", "weight": 2.0, "min": 10.0, "max": 20.0 },
@@ -478,6 +478,46 @@
 		"rolls_min": 1.0, "rolls_max": 1.0,
 		"entries": [
 			{ "item": "elevator_logbook", "weight": 1.0, "min": 1.0, "max": 1.0 }
+		]
+	},
+	"story_car": {
+		"rolls_min": 1.0, "rolls_max": 2.0, "caps": {"chance": 0.4, "min": 3.0, "max": 15.0},
+		"entries": [
+			{ "item": "water_bottle", "weight": 1.0, "min": 1.0, "max": 2.0 },
+			{ "item": "canned_beans", "weight": 1.0, "min": 1.0, "max": 2.0 },
+			{ "item": "bandage", "weight": 0.7, "min": 1.0, "max": 2.0 },
+			{ "item": "painkillers", "weight": 0.4, "min": 1.0, "max": 1.0 },
+			{ "item": "ammo_9mm", "weight": 0.6, "min": 6.0, "max": 15.0 },
+			{ "item": "pistol_9mm", "weight": 0.15, "min": 1.0, "max": 1.0 }
+		]
+	},
+	"story_house": {
+		"rolls_min": 1.0, "rolls_max": 2.0, "caps": {"chance": 0.4, "min": 5.0, "max": 20.0},
+		"entries": [
+			{ "item": "canned_beans", "weight": 1.0, "min": 1.0, "max": 3.0 },
+			{ "item": "water_bottle", "weight": 1.0, "min": 1.0, "max": 2.0 },
+			{ "item": "ammo_shells", "weight": 0.7, "min": 4.0, "max": 10.0 },
+			{ "item": "duct_tape", "weight": 0.5, "min": 1.0, "max": 1.0 },
+			{ "item": "knife_combat", "weight": 0.2, "min": 1.0, "max": 1.0 }
+		]
+	},
+	"story_stash": {
+		"rolls_min": 1.0, "rolls_max": 1.0, "caps": {"chance": 0.3, "min": 2.0, "max": 10.0},
+		"entries": [
+			{ "item": "bandage", "weight": 1.0, "min": 1.0, "max": 2.0 },
+			{ "item": "painkillers", "weight": 0.6, "min": 1.0, "max": 1.0 },
+			{ "item": "water_bottle", "weight": 0.8, "min": 1.0, "max": 1.0 },
+			{ "item": "ammo_9mm", "weight": 0.5, "min": 5.0, "max": 12.0 }
+		]
+	},
+	"story_camp": {
+		"rolls_min": 1.0, "rolls_max": 2.0, "caps": {"chance": 0.4, "min": 3.0, "max": 12.0},
+		"entries": [
+			{ "item": "canned_beans", "weight": 1.0, "min": 1.0, "max": 2.0 },
+			{ "item": "scrap_metal", "weight": 0.8, "min": 1.0, "max": 3.0 },
+			{ "item": "duct_tape", "weight": 0.6, "min": 1.0, "max": 1.0 },
+			{ "item": "chest_leather", "weight": 0.2, "min": 1.0, "max": 1.0 },
+			{ "item": "ammo_shells", "weight": 0.5, "min": 3.0, "max": 8.0 }
 		]
 	}
 }

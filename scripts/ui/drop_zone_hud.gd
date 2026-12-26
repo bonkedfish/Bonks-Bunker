@@ -25,6 +25,7 @@ var _me: Node
 
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	add_to_group("bottom_prompts")  # D-211 captions move above it
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_font = ThemeDB.fallback_font
 	_bg.bg_color = Color(0, 0, 0, 0.55)
@@ -202,3 +203,9 @@ func _line(top_centre: Vector2, text: String, font_size: int) -> void:
 func _text(at: Vector2, text: String, font_size: int, col: Color) -> void:
 	draw_string_outline(_font, at, text, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size, 4, Color(0, 0, 0, 0.85))
 	draw_string(_font, at, text, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size, col)
+
+
+func prompt_rects() -> Array[Rect2]:
+	if _me == null or not (str(_me.sport.mode) in ["range", "putt", "pickle"]):
+		return []
+	return [Rect2(size.x * 0.5 - 330.0, size.y - 252.0, 660.0, 150.0)]

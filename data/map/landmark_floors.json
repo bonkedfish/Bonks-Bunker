@@ -1,0 +1,160 @@
+{
+	"note": "D-214: surfaces of the hand-built landmarks that are drawn a few cm over the ground with nothing solid under them (feet sank in). tools/map_import/landmark_floors.tscn makes each one solid as drawn, with ramps at its edges, in world/generated/landmark_floors/<key>.scn; scripts/world/landmark_loader.gd adds it to the landmark. Names = the material in the landmark's data (node Mesh_<name>) or the node itself. Pieces narrower than min_side_m are left out (lines, planks, rails). tests/landmark_floor_test says what is still missing. Pieces hanging more than max_gap_m up are left out too (beds, seats). not_floor = what the test must not take for a floor (collapsed tents, counters, broken windscreens, wrecked campers). ledge_m = solid slabs whose open edge stands this much over the ground beside it get a ramp too, on every landmark (nobody can step up more than about 10 cm); edges under a wall are left alone. clear_banks = landmarks whose drawn floors the earth banked against a neighbouring sidewalk or road (solid_ground.gd) would lie on: that earth is taken out of the drawn ground of the map cells there. Not listed on purpose: furniture, cushions, debris, vehicles, plants, flower beds, water, rugs and paint under 3 cm.",
+	"min_side_m": 0.5,
+	"min_gap_m": 0.02,
+	"max_gap_m": 0.35,
+	"ledge_m": [
+		0.09,
+		0.32
+	],
+	"not_floor": {
+		"casino": [
+			"Node",
+			"Object_3",
+			"Object_4"
+		],
+		"cope_stadium": [
+			"tent",
+			"ambulance",
+			"linen"
+		],
+		"brix": [
+			"cloth_out"
+		],
+		"copperfields": [
+			"glass_dark_out",
+			"cloth_out",
+			"Object_4"
+		],
+		"country_club": [
+			"linen"
+		],
+		"gillies": [
+			"glass_dark_out",
+			"cloth_out",
+			"glow_out"
+		],
+		"rv_park": [
+			"paint_tan",
+			"paint_beige",
+			"paint_white"
+		],
+		"the_other_side": [
+			"glass_dark_out",
+			"cloth_out",
+			"glow_out",
+			"Object_6"
+		],
+		"bunge_elevator": [
+			"corn",
+			"machine_green"
+		]
+	},
+	"clear_banks": [
+		"bonk_house",
+		"dropzone",
+		"futsal_court",
+		"merryman",
+		"sweet_sensations",
+		"yanney_tower"
+	],
+	"landmarks": {
+		"big_apple": [
+			"approach",
+			"lane",
+			"foul_line",
+			"felt",
+			"softplay_yellow",
+			"softplay_blue",
+			"softplay_red"
+		],
+		"bonk_house": [
+			"Driveway",
+			"FrontWalk"
+		],
+		"country_club": [
+			"court_out",
+			"court_in",
+			"utility"
+		],
+		"dropzone": [
+			"turf",
+			"fringe",
+			"green",
+			"court",
+			"court_out",
+			"blue",
+			"red",
+			"yellow",
+			"white",
+			"sand",
+			"turf_mat",
+			"dark"
+		],
+		"kearney_high": [
+			"conc"
+		],
+		"kenwood": [
+			"concrete",
+			"mulch",
+			"tile",
+			"court",
+			"mat"
+		],
+		"merryman": [
+			"stage_wood"
+		],
+		"rv_park": [
+			"concrete",
+			"gravel"
+		],
+		"yanney_amphitheater": [
+			"path",
+			"path_c",
+			"path_edge",
+			"brick_pave"
+		],
+		"yanney_erc": [
+			"path",
+			"path_c",
+			"path_edge"
+		],
+		"yanney_gardens": [
+			"path",
+			"path_c",
+			"path_edge",
+			"brick_pave",
+			"mulch",
+			"sand",
+			"gravel",
+			"concrete"
+		],
+		"yanney_park": [
+			"path",
+			"path_c",
+			"path_edge",
+			"brick_pave",
+			"mulch",
+			"sand",
+			"gravel",
+			"concrete"
+		],
+		"yanney_splashground": [
+			"path",
+			"path_c",
+			"path_edge",
+			"brick_pave",
+			"mulch",
+			"sand",
+			"gravel",
+			"concrete",
+			"paint_blue",
+			"paint_red",
+			"paint_yellow"
+		],
+		"bunge_elevator": [
+			"gravel",
+			"office_floor"
+		]
+	}
+}

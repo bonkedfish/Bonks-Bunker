@@ -48,6 +48,7 @@ func _ready() -> void:
 			a.update(1.0 / 60.0, false, false, 100.0, true, false)
 		await get_tree().process_frame
 	await _shot("chars_row.png")
+	get_tree().get_first_node_in_group("quests").host_set_flags({"companion_bonk": 1, "with_bonk": 1, "away_bonk": 1})  # D-217 he travels with you
 	var bonk: Node3D = get_tree().get_first_node_in_group("bonk")
 	cam.global_position = bonk.global_position + bonk.global_basis.z * -3.0 + Vector3(0, 1.4, 0)
 	cam.look_at(bonk.global_position + Vector3(0, 1.0, 0))

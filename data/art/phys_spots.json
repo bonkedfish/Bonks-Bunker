@@ -1,0 +1,68 @@
+{
+	"note": "D-153 where the physics props start, placed by the map import (build_cells -> PhysSpotBuilder) into each cell's PhysSpots node (meta 'spots' = [[kind, position, yaw], ...]). Rules: along = every spacing_m on these street kinds on the sidewalk (cluster [min, max] side by side); house_front = in front of a house's front edge at front_m; storefront = leaning on a big building's front wall (lean_deg). max_per_cell spots per cell; the runtime cap (data/tuning/physics_props.json) is separate. Kinds are data/tuning/physics_props.json ids.",
+	"max_per_cell": 30,
+	"rules": {
+		"cans": {
+			"kind": "can",
+			"along": [
+				"primary",
+				"secondary",
+				"tertiary",
+				"residential"
+			],
+			"spacing_m": 22.0,
+			"chance": 0.3,
+			"cluster": [
+				1,
+				3
+			]
+		},
+		"bottles": {
+			"kind": "bottle",
+			"along": [
+				"primary",
+				"secondary",
+				"tertiary"
+			],
+			"spacing_m": 30.0,
+			"chance": 0.3,
+			"cluster": [
+				1,
+				2
+			]
+		},
+		"boxes": {
+			"kind": "box",
+			"storefront": true,
+			"chance": 0.35,
+			"out_m": 0.6,
+			"lean_deg": 0.0
+		},
+		"chairs": {
+			"kind": "chair",
+			"house_front": true,
+			"chance": 0.1,
+			"front_m": 2.2
+		},
+		"bikes": {
+			"kind": "bike",
+			"house_front": true,
+			"chance": 0.05,
+			"front_m": 3.0
+		},
+		"panes": {
+			"kind": "glass_pane",
+			"storefront": true,
+			"chance": 0.15,
+			"out_m": 0.25,
+			"lean_deg": 12.0
+		},
+		"shelves": {
+			"kind": "shelf",
+			"storefront": true,
+			"chance": 0.2,
+			"out_m": 0.35,
+			"lean_deg": 0.0
+		}
+	}
+}

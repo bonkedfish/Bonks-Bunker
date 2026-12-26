@@ -20,7 +20,9 @@
 	"night_saturation": 0.62,
 	"night_exposure": 1.15,
 	"star_strength": 0.75,
-	"dusk_color": [1.0, 0.55, 0.28],
+	"dusk_color": [1.0, 0.48, 0.2],
+	"morning_fog": {"note": "D-135: soft ground fog after dawn, burning off by mid-morning (Atmosphere adds density + height fog x this curve; thinned in rain, which has its own)", "start_hour": 4.5, "peak_hour": 6.9, "end_hour": 9.6, "density": 0.011, "height_density": 0.09},
+	"low_sun": {"note": "D-135: light shafts peak with the sun peak_deg up and fade width_deg either side; the sunlight warms toward color below golden_until_deg", "peak_deg": 7.0, "width_deg": 9.0, "golden_until_deg": 22.0, "color": [1.0, 0.64, 0.36]},
 	"dusk_strength": 0.55,
 	"beds": [
 		{"at": [-5.6, -3.45, -3.6], "size": [1.6, 1.3, 2.2]},

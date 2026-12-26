@@ -3,7 +3,7 @@
 	"display_name": "Cheryl",
 	"dialogue_tree": "enc_toll_talk",
 	"bark_prefix": "enctoll_",
-	"model": "raider_scout_f",
+	"model": "ev_tollman",
 	"talk_range": 3.2,
 	"subtitle_range": 18.0,
 	"greet_range": 10.0,

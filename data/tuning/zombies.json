@@ -32,7 +32,9 @@
 				"zombie_runner": 20,
 				"zombie_spitter": 10,
 				"zombie_bloater": 10,
-				"zombie_riot": 10
+				"zombie_riot": 10,
+				"zombie_brute": 5,
+				"zombie_runner_tall": 4
 			}
 		],
 		[
@@ -42,17 +44,30 @@
 				"zombie_runner": 25,
 				"zombie_spitter": 12,
 				"zombie_bloater": 13,
-				"zombie_riot": 15
+				"zombie_riot": 15,
+				"zombie_brute": 8,
+				"zombie_bloater_heavy": 5,
+				"zombie_runner_tall": 7
 			}
 		]
 	],
 	"night_note": "D-110: at night the per-cell cap is multiplied by night_cell_cap_mult and each type's weight by night_weight_mult, both faded in with how far into night it is. pool_size is still the hard ceiling on how many zombies can be awake at once anywhere.",
+	"retired_note": "session 12-11: the pre-Mixamo (Quaternius) zombie models. Zombie.pick_model swaps any of them in a zombie-team definition for the Mixamo model here, on every spawn path; tests/zombie_model_audit fails if one is ever drawn.",
+	"retired_models": {
+		"zombie_arm": "dead_nurse",
+		"zombie_basic": "mx_ch10",
+		"zombie_chubby": "mx_warrok",
+		"zombie_ribcage": "dead_runner"
+	},
 	"night_cell_cap_mult": 2.0,
 	"night_weight_mult": {
 		"zombie_shambler": 0.65,
 		"zombie_runner": 2.2,
 		"zombie_spitter": 1.8,
 		"zombie_bloater": 1.8,
-		"zombie_riot": 2.0
+		"zombie_riot": 2.0,
+		"zombie_brute": 1.5,
+		"zombie_bloater_heavy": 1.8,
+		"zombie_runner_tall": 2.2
 	}
 }

@@ -1,0 +1,8 @@
+{
+	"note": "D-155 zombie-driven motion, decided by the host every check_s: horde_min zombies within horde_m of a point in front of an intact house door (door_reach_m out from it) slam it open (a noise heard within slam_noise_m; it stays open and is saved). Physics props have their own horde numbers in physics_props.json (glass breaks, shelves tip).",
+	"check_s": 0.25,
+	"horde_min": 3,
+	"horde_m": 2.5,
+	"door_reach_m": 0.8,
+	"slam_noise_m": 30.0
+}

@@ -3,7 +3,7 @@
 # hat, extra, accent} (keys or indexes into data/art/appearance.json). sanitize() turns anything (old saves, a
 # client's request) into a valid look (an outfit the body doesn't have becomes its first); random_look() gives a new
 # character a starting look; model_of() / dress() turn a look into the base model id and the CharacterAnimator
-# overrides (the body + outfit export, skin texture, height, hair part + colour, gear pieces on bones).
+# overrides (the body + outfit export, skin texture, height, hair part + colour, fitted wear: hats / extras, D-169).
 # Depends on: DataLoader, data/art/appearance.json.
 class_name AppearanceRules
 extends RefCounted
@@ -98,23 +98,42 @@ static func model_of(_look: Dictionary) -> String:
 	return str(data().model)
 
 
-# CharacterAnimator overrides for a look: the body + outfit file, skin texture, height, hair part, gear pieces.
+# CharacterAnimator overrides for a look: the body + outfit file, skin texture, height, hair part, wear (D-169).
 static func dress(look: Dictionary) -> Dictionary:
 	var d := data()
 	var l := sanitize(look)
 	var out := {"path": str(d.bodies[l.body].outfits[l.outfit]), "skin_texture": str(d.skins[l.skin].texture),
-		"skin_mesh_re": str(d.skin_mesh_re), "height_m": float(d.heights_m[l.height]), "parts": []}
+		"skin_mesh_re": str(d.skin_mesh_re), "height_m": float(d.heights_m[l.height]), "parts": [],
+		"skin_look": d.get("skin_look", {})}
+	var hem: Dictionary = d.bodies[l.body].get("hem_drop", {})
+	if hem.has(l.outfit):
+		out.hem_drop = hem[l.outfit]  # D-169 (CharacterFit.drop_hem)
 	var hair: Dictionary = d.hair_styles[l.hair]
-	if hair.has("from"):
+	var covered := (d.hats[l.hat] as Dictionary).has("build") or str(d.extras[l.extra].get("build", "")) == "goggles"
+	var hair_glb: bool = hair.has("glb") and not covered  # D-170 real hair cards; under a hat the MakeHuman hair
+	if hair.has("from") and (not hair_glb or hair.glb.get("with_part", false)):  # (pressed flat by CharacterFit);
+		# "with_part": the MakeHuman hair stays underneath the cards as a full base layer
 		var hc := color_of("hair_color", int(l.hair_color))
-		out.parts = [{"from": str(hair.from), "mesh_re": str(d.hair_mesh_re), "tint": [hc.r, hc.g, hc.b]}]
+		var hair_part := {"from": str(hair.from), "mesh_re": str(d.hair_mesh_re), "tint": [hc.r, hc.g, hc.b]}
+		if hair.has("skull"):
+			hair_part.skull = hair.skull  # D-168 the head it was made on (CharacterAnimator fits it to the body)
+		out.parts = [hair_part]
 	var accent := color_of("accent", int(l.accent))
-	var gear: Array = []
-	for part: Dictionary in (d.hats[l.hat].parts as Array) + (d.extras[l.extra].parts as Array):
-		var g := part.duplicate(true)
-		match typeof(g.get("color")):
-			TYPE_STRING:
-				g.color = [accent.r, accent.g, accent.b] if str(g.color) == "accent" else d.dark
-		gear.append(g)
-	out.gear = gear
+	var wear: Array = []  # D-169 hat / extra built on the body by CharacterFit (shape numbers from wear_shapes)
+	for pick: Dictionary in [d.hats[l.hat], d.extras[l.extra]]:
+		if not pick.has("build"):
+			continue
+		var w: Dictionary = (d.wear_shapes[pick.build] as Dictionary).duplicate(true)
+		w.build = pick.build
+		var fit: Dictionary = d.get("wear_fit", {}).get(pick.build, {})  # session 12-11: per-body nudge
+		if fit.has(l.body) or fit.has("*"):
+			w.fit = fit.get(l.body, fit.get("*"))
+		w.color = [accent.r, accent.g, accent.b]
+		if w.has("press"):
+			out.hair_press = w.press
+		wear.append(w)
+	if hair_glb:
+		var hcol := color_of("hair_color", int(l.hair_color))
+		wear.append({"bone": "Head", "glb": hair.glb, "color": [hcol.r, hcol.g, hcol.b]})
+	out.wear = wear
 	return out

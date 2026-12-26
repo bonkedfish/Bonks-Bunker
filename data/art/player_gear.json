@@ -1,0 +1,375 @@
+{
+	"note": "D-146 survivor kit worn by every player (CharacterAnimator gear entries, merged as extra_gear): 'body' on the third-person body (backpack + bedroll, plate carrier with mag pouches, thigh holster), 'fp' on the first-person arms (sleeve cuffs, wrist wraps). Entries for each rig (Mixamo: Spine2 / RightUpLeg / ForeArm; kit: Torso / UpperLeg.R / LowerArm) - a bone a model doesn't have is skipped. Shapes / sizes / colours as in character_models.json gear. D-164: 'wobble' [stiffness, damping, max_deg] = springy lag (GearWobble) on the backpack, bedroll, pouches and holster.",
+	"body": [
+		{
+			"shape": "box",
+			"bone": "Spine2",
+			"pos": [
+				0.0,
+				0.02,
+				-0.2
+			],
+			"size": [
+				0.32,
+				0.42,
+				0.17
+			],
+			"color": [
+				0.25,
+				0.27,
+				0.18
+			],
+			"wobble": [
+				45.0,
+				5.5,
+				8.0
+			]
+		},
+		{
+			"shape": "cylinder",
+			"bone": "Spine2",
+			"pos": [
+				0.0,
+				0.27,
+				-0.18
+			],
+			"rot_deg": [
+				0,
+				0,
+				90
+			],
+			"size": [
+				0.07,
+				0.36,
+				0.0
+			],
+			"color": [
+				0.32,
+				0.26,
+				0.18
+			],
+			"wobble": [
+				35.0,
+				4.5,
+				14.0
+			]
+		},
+		{
+			"shape": "box",
+			"bone": "Spine2",
+			"pos": [
+				0.0,
+				-0.02,
+				0.13
+			],
+			"size": [
+				0.31,
+				0.32,
+				0.05
+			],
+			"color": [
+				0.19,
+				0.2,
+				0.16
+			]
+		},
+		{
+			"shape": "box",
+			"bone": "Spine1",
+			"pos": [
+				0.0,
+				-0.02,
+				0.16
+			],
+			"size": [
+				0.24,
+				0.09,
+				0.06
+			],
+			"color": [
+				0.22,
+				0.23,
+				0.18
+			],
+			"wobble": [
+				80.0,
+				8.0,
+				8.0
+			]
+		},
+		{
+			"shape": "box",
+			"bone": "RightUpLeg",
+			"pos": [
+				0.1,
+				0.2,
+				0.0
+			],
+			"size": [
+				0.06,
+				0.2,
+				0.1
+			],
+			"color": [
+				0.12,
+				0.12,
+				0.11
+			],
+			"wobble": [
+				70.0,
+				7.0,
+				10.0
+			]
+		},
+		{
+			"shape": "box",
+			"bone": "Torso",
+			"pos": [
+				0.0,
+				0.12,
+				-0.2
+			],
+			"size": [
+				0.32,
+				0.42,
+				0.17
+			],
+			"color": [
+				0.25,
+				0.27,
+				0.18
+			],
+			"wobble": [
+				45.0,
+				5.5,
+				8.0
+			]
+		},
+		{
+			"shape": "cylinder",
+			"bone": "Torso",
+			"pos": [
+				0.0,
+				0.37,
+				-0.18
+			],
+			"rot_deg": [
+				0,
+				0,
+				90
+			],
+			"size": [
+				0.07,
+				0.36,
+				0.0
+			],
+			"color": [
+				0.32,
+				0.26,
+				0.18
+			],
+			"wobble": [
+				35.0,
+				4.5,
+				14.0
+			]
+		},
+		{
+			"shape": "box",
+			"bone": "Torso",
+			"pos": [
+				0.0,
+				0.1,
+				0.14
+			],
+			"size": [
+				0.31,
+				0.32,
+				0.05
+			],
+			"color": [
+				0.19,
+				0.2,
+				0.16
+			]
+		},
+		{
+			"shape": "box",
+			"bone": "UpperLeg.R",
+			"pos": [
+				0.1,
+				0.2,
+				0.0
+			],
+			"size": [
+				0.06,
+				0.2,
+				0.1
+			],
+			"color": [
+				0.12,
+				0.12,
+				0.11
+			],
+			"wobble": [
+				70.0,
+				7.0,
+				10.0
+			]
+		}
+	],
+	"fp": [
+		{
+			"shape": "cylinder",
+			"bone": "RightForeArm",
+			"pos": [
+				0.0,
+				0.05,
+				0.0
+			],
+			"size": [
+				0.055,
+				0.09,
+				0.0
+			],
+			"color": [
+				0.24,
+				0.25,
+				0.2
+			]
+		},
+		{
+			"shape": "cylinder",
+			"bone": "LeftForeArm",
+			"pos": [
+				0.0,
+				0.05,
+				0.0
+			],
+			"size": [
+				0.055,
+				0.09,
+				0.0
+			],
+			"color": [
+				0.24,
+				0.25,
+				0.2
+			]
+		},
+		{
+			"shape": "cylinder",
+			"bone": "RightForeArm",
+			"pos": [
+				0.0,
+				0.22,
+				0.0
+			],
+			"size": [
+				0.04,
+				0.04,
+				0.0
+			],
+			"color": [
+				0.42,
+				0.38,
+				0.3
+			]
+		},
+		{
+			"shape": "cylinder",
+			"bone": "LeftForeArm",
+			"pos": [
+				0.0,
+				0.22,
+				0.0
+			],
+			"size": [
+				0.04,
+				0.04,
+				0.0
+			],
+			"color": [
+				0.42,
+				0.38,
+				0.3
+			]
+		},
+		{
+			"shape": "cylinder",
+			"bone": "LowerArm.R",
+			"pos": [
+				0.0,
+				0.04,
+				0.0
+			],
+			"size": [
+				0.055,
+				0.09,
+				0.0
+			],
+			"color": [
+				0.24,
+				0.25,
+				0.2
+			]
+		},
+		{
+			"shape": "cylinder",
+			"bone": "LowerArm.L",
+			"pos": [
+				0.0,
+				0.04,
+				0.0
+			],
+			"size": [
+				0.055,
+				0.09,
+				0.0
+			],
+			"color": [
+				0.24,
+				0.25,
+				0.2
+			]
+		},
+		{
+			"shape": "cylinder",
+			"bone": "LowerArm.R",
+			"pos": [
+				0.0,
+				0.24,
+				0.0
+			],
+			"size": [
+				0.04,
+				0.04,
+				0.0
+			],
+			"color": [
+				0.42,
+				0.38,
+				0.3
+			]
+		},
+		{
+			"shape": "cylinder",
+			"bone": "LowerArm.L",
+			"pos": [
+				0.0,
+				0.24,
+				0.0
+			],
+			"size": [
+				0.04,
+				0.04,
+				0.0
+			],
+			"color": [
+				0.42,
+				0.38,
+				0.3
+			]
+		}
+	]
+}

@@ -36,6 +36,7 @@ const TUNING_SCHEMA := {"note": TYPE_STRING, "lift_base": TYPE_FLOAT, "lift_glid
 	"slide_friction": TYPE_FLOAT, "max_slide_s": TYPE_FLOAT, "canopy_hits_per_m": TYPE_FLOAT,
 	"canopy_bare_density": TYPE_FLOAT, "canopy_slow": TYPE_ARRAY, "catch_radius_m": TYPE_FLOAT,
 	"tray_low_m": TYPE_FLOAT, "chains_low_m": TYPE_FLOAT, "chains_high_m": TYPE_FLOAT, "catch_max_mps": TYPE_FLOAT,
+	"band_low_m": TYPE_FLOAT, "band_high_m": TYPE_FLOAT, "top_m": TYPE_FLOAT, "rim_radius_m": TYPE_FLOAT,
 	"pole_radius_m": TYPE_FLOAT, "start_radius_m": TYPE_FLOAT, "box_use_m": TYPE_FLOAT, "lie_radius_m": TYPE_FLOAT,
 	"tee_radius_m": TYPE_FLOAT, "max_strokes": TYPE_FLOAT, "leave_m": TYPE_FLOAT, "wind_max_mph": TYPE_FLOAT,
 	"wind_shift_s": TYPE_ARRAY, "wind_turn_max_deg": TYPE_FLOAT, "wind_effect": TYPE_FLOAT, "ace_slowmo": TYPE_FLOAT,

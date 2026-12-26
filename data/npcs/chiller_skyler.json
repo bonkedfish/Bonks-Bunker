@@ -3,7 +3,7 @@
 	"display_name": "Skyler",
 	"dialogue_tree": "skyler_talk",
 	"bark_prefix": "chiller_",
-	"model": "survivor_shaun",
+	"model": "ev_skyler",
 	"talk_range": 3.0,
 	"subtitle_range": 14.0,
 	"greet_range": 8.0,

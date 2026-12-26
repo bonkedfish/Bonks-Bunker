@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://tests/zombie_look_d139.gd" id="1"]
+
+[node name="ZombieLookD139" type="Node"]
+script = ExtResource("1")

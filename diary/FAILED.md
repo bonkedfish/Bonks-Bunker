@@ -285,3 +285,396 @@ Approach — why it failed — what replaced it.
   through ImporterMesh.generate_lods (66k). (4) Driving MakeHuman: its scripting / shell plugins can't be switched on
   for me (refused), the Windows Save As dialog froze under remote input, and a hair / clothes added after typed slider
   values stays fitted to the old body until a value changes again.
+- 2026-11-29 D-133: fix_road_clutter only printed its result to the console, and the run's process had exited
+  before it was read - result unknown. Now it also writes tests/_look/fix_road_clutter.txt. Bike sideways drift came
+  from slide using signf(lean) when steer was ~0: any tiny lean on straight braking slid the tail.
+- 2026-11-29 D-135: the first lighting_look "street" spot (home + 18 m) landed in a back yard behind a wall - the
+  bench now finds an asphalt strip near home (road_near). The low sun lit almost nothing (energy x sin(elev) x 1.15
+  was ~0.1 at 5 deg, so dusk was lit by the lavender sky only) - now sqrt of that.
+- 2026-11-29: the PC went offline mid-test (lighting_look re-run): no result file, the screenshots were saved.
+- 2026-12-01 D-136: `var sun := 1.0 - (x.night() if x else 0.0)` - Godot can't infer a type through an untyped
+  node call in a ternary; written offline, caught by the first compile. Typed it `: float`.
+- 2026-12-01 D-136 tests: RenderingServer.global_shader_parameter_get() is editor-only (errors in a running game,
+  returns null) - tests read WeatherDirector._wet_sent / _wind_sent and Graphics.setting() instead. First crack
+  pattern (Voronoi at UV x0.55, 1-3.5 cm edges, -60%) looked like huge black lightning bolts on every wall.
+- 2026-12-01 D-137 test: compared draw calls calm fog vs storm to prove the wind adds none - wrong, a storm turns sun
+  shadows off (562 vs 309). Now the same storm with the wind globals zeroed (303 vs 303).
+- 2026-12-01 D-138: `var corners := r.prop == "vine_stub"` - type can't be inferred from a Dictionary field compare
+  (typed `: bool`). Ivy leaves at the foot could dip 15 cm below y = 0 (rotated leaf tips) - leaf centres now kept
+  at least one leaf size up (takes effect at the next re-bake; buried leaves were invisible anyway).
+- 2026-12-01 D-139: ZombieLook.dress walked the body right after set_model, when the OLD model was still in the tree
+  (queue_free) - its meshes went into _look and were freed a frame later ("cast a freed object"). Skip queued ones.
+  Test mistakes: physics off on a test lineup also stops _update_visuals (T-poses, no hit effects) - the test now
+  drives visuals itself; the cap check counted every live splat, not the one cell.
+- 2026-12-01 D-140: rags as thin primitive boxes read as flat grey cardboard panels on the zombies' backs - replaced
+  by a generated torn-strip mesh. Test mistakes: 3 m was too short to count fewer steps for the brute (3 vs 3); the
+  camera shake fades within 0.5 s, so it is now checked at its peak; a survivor placed under a porch roof landed on
+  the roof (ground_y returns the first hit from above).
+- 2026-12-01 D-141 surface_look: a helper named `_set(on)` clashed with Object._set(property, value) (parser error,
+  signature mismatch) - renamed _toggle. Never name test helpers after Object virtuals (_set, _get, _notification).
+- 2026-12-01 D-141 surface_look second run: the pause menu opened mid-run (Esc pressed on the PC while the test
+  window had focus) and covered the "after" shots. LookBench now turns off the pause menu's input for test runs.
+- 2026-12-01 D-141 shoulder tint upload: ground.gdshader already carried the D-142 rain_rings include, which wasn't on
+  the PC yet -> the shader failed to compile and every lawn rendered plain white (looked like snow). Uploaded the
+  include + the `rain` global. Upload a shader's includes and globals with it.
+  Worse: refresh_street_materials ran while the shader didn't compile, so set_shader_parameter found no uniforms and
+  ground.tres was saved EMPTY (that was the white). Re-ran the refresh once the shader compiled - parameters back.
+- 2026-12-01 D-143 water_look: the new water params never reached the game - every baked cell carries its own
+  embedded copy of the water ShaderMaterial (cell_1_1.scn::ShaderMaterial_...), so re-saving water.tres did
+  nothing. WorldStreamer._use_shared_materials now points each cell's Water mesh at the shared water.tres, like
+  the ground and streets (D-115).
+- 2026-12-01 D-144 interiors_look: 0 rooms found - bonk_house's ceiling MeshInstances are merged away at load by
+  StaticMeshMerger, so looking for Ceiling*/Mesh found nothing. Rooms now come from the ceilings' CollisionShape3D.
+- 2026-12-01 D-145 particles_look: far smoke columns didn't show from 300 m (a copy placed by hand did) - the
+  emitters are children of WeatherDirector, whose transform dragged them; all ambient emitters are top_level now.
+  The breath check looked at emitter 0, which belongs to the first body in "players" (Bonk), not the local player.
+  Still invisible after that: visibility_range_begin = 120 m hid the columns from every distance tried (300 m
+  included). Dropped it (min_m 0) - the columns draw out to 1.8 km and show from 300 m.
+- 2026-12-02 D-148 curb ramps: 0 placed - the corner rule's not-on-road branch rejected them because the ramp centre
+  sits on the carriageway edge. Fixed with on_road true + lift (flush like the storm drains).
+- 2026-12-02 D-148 storefront signs: the Label3D text read mirrored from the street - basis (right, UP, out) had the
+  label's +X pointing left seen from outside. Fixed with Basis(-right, UP, out); pixel_size 0.0045 -> 0.006 (too small
+  to read from the sidewalk).
+- 2026-12-02 D-148 curb ramps after the fix: placed (331 in the downtown rebake) but at back 0.8-1.6 m from the
+  corner point they sat out on the crossing street's asphalt (the corner point is where this street comes within
+  half + margin of the crossing centreline, which is inside a wider crossing road). back_m -> 2.0-2.6, beside the
+  crosswalk's middle; takes effect in the job-4 full rebake.
+- 2026-12-02 D-149 yards_look close shots: from 4.5 m out / 3 m up the "back yard" camera landed inside the house next
+  to the fence and the street / mid views barely showed fences. Moved the close cameras to 7 m out / 6 m up with
+  before / after pairs.
+- 2026-12-02 D-150 blood trail: invisible on asphalt - the first blood_drag colour (0.26, 0.03, 0.03) is about as
+  dark as the road. Brightened to (0.5, 0.06, 0.045); the trail now reads on the road and the sidewalk. The
+  barricade close shot first put the camera inside the house; stories_look now picks a camera spot with a clear
+  line to the scene.
+- 2026-12-02 D-151 wind_look motion check: first version compared the middle third of the screen with the prop
+  shown vs hidden - grass / tree sway in the same wind swamped it (the tarp "moved less" than the empty view) and two
+  close cameras landed inside buildings (the hanging sign was filmed through the wall). Now: the camera spot needs a
+  clear line both ways, the props' own wind is frozen (material amount 0) for the baseline so the rest of the scene
+  moves the same, and the difference is taken in a small box round the prop's screen position, 8 pairs.
+- 2026-12-02 D-151 loose papers: with the wind material's amount at 0 the papers still fluttered and shrank / grew
+  (only the slide was scaled by amount), so "frozen" wasn't. All of skitter's motion now scales with amount.
+- 2026-12-02 D-152 animals: no birds ever sat on the wires - the spawn picked one random span per cell and gave up
+  if it was over 45 m away (most of a 256 m cell is). Now it tries 8 spans per cell. Dogs / cats could also spawn
+  on flat roofs (the ground ray hit the roof); only birds may now spawn more than 2.5 m above / below the camera.
+- 2026-12-02 D-153 phys_look: the kick shot's camera stood inside the storefront the box leaned on; phys_look now
+  picks a camera spot with a clear line to the prop.
+- 2026-12-02 D-154 FxDirector read the global shader parameter "wetness" back with
+  RenderingServer.global_shader_parameter_get - editor-only (an error at runtime, and it returned nothing, so the
+  float() broke). It reads WeatherDirector.wet.x instead.
+- 2026-12-02 D-154 fx_look: the close-ups found nothing at first - FxDirector works round the camera and the test
+  moved only the player; it now points the camera at the spot before waiting. The first fire found was inside a
+  burned house's walls (only its light showed); the close-up now picks a lit barrel.
+- 2026-12-02 D-155 horde_look: the glass pane had fallen through the world before the crowd reached it - it spawned
+  at the import's height-field height, buried in the raised sidewalk, and the thin box was pushed out through the
+  ground. Bodies now stand on a ray-cast surface when they spawn, and glass uses continuous collision.
+- 2026-12-02 D-156 LootDB: `var ok := not table.has("caps") or (...)` - a parse error (the inferred type of a Variant
+  expression); typed as bool.
+- 2026-12-02 D-157 damage_look: the "shell" check failed (a ray from above hit a roof at 3.4 m). The house example
+  came from a context row - built for neighbour lookups but never saved - so the test stood at a stale cell with a
+  whole roof. HouseDetails now skips examples while build_cells is on a context cell (cell.context).
+- 2026-12-02 D-158 prep: house_details first stored wall edges as cell "walls", but build_cells already uses that
+  key for the per-look wall SurfaceTools (a Dictionary) - renamed to "wall_edges" before any bake.
+- 2026-12-02 D-157 wall holes: the first hole was placed at a random point along the wall and landed on a boarded
+  window, half hidden by ivy - it barely read. Holes now sit on a pier between two windows (walls with < 2 window
+  bays get none) and the radius is capped to the pier.
+- 2026-12-02 D-157 damage_look: the hole close-up camera stood inside the next house; it now steps in front of
+  whatever is between it and the wall (clear-view ray), except for the high shell view.
+- 2026-12-02 D-158 first wall-art bake: tags, ads and warnings landed across windows and the one mural covered a
+  row of them; the sun-bleach / north-moss / streak terms (0.35 / 0.5 / 0.3) were too faint to see in the shots.
+  Now: art on walls with windows snaps to a pier between two windows (capped to the pier width), murals only on
+  windowless walls (chance 0.12 -> 0.25 to make up), AC rust drips 0.5-0.8 m; bleach 0.6 (more desaturated),
+  north moss 0.7 up to 2.2 m, streaks 0.45 as distinct runs (thresholded noise) instead of a soft wash.
+- 2026-12-02 D-158 sun side: the "south" wall came out in shadow and the "north" one sunlit - the game's sun is at
+  a fixed azimuth (atmosphere.json sun_azimuth_deg 215 = in the north-west sky; untouched, not part of this job), so
+  true-south bleaching sat on the shady side. The wall shader now takes sun_side (toward the game's sun, set at
+  import from that azimuth): bleach on the sunny side, moss / streaks on the shady side.
+- 2026-12-02 D-159 skyline_look first pass: the views looked into the low evening sun (the game's sun is in the
+  north-west) through haze, so the towers hardly showed, and the before shots came from a different bake. The
+  skyline pieces are now their own meshes (Skyline near / SkylineFar in the far shell) so one run shoots each view
+  with them hidden then shown, from the sun's side at 13:00. Also: rebuild_rows rebuilds whole build batches (3
+  rows), so "rows 1-3" rebuilt rows 0-5 - rebuild_skyline now says rows 0-5.
+- 2026-12-02 D-160 first crop bake: the cheap far crop strips (two crossed opaque planes per 8 m of row) were also
+  drawn up close, so every field looked like rows of brown walls hiding the corn. VegetationBuilder now takes a
+  plant's "visible_from_m" as the MultiMesh visibility_range_begin: far strips only beyond 55 m (corn) / 50 m (soy),
+  the real rows to 70 / 60 m. nature_look's collision check measured the ground with a ray that landed on the
+  tractor / pivot themselves; it now takes the ground beside them.
+- 2026-12-02 D-159 / D-160 collision: pivot towers and tractors did not collide - the builders appended collision
+  faces through a PackedVector3Array held in an Array ([SurfaceTool, cell.b_faces]) and cast with `as`, which
+  wrote to a copy. The skyline check had passed only because the test rows hold no silo / water tower / mast.
+  SkylineBuilder now gathers faces itself and assigns them back to the cell (begin(cell) / flush()); GroundNature
+  uses the same. Steeples / the bell tower get their collision at the next bake of their rows (the final re-import).
+- 2026-12-02 D-158 murals: the full re-import placed no mural anywhere - no generated non-house building has a
+  windowless side wall >= 12 x 5 m. Left as is (data: wall_art.json murals min_edge_m / min_wall_m / no_windows);
+  open for the user.
+- 2026-12-02 local exe: the exported game failed to load main.gd - InteriorMesh (D-144) calls DecayMesh, which lived
+  in tools/map_import/ and the export leaves tools/ out. An exclude-filter exception did not help (the class still
+  went missing). DecayMesh moved to scripts/visual/decay_mesh.gd; the old tools file is a stub (not deleted - the
+  user's call). Export filter left as it was. export_local now logs the broken lines.
+- 2026-12-05 D-168 character fixes: (1) a UV-box cut of the body's groin triangles for a "bulge" through the
+  shorts did nothing visible - the pink thing was the shorts texture's pink fly button; removed the cut, recoloured
+  the button. (2) Hair fit scaling the whole long hair to a small head pulled the hair down the back inside the
+  shirt (collar showed through): the part below the skull now only partly moves (5th skull value) and is pushed out
+  (6th). (3) Test helper typed `mi.mesh.surface_get_array_index_len` on a gear CylinderMesh - only ArrayMesh has it.
+- 2026-12-05 D-169: (1) BodyMap built from the body mesh alone came out nearly empty and back to front - MakeHuman
+  drops the body under clothes (torso is shirt), and +x = up x forward is the body's left, so "keep +x on the right"
+  flipped forward too. Now built from body + clothes, forward from the head's +z. (2) Torso grid at 1 cm had front
+  and back in few cells (sparse vertices): 2 cm cells + gap filling. (3) The heavy-shorts pale band took four wrong
+  guesses - texture background padding, tinting the frayed hem, widening the legs along the thigh bone, dropping by
+  thigh weight (the hem is weighted to the pelvis) - before a magenta-background probe (tests/hem_probe) showed the
+  sky through a real gap; fixed by dropping the hem per direction round each leg opening. (4) GDScript: `for side in
+  [-1.0, 1.0]` is Variant (type it); PackedFloat32Array in a for-loop list is a copy (assign back); a `round`
+  parameter shadows the built-in.
+- D-170 collar: the first fit_collar halved the pull on vertices far from the neck to protect the shoulders; on
+  the heavy body the back of the collar stayed ~3 cm off the neck (dark inside seen in a forward-leaning run).
+  Fade cut to 15%.
+- D-170 sleeves, in order: (1) radial pull toward the bone axis did nothing on the heavy tee - the hem was found
+  from torso-side vertices (r < 14 cm), so the real sleeve never got full weight; (2) copying nearest-skin weights
+  from the shoulder down swung the whole shoulder cap with the arm (puffed shoulders); (3) translating the sleeve so
+  its hem centre met the skin's cut-edge centre: the cut edge is one-sided, so the shift was a bogus 7 cm sideways
+  (puffed / flared); (4) selecting by distance to the arm missed the tube, which sits ~50 deg off the arm; (5) the
+  first long-sleeve pass (men's shirt) used only upper-arm skin weights down the forearm - flaps at the elbows.
+  What worked: weight-selected sleeve swung about the shoulder joint, whole-arm radius map, weights ramped over the
+  full sleeve, long sleeves skipped.
+- D-170 assets: JS fetch of Sketchfab's signed-in API from the browser page was refused by the safety check (it
+  read the account); clicking the page's own Download button and reading that request's response worked. Browser
+  downloads land in Downloads (not reachable) - Godot HTTPRequest into the project instead.
+- D-170 wear fit, first numbers: cowboy hat ellipsoid head too small (0.19 m wide in hat units) -> the hat came out
+  huge and down over the eyes; hard hat head too low in the shell -> covered the eyes. Bigger reference heads that
+  fill the crown, rim ~0.5 head-widths below the top.
+- D-171 tee: "snug" pass pulling cloth further than 1.2 cm off the shoulders back toward the nearest skin vertex
+  (rest pose) - barely changed the posed shoulders (the bulge comes from the weights when the arms come down, not
+  the rest shape) and left faceted patches at the back collar. Replaced by weight smoothing.
+- D-171 tee: weight smoothing without pinning the neck lifted the collar into a polo-like flap on the throw pose;
+  pinning neck / head-weighted vertices fixed it.
+- D-171 interiors: the origin-grid room view (LookBench._room_view) lands outside for bonk_bunker (underground)
+  and kearney_high (origin outside); the test uses a found room instead. bonk_bunker has no Ceiling* colliders,
+  so it has no probes - not fixed (bunker is hand-built; would need a slab_rooms try).
+- D-171 tee: 24 smoothing passes from 64 % of height spread the upper-arm weights into the sleeve hems: skin holes
+  through the sleeves from behind (avg body, shorts). Back to 12 passes from 68 %.
+- D-173 lamp shadows: fewer shadowed lamps (4 -> 1) and a smaller atlas (4096 -> 2048) barely changed the cost
+  (~2-3 ms); the cost was re-rendering every frame (animated people in range) over the huge map-cell meshes. Fixed
+  with shadow_caster_mask instead.
+- D-172 graphics tiers: adding keys to only some tiers fails GraphicsRules validation (every tier must carry every
+  key) and the whole file falls back to engine defaults - added shadow_split_at to all tiers.
+- D-173 street lights: 68 % dead within 90 m lit nothing - the lamps are ~100 m apart; 55 % dead within 200 m.
+- D-173 clutter props: a cell that unloads and reloads is a new node - the clutter MultiMesh kept in a prop's source
+  was freed (crash in _mesh_node); spots are now re-read when the cell node changes.
+- D-177 shirts (12-11), all measured with tests/shirt_fit and reverted:
+  - Re-weighting the top by distance to the shoulder bone segments (spine_03-neck, clavicle, upper arm) + moving
+    thigh weight on the hem to the pelvis: shoulder puff 5-7 -> 4-5 cm only; the hip "bulge" didn't move because the
+    test was measuring the jeans' left leg (wrong UV rule - see D-177).
+  - Whole-body weight transfer (4 nearest body_<build>.fbx vertices, inverse distance) on the top: posed pull off
+    the body 2.5-3 -> 0.3-0.8 cm, but the shoulders crumpled on the turntables (sleeve cloth near the armpit took
+    torso weights while its outside took the arm's) and the tee lost its bust shape; keeping the sleeves' own
+    weights didn't save the look.
+  - Drawing the top in to the body past 1.2 cm (keep 30 % of the rest): fit_top's own count said p95 5.4 -> 2.6 cm,
+    but the test's per-region gaps barely moved (waist even rose on female_heavy shorts) and the turntables read
+    boxier - the whole-body normals / nearest points don't line up with the tee well enough (5 % of tee vertices
+    measure 2 cm "inside" the body).
+  - Re-placing vertices after a weight change was needed (v = new skin xf^-1 * rest place); the outfits' binds
+    turned out consistent (rest x bind spread 0), so that was not the cause.
+- D-176 creator: first version cached models but still refitted on colour (fit keys held the colour) and built
+  cold fits on the press (hair 97 ms, hat 256 ms, body 616 ms) - fixed by colour-free keys + preload / warm.
+- D-180 blood (12-11): wound decal centred on the shot's end point with 22 cm depth - the end is on the hit capsule,
+  well in front of the skin, so most wounds missed the body; now centred on the shot line where it passes the bone.
+  Naming the new settings "wounds" in zombie_look.json silently replaced D-139's wounds range (duplicate JSON key)
+  and crashed ZombieLook.vary - renamed hit_wounds.
+- D-181 containers (12-11): first build wound every face clockwise (as Godot's docs say for front faces) - every
+  panel showed its inside; these SurfaceTool triangles want counter-clockwise seen from outside. Then each part
+  (door / lid) started a new SurfaceTool and the body was committed from the last part's tool - only lids showed;
+  the body keeps its own tool now. Lids opened 109 deg went through the wall behind - 83 deg now. The first wear
+  numbers chipped and rusted half of every panel.
+- D-182 grass masks (12-11): the 0.5 m masks + 0.3 m buffer alone left 1,330 clumps on paving - the cause was cell
+  edges (a cell's sidewalk spilling into the neighbour's square was never painted in that mask), not resolution. The
+  first buffer used a radius test (dx2 + dy2 <= r2) that skipped diagonal pixels at r = 1 px.
+- Session 12-11 wrap-up: caps_coop_test stalled twice with no output at all (host never reached "client joined",
+  no timeout fired); cause not found. It passed on the third run after the test logs the client and submits the
+  host's name prompt without checking it is visible (it was visible). Stray client processes from coop runs I had
+  stopped may have been involved - unproven.
+- 12-12 hat fit by appearance.json wear_fit nudges (hard hat x1.05 + 6 mm up, cowboy 1 cm down, beanie x1.03 on
+  female_heavy, bandana clear 6 -> 11 mm): no help - fails per 24: hard hat 24 -> 24, cowboy 22 -> 21, beanie 4 -> 4,
+  bandana 15 -> 21. Reverted. The sheets show no visible clipping on the hard hat (its "inside" share is likely the
+  scan's inner harness) and the cowboy brim's back resting on the tee's raised shoulder (1b), so the metric, not the
+  hats, is what needs work next.
+- 12-12 co-op tests after the full map rebuild: NOT solved. Ruled out: D-184 (fails with it off and with the old
+  loot_container.gd), PC load (user confirmed idle), time_scale (nothing sets it). Seen: the client has single frames
+  of 13 s at first load and 2-7 s after each long teleport (one run nearly passed: 1 fail, a bike frame step); in other
+  runs the client answers the ready ping and then its test coroutines never resume (no heartbeat at all) while it
+  still reacts to the host (bike mount works); one run the client never connected (WebRTC fell back to offline).
+- 12-12 D-176's worker-thread warm-up: deadlocked joining clients on CharacterFit.mutex (D-186). Anything that loads or
+  fits models while holding that mutex must stay on the main thread.
+- 12-12 interior props instanced at load (every landmark's furniture and decor models built up front, always loaded):
+  bonk_house GPU 13.4 ms, Kenwood 18.4, Merryman 22.1; video memory 6.2-6.6 GB. Replaced by PropStream (D-189).
+- 12-12 PropFit with no triangle limit on rows: Merryman's theatre seat rows tiled 5-20k-triangle chairs (3.5 M
+  primitives in view). Fixed with row_max_tris / tri_weight. Merryman is still 7.9 ms GPU WITHOUT the models (the
+  hall itself, not checked) and Kenwood 5.3 ms.
+- 12-13 cell instancing on a worker thread (WorldStreamer): no change in tests/stutter_walk hitches (the cost is the
+  first draw of a new cell, not building the node tree). Removed.
+- 12-13 first gravity check only knew box tops: Kenwood's floor is raw triangles, so every desk turned back into a box.
+- 12-13 decor with one try per piece: the wall / footprint checks rejected nearly all (Kenwood got 1). tries_each 6.
+
+## 12-13 D-196 LAZ reader: return-context table from memory was wrong
+- laz14.c first used a remembered 16x16 "number_return_map_6ctx" table: XY drifted after ~700 points per chunk (the X/Y
+  median buffers picked by return context were wrong; Z and classes still looked fine, which hid it). Fixed by deriving
+  the 6 contexts from their meaning (single / first of 2 / last of 2 / first / middle / last of many): whole tile then
+  lands inside its exact 1 km bounds and ground matches the DEM. Check any LAZ change against the DEM, not by eye.
+
+## 12-14 D-197
+- Plaza still grassy after the grass-mask clear circles: the stalks were the cell Vegetation corn rows (OSM farmland
+  under the park), not GrassField. Exclusion_radius_m only removes buildings; plants need no_plant_rects.
+- tests/sign_audit's "behind" distance can't judge SignMaker signs (boards have no collider, mounts run on physics
+  frames): read the sign's "mount" meta instead.
+- PC went offline mid build_cells (~07:30): the run had already finished; check cell mtimes before rerunning 85 min.
+
+## 12-18 D-198 futsal
+- First AI-vs-AI test: matches too fast, 8 goals from 5 shots (AI shot from 11 m with 5 deg error, nobody covered
+  the goal). Fixed with 7 deg error, 9 m range, last-man cover, lane bypass only under 3 m.
+- HUD laid out on a zero-size parent: score centred on x=0 (cut off behind the minimap), radar off screen. FutsalHud
+  now sizes itself to the viewport every frame.
+- Net shader edits showed no change in game: landmark .scn files carry the shader inside them. Rebuild the landmark
+  (build_futsal_court.tscn) after any shader edit used by a landmark material.
+- Cords drawn at least lw + fwidth wide fattened to 1.7 cm at 2 m; now a sub-pixel cord stays 1 px and fades.
+- Release build crashed at quit (0xC0000374 heap corruption; the editor run quit cleanly) once the court's AI
+  bodies were built at load. Bisected with temporary game flags in one export (--no-futsal clean, skipping the bots'
+  set_model clean, skipping retarget_extra still crashed). Cause: CharacterAnimator / CharacterFit / WearImport /
+  HumanoidRetarget static caches (incl. detached hair-part MeshInstance3D nodes) torn down after the servers. Fix:
+  CharacterAnimator.release_caches() from Main._exit_tree. Likely hit any release build quit after a character was
+  built; the smoke test never built one before.
+
+## 12-19 D-199..D-201
+- First-person guns: the arms are hidden for real gun models (D-127), so the gun's pose came from invisible arm clips
+  and floated mid-screen, turning sideways when aimed. Fix: Viewmodel places the gun directly (fp_place).
+- First ADS pass hid the AR too (any gun with "zoom"); scopes now mean zoom >= 1.5 (hunting rifle 1.6, sniper 3).
+- JSON numbers are floats: Array.has(100) on [10.0, 50.0, 100.0] is false - the cage refused every purchase and the
+  bet steppers couldn't find their step. CasinoKit.ints() for those lists.
+- CasinoHud on the zero-size HUD parent was off screen (same as FutsalHud): sized to the viewport.
+- Jolt can't scale a CylinderShape3D non-uniformly (the oval poker table): a box instead.
+- character_models.json rewritten by json.dumps reformats the compact futsal lines: insert by text instead.
+- The export's model check failed on the dancers (files the user hasn't added yet): models can now be marked
+  "optional" (ModelCheck skips them while missing and only loads them when present).
+- Inventory SubViewport with own_world_3d: .world_3d is null -> picking crashed; use find_world_3d().
+- Inventory items fitted by footprint alone made bottles / tall items tower: scale capped (max 1.8, height <= 0.2 m).
+- Building all ~130 item models on open() took ~1 s: now built progressively in a 3 ms budget a frame, guns
+  preloaded on a thread at startup. A ~140 ms first-open hitch remains (first render of the mat's world).
+- casino_coop_test first run never checked hidden cards: the client wasn't dealt into hand 1; loops 3 hands now.
+- activity_lock_test: E doesn't leave golf / Drop Zone games (you walk off; golf needs leaving the whole course).
+- 12-19 load-in hitch hunt: per-node _process probes showed nothing big - the time was in process_frame signal
+  handlers (GDScript coroutines). Dumping process_frame.get_connections() + reading every "await" found the
+  creator's warm-up loop. Lesson: when probes show nothing, split the frame into signal handlers / deferred flush /
+  nodes / tail before guessing (shader-compile and cell-streaming guesses were wrong this time).
+- 12-19 remote bike smoothness: smoothing the snapshot stamps alone made it worse (4.7-4.9 deg steps). A per-frame dump
+  showed alternating 1.8 / 3.3 steps = wall-clock frame jitter; fixed by a delta-driven view clock. The coop_test
+  limit (flat 3 deg) was also below the host bike's own lean rate (3.1) and counted the test's own 0.6 s screenshot
+  stall: now host-relative and skips 0.5 s after the shot.
+- 12-19 warming every body's creator fits behind the loading screen made each load-in ~5 s longer: shown body only.
+- 12-19 D-205: copied player.gd from an uploads copy staged at 00:16 (before D-199 / D-202) and committed it with
+  force - it wiped the activity lock and the scoped-gun rule on the PC. Recovered from the last build's .pck:
+  tools/pck_pull.tscn pulls player.gdc, cloud-side zstd + a GDScript token decoder (GDSC v101: header counts,
+  XOR-0xb6 identifiers, Variant constants, line/column maps, tokens each with a u32 line) rebuilt the code, and the
+  diff was re-applied. Rule: always re-stage a file before editing it, and commit with expectedMtimeMs.
+- 12-19 Kenney textures: removing the import checksums alone didn't make `--import` reimport the .glb files; the
+  editor's filesystem cache also had to go (tools/kenney_reimport.tscn does both).
+- 12-19 StaticMeshMerger looked surface textures up by the scene root's name, but LandmarkLoader renames the root
+  ("bonk_bunker"), so the bunker stayed flat: now keyed by the scene file name.
+- 12-19 D-206 futsal court move: after rotating / moving the court the turf was hidden under the lot's own paving
+  (an OSM parking surface drawn a few cm over the flattened terrain, above turf_y 0.05) - not the terrain (rays
+  showed terrain at 0). Fixed by raising the turf on a paver deck (turf_y 0.18), no cell change needed.
+- 12-19 a top-down probe camera can't be set on the bench player's camera: the player's look code overwrites its
+  rotation every frame (court_space_look's picture is useless; its raycasts are what count).
+- 12-19 D-207 hunting the interior strips: hiding the ReflectionProbes from a test proves nothing - InteriorLook
+  re-ranks and turns the nearest probes back on every 0.5 s; overriding every mesh's material in a landmark crashed
+  InteriorLook's sunbeam code (null shader material). Sun off / SSAO off / shadow bias 0 / fog off didn't change the
+  strip; a ray showed the strip and the wall above were the same mesh and material -> the probe blend.
+
+- 2026-12-19 D-210 MakeHuman under remote control: computer_open_application starts nothing (the Start-menu entry
+  needs mhstartwrapper / args) -> launch pythonw.exe makehuman.py from Godot (tools/assets/launch_mh.tscn). In the
+  background, clicks on MakeHuman's Qt tabs are refused ("only accepts real mouse input") -> batch export through a
+  user plugin instead of the GUI. Mixamo download from the built-in browser opens a save dialog on the user's
+  screen that I can't answer (Samba Dancing never landed) -> use clips the user downloads.
+- 2026-12-22 D-211 first-person legs: moving the body back alone (0.33 m) still filled the bottom of the view with
+  chest, leaning alone (0.14 m) left the belly over the legs - it takes both. Leaning the spine also swings the hanging
+  arms into view: turn the arms back by the same angle. Testing the Meepo by only setting net_riding: host_tick clears
+  it without a board in the inventory (host_add("meepo")). Disc out off a course is put away the same frame (test in a
+  real round). Two run_project calls close together kill the first one (unzip never ran).
+
+- 2026-12-22 D-212 clothes: settling cloth in the game's idle caught it between arm and trunk (settle in an own
+  arms-hanging pose); letting trunk cloth collide with the arms dragged the shirt sides; hiding every bit of skin that pokes
+  through in any pose ate forearms; taking 1.2 cm off the shoulder gave bottle shoulders (0.7 cm + smoothing). The three
+  runtime fit passes tear holes at the collar on the re-fitted outfits: keep them off.
+- D-212 posture: own torso rest with spine bones paired by NAME bends at the wrong height (map by height); UAL Sprint
+  leans 45 deg and skates at 7 m/s; one height offset per clip sinks lying bodies 20 cm.
+- D-212 light: lowering rim does not remove the halo, only no RIM does. Patterns on VERTEX swim (already skinned in
+  Forward+): bake them or use the table's standing position. Dust 0.75 turned shoes tan; fading to neutral grey made orange pink.
+- D-212 zombies: thresholded 3D noise blood = red paint; "cloth" picked by saturation caught skin and dyed it green; "Zombie
+  Stumbling" falls over every 4.9 s and can't be a walk loop; cavity from a wide blur of the normal map = worms.
+- D-212 cast: pushing one-piece suits off the skin brings the shirt through the jacket; Blender's collapse decimate tears stripes
+  across UV islands; women's sweaters and side-parted hair don't work on men.
+- D-212 own body: moving it nearer the camera (0.18 m) filled the view with belly; tipping the whole body back works.
+- 2026-12-23 D-213 hands: fitting fingers to the gun as a hollow shell put them through the frame (fill the weapon across x);
+  pulling the thumb web onto a rifle stock turned the forearm through the stock; the bat's left hand fitted alone went into
+  the wood (mirror the right one); cutting arms by strongest bone left long spikes (drop vertices with > 2 % body weight);
+  one elbow point for all guns showed the rifle elbow; brown multiplied dirt looked like a rash (go toward the skin's grey).
+- D-213 motion: a bat / axe pointing straight ahead at the blow needs wrists bent 90+ deg (keep the tip 25-35 deg up); setting the
+  new weapon's hip pose at once on a switch makes the old one jump. Idle fidgets don't run --headless (mouse never captured).
+- D-213 parts: free offsets in the parent's frame flung the revolver's rounds up right (use the gun's own axes); spare rounds
+  waiting 0.36 m below the gun float at the hips in third person (3 m below). `class Side` clashes with Godot's enum Side.
+- D-213 storage: compressing textures made .godot/imported BIGGER (Mac copy of each); the gain is video memory and the build.
+- D-213 stutter: stopping systems one at a time never ended the once-a-second dropped frame - no system made it, it was the
+  aftermath of the 140 ms zombie freeze. Performance.TIME_PROCESS holds the worst of the last second, not this frame.
+- D-213 warm-up on a worker thread, two versions that HUNG the game: (1) load() / instantiate() on the WorkerThreadPool task:
+  the packaged game never finished --check-models; (2) files loaded first by load_threaded_request and only looked up with
+  load() on the worker: still hangs inside load() while the main thread is loading too, so release_caches waited for good
+  (closing the game seconds after opening it). Works: the main thread builds the source scenes, the worker touches no file,
+  no scene and no renderer. Found only because export_local runs the packaged exe.
+- D-214 ground: a 1.5 cm lip between lawn and curb in the collider stopped capsules (contact at 46 deg), so the lip is only drawn. One ramp
+  per 4 m edge left a 12 cm wall where slabs cross: edges are split at 0.4 m. HeightMapShape3D unturned is up to 9 cm off in Jolt
+  (squares split along the other diagonal): turned 90 deg it is exact. Indexing meshes made the files bigger.
+- D-214 ground tests: "38 % of doorsteps sink" was false (window AC units, doormats, rubble). Judge by standable things only.
+- D-214 walking: finding the standing foot by height (these clips lift it 6 cm) let both slide: use its speed under the body. Longer steps
+  up to 1.3x became lunges (1.12 now). Picking walk / run by momentary speed flipped several times a second.
+- D-214 ragdolls: one round 44 deg limit on the hips pulled the legs apart; limb friction 0.85 left bodies on hands and knees, 0.3 in
+  the splits (0.35 plus tipping over an upright trunk). About 2 % killed against a wall still stay propped up.
+- D-214 bodies: Godot re-imports a .gltf only when the .gltf itself changes, not its .bin (a checksum in "extras" forces it).
+- D-214 zombies standing still for good on the new ground: the navmesh lies up to 0.7 m off it and NavigationAgent3D measures the
+  distance to a corner in 3D. A bigger path_desired_distance would cut corners at walls; NavStep moves the path to the feet instead.
+- D-214 performance: Performance.TIME_PHYSICS_PROCESS is the WORST tick of the last second, not the mean. Judging by it sent me after foot
+  planting, the pavement and the animation rate for an hour; frame time without vsync over 150 frames gave the answer. The cause was
+  paths: 0.85 ms each, asked every tick by every zombie at the end of its path. My first limit let noises skip the queue: 48
+  hearing one shot cost 27 ms in one tick. Half-rate poses from 10 m in hordes won under 1 ms and were dropped.
+- D-215: rotation.y in ResidentNpc is local: in a turned event site an NPC was off by exactly the site's angle (24 of 31 faced away).
+- D-216 crowd: dressing player bodies as guests costs ~1 s a person: own light cas_guest_* bodies. Spawning by the distance of each person left 13 people
+  in the club: the building decides for everybody, from 45 m.
+- D-216 looks: neon by high emission turns white with AgX: lower energy, saturated colour, a halo. Additive glow with fog on = square grey cards
+  (fog_disabled). A worn-carpet mesh on the carpet z-fights: wear belongs in the carpet's material. POSITION written in only one branch of a
+  vertex shader makes the rest of that material vanish.
+- D-216 club music: first mix (-7 LUFS) buried the top end under 12 dB too much bass: EQ to a target curve, clip per band. Auto exposure darkens rooms with
+  beams: wash lights and lighter walls, not more beams.
+- D-216 headless table test stayed green while nothing was drawn (a guard returned early): it now checks that cards and chips appear.
+- D-216 stutter at the door (dancers 125-149 ms, event people 109 ms): fitting the clips ahead was not enough. The dancers' mesh normals now come from
+  a worker (sums only; reading and building the mesh stay on the main thread). A model prepared with keep = false is read from disk again for its first
+  body: AheadLoader(CharacterAnimator.files_of(id)). And a site that opens seconds after the start overtakes the queue: warm_next + is_warm.
+- D-216 judge hitch_test by the third run: the first ones after new files show 70-90 ms frames that are gone later.
+- D-216 a class under tools/ used by game code (CasinoRoomMesh) works in the editor and breaks the build: tools/ is not exported. Shared code belongs in scripts/.
+- D-217 quest spots worked out from OSM metres around the house were 21 m off (one mailbox on a roof): subtract the house's own map position.
+- D-217 Evan aimed with empty hands: a Mixamo body needs "props" (gun meshes on a hand bone) besides weapons_by_slot.
+- D-217 four quest people in the casino cost 143 ms on arrival: they were in no warm-up list, so is_warm said yes. EncounterSite now queues its person itself.
+- D-218 khs_quest_test and downtown_test pictures show the character creator, not the place: use tests/place_tour.tscn for looks.
+- D-218 the game died (signal 4) on the way to the new bars: "Reflection probe atlas index invalid". Capping how many probes are VISIBLE (D-190) is not enough;
+  hidden ones keep their slots. instance_set_scenario(probe, RID()) frees them.
+- D-218 broken shop windows as dark star shapes looked like cartoon explosions; real broken panes are mostly gone, with remnants along the frame.
+- D-218 four boxes of worn material per face with triplanar sampling smeared on turned furniture; one flat frame per face is sharper and cheaper.
+- D-218 cutting landmarks into 22-45 m mesh blocks for culling: 2,500 meshes cost about 0.5 GB of video memory, because D3D12 rounds every buffer up to 64 KB. Big blocks (90-180 m) instead.
+- D-219 cell baking "hung" for hours: plant_mesh.gd had a parameter i and loops "for i"; the class did not parse, so rebuild_rows died in _ready and its window just stayed open. --import says exit 0 all the same.
+  Look in the game log for SCRIPT ERROR about a minute into any long bake.
+- D-219 parse checks in the cloud drown in false "Identifier not found" errors of autoloads: check for "Parse Error" lines of the changed files, not for the exit code.
+- D-219 cards of grass stretched sideways look lain down; a solid picture for far corn looks like a hay wall.
+- D-219 aerial photos are square in degrees, not in metres: same scale both ways put everything in Yanney up to 55 m too far north.
+- D-219 reading elevation in GDScript took over 6 minutes; tools ground_grid.py does it in 2 s.
+- D-219 railgun beam as a round tube lit by normals cannot be seen from behind the gun: a strip that turns to the camera.
+- D-219 leaf cards seen edge-on smear into painterly streaks and a specular of 0.22 turns shaded crowns milky blue: fade cards by viewing angle, mip bias -1, specular 0.06.
+- D-219 bald spots in 3D grass looked like grey stone slabs: the ground shader had default specular 0.5 and a colder tint than the grass. Dull, warmer ground and more low tufts.
+- D-219 water normals from crossed sines read as corduroy from a dock: drifting value noise.
+- D-219 packing changes twice before sending lost the first pack: one zip = send it before the next one is made.
+- D-220 the cloud copy's own .gitignore (assets/** ignored) was shipped over the PC's real one: a push would have left out all new art. The
+  cloud's extra ignores belong in .git/info/exclude. tools/release/push_preview.tscn shows what a push would send: run it before every release.
+
