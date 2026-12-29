@@ -9,6 +9,7 @@
 # D-219: a clump is a tuft of real blades (3 cards from the plant atlas); which kind grows where, how high and how thick
 # comes from two noises over the map and grass.json zones: rough lawn with clover, meadow, seed heads, dead straw.
 # Perf: one draw call per chunk, no shadows; ~250 rays per chunk build, only when the camera reaches new ground.
+# D-227: mask values inside grass.json mown.band are mown turf: short tufts, also on the solid paint ("Paving"), the value says how tall.
 # D-219: bending, trails and shots come from PlantReactor (shaders/plant_react.gdshaderinc).
 # Depends on: DataLoader, data/tuning/grass.json, shaders/grass.gdshader, Graphics autoload, WorldStreamer.
 class_name GrassField
@@ -18,6 +19,8 @@ const TUNING := "res://data/tuning/grass.json"
 const SHADER := preload("res://shaders/grass.gdshader")
 const TERRAIN_MASK := 1
 
+var _reading := {}  # D-221 F mask file -> cell
+var _stands: Array = []  # D-222 [Vector2, radius] of the vendors
 var built_count := 0  # chunks built so far (tests)
 var build_ms := 0.0  # time the last chunk build took (tests / perf)
 var active: Dictionary = {}  # Vector2i chunk -> MultiMeshInstance3D
@@ -42,6 +45,7 @@ var _built_us := 0
 var _q := PhysicsRayQueryParameters3D.new()
 var _fill := 0          # low tufts round every clump (tier)
 var _zones: Array = []  # D-219 grass.json zones: what grows in which patch
+var _mown: Array = []   # D-227 [low, high (mask 0..1), factor at low, at high, density, species, their sum, fill species, their sum, highest value of a line, density there]
 var _kind_noise := FastNoiseLite.new()
 var _thick_noise := FastNoiseLite.new()
 
@@ -89,6 +93,8 @@ func _process(delta: float) -> void:
 		else:
 			_streamer = null
 			return
+	if not _reading.is_empty():
+		_take_masks()
 	var cam := get_viewport().get_camera_3d()
 	if cam == null or _density <= 0.0:
 		return
@@ -164,12 +170,16 @@ func _build(cam_pos: Vector3, budget: int) -> void:
 		i += 1
 		var m := mask_at(x, z)
 		var roll := rng.randf()
-		if m < 0.25 or roll > m:  # (the soft rim of the mask is paving)
+		var mown := m >= float(_mown[0]) and m <= float(_mown[1])
+		if roll > (float(_mown[10]) if m <= float(_mown[9]) else float(_mown[4])) if mown else (m < 0.25 or roll > m):  # (the soft rim of the mask is paving)
 			continue
 		_q.from = Vector3(x, cam_pos.y + 80.0, z)
 		_q.to = Vector3(x, cam_pos.y - 80.0, z)
 		var hit := space.intersect_ray(_q)
-		if hit.is_empty() or str((hit.collider as Node).name) != "Terrain":
+		if hit.is_empty() or not (str((hit.collider as Node).name) == "Terrain" or mown and str((hit.collider as Node).name) == "Paving"):
+			continue
+		if mown:
+			_short(hit, m, rng)
 			continue
 		var thick := clampf(0.62 + _thick_noise.get_noise_2d(x, z) * 1.5, least, 1.0)  # thin and thick patches
 		var p: Vector3 = hit.position
@@ -193,6 +203,23 @@ func _build(cam_pos: Vector3, budget: int) -> void:
 	_finish()
 	_built_us += Time.get_ticks_usec() - t0
 	build_ms = _built_us / 1000.0
+
+
+# D-227 one clump of mown turf with its low tufts round it.
+func _short(hit: Dictionary, m: float, rng: RandomNumberGenerator) -> void:
+	var p: Vector3 = hit.position
+	var up: Vector3 = hit.normal
+	_tuft(0, p, _mown[5], rng.randf() * float(_mown[6]), _mown_high(m), rng)
+	for f in _fill:
+		var off := Vector2.from_angle(rng.randf() * TAU) * rng.randf_range(0.1, 0.55)
+		var n := mask_at(p.x + off.x, p.z + off.y)
+		if n <= float(_mown[9]) or n > float(_mown[1]):
+			continue
+		_tuft(f + 1, p + Vector3(off.x, -(up.x * off.x + up.z * off.y) / up.y, off.y), _mown[7], rng.randf() * float(_mown[8]), _mown_high(n), rng)
+
+
+func _mown_high(m: float) -> float:
+	return remap(m, _mown[0], _mown[1], _mown[2], _mown[3])
 
 
 func _finish() -> void:
@@ -302,13 +329,51 @@ func _on_cell_loaded(c: Vector2i) -> void:
 	var path := "%s/cell_%d_%d.res" % [_t.mask_dir, c.x, c.y]
 	if not ResourceLoader.exists(path):
 		return
-	var img := load(path) as Image
+	if ResourceLoader.load_threaded_request(path) == OK:  # D-221 F read beside the game
+		_reading[path] = c
+
+
+# A mask that has arrived, one a frame.
+func _take_masks() -> void:
+	for path: String in _reading:
+		var st := ResourceLoader.load_threaded_get_status(path)
+		if st == ResourceLoader.THREAD_LOAD_IN_PROGRESS:
+			continue
+		var c: Vector2i = _reading[path]
+		_reading.erase(path)
+		if _streamer.near_loaded.has(c):
+			_use_mask(c, ResourceLoader.load_threaded_get(path) as Image)
+		else:
+			ResourceLoader.load_threaded_get(path)
+		return
+
+
+func _use_mask(c: Vector2i, img: Image) -> void:
 	if img:
 		_mask_n = img.get_width()
-		_masks[c] = img.get_data()
+		_masks[c] = _trodden(c, img.get_data())
 	for ch: Vector2i in active.keys():  # chunks built before their mask arrived
 		if _streamer.grid.cell_of(Vector3(_centre(ch).x, 0.0, _centre(ch).y)) == c:
 			_release(ch)
+
+
+# D-222 no grass where the vendors' stands are, with a soft rim: written into the mask once, when it is read.
+func _trodden(c: Vector2i, data: PackedByteArray) -> PackedByteArray:
+	if _stands.is_empty():
+		_stands = VendorDirector.bare_spots()
+	var r: Rect2 = _streamer.grid.rect_of(c)
+	var m := float(_t.mask_m)
+	for s: Array in _stands:
+		var at: Vector2 = s[0]
+		var far := float(s[1]) + 1.0
+		if not r.grow(far).has_point(at):
+			continue
+		for pz in range(maxi(0, int((at.y - far - r.position.y) / m)), mini(_mask_n, int((at.y + far - r.position.y) / m) + 1)):
+			for px in range(maxi(0, int((at.x - far - r.position.x) / m)), mini(_mask_n, int((at.x + far - r.position.x) / m) + 1)):
+				var d := at.distance_to(r.position + Vector2(px + 0.5, pz + 0.5) * m) - float(s[1])
+				var i := pz * _mask_n + px
+				data[i] = mini(data[i], int(255.0 * clampf(d, 0.0, 1.0)))
+	return data
 
 
 func _on_cell_unloaded(c: Vector2i) -> void:
@@ -353,6 +418,10 @@ func _read_species() -> void:
 		var main := _species_list(zone.species, a.regions, size)
 		var low := _species_list(zone.fill, a.regions, size)
 		_zones.append([float(zone.up_to), main, main[-1][5], low, low[-1][5]])
+	var mo: Dictionary = _t.mown
+	var short := _species_list(mo.species, a.regions, size)
+	var low := _species_list(mo.fill, a.regions, size)
+	_mown = [float(mo.band[0]) / 255.0, float(mo.band[1]) / 255.0, float(mo.tall[0]), float(mo.tall[1]), float(mo.density), short, short[-1][5], low, low[-1][5], float(mo.line_max) / 255.0, float(mo.line_density)]
 	_kind_noise.seed = 219
 	_kind_noise.frequency = 1.0 / float(_t.zone_m)
 	_kind_noise.fractal_octaves = 3

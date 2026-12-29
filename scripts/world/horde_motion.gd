@@ -30,7 +30,7 @@ func _ready() -> void:
 	if t.is_empty():
 		set_process(false)
 		return
-	multiplayer.peer_connected.connect(_on_peer_connected)
+	NetState.on_join(self, _on_peer_connected)  # D-221
 
 
 func host_save_state() -> Dictionary:

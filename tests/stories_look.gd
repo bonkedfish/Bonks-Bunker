@@ -6,7 +6,7 @@
 extends Node
 
 const Bench := preload("res://tests/look_bench.gd")
-const KINDS := [["story_car_door", "car"], ["story_sandbags", "barricade"], ["story_blanket", "picnic"], ["story_fire_ring", "camp"], ["blood_drag_", "trail"]]
+const KINDS := [["story_suitcase", "car"], ["story_sandbags", "barricade"], ["story_blanket", "picnic"], ["story_fire_ring", "camp"], ["blood_drag_", "trail"]]
 
 var b: Node
 

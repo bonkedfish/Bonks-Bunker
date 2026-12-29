@@ -22,7 +22,7 @@ void fragment() {
 		a += exp(-dot(vec2(p.x * 1.2, p.y - 0.45), vec2(p.x * 1.2, p.y - 0.45)) * 11.0) * 0.45;
 		a *= pow(clamp(1.0 - p.x * p.x, 0.0, 1.0), 2.0) * pow(clamp(1.0 - p.y * p.y, 0.0, 1.0), 1.0);
 	}
-	else if (kind < 1.5) { float f = abs(dot(NORMAL, VIEW)); a = pow(f, 2.2) * pow(1.0 - UV.y, 1.7) * smoothstep(0.0, 0.05, UV.y); a *= 0.7 + 0.6 * texture(noise, wp.xy * 0.3 + vec2(TIME * 0.012, -TIME * 0.02)).r; }
+	else if (kind < 1.5) { float f = abs(dot(NORMAL, VIEW)); a = pow(f, 2.2) * pow(max(1.0 - UV.y, 0.0), 1.7) * smoothstep(0.0, 0.05, UV.y); a *= 0.7 + 0.6 * texture(noise, wp.xy * 0.3 + vec2(TIME * 0.012, -TIME * 0.02)).r; }
 	else if (kind < 2.5) { a = pow(clamp(1.0 - dot(p, p), 0.0, 1.0), 1.8); }
 	else { float n = texture(noise, wp.xz * 0.13 + vec2(TIME * 0.010, TIME * 0.006)).r * texture(noise, wp.zx * 0.29 - vec2(TIME * 0.014, 0.0)).r; a = (0.35 + n) * pow(clamp(1.0 - dot(p, p), 0.0, 1.0), 2.2); a *= near_fade; }
 	ALBEDO = COLOR.rgb * a * COLOR.a;

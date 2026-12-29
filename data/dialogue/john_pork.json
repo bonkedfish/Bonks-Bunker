@@ -25,11 +25,15 @@
 			"nodes": {
 				"start": {
 					"speaker": "John Pork",
-					"text": "HEY-O! Welcome to John Pork's Disc-Side Concessions! Cold drinks, hot dogs, and party favors. No cash, no cards - scrap only. Money's dead. Scrap metal is forever.",
+					"text": "HEY-O! Welcome to John Pork's Disc-Side Concessions! Cold drinks, hot dogs, and party favors. No cash, no cards - scrap or caps. Money's dead. Scrap metal is forever.",
 					"choices": [
 						{
 							"text": "What've you got?",
 							"next": "shop"
+						},
+						{
+							"text": "Let's trade for caps.",
+							"next": "trade"
 						},
 						{
 							"text": "Who are you?",
@@ -54,6 +58,10 @@
 							"next": "shop"
 						},
 						{
+							"text": "Let's trade for caps.",
+							"next": "trade"
+						},
+						{
 							"text": "Who are you?",
 							"next": "who"
 						},
@@ -70,6 +78,12 @@
 							"next": "bye"
 						}
 					]
+				},
+				"trade": {
+					"speaker": "John Pork",
+					"text": "Caps! Fine, FINE. Scrap is forever, but caps are lighter. I buy junk too - I got a guy. The guy is me.",
+					"shop": "john_pork",
+					"end": true
 				},
 				"shop": {
 					"speaker": "John Pork",

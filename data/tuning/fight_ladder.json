@@ -1,0 +1,27 @@
+{
+	"note": "D-227 the fist-fight ladder in Kearney Combat (scripts/world/fight_ring.gd, rules scripts/rules/fight_ladder_rules.gd). Places in the frame of the place 'kearney_combat' (x north, z east = into the house, metres). rungs from the bottom up: enemy = data/enemies/enemies.json, pays = caps back for each cap you put on yourself (your stake included), house_pays = for a friend who bets on the other one. stakes: what the book takes. *_s in seconds.",
+	"desk": [[4.6, 5.7], [5.6, 5.7], [6.6, 5.7], [3.4, 6.2]],
+	"ring": {"at": [1.2, 0.9], "half_m": 2.7, "floor_y": 0.74, "corner": [3.0, 2.7], "gate_z": -1.8},
+	"stakes": [10, 25, 50, 100, 250],
+	"bets_s": 14.0,
+	"bets_alone_s": 3.0,
+	"walk_s": 40.0,
+	"count_s": 3.0,
+	"round_s": 150.0,
+	"over_s": 6.0,
+	"after_health": 45.0,
+	"rungs": [
+		{"name": "New Guy", "enemy": "fighter_new_guy", "pays": 2.0, "house_pays": 1.8, "line": "First night. Wearing his good shirt."},
+		{"name": "Corn Dog", "enemy": "fighter_corn_dog", "pays": 2.0, "house_pays": 1.8, "line": "He won one in a raffle and never got over it."},
+		{"name": "Pastor Pain", "enemy": "fighter_pastor", "pays": 2.5, "house_pays": 1.6, "line": "Forgives you first. Then hits you."},
+		{"name": "The Twins' Mother", "enemy": "fighter_mother", "pays": 3.0, "house_pays": 1.4, "line": "Do not ask about the twins."},
+		{"name": "Big Row", "enemy": "fighter_big_row", "pays": 4.0, "house_pays": 1.25, "line": "Detasselled corn by hand. All of it."},
+		{"name": "The Accountant", "enemy": "fighter_accountant", "pays": 6.0, "house_pays": 1.1, "line": "He has already written down how this ends."}
+	],
+	"champion": {"item": "champion_belt", "caps": 250, "again_pays": 2.0},
+	"crowd": [
+		{"role": "cashier", "act": "count", "at": [5.6, 7.4], "yaw": 0, "table_h": 1.05},
+		{"role": "biker", "act": "watch", "at": [-3.4, -1.4], "yaw": -90}, {"role": "punk", "act": "cheer", "at": [-3.3, 1.2], "yaw": -90}, {"role": "denim", "act": "clap", "at": [-2.9, 3.6], "yaw": -120},
+		{"role": "ranger", "act": "drink", "at": [0.2, 5.2], "yaw": 180}, {"role": "shades", "act": "talk", "at": [1.8, 5.3], "yaw": 170}, {"role": "mustard", "act": "cheer", "at": [5.4, 2.0], "yaw": 90}, {"role": "rancher", "act": "lean", "at": [6.9, -0.6], "yaw": 90}
+	]
+}

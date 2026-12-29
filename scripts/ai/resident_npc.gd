@@ -6,6 +6,7 @@
 # face_range (presentation only). Optional tinfoil hat (hat_color) and a smoke wisp (smoke: true).
 # Quest flags (D-054) can move NPCs around the story: "show_requires" (only present while the flag list holds) and
 # "hide_requires" (gone once it holds) - a hidden NPC is invisible, has no collision and can't be talked to.
+# D-227 "hours": [from, to] (24 h clock) = only there between them (scavengers by day); every peer reads its own DayNight.
 # Groups "talkable", "npcs". Depends on: DataLoader, DialogueDB, DialogueDirector (group "dialogue"),
 # CharacterAnimator (Body), players (group "players"), QuestRules + QuestDirector (group "quests").
 extends StaticBody3D
@@ -25,6 +26,8 @@ var _idle_timer := 0.0
 var _greeted: Dictionary = {}  # host: peer_id -> true
 var _hidden := false
 var _quests: Node
+var _near: Node3D  # D-221 F the player to turn to, looked up 5 times a second
+var _near_in := randf() * 0.2
 @onready var _body: CharacterAnimator = $Body
 
 
@@ -36,9 +39,10 @@ func _ready() -> void:
 	dialogue_tree = str(def.get("dialogue_tree", ""))
 	$Nameplate.text = display_name
 	_dialogue = get_tree().get_first_node_in_group("dialogue")
-	if _body.set_model(str(def.get("model", ""))) and def.has("hat_color"):
-		add_child(FoilHat.build(def))
-	_body.set_weapon_slot(-1)
+	LateBody.dress(_body, str(def.get("model", "")), {}, func(ok: bool) -> void:  # D-221 when somebody comes near
+		if ok and def.has("hat_color"):
+			add_child(FoilHat.build(def))
+		_body.set_weapon_slot(-1))
 	if bool(def.get("smoke", false)):
 		_add_smoke()
 	_idle_timer = randf_range(float(def.get("idle_bark_min", 20.0)), float(def.get("idle_bark_max", 40.0)))
@@ -46,11 +50,14 @@ func _ready() -> void:
 	if _quests and (def.has("show_requires") or def.has("hide_requires")):
 		_quests.flags_changed.connect(_apply_flags)
 		_apply_flags()
+	elif def.has("hours"):
+		_apply_flags()
 
 
 func _apply_flags() -> void:
-	var flags: Dictionary = _quests.flags
-	var hide_now := (def.has("show_requires") and not QuestRules.requires_met(def.show_requires, flags)) \
+	var flags: Dictionary = _quests.flags if _quests else {}
+	var clock := get_tree().get_first_node_in_group("daynight") if def.has("hours") else null
+	var hide_now: bool = (clock != null and (float(clock.hour) < float(def.hours[0]) or float(clock.hour) >= float(def.hours[1]))) or (def.has("show_requires") and not QuestRules.requires_met(def.show_requires, flags)) \
 		or (def.has("hide_requires") and QuestRules.requires_met(def.hide_requires, flags))
 	if hide_now == _hidden:
 		return
@@ -77,7 +84,13 @@ func bark(context: String) -> void:
 
 func _process(delta: float) -> void:
 	_body.update(delta, false, false, 100.0)
-	var near := _nearest_player(float(def.get("face_range", 8.0)))
+	_near_in -= delta
+	if _near_in <= 0.0:  # D-221 F who is near changes slowly
+		_near_in = 0.2
+		_near = _nearest_player(float(def.get("face_range", 8.0)))
+		if def.has("hours"):
+			_apply_flags()
+	var near := _near if is_instance_valid(_near) else null
 	if near:
 		var to := near.global_position - global_position
 		# in the world, not in its parent: event sites and landmarks are turned themselves (D-215: they turned away)

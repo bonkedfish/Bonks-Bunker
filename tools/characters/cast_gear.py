@@ -417,6 +417,36 @@ def pack(e, g):
     return out
 
 
+def golf_bags(e, g):
+    """D-227 a caddie's load: golf bags slung across the back, clubs sticking out over the shoulders, a rolled mat under them."""
+    n, hip = g.body.joint["neck_01"], g.body.joint["pelvis"][1]
+    y = (n[1] + hip) / 2 + 0.04
+    p, nn = g.front(0, y, 0.0, sign=-1, spread=0.05)
+    out = []
+    an = np.linspace(0, 2 * np.pi, 14, endpoint=False)
+    for k, (side, m) in enumerate(zip((1, -1, 1), e.get("mats", ["green", "leather_brown", "red"])[: int(e.get("n", 2))])):
+        d = np.array([side * (0.42 if k < 2 else 0.05), 1.0, -0.04]); d /= np.linalg.norm(d)
+        c = p + np.array([0, -0.02, -0.12 - 0.10 * k])
+        a = np.cross(d, [0, 0, 1.0]); a /= np.linalg.norm(a); b = np.cross(d, a)
+        ring = lambda t, r: c + d * t + (np.cos(an) * r)[:, None] * a + (np.sin(an) * r)[:, None] * b
+        out.append(loft([ring(t, r) for t, r in ((-0.42, 0.004), (-0.42, 0.088), (-0.40, 0.098), (-0.10, 0.096), (0.18, 0.10), (0.34, 0.112), (0.37, 0.112), (0.37, 0.09), (0.32, 0.004))], m))
+        out += [loft([ring(t, r) for t, r in ((a0 - 0.012, 0.098), (a0 - 0.012, 0.105), (a0 + 0.012, 0.105), (a0 + 0.012, 0.098))], "leather_black") for a0 in (-0.30, 0.05, 0.27)]
+        rng = np.random.default_rng(11 + k)
+        for i in range(7):
+            t = i * 2.4
+            q = c + d * 0.30 + (a * np.cos(t) + b * np.sin(t)) * 0.055
+            e1 = q + d * (0.30 + 0.12 * rng.random()) + (a * np.cos(t) + b * np.sin(t)) * 0.03
+            out.append(tube([q, e1], 0.0045, "silver", 5))
+            if i % 3 == 0:
+                out.append(box(e1 + a * 0.02, [0.085, 0.05, 0.07], "wine", round_=0.02))
+            else:
+                out.append(box(e1 + a * 0.022, [0.07, 0.045, 0.012], "steel"))
+    q = p + np.array([0, -0.21, -0.12])
+    ring = lambda x, r: q + np.stack([np.full(14, x), r * np.cos(an), r * np.sin(an)], 1)
+    out.append(loft([ring(-0.23, 0.004), ring(-0.23, 0.066), ring(0.0, 0.07), ring(0.23, 0.066), ring(0.23, 0.004)], "canvas"))
+    return out + [x for x in pack({**e, "only_roll": True, "roll": False}, g)]
+
+
 def straps(e, g):
     """Braces / suspenders over a shirt."""
     n, hip = g.body.joint["neck_01"], g.body.joint["pelvis"][1] + float(e.get("up", 0.05))
@@ -532,7 +562,7 @@ def held(e, g):
 
 
 KINDS = {"hat": (hat, "head"), "specs": (specs, "head"), "headphones": (headphones, "head"), "earpiece": (earpiece, "head"), "cigar": (cigar, "head"),
-         "bow": (bow, "neck_01"), "loop": (loop, None), "badge": (badge, None), "belt": (belt, None), "bag": (bag, None), "pack": (pack, "spine_03"),
+         "bow": (bow, "neck_01"), "loop": (loop, None), "badge": (badge, None), "belt": (belt, None), "bag": (bag, None), "pack": (pack, "spine_03"), "golf_bags": (golf_bags, "spine_03"),
          "straps": (straps, None), "kerchief": (kerchief, None), "sash": (sash, None), "held": (held, "hand")}
 
 

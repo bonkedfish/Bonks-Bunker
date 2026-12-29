@@ -28,7 +28,7 @@ var _companions: Node:
 func _ready() -> void:
 	add_to_group("quests")
 	QuestRules.defs()
-	multiplayer.peer_connected.connect(_on_peer_connected)
+	NetState.on_join(self, _on_peer_connected)  # D-221
 
 
 # --- host --------------------------------------------------------------------------------------

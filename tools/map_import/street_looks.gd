@@ -82,6 +82,9 @@ func make_surface_material(id: String) -> ShaderMaterial:
 	m.set_shader_parameter("centre_joint", bool(s.centre_joint))
 	m.set_shader_parameter("line_wear", float(data.line_wear))
 	m.set_shader_parameter("paint_chips", float(data.get("paint_chips", 0.0)))  # D-148
+	for k: String in ["brick", "park_m", "cross_joint_m"]:  # D-227
+		if s.has(k):
+			m.set_shader_parameter(k, float(s[k]))
 	var d: Dictionary = s.get("decay", {})
 	if not d.is_empty():
 		var shared: Dictionary = data.decay
@@ -92,7 +95,8 @@ func make_surface_material(id: String) -> ShaderMaterial:
 		if d.has("alt"):
 			_set_maps(m, "alt", str(d.alt))
 		for k: String in ["alt_tile_m", "alt_mix", "edge_dirt_m", "drift_amount", "crack_amount", "weed_amount",
-				"pothole_amount", "patch_amount"]:
+				"pothole_amount", "patch_amount", "age_tone", "track_amount", "line_cracks", "seal_share", "gator_amount",
+				"trench_amount", "edge_break_m", "grey", "alt_grey"]:  # from age_tone on: D-222
 			if d.has(k):
 				m.set_shader_parameter(k, float(d[k]))
 	return m

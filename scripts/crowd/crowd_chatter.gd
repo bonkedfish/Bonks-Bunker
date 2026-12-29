@@ -163,7 +163,7 @@ func _facts(me: Node) -> Array:
 	if _still_s > float(data.get("still_s", 45.0)):
 		out.append("still")
 	if me.has_method("busy_activity") and not me.busy_activity():
-		if str(me.weapons.net_mesh) != "":
+		if str(me.weapons.net_mesh) != "" or (me.weapons_away() and str(me.weapons.weapon_in_slot(me.selected_slot).get("kind", "")) == "gun"):  # D-221 put away counts
 			out.append("armed")
 		if not (me._armor_pieces() as Array).is_empty():
 			out.append("armor")

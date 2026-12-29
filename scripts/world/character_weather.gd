@@ -20,6 +20,7 @@ var _wear: Dictionary  # D-164
 var _mat: ShaderMaterial
 var _state := {}  # body instance id -> {wet, dust, out, check, meshes: Array[MeshInstance3D], drip: GPUParticles3D}
 var _drips := true
+var _ashen := false  # D-224
 var _q := PhysicsRayQueryParameters3D.new()
 
 
@@ -38,7 +39,11 @@ func _process(delta: float) -> void:
 	var w := get_parent()
 	var rain := float(w.levels.x)
 	var wind := float(w._wind_sent.x)
-	var dusty := (str(w.state) == "clear" or float(w.dust) > 0.2) and wind >= float(_c.get("dust_wind_min", 0.4))
+	var ash := float(w.air[3])  # D-224 ash settles on people like dust, grey
+	var dusty := ash > 0.2 or ((str(w.state) == "clear" or float(w.dust) > 0.2) and wind >= float(_c.get("dust_wind_min", 0.4)))
+	if (ash > 0.2) != _ashen and (ash > 0.2 or float(w.fallen_ash) <= 0.01):
+		_ashen = ash > 0.2
+		_mat.set_shader_parameter("dust_color", Color(0.4, 0.39, 0.38) if _ashen else Color(0.62, 0.52, 0.38))
 	var bodies: Array = get_tree().get_nodes_in_group("players")
 	for c in get_tree().get_nodes_in_group("companions"):
 		if c.visible and not c.is_in_group("players"):  # at home (D-217)

@@ -29,7 +29,7 @@
 # and below (built, never saved) so navmesh tile borders, tree/building clearances and roads match across batch
 # seams; per-batch state is reset and the batch is freed after saving, so memory stays flat on big maps.
 # Depends on: DataLoader, MapProjection, HeightField, TiffReader, CellGrid, BuildingLooks, FootprintShape, StreetLooks,
-# VegetationBuilder, TreeMesh, CarMesh, WaterBuilder, StreetSigns (street name signs at every intersection, D-070),
+# VegetationBuilder, TreeMesh, CarPlanter (D-225: the cars), WaterBuilder, StreetSigns (street name signs at every intersection, D-070),
 # GroundPaint (D-080), DecayBuilder (D-138: ivy, litter, crash pile-ups, lawn cars from data/art/decay.json; rust on
 # clutter props and boarded front doors through VegetationBuilder.rust / HouseDetails.boarded_doors), DecalBuilder
 # (D-141 tire / oil / scorch decals from data/art/decals.json; the ground's distance-to-paving vertex colour, _edge_dist),
@@ -40,16 +40,38 @@
 # buildings + trees for the sites in data/map/accurate_sites.json: they replace the generic footprint there).
 extends Node
 
+signal roads_done  # D-221 roads_only: every cell is written
+
 const CONFIG_PATH := "res://data/map/import_config.json"
 const LANDMARKS_PATH := "res://data/map/landmarks.json"
 const POIS_PATH := "res://data/map/pois.json"
 const LOOT_SCRIPT := preload("res://scripts/inventory/loot_container.gd")
 const GroundPaint := preload("res://tools/map_import/ground_paint.gd")
+const OwnRoads := preload("res://tools/map_import/own_roads.gd")
 const GroundTris := preload("res://tools/map_import/ground_tris.gd")
 const SolidGround := preload("res://tools/map_import/solid_ground.gd")
 const PorchSteps := preload("res://tools/map_import/porch_steps.gd")
 const HouseFacade := preload("res://tools/map_import/house_facade.gd")
-const HouseReskin := preload("res://tools/map_import/house_reskin.gd")
+const RoadNet := preload("res://tools/map_import/road_net.gd")
+const RoadGrade := preload("res://tools/map_import/road_grade.gd")
+const BridgeDecks := preload("res://tools/map_import/bridge_decks.gd")
+const ViaductPlan := preload("res://tools/map_import/viaduct_plan.gd")  # D-227
+const BridgeKit := preload("res://tools/map_import/bridge_kit.gd")  # D-227
+const RoadRelay := preload("res://tools/map_import/road_relay.gd")
+const NavFaces := preload("res://tools/map_import/nav_faces.gd")
+const CarReskin := preload("res://tools/map_import/car_reskin.gd")
+const CarPlanter := preload("res://tools/map_import/car_planter.gd")
+const RoadLines := preload("res://tools/map_import/road_lines.gd")
+const MainStreet := preload("res://tools/map_import/main_street.gd")  # D-227 the brick streets of downtown
+const CAR_LENGTH := 4.8  # room a car takes in a jam
+const HouseSwap := preload("res://tools/map_import/houses/house_swap.gd")
+const ParkingLots := preload("res://tools/map_import/parking/parking_lots.gd")  # D-227 N
+const CarPads := preload("res://tools/map_import/parking/car_pads.gd")  # D-227 N
+const Driveways := preload("res://tools/map_import/houses/driveways.gd")  # D-224
+const OpenHouse := preload("res://tools/map_import/houses/open_house.gd")  # D-224
+const HouseMaker := preload("res://tools/map_import/houses/house_maker.gd")
+const RailLine := preload("res://tools/map_import/rail_line.gd")  # D-227
+const RailBuilder := preload("res://tools/map_import/rail_builder.gd")  # D-227
 const ROAD_WIDTHS := {
 	"motorway": 14.0, "trunk": 12.0, "primary": 12.0, "secondary": 10.0, "tertiary": 9.0,
 	"residential": 7.5, "unclassified": 7.0, "living_street": 6.0, "service": 4.5, "track": 3.0,
@@ -87,9 +109,12 @@ static var terrain_only := false
 # D-218 H: set by tools/map_import/preview_cells.gd - config values used instead of the file's (another cells_dir, one-row
 # batches), so a few cells can be built beside the real map without touching it.
 static var cfg_override := {}
-# D-218 H: set by tools/map_import/reskin_houses.gd - builds only the houses (same places, doors and damage as always) and
-# puts their new look into the saved cells through house_reskin.gd; plants, props, collision, navmesh, loot stay as saved.
+# D-224: set by tools/map_import/rebuild_houses.gd - builds only the houses and shops and puts them into the saved cells through
+# houses/house_swap.gd (walls, roofs, colliders, walk map, loot); ground, roads, plants and props stay as saved.
 static var houses_only := false
+# D-221: set by tools/map_import/relay_roads.gd - builds only the roads and the ground on the levelled bed (road_grade.gd)
+# and puts them into the saved cells through road_relay.gd, which moves what stands on them along.
+static var roads_only := false
 
 var _cfg: Dictionary
 var _proj: MapProjection
@@ -98,6 +123,7 @@ var _grid: CellGrid
 var _mats: Dictionary = {}
 var _looks: BuildingLooks
 var _details: HouseDetails  # D-118 frames, doors, porches, chimneys, abandonment
+var _car_planter: RefCounted  # D-225
 var _decay: DecayBuilder  # D-138 ivy, litter, pile-ups, lawn cars (+ rust and boarded doors through the others)
 var _decals: DecalBuilder  # D-141 tire marks, oil stains, scorch marks
 var _furniture: StreetFurniture  # D-147 mailboxes, stop signs, benches, meters, news boxes, power lines
@@ -109,6 +135,7 @@ var _skyline: SkylineBuilder  # D-159 steeples, water towers, silos, radio masts
 var _nature: GroundNature  # D-160 twigs, rocks, litter, crop fields, pivots, tractors
 var _pole_tops: Array = []  # D-147 [way index, Vector3 wire point] of every power pole planted this batch, in order
 var _streets: StreetLooks
+var _bricks := MainStreet.new()  # D-227
 var _veg: VegetationBuilder
 var _accurate: AccurateBuildings  # D-196
 var _clutter: VegetationBuilder
@@ -117,6 +144,8 @@ var _crossings: Array = []  # every signed intersection on the map (StreetSigns.
 var _water: WaterBuilder
 var _paint: GroundPaint  # landmark ground paint (D-080)
 var _landmarks: Dictionary = {}
+var _far_holes: Array[Rect2] = []  # D-224 C
+var _craters: Array[CraterShape] = []  # D-224 C: plants near them are gone
 var _no_plant: Array[Rect2] = []  # landmark "no_plant_rects" in map coords
 var _roughs: Array = []  # landmark "rough_trees" (D-098): [spec, map pos, rot, paint shapes [[poly map, Rect2, pad]]]
 var _corners: Array = []  # [point, way direction, way index, half width] where a street meets a crossing street
@@ -126,11 +155,22 @@ var _drive_hash: Dictionary = {}  # D-133: the same for carriageways only (driva
 var _houses: Array = []  # [outline, centre, class] of every generated building
 var _bld_hash: Dictionary = {}  # Vector2i (STREET_GRID cell) -> Array of indices into _houses
 var _street_hash: Dictionary = {}  # Vector2i (STREET_GRID cell) -> Array of [way index, a, b, half width, direction]
+var _bridge_hash := {}    # D-222 the same for ways with a deck
 var _cells: Dictionary = {}  # Vector2i -> { root, terrain_faces, walls {look: SurfaceTool}, roof_st, pitched_st, b_faces, b_count, streets {surface: SurfaceTool}, spawns, far_st }
 var _osm_polys: Array = []  # [PackedVector2Array poly, Vector2 centre] of every OSM building, for de-duplication
 var _osm_hash: Dictionary = {}  # Vector2i (DEDUPE_GRID cell) -> Array of indices into _osm_polys
-var _reskin := HouseReskin.new()  # D-218
+var _swap := HouseSwap.new()  # D-224
+var _lots := ParkingLots.new()  # D-227 N
+var _place_lots: Array = []  # D-227 N
+var _maker: HouseMaker  # D-224
 var _far_photo := {}  # D-218 look id -> its photo's mean colour
+var _decks: BridgeDecks           # D-221, null = none
+var _rail_line: RailLine          # D-227 the tracks: heights, what must stay clear of them
+var _rails: RailBuilder           # D-227 bed, ties, rails, crossings, signals; null in runs that build only houses or roads
+var _plan: ViaductPlan            # D-227 the designed overpasses, null = none (tests: natural roads)
+var _corner_memo := {}            # Vector2 -> [normal, colour, sink] of a ground corner
+var _deck: Variant = null         # the deck _strip lays on just now, null = the ground
+var _relay := RoadRelay.new()  # D-221
 var _on_road_osm := 0  # footprints dropped for standing in the street (D-111)
 var _on_road_ms := 0
 
@@ -141,6 +181,8 @@ func _ready() -> void:
 	_cfg.merge(cfg_override, true)
 	var landmarks := DataLoader.load_json(LANDMARKS_PATH)
 	landmarks.merge(DataLoader.load_json(POIS_PATH).get("pois", {}))  # small generated POIs (D-056)
+	for k: String in _cfg.get("skip_landmarks", []):  # tests: the map without a landmark
+		landmarks.erase(k)
 	_landmarks = landmarks
 	var src := DataLoader.load_json(str(_cfg.get("source_path", "")))
 	if _cfg.is_empty() or src.is_empty():
@@ -150,12 +192,18 @@ func _ready() -> void:
 	if not _load_heights():
 		return
 	_grid = CellGrid.from_config(_cfg)
+	_rail_line = RailLine.new(func(x: float, z: float) -> float: return _field.raw(x, z) - _field.datum, _proj, _grid.area_rect())  # D-227
+	for b: Dictionary in _rail_line.cfg.bridges:
+		_field.add_pad(Rect2(b.dig[0], b.dig[1], b.dig[2] - b.dig[0], b.dig[3] - b.dig[1]), float(b.dig_y), float(b.dig_blend_m))
+	ViaductPlan.retag(src)  # D-227
 	_looks = BuildingLooks.new()
 	if _looks.error != "":
 		_finish("CELLS: " + _looks.error)
 		return
 	_details = HouseDetails.new(_looks.data)
 	_details.near_street = _nearest_street  # D-218 which sides of a shop face a street
+	_maker = HouseMaker.new(_looks)
+	_maker.details = _details
 	_accurate = AccurateBuildings.new()
 	print("CELLS: %d LiDAR-measured buildings, %d measured trees (D-196)" % [_accurate.buildings.size(), _accurate.trees.size()])
 	_decay = DecayBuilder.new()
@@ -195,11 +243,14 @@ func _ready() -> void:
 	if _nature.error != "":
 		_finish("CELLS: " + _nature.error)
 		return
+	if _lots.error != "":
+		_finish("CELLS: " + _lots.error)
+		return
 	_streets = StreetLooks.new()
 	if _streets.error != "":
 		_finish("CELLS: " + _streets.error)
 		return
-	if houses_only:  # D-218 the saved cells have their props already; the details only need to know that these two exist
+	if houses_only or roads_only:  # D-218 the saved cells have their props already; the details only need to know that these two exist
 		_details.kind_variants = {"door_ajar": 1, "hanging_sign": 1}
 		_make_materials()
 	else:
@@ -208,23 +259,29 @@ func _ready() -> void:
 			_finish("CELLS: " + _veg.error + _clutter.error)
 			return
 	_signs = StreetSigns.new(str(_cfg.cells_dir) + "/materials")
-	if not houses_only:
+	if not houses_only and not roads_only:
 		_paint = GroundPaint.new(str(_cfg.cells_dir) + "/materials")
 		_crossings = _signs.find(src, _proj)
 	print("CELLS: %d street sign intersections" % _crossings.size())
 
 	# Landmarks: replaced OSM buildings, exclusion circles, ground holes, flat pads, placed instances.
 	var skip_ways := {}
+	var skip_roads := {}
 	var exclusions: Array = []
 	var holes: Array[Rect2] = []
 	var keys := landmarks.keys()
 	keys.sort()
+	for key: String in keys:  # D-226 "lot_pads": car parks go first, so that no neighbour's car park tilts a building; they need the entry's own "terrain_y"
+		for r: Array in landmarks[key].get("lot_pads", []):
+			_field.add_pad(_landmark_rect(r, _proj.to_local(float(landmarks[key].lat), float(landmarks[key].lon)), deg_to_rad(float(landmarks[key].get("rotation_deg", 0.0)))), float(landmarks[key].terrain_y), float(landmarks[key].get("terrain_pad_blend_m", 10.0)))
 	for key: String in keys:
 		var lm: Dictionary = landmarks[key]
 		var pos := _proj.to_local(float(lm.lat), float(lm.lon))
 		var rot := deg_to_rad(float(lm.get("rotation_deg", 0.0)))
 		for id in lm.get("replaces_osm_ways", []):
 			skip_ways[int(id)] = true
+		for id in lm.get("replaces_roads", []):
+			skip_roads[int(id)] = true
 		if lm.has("exclusion_radius_m"):
 			exclusions.append([pos, float(lm.exclusion_radius_m)])
 		for ex: Array in lm.get("exclusions", []):  # extra circles [local x, local z, radius] for long buildings
@@ -233,23 +290,35 @@ func _ready() -> void:
 			_no_plant.append(_landmark_rect(r, pos, rot))
 		for h in lm.get("ground_holes", []):
 			holes.append(_landmark_rect(h, pos, rot))
-		var pads: Array = lm.get("terrain_pads", []).duplicate()  # several pads for a lot that isn't one rectangle
+			if lm.has("far_holes"):  # D-224 C the crater owns whole squares of the far terrain as well
+				_far_holes.append(holes[-1])
+				_no_plant.append(holes[-1])
+		if lm.has("crater"):
+			_craters.append(CraterShape.new(DataLoader.load_json(str(lm.crater))))
+		var pads: Array = lm.get("terrain_pads", []).duplicate()  # several pads for a lot that isn't one rectangle; a fifth number = its own height (D-227)
 		if lm.has("terrain_pad"):
 			pads.push_front(lm.terrain_pad)
 		for r: Array in pads:
-			_field.add_pad(_landmark_rect(r, pos, rot), _field.sample(pos.x, pos.y), float(lm.get("terrain_pad_blend_m", 10.0)))
-		if lm.has("ground_paint") and not houses_only:
+			_field.add_pad(_landmark_rect(r, pos, rot), float(r[4]) if r.size() > 4 else float(lm.terrain_y) if lm.has("terrain_y") else _field.sample(pos.x, pos.y), float(lm.get("terrain_pad_blend_m", 10.0)))
+		if lm.has("ground_paint") and not houses_only and not roads_only:
 			_paint.add(DataLoader.load_json(str(lm.ground_paint)), key, pos, rot)
 		if lm.has("rough_trees"):
 			_roughs.append([lm.rough_trees, pos, rot, _paint_shapes(DataLoader.load_json(str(lm.get("ground_paint", ""))), pos, rot,
 				float(lm.rough_trees.keep_off_m))])
+	if not skip_roads.is_empty():  # D-226 the drop-off loop is part of the hotel
+		src.elements = (src.elements as Array).filter(func(e: Dictionary) -> bool: return not (skip_roads.has(int(e.id)) and (e.get("tags", {}) as Dictionary).has("highway")))
+	OwnRoads.add(src, landmarks, _proj)  # D-227
 	var road_halves := {}
 	for k: String in DRIVABLE:
 		road_halves[k] = float(ROAD_WIDTHS[k]) * 0.5
 	print("CELLS: heights and landmarks ready, %.0f s" % [(Time.get_ticks_msec() - t0) / 1000.0])
+	if not bool(_cfg.get("natural_roads", false)):  # D-227 banks and cuts of the overpasses, for houses too
+		_plan = ViaductPlan.new(RoadNet.read(src, _proj), _field)
+		_field.works = _plan
 	if not houses_only:  # houses stand on the height field, which the water does not change
-		_water = WaterBuilder.new(src, _proj, _field, road_halves)
-		ResourceSaver.save(_water.material, str(_cfg.cells_dir) + "/materials/water.tres", ResourceSaver.FLAG_CHANGE_PATH)
+		_water = WaterBuilder.new(src, _proj, _field, road_halves, _part().grow(300.0))
+		if not roads_only:
+			ResourceSaver.save(_water.material, str(_cfg.cells_dir) + "/materials/water.tres", ResourceSaver.FLAG_CHANGE_PATH)
 		print("CELLS: %d water bodies carved" % _water.bodies)
 	var landmark_y := {}
 	var world := Node3D.new()
@@ -258,8 +327,8 @@ func _ready() -> void:
 	for key: String in keys:
 		var lm: Dictionary = landmarks[key]
 		var pos := _proj.to_local(float(lm.lat), float(lm.lon))
-		landmark_y[key] = snappedf(_field.sample(pos.x, pos.y), 0.001)
-		if houses_only:
+		landmark_y[key] = snappedf(float(lm.stand_y) if lm.has("stand_y") else _field.sample(pos.x, pos.y), 0.001)  # D-227 "stand_y": things on a street, whose bed isn't known yet here
+		if houses_only or roads_only:
 			continue
 		var scene := load(str(lm.scene)) as PackedScene
 		if scene:
@@ -268,6 +337,23 @@ func _ready() -> void:
 			node.rotation.y = deg_to_rad(float(lm.get("rotation_deg", 0.0)))
 			world.add_child(node)
 
+	if not houses_only and not clutter_only and not terrain_only:  # D-221, after the landmarks: they keep their heights
+		var walks: Dictionary = _streets.data.sidewalk
+		if not bool(_cfg.get("natural_roads", false)):  # tests: the roads as they were before D-221
+			var ways := RoadNet.read(src, _proj)
+			var walk_m := float(walks.parkway_m) + float(walks.width_m)
+			_decks = BridgeDecks.new(ways, _field.sample, _streets.data.bridges, ROAD_STEP, _streets.data.sidewalk_kinds, walk_m, _plan, RoadNet.foot_bridges(src, _proj))
+			_field.grade = RoadGrade.new(ways + _lots.bed(), _field.sample, _streets.data.grade, _streets.data.sidewalk_kinds, walk_m, _part(), _decks)
+			_decks.fit_ends(_field.grade)
+			_relay.set_decks(_decks, ways)
+			_relay.on_road = _on_carriageway
+			_rail_line.set_roads(ways, _streets.data.sidewalk_kinds, walk_m)  # D-227
+			_field.rails = _rail_line
+			if not roads_only:
+				_rails = RailBuilder.new(_rail_line, self)
+			print("CELLS: %d bridge decks" % _decks.all.size())
+		_relay.before = _field
+		print("CELLS: road bed ready, %.0f s" % [(Time.get_ticks_msec() - t0) / 1000.0])
 	var out_dir := str(_cfg.cells_dir)
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(out_dir))
 	var index := {"version": 2, "cell_size": _grid.cell_size, "cells_x": _grid.cells_x, "cells_z": _grid.cells_z,
@@ -296,12 +382,24 @@ func _ready() -> void:
 					_cells[c].context = true  # D-157 built but not saved: no house examples from here
 		print("CELLS: rows %d-%d of %d (%d cells + %d context), %.0f s so far" % [row0, row1 - 1, _grid.cells_z,
 			batch.size(), _cells.size() - batch.size(), (Time.get_ticks_msec() - t0) / 1000.0])
+		var files: Array = batch.map(func(c: Vector2i) -> String: return "%s/cell_%s.scn" % [out_dir, _grid.key(c)])
+		if roads_only and _relay.all_done(files):
+			for c: Vector2i in _cells:  # started again: these rows were finished last time
+				(_cells[c].root as Node).free()
+				(_cells[c].far_root as Node).free()
+				(_cells[c].spawns as Node).free()
+			_cells.clear()
+			continue
 		totals.ways = maxi(totals.ways, _build_roads(src))  # before the buildings: they check they are not on one
-		for c: Vector2i in _cells:
+		for c: Vector2i in (batch if roads_only else _cells.keys()):
 			if clutter_only or terrain_only or houses_only:
 				break  # D-133 / D-134: only the roads are needed here
 			_build_terrain(c, holes)  # after the roads: the ground mesh sinks under them (D-134)
-			_build_far_terrain(c)
+			if not roads_only:
+				_build_far_terrain(c)
+				if _rails:
+					_rails.far(_cells[c].far_st, _grid.rect_of(c))
+				_lots.far(self, c)  # D-227 N
 		if terrain_only:
 			for c: Vector2i in batch:
 				_build_terrain(c, holes)
@@ -309,6 +407,20 @@ func _ready() -> void:
 			for c: Vector2i in _cells:
 				(_cells[c].root as Node).free()
 				(_cells[c].far_root as Node).free()
+			_cells.clear()
+			continue
+		if roads_only:  # D-221
+			for c: Vector2i in batch:
+				var cell: Dictionary = _cells[c]
+				_relay.cell(cell, _grid.rect_of(c), "%s/cell_%s.scn" % [out_dir, _grid.key(c)], _mats)
+			for c: Vector2i in _cells:
+				(_cells[c].root as Node).free()
+				(_cells[c].far_root as Node).free()
+				(_cells[c].spawns as Node).free()
+			_relay.note_done(files)
+			_relay.progress("working: rows up to %d of %d, %.0f s, %s" % [row1 - 1, _grid.cells_z, (Time.get_ticks_msec() - t0) / 1000.0, _relay.n])
+			if _field.grade:
+				_field.grade.forget()
 			_cells.clear()
 			continue
 		if clutter_only:
@@ -322,24 +434,40 @@ func _ready() -> void:
 		_build_buildings(src, skip_ways, exclusions)
 		_build_ms_buildings(exclusions)
 		_build_accurate()  # D-196
+		if not houses_only:  # D-224 what belongs to houses and shops is kept apart, so that rebuild_houses.tscn can change it later
+			for c: Vector2i in _cells:
+				var cell: Dictionary = _cells[c]
+				cell.house_faces = cell.b_faces
+				cell.b_faces = PackedVector3Array()
+				cell.flat_st = cell.roof_st
+				cell.roof_st = SurfaceTool.new()
+				cell.roof_st.begin(Mesh.PRIMITIVE_TRIANGLES)
+				(cell.far_root as Node).set_meta(HouseSwap.META, HouseSwap.version)
+				(cell.root as Node).set_meta("house_spots", HouseSwap._spots(cell.root).duplicate(true))
 		if houses_only:  # D-218
 			for c: Vector2i in batch:
-				_reskin.cell(_cells[c], _grid.key(c), out_dir, _building_meshes(_cells[c]))
-				_reskin.far(_cells[c], _grid.key(c), out_dir)
+				_cells[c].trim_mat = _mats.trim
+				_cells[c].drive_mat = _mats.street_concrete
+				_swap.cell(_cells[c], _grid.key(c), out_dir, _building_meshes(_cells[c]))
+				_swap.far(_cells[c], _grid.key(c), out_dir)
 			for c: Vector2i in _cells:
 				(_cells[c].root as Node).free()
 				(_cells[c].far_root as Node).free()
 			_cells.clear()
 			continue
 		totals.props += _skyline.place(self, src, skip_ways, exclusions)  # D-159
+		if _rails:  # D-227
+			_rails.plan_batch()
 		_build_spawns(src)
 		_build_vegetation()
+		if _rails:
+			totals.plants += _rails.weeds()
+			totals.props += _rails.fences()
 		_build_clutter()
 		totals.props += _decay.place(self)  # D-138, after the clutter (litter goes round its trash cans)
 		totals.props += _nature.place(self)  # D-160, after the trees (leaves under them) and buildings (rural cells)
-		if _clutter.data.has("vehicle_wear"):  # D-163 vines, open trunks, spills round the placed cars
-			totals.props += VehicleWear.place(self, _clutter.data.vehicle_wear)
 		_decals.place(self)  # D-141
+		totals.props += _lots.furnish(self)  # D-227 N
 		totals.props += _furniture.place(self)  # D-147
 		_furniture.lines(self)
 		totals.props += _yards.place(self)  # D-149
@@ -350,7 +478,14 @@ func _ready() -> void:
 		for c: Vector2i in _cells:
 			_finish_cell(c, world)
 		totals.nav += _bake_navigation(world, batch)
+		for c: Vector2i in batch:  # D-224 houses to walk into: a baked map does not get through a real door
+			OpenHouse.walk(_cells[c].root, _cells[c].solids, _cells[c].open_houses)
+			for o: Dictionary in _cells[c].open_houses:
+				o.rooms.shell(o.file, o.file.get_base_dir())
 		_make_solid(batch)
+		for c: Vector2i in batch:  # D-224
+			Driveways.lay(_cells[c].root, _cells[c].solids, _mats.street_concrete)
+			CarPads.lay(_cells[c].root, _mats.street_gravel, _cells[c].solids)  # D-227 N
 		for c: Vector2i in batch:
 			var cell: Dictionary = _cells[c]
 			totals.buildings += int(cell.b_count)
@@ -361,6 +496,7 @@ func _ready() -> void:
 			var near_path := "%s/cell_%s.scn" % [out_dir, _grid.key(c)]
 			var far_path := "%s/cell_%s_far.scn" % [out_dir, _grid.key(c)]
 			errors += _save_scene(cell.root, near_path)
+			HouseSwap.forget(near_path)  # D-227
 			errors += _save_scene(cell.far_root, far_path)
 			index.cells[_grid.key(c)] = {"near": near_path, "far": far_path, "buildings": cell.b_count, "spawns": cell.spawn_count}
 		for c: Vector2i in _cells:
@@ -368,9 +504,13 @@ func _ready() -> void:
 			cell.root.free()
 			cell.far_root.free()
 		_cells.clear()
+	if roads_only:  # D-221 index.json stays as it is
+		_relay.finish((Time.get_ticks_msec() - t0) / 1000.0)
+		roads_done.emit()
+		return
 	if houses_only:  # index.json stays as it is
 		print("CELLS: house details (context rows counted again) %s" % _details.counts)
-		_finish(_reskin.finish((Time.get_ticks_msec() - t0) / 1000.0, _details.examples))
+		_finish(_swap.finish((Time.get_ticks_msec() - t0) / 1000.0, _details.examples))
 		return
 	if terrain_only:
 		var tmsg := "CELLS: road ground fix - %d cells re-meshed in %.0f s" % [totals.props, (Time.get_ticks_msec() - t0) / 1000.0]
@@ -395,10 +535,9 @@ func _ready() -> void:
 	index.wall_art = _wall_art.examples  # D-158, for tests/wall_art_look
 	index.skyline = _skyline.examples  # D-159, for tests/skyline_look
 	index.nature = _nature.examples  # D-160, for tests/nature_look
-	index.vehicles = VehicleWear.examples  # D-163, for tests/vehicle_look
 	if only_rows.x >= 0 and FileAccess.file_exists(out_dir + "/index.json"):  # D-218: a partial run keeps the other examples
 		var old := DataLoader.load_json(out_dir + "/index.json")
-		for k: String in ["house_examples", "wall_art", "skyline", "nature", "vehicles"]:
+		for k: String in ["house_examples", "wall_art", "skyline", "nature"]:
 			if old.get(k) is Dictionary and index[k] is Dictionary:
 				index[k] = (old[k] as Dictionary).merged(index[k], true)
 	var f := FileAccess.open(out_dir + "/index.json", FileAccess.WRITE)
@@ -414,6 +553,7 @@ func _ready() -> void:
 	print("CELLS: wall art (context rows counted again) %s" % _wall_art.counts)
 	print("CELLS: skyline %s" % _skyline.counts)
 	print("CELLS: ground nature %s" % _nature.counts)
+	print("CELLS: car parks (context rows counted again) %s" % _lots.counts)
 	_finish("CELLS: %d cells (%d save errors) in %.1f s: %d buildings (%d OSM + %d Microsoft footprints dropped for standing in a street), %d road ways, %d plants, %d clutter props, %d zombie spawns, %d loot spots, %d navmesh polygons, datum %.1f m, landmark heights %s" % [
 		index.cells.size(), errors, (Time.get_ticks_msec() - t0) / 1000.0, totals.buildings, _on_road_osm, _on_road_ms,
 		totals.ways, totals.plants, totals.props, totals.spawns, totals.loot, totals.nav, _field.datum, landmark_y])
@@ -431,6 +571,7 @@ func _make_props() -> void:
 	_clutter.make_assets()
 	_decay.make_assets(_clutter)
 	_furniture.make_assets(_clutter)  # D-147
+	_lots.make_assets(_clutter)  # D-227 N
 	_yards.make_assets(_clutter)  # D-149
 	_stories.make_assets(_clutter)  # D-150
 	for k: String in ["door_ajar", "hanging_sign"]:  # D-151 house details plant these wind props straight into the cells
@@ -439,6 +580,17 @@ func _make_props() -> void:
 
 
 # Per-batch lookups are rebuilt by every batch's passes; clear the previous batch's.
+# D-221 the part of the map this run builds, with the context round it.
+func _part() -> Rect2:
+	if only_rows.x < 0:
+		return _grid.area_rect()
+	var rows := maxi(1, int(_cfg.get("build_batch_rows", 3.0)))
+	var z0 := only_rows.x / rows * rows
+	var z1 := (only_rows.y / rows + 1) * rows - 1
+	return _grid.rect_of(Vector2i(maxi(only_cols.x, 0), z0)).merge(
+		_grid.rect_of(Vector2i(only_cols.y if only_cols.x >= 0 else _grid.cells_x - 1, z1))).grow(_grid.cell_size)
+
+
 func _reset_batch() -> void:
 	_corners.clear()
 	_pole_tops.clear()
@@ -448,6 +600,7 @@ func _reset_batch() -> void:
 	_houses.clear()
 	_bld_hash.clear()
 	_street_hash.clear()
+	_corner_memo.clear()
 	_osm_polys.clear()
 	_osm_hash.clear()
 
@@ -547,7 +700,13 @@ func _make_materials() -> void:
 		var roof := _streets.make_pitched_roof_material()
 		ResourceSaver.save(roof, dir + "/pitched_roof.tres", ResourceSaver.FLAG_CHANGE_PATH)
 		_mats.pitched_roof = roof
+		var drive := dir + "/street_concrete.tres"  # D-224 driveways
+		_mats.street_concrete = load(drive) if ResourceLoader.exists(drive) else _streets.make_surface_material("concrete")
 		return
+	var bridge := BridgeKit.materials()  # D-227
+	for id: String in bridge:
+		ResourceSaver.save(bridge[id], "%s/%s.tres" % [dir, id], ResourceSaver.FLAG_CHANGE_PATH)
+		_mats[id] = bridge[id]
 	var extra := {"ground": _streets.make_ground_material(), "pitched_roof": _streets.make_pitched_roof_material()}
 	for id: String in _streets.surface_ids():
 		extra["street_" + id] = _streets.make_surface_material(id)
@@ -563,11 +722,15 @@ func _new_cell(c: Vector2i) -> Dictionary:
 	far_root.name = "cell_%s_far" % _grid.key(c)
 	var cell := {"root": root, "far_root": far_root, "terrain_faces": PackedVector3Array(),
 		"walls": {}, "roof_st": SurfaceTool.new(), "pitched_st": SurfaceTool.new(), "pitched_used": false, "b_faces": PackedVector3Array(),
-		"b_count": 0, "streets": {}, "veg": [], "clutter": [], "loot": [], "signs": [], "spawns": Node3D.new(), "spawn_count": 0,
+		"b_count": 0, "streets": {}, "bridges": {}, "veg": [], "clutter": [], "loot": [], "cars": [], "signs": [], "rail_veg": [], "rail_clutter": [], "spawns": Node3D.new(), "spawn_count": 0,
 		"far_st": SurfaceTool.new(), "terrain_st": SurfaceTool.new(), "bed_faces": PackedVector3Array(),
-		"trim_st": SurfaceTool.new(), "boards_st": SurfaceTool.new(), "far_old": PackedVector3Array()}
+		"trim_st": SurfaceTool.new(), "boards_st": SurfaceTool.new(), "far_polys": [], "fine_st": [], "solids": [], "open_houses": []}
 	for k in ["roof_st", "pitched_st", "far_st", "terrain_st", "trim_st", "boards_st"]:
 		cell[k].begin(Mesh.PRIMITIVE_TRIANGLES)
+	for i in 4:  # D-224 the small things on houses, one mesh per quarter of the cell
+		cell.fine_st.append(SurfaceTool.new())
+		cell.fine_st[i].begin(Mesh.PRIMITIVE_TRIANGLES)
+		cell.fine_st[i].set_uv(Vector2.ZERO)
 	cell.trim_st.set_uv(Vector2.ZERO)  # D-218 every trim vertex has a UV
 	cell.spawns.name = "ZombieSpawns"
 	return cell
@@ -613,10 +776,14 @@ func _terrain_quad(st: SurfaceTool, faces: PackedVector3Array, x0: float, z0: fl
 	var c := Vector3(x1, _water.ground(x1, z1), z1)
 	var d := Vector3(x0, _water.ground(x0, z1), z1)
 	for v: Vector3 in [a, b, c, a, c, d]:
-		st.set_normal(_normal_at(v.x, v.z))
-		st.set_uv(Vector2(v.x, v.z))
-		st.set_color(Color((_edge_dist(v.x, v.z) + 8.0) / 16.0, 1.0, 1.0))  # D-141 worn edge in ground.gdshader
-		st.add_vertex(v - Vector3(0.0, _road_sink(v.x, v.z), 0.0))  # D-134: the visible ground drops under paving
+		var at := Vector2(v.x, v.z)
+		if not _corner_memo.has(at):  # D-221 six triangles share each corner
+			_corner_memo[at] = [_normal_at(v.x, v.z), Color((_edge_dist(v.x, v.z) + 8.0) / 16.0, 1.0, 1.0), _road_sink(v.x, v.z)]
+		var m: Array = _corner_memo[at]
+		st.set_normal(m[0])
+		st.set_uv(at)
+		st.set_color(m[1])  # D-141 worn edge in ground.gdshader
+		st.add_vertex(v - Vector3(0.0, m[2], 0.0))  # D-134: the visible ground drops under paving
 		faces.append(v)  # the collider stays on the real ground
 
 
@@ -630,8 +797,15 @@ func _road_sink(x: float, z: float) -> float:
 	var pad := float(sink.pad_m)
 	for e: Array in _clear_hash.get(Vector2i(floori(x / STREET_GRID), floori(z / STREET_GRID)), []):
 		if p.distance_to(Geometry2D.get_closest_point_to_segment(p, e[0], e[1])) < float(e[2]) + pad:
+			if e.size() > 3 and _far_under(p):  # D-227 that road goes by overhead
+				continue
 			return float(sink.depth_m)
 	return 0.0
+
+
+# D-227: is p on the ground under a bridge that is high enough to walk under?
+func _far_under(p: Vector2) -> bool:
+	return _plan != null and _plan.under(p, 1.0)
 
 
 # D-141: signed metres from (x, z) to the nearest paving edge (road, curb, sidewalk, path; negative under it),
@@ -640,7 +814,12 @@ func _edge_dist(x: float, z: float) -> float:
 	var p := Vector2(x, z)
 	var best := 8.0
 	for e: Array in _clear_hash.get(Vector2i(floori(x / STREET_GRID), floori(z / STREET_GRID)), []):
-		best = minf(best, p.distance_to(Geometry2D.get_closest_point_to_segment(p, e[0], e[1])) - float(e[2]))
+		var d := p.distance_to(Geometry2D.get_closest_point_to_segment(p, e[0], e[1])) - float(e[2])
+		if e.size() > 3 and e[3] is float:  # D-227 B a landmark's own drive: a narrower worn edge
+			d += e[3]
+		elif e.size() > 3 and d < best and _far_under(p):  # D-227 gravel and bare earth where no rain falls
+			d = maxf(d, 0.0) * 0.6 + 0.3
+		best = minf(best, d)
 	return maxf(best, -8.0)
 
 
@@ -659,6 +838,8 @@ func _build_far_terrain(c: Vector2i) -> void:
 		for ix in n:
 			var x0 := rect.position.x + ix * step
 			var z0 := rect.position.y + iz * step
+			if _far_holes.any(func(h: Rect2) -> bool: return h.has_point(Vector2(x0 + step * 0.5, z0 + step * 0.5))):
+				continue
 			var a := Vector3(x0, _water.ground(x0, z0), z0)
 			var b := Vector3(x0 + step, _water.ground(x0 + step, z0), z0)
 			var cc := Vector3(x0 + step, _water.ground(x0 + step, z0 + step), z0 + step)
@@ -713,7 +894,7 @@ func _build_buildings(src: Dictionary, skip_ways: Dictionary, exclusions: Array)
 		if _on_a_road(centre):  # a footprint centred on the road surface is bad data, wherever it came from
 			_on_road_osm += 1
 			continue
-		_place_building(poly, centre, _building_height(tags), str(tags.building))
+		_place_building(poly, centre, _building_height(tags), str(tags.building), int(str(tags.get("building:levels", "0")).to_int()))
 		built += 1
 	return Vector2i(built, skipped)
 
@@ -753,15 +934,132 @@ func _build_ms_buildings(exclusions: Array) -> Vector3i:
 	return Vector3i(added, dupes, landmark)
 
 
-# height = ground to roof top. Small near-rectangular footprints of gable classes get a pitched roof over their
+# height = ground to roof top. Houses, garages and sheds: D-224 houses/house_maker.gd. Shops and big buildings: _place_plain. While houses are
+# swapped in saved cells, what stood there before D-224 is made once more beside it (cell.old), so that it can be found and taken out.
+func _place_building(poly: PackedVector2Array, centre: Vector2, height: float, osm_tag: String, levels := 0) -> void:
+	if not _rail_line.clear_poly(poly):  # D-227
+		print("CELLS: building at %s stands on the railway: left out" % centre.round())
+		return
+	var cls := _looks.classify(osm_tag, FootprintShape.area(poly))
+	var cell: Dictionary = _cells[_grid.cell_of(Vector3(centre.x, 0, centre.y))]
+	if houses_only and not cell.get("context", false):
+		_place_plain(_old_of(cell), poly.duplicate(), centre, height, osm_tag, false)
+	if _on_carriageway_poly(poly):
+		poly = _off_carriageway(poly)
+		if poly.is_empty():
+			_on_road_osm += 1
+			return
+		centre = _centre(poly)
+	if cls == "large":
+		_place_plain(cell, poly, centre, height, osm_tag)
+		return
+	_details.skip_examples = cell.get("context", false)
+	var cond := _details.condition(centre, cls)
+	var near_landmark := false
+	for r: Rect2 in _no_plant:
+		if r.grow(float(_looks.data.details.damage.keep_clear_m)).has_point(centre):
+			_details.spare(cond)
+			near_landmark = true
+			break
+	var front := _nearest_street(centre, 45.0)
+	var quarter := _grid.rect_of(_grid.cell_of(Vector3(centre.x, 0, centre.y)))
+	var q := (1 if centre.x > quarter.get_center().x else 0) + (2 if centre.y > quarter.get_center().y else 0)
+	var was := poly
+	poly = _porch_off_road(poly, centre, height, osm_tag, levels, front[0] if not front.is_empty() else null, cond)
+	if not cell.get("context", false) and poly != was:
+		_swap.road["left out" if poly.is_empty() else "moved back"] += 1
+	if poly.is_empty():
+		_on_road_osm += 1
+		return
+	_remember_building(poly, centre, cls)
+	var low_high := _ground_under(poly)
+	var base := low_high.x
+	var top := low_high.y
+	var kind := _maker.place(cell, poly, centre, height, osm_tag, levels, front[0] if not front.is_empty() else null, base, top, cond, q,
+		func(p: Vector2) -> float: return _field.sample(p.x, p.y), not near_landmark and not cell.get("context", false))
+	if kind == "":
+		_place_plain(cell, poly, centre, height, osm_tag)
+		return
+	_maker.far(cell.far_st)
+	cell.b_count += 1
+	if _plan_on_road(_maker.last, Vector2.ZERO) and not cell.get("context", false):
+		_swap.on_road.append("%.0f, %.0f" % [centre.x, centre.y])
+
+
+# Lowest and highest ground under an outline.
+func _ground_under(poly: PackedVector2Array) -> Vector2:
+	var out := Vector2(INF, -INF)
+	for p in poly:
+		var h := _field.sample(p.x, p.y)
+		out = Vector2(minf(out.x, h), maxf(out.y, h))
+	return out
+
+
+# D-224: porch and steps reach past the footprint: a house near a street is planned once for trial, and moved back (6 m at most) until
+# nothing of it touches the carriageway. Empty = there is no room for it. centre stays: it is what the house's own dice are made of.
+func _porch_off_road(poly: PackedVector2Array, centre: Vector2, height: float, tag: String, levels: int, street: Variant, cond: Dictionary) -> PackedVector2Array:
+	var near := _on_carriageway(centre, 5.0)
+	for i in poly.size():
+		var b := poly[(i + 1) % poly.size()]
+		for k in maxi(1, ceili(poly[i].distance_to(b) / 4.0)):
+			near = near or _on_carriageway(poly[i].move_toward(b, k * 4.0), 5.0)
+	if not near:
+		return poly
+	var own := _maker.details
+	_maker.details = null   # nothing of the trial is kept
+	var start := poly
+	var fits := false
+	for trial in 5:
+		var g := _ground_under(poly)
+		if _maker.place(HouseMaker.new_cell(), poly, centre, height, tag, levels, street, g.x, g.y, cond, 0, func(p: Vector2) -> float: return _field.sample(p.x, p.y), false) == "" \
+				or not _plan_on_road(_maker.last, Vector2.ZERO):
+			fits = true
+			break
+		var by := Vector2.ZERO
+		for k in 12 * 16:
+			var v := Vector2.from_angle(TAU * (k % 16) / 16.0) * (0.5 + 0.5 * (k / 16))
+			var moved := PackedVector2Array()
+			for p in poly:
+				moved.append(p + v)
+			if moved[0].distance_to(start[0]) <= 6.0 and not _plan_on_road(_maker.last, v) and not _on_carriageway_poly(moved) and not _overlaps_built(moved, centre):
+				by = v
+				poly = moved
+				break
+		if by == Vector2.ZERO:
+			break
+	_maker.details = own
+	return poly if fits else PackedVector2Array()
+
+
+func _plan_on_road(plan: Dictionary, by: Vector2) -> bool:
+	for r: Rect2 in plan.wings.map(func(w: Dictionary) -> Rect2: return w.rect) + plan.solids:
+		var poly := PackedVector2Array()
+		for q: Vector2 in [r.position, Vector2(r.end.x, r.position.y), r.end, Vector2(r.position.x, r.end.y)]:
+			poly.append((plan.origin as Vector2) + by + (plan.right as Vector2) * q.x + (plan.out as Vector2) * q.y)
+		if _on_carriageway_poly(poly):
+			return true
+	return false
+
+
+# D-224: the cell's buildings as they were before, in meshes of their own.
+func _old_of(cell: Dictionary) -> Dictionary:
+	if not cell.has("old"):
+		var o := {"walls": {}, "pitched_used": false, "b_faces": PackedVector3Array(), "far_polys": [], "clutter": [], "root": Node3D.new(), "b_count": 0}
+		for k in ["roof_st", "pitched_st", "far_st", "trim_st", "boards_st"]:
+			o[k] = SurfaceTool.new()
+			o[k].begin(Mesh.PRIMITIVE_TRIANGLES)
+		cell.old = o
+	return cell.old
+
+
+# Shops and big buildings (D-218). Small near-rectangular footprints of gable classes get a pitched roof over their
 # oriented rectangle (walls follow that rectangle); everything else keeps its outline and a flat roof.
-func _place_building(poly: PackedVector2Array, centre: Vector2, height: float, osm_tag: String) -> void:
+func _place_plain(cell: Dictionary, poly: PackedVector2Array, centre: Vector2, height: float, osm_tag: String, remember := true) -> void:
 	var cls := _looks.classify(osm_tag, FootprintShape.area(poly))
 	var def := _looks.class_def(cls)
 	var look := _looks.pick_look(cls, centre)
 	var style := HouseStyle.of(centre, _looks.wall_kind(look))  # D-218
 	var rnd := HouseStyle.green(style.number)
-	var cell: Dictionary = _cells[_grid.cell_of(Vector3(centre.x, 0, centre.y))]
 	if not cell.walls.has(look):
 		var st := SurfaceTool.new()
 		st.begin(Mesh.PRIMITIVE_TRIANGLES)
@@ -783,8 +1081,9 @@ func _place_building(poly: PackedVector2Array, centre: Vector2, height: float, o
 		base = minf(base, h)
 		top = maxf(top, h)
 	var min_wall := float(_looks.data.min_wall_height_m)
-	_remember_building(outline, centre, cls)
-	_details.skip_examples = cell.get("context", false)  # D-157
+	if remember:
+		_remember_building(outline, centre, cls)
+	_details.skip_examples = cell.get("context", false) or not remember  # D-157
 	var cond := _details.condition(centre, cls)  # D-118
 	for r: Rect2 in _no_plant:  # D-157: no new damage states next to a landmark
 		if r.grow(float(_looks.data.details.damage.keep_clear_m)).has_point(centre):
@@ -802,7 +1101,7 @@ func _place_building(poly: PackedVector2Array, centre: Vector2, height: float, o
 			_details.debris(cell, centre, (base + top) * 0.5, _extent(outline))
 		_walls(wall_st, cell.b_faces, outline, top + height, top + height + float(dt.parapet_h_m), rnd, burn, false)
 		_details.add(cell, outline, base - 0.3, top + height, top, centre, cls, windows, cond, front, {"style": style, "look": look, "parapet": float(dt.parapet_h_m)})
-		_far_building(cell, outline, base - 0.3, top + height, top + height, _far_wall(look, style.number, cond.burned), _looks.roof_color(centre, false))
+		_far_building(cell, outline, base - 0.3, top + height, _far_wall(look, style.number, cond.burned), _looks.roof_color(centre, false))
 	else:
 		var rise := minf(float(rect.width) * 0.5 * tan(deg_to_rad(float(def.pitch_deg))), maxf(height - min_wall, 1.0))
 		var eave := top + maxf(min_wall, height - rise)
@@ -816,7 +1115,7 @@ func _place_building(poly: PackedVector2Array, centre: Vector2, height: float, o
 		_gable_roof(wall_st, cell.pitched_st, cell.b_faces, rect, base - 0.3, eave, rise, roof_c, rnd, burn, cond.caved, cond.shell)
 		if not cond.shell:
 			_roof_wear(cell.roof_st, rect, eave, rise, centre, cond.burned)
-		_far_building(cell, outline, base - 0.3, eave, eave + rise * 0.5, _far_wall(look, style.number, cond.burned), _far_roof(roof_c), rect, rise)
+		_far_building(cell, outline, base - 0.3, eave, _far_wall(look, style.number, cond.burned), _far_roof(roof_c), rect, rise)
 		_details.add(cell, outline, base - 0.3, eave, top, centre, cls, windows, cond, front, {"style": style, "look": look, "rect": rect,
 			"rise": rise, "overhang": float(_looks.data.gable_overhang_m), "roof": roof_c})
 		if cls != "shed":
@@ -829,12 +1128,13 @@ func _place_building(poly: PackedVector2Array, centre: Vector2, height: float, o
 
 
 # D-218: a building in the far shell in the colours of the near one: walls up to y1 (shop fronts per side), a flat top or, with rect, the
-# two slopes and gables of its roof. was = how high the old plain block went; its corners go to cell.far_old, by which
-# house_reskin.gd finds the blocks in shells that are saved already. Alpha 0 keeps the paint out of the autumn colours.
-func _far_building(cell: Dictionary, poly: PackedVector2Array, y0: float, y1: float, was: float, wall: Color, roof: Color, rect := {}, rise := 0.0) -> void:
+# two slopes and gables of its roof. Its outline goes to cell.far_polys, by which
+# houses/house_swap.gd finds the blocks in shells that are saved already. Alpha 0 keeps the paint out of the autumn colours.
+func _far_building(cell: Dictionary, poly: PackedVector2Array, y0: float, y1: float, wall: Color, roof: Color, rect := {}, rise := 0.0) -> void:
 	var st: SurfaceTool = cell.far_st
 	if _signed_area(poly) < 0.0:
 		poly.reverse()
+	(cell.far_polys as Array).append(poly)
 	wall.a = 0.0
 	roof.a = 0.0
 	var tops := Geometry2D.triangulate_polygon(poly)
@@ -848,9 +1148,6 @@ func _far_building(cell: Dictionary, poly: PackedVector2Array, y0: float, y1: fl
 			st.set_color(c)
 			st.set_normal(Vector3(e.y, 0.0, -e.x))
 			st.add_vertex(Vector3(v.x, y0 if v.y < 0.5 else y1, v.z))
-			cell.far_old.append(Vector3(v.x, y0 if v.y < 0.5 else was, v.z))
-	for i in tops:
-		cell.far_old.append(Vector3(poly[i].x, was, poly[i].y))
 	if rect.is_empty():
 		for i in tops:
 			st.set_color(roof)
@@ -901,6 +1198,8 @@ func _build_accurate() -> void:
 		var centre: Vector2 = b.centre
 		var ck := _grid.cell_of(Vector3(centre.x, 0, centre.y))
 		if _cells.has(ck):
+			if houses_only and not _cells[ck].get("context", false):   # D-224 taken out of the saved cell and put back, like the houses
+				_place_accurate(_old_of(_cells[ck]), b.poly.duplicate(), centre, b.data, defs)
 			_place_accurate(_cells[ck], b.poly, centre, b.data, defs)
 
 
@@ -935,7 +1234,7 @@ func _place_accurate(cell: Dictionary, outline: PackedVector2Array, centre: Vect
 		else:
 			_gable_roof(wall_st, cell.pitched_st, cell.b_faces, rect, y0, eave, rise, roof_c, rnd)
 		_details.far_edges.clear()
-		_far_building(cell, walls, y0, eave, eave + rise * 0.5, _far_wall(look, int(rnd * 255.0), false), _far_roof(roof_c), rect if walls.size() == 4 else {}, rise)
+		_far_building(cell, walls, y0, eave, _far_wall(look, int(rnd * 255.0), false), _far_roof(roof_c), rect if walls.size() == 4 else {}, rise)
 		_remember_building(walls, centre, "house" if FootprintShape.area(outline) < 600.0 else "large")
 	else:
 		var roof_c := _looks.roof_color(centre, false)
@@ -947,7 +1246,7 @@ func _place_accurate(cell: Dictionary, outline: PackedVector2Array, centre: Vect
 				if float(t.parapet) > 0.0:
 					_walls(wall_st, cell.b_faces, q, top, top + float(t.parapet), rnd, 0.0, false)
 				_details.far_edges.clear()
-				_far_building(cell, q, y0, top, top, _far_wall(look, int(rnd * 255.0), false), roof_c)
+				_far_building(cell, q, y0, top, _far_wall(look, int(rnd * 255.0), false), roof_c)
 		var unit_c := Color(0.55, 0.55, 0.53)
 		for u: Dictionary in d.get("units", []):
 			var c := Vector2(u.x, u.z)
@@ -1294,10 +1593,11 @@ func _build_roads(src: Dictionary) -> int:
 		var half := float(ROAD_WIDTHS[kind]) * 0.5
 		var lanes := clampi(int(str(tags.get("lanes", "2")).to_int() / 2), 1, 4)
 		var rank := DRIVABLE.size() - DRIVABLE.find(kind) if drivable else 0
-		ways.append({"kind": kind, "drivable": drivable, "half": half, "pts": pts,
+		ways.append({"id": int(el.id), "kind": kind, "drivable": drivable, "half": half, "pts": pts,
 			"surface": _streets.surface_for(kind, tags, drivable), "centre": _streets.centre_line(kind),
 			"service": str(tags.get("service", "")),
 			"lanes": lanes, "lift": ROAD_LIFT + rank * 0.004 if drivable else float(_streets.data.sidewalk.lift_m)})
+	ways = MainStreet.split(ways)  # D-227
 	_ways = ways
 	var sw: Dictionary = _streets.data.sidewalk
 	for w: Dictionary in ways:
@@ -1309,40 +1609,75 @@ func _build_roads(src: Dictionary) -> int:
 			var b: Vector2 = w.pts[j + 1]
 			if a.distance_to(b) < 0.01:
 				continue
-			_hash_segment(_clear_hash, [a, b, float(w.half) + float(sw.curb_width_m)], 8.0)  # D-141: + 8 m so _edge_dist sees it
+			_hash_segment(_clear_hash, [a, b, float(w.half) + float(sw.curb_width_m)] + (["deck"] if _decks and _decks.by_way.has(w.id) else OwnRoads.edge(int(w.id))), 8.0)  # D-141: + 8 m so _edge_dist sees it
 			if bool(w.drivable):
-				_hash_segment(_drive_hash, [a, b, float(w.half) + float(sw.curb_width_m)])
-			if walks:
+				_hash_segment(_drive_hash, [a, b, float(w.half) + float(sw.curb_width_m)], 5.0)  # D-224: + 5 m for _porch_off_road
+			if w.has("bricks"):  # D-227 paved up to the fronts
+				_hash_segment(_clear_hash, [a, b, float(w.half) + float(w.walk_m)], 8.0)
+			elif walks:
 				var side := (b - a).normalized().orthogonal()
 				for sgn: float in [-1.0, 1.0]:
-					_hash_segment(_clear_hash, [a + side * sgn * mid_off, b + side * sgn * mid_off, float(sw.width_m) * 0.5], 8.0)  # D-141: + 8 m so _edge_dist sees it
+					_hash_segment(_clear_hash, [a + side * sgn * mid_off, b + side * sgn * mid_off, float(sw.width_m) * 0.5] + (["deck"] if _decks and _decks.by_way.has(w.id) else []), 8.0)  # D-141: + 8 m so _edge_dist sees it
 	for i in ways.size():
 		var w: Dictionary = ways[i]
 		if not w.drivable or w.kind == "service":
 			continue  # sidewalks and lines carry on across alleys and driveways
+		var along := 0.0
 		for j in range(w.pts.size() - 1):
 			var a: Vector2 = w.pts[j]
 			var b: Vector2 = w.pts[j + 1]
-			if a.distance_to(b) < 0.01:
+			var len := a.distance_to(b)
+			if len < 0.01:
 				continue
-			var wh := float(w.half)
-			var entry := [i, a, b, wh, (b - a).normalized()]
-			var lo: Vector2 = (a.min(b) - Vector2.ONE * wh) / STREET_GRID
-			var hi: Vector2 = (a.max(b) + Vector2.ONE * wh) / STREET_GRID
-			for gz in range(floori(lo.y), floori(hi.y) + 1):
-				for gx in range(floori(lo.x), floori(hi.x) + 1):
-					var k := Vector2i(gx, gz)
-					if not _street_hash.has(k):
-						_street_hash[k] = []
-					_street_hash[k].append(entry)
+			for e: Array in _split_at_decks(w.id, along, len):  # D-221 a bridge crosses nothing; D-227 the rest of its way does
+				_hash_street(_bridge_hash if e[2] else _street_hash, [i, a.lerp(b, e[0]), a.lerp(b, e[1]), float(w.half), (b - a) / len])
+			along += len
+	_lots.fill(self)  # D-227 N
 	var count := 0
+	if not houses_only:
+		_lots.lay(self)
 	for i in (0 if houses_only else ways.size()):  # D-218 the houses only need to know where the streets are
 		if _build_way(i, ways[i]):
 			count += 1
+	if not houses_only:
+		_bricks.lay(self)  # D-227
 	return count
 
 
+# [[from, to, on a deck]] of a piece of way `id` that begins `along` metres from its start (from / to = shares of it).
+func _split_at_decks(id: int, along: float, length: float) -> Array:
+	var out: Array = []
+	var at := 0.0
+	for d: Dictionary in (_decks.by_way.get(id, []) if _decks else []):
+		var a := clampf((float(d.s0) - along) / length, 0.0, 1.0)
+		var b := clampf((float(d.s1) - along) / length, 0.0, 1.0)
+		if b - a < 0.001:
+			continue
+		if a > at + 0.001:
+			out.append([at, a, false])
+		out.append([a, b, true])
+		at = b
+	if at < 0.999:
+		out.append([at, 1.0, false])
+	return out
+
+
+func _hash_street(h: Dictionary, entry: Array) -> void:
+	var a: Vector2 = entry[1]
+	var b: Vector2 = entry[2]
+	var lo: Vector2 = (a.min(b) - Vector2.ONE * float(entry[3])) / STREET_GRID
+	var hi: Vector2 = (a.max(b) + Vector2.ONE * float(entry[3])) / STREET_GRID
+	for gz in range(floori(lo.y), floori(hi.y) + 1):
+		for gx in range(floori(lo.x), floori(hi.x) + 1):
+			var k := Vector2i(gx, gz)
+			if not h.has(k):
+				h[k] = []
+			h[k].append(entry)
+
+
 func _build_way(idx: int, w: Dictionary) -> bool:
+	if w.has("bricks"):  # D-227 main_street.gd lays them
+		return true
 	var sw: Dictionary = _streets.data.sidewalk
 	var margin := float(_streets.data.intersection_margin_m)
 	var half := float(w.half)
@@ -1374,14 +1709,26 @@ func _build_way(idx: int, w: Dictionary) -> bool:
 			var p1 := a.lerp(b, t1)
 			var mid := (p0 + p1) * 0.5
 			var c := _grid.cell_of(Vector3(mid.x, 0, mid.y))
-			if not _cells.has(c):
+			if not _cells.has(c) or (w.kind == "service" and _lots.on(mid)):  # D-227 N: a car park is one surface, its lanes too
 				continue
 			var s0 := along + length * t0
 			var s1 := along + length * t1
+			_deck = _decks.of(w.id, (s0 + s1) * 0.5) if _decks else null
+			if _deck != null:  # D-221
+				var lap := 0.6  # the road laps over the one it joins: they meet at a slight angle
+				var q0: Vector2 = p0 - dir * lap if p0.distance_squared_to(_deck.at[0]) < 0.001 and not _deck.has("before") else p0
+				var q1: Vector2 = p1 + dir * lap if p1.distance_squared_to(_deck.at[-1]) < 0.001 and not _deck.has("after") else p1
+				_strip(_street_st(c, "deck" if w.surface == "concrete" else str(w.surface)), q0, q1, side, -half, half, lift, lift, s0, s1, 0.0, lines if bool(w.drivable) else Color(0, 0, 0, 0))
+				_deck["lift"] = lift  # D-227 the rest of the bridge: bridge_kit.gd
+				_deck = null
+				used = true
+				continue
 			var crossing := bool(w.drivable) and _crossing(mid, dir, idx, half + margin)
 			if crossing != was_crossing and walks:
 				_corners.append([mid, dir, idx, half])
 			was_crossing = crossing
+			var on_rails := _rails != null and bool(w.drivable) and _rail_line.over_tracks(mid, half)  # D-227 the road goes over the tracks: no kerb, line or walk
+			crossing = crossing or on_rails
 			var col := lines
 			col.a = 0.0 if crossing else 1.0
 			_strip(_street_st(c, w.surface), p0, p1, side, -half, half, lift, lift, s0, s1, 0.0, col)
@@ -1393,7 +1740,10 @@ func _build_way(idx: int, w: Dictionary) -> bool:
 				continue
 			for sgn: float in [-1.0, 1.0]:
 				var walk_mid := mid + side * sgn * (inner + outer) * 0.5
-				if not _crossing(walk_mid, dir, idx, float(sw.width_m) * 0.5 + margin):
+				if _in_twin(mid + side * sgn * (half + 0.2), dir, idx):  # D-222 the other half of a divided street: no kerb between
+					continue
+				if not on_rails and not _crossing(walk_mid, dir, idx, float(sw.width_m) * 0.5 + margin) \
+						and not _in_twin(walk_mid + side * sgn * float(sw.width_m) * 0.5, dir, idx):
 					_strip(_street_st(c, "sidewalk"), p0, p1, side * sgn, inner, outer, walk_lift, walk_lift, s0, s1,
 						(inner + outer) * 0.5, Color(0, 0, 0, 0))
 					if skirt < 0.0:  # D-166 the slab's two edges go down into the ground: no gap under it
@@ -1407,10 +1757,20 @@ func _build_way(idx: int, w: Dictionary) -> bool:
 					_strip(st, p0, p1, side * sgn, half, curb_out, curb_top, curb_top, s0, s1, half, Color(0, 0, 0, 0))
 					_strip(st, p0, p1, side * sgn, curb_out, curb_out, curb_top, minf(skirt, 0.0), s0, s1, half, Color(0, 0, 0, 0))
 		var cb := _grid.cell_of(Vector3(b.x, 0, b.y))
-		if _cells.has(cb):
+		if _cells.has(cb) and not _at_deck(w.id, along + length, b) and not (w.kind == "service" and _lots.on(b)):  # D-221 no round end over a bridge joint
 			_cap(_street_st(cb, w.surface), b, side, half, lift, along + length)
 		along += length
 	return used
+
+
+# D-221 is this point of way `id`, `along` metres from its start, on a deck or at the end of any?
+func _at_deck(id: int, along: float, p: Vector2) -> bool:
+	if _decks == null:
+		return false
+	for d: Dictionary in _decks.all:
+		if p.distance_squared_to(d.at[0]) < 1.0 or p.distance_squared_to(d.at[-1]) < 1.0:
+			return true
+	return _decks.of(id, along) != null
 
 
 func _hash_segment(h: Dictionary, entry: Array, pad := 0.0) -> void:
@@ -1443,8 +1803,21 @@ func _crossing(p: Vector2, dir: Vector2, idx: int, reach: float) -> bool:
 	return false
 
 
+# D-222: is p on the carriageway of another street that runs the same way beside this one (what _crossing leaves out)?
+func _in_twin(p: Vector2, dir: Vector2, idx: int) -> bool:
+	var min_cos := cos(deg_to_rad(float(_streets.data.intersection_min_angle_deg)))
+	var g := Vector2i(floori(p.x / STREET_GRID), floori(p.y / STREET_GRID))
+	for e: Array in _street_hash.get(g, []) + _bridge_hash.get(g, []):
+		if e[0] == idx or absf(dir.dot(e[4])) <= min_cos:
+			continue
+		var u: float = (p - e[1]).dot(e[4])
+		if u > -0.5 and u < e[1].distance_to(e[2]) + 0.5 and absf((p - e[1]).cross(e[4])) < float(e[3]) - 0.1:
+			return true
+	return false
+
+
 func _street_st(c: Vector2i, surface: String) -> SurfaceTool:
-	var streets: Dictionary = _cells[c].streets
+	var streets: Dictionary = _cells[c].streets if _deck == null else _cells[c].bridges
 	if not streets.has(surface):
 		var st := SurfaceTool.new()
 		st.begin(Mesh.PRIMITIVE_TRIANGLES)
@@ -1459,7 +1832,8 @@ func _strip(st: SurfaceTool, p0: Vector2, p1: Vector2, side: Vector2, o0: float,
 	var corners := [[p0, o0, y0, s0], [p1, o0, y0, s1], [p1, o1, y1, s1], [p0, o1, y1, s0]]
 	var v: Array[Vector3] = []
 	for cn: Array in corners:
-		var p: Vector2 = cn[0] + side * float(cn[1])
+		var sd: Vector2 = side if _deck == null else _decks.mitre(_deck, cn[0], side)
+		var p: Vector2 = cn[0] + sd * float(cn[1])
 		v.append(_on_ground(p, cn[2]))
 	var n := (v[1] - v[0]).cross(v[3] - v[0]).normalized()
 	if absf(o1 - o0) > 0.001 and n.y < 0.0:
@@ -1479,6 +1853,8 @@ func _strip(st: SurfaceTool, p0: Vector2, p1: Vector2, side: Vector2, o0: float,
 
 
 func _on_ground(p: Vector2, lift: float) -> Vector3:
+	if _deck != null:  # D-221
+		return Vector3(p.x, _decks.height(_deck, p)[0] + lift, p.y)
 	return Vector3(p.x, _field.sample(p.x, p.y) + lift, p.y)
 
 
@@ -1554,6 +1930,43 @@ func _mostly_on_a_road(poly: PackedVector2Array) -> bool:
 	return on * 2 > poly.size()
 
 
+
+# D-224: does any part of this footprint stand on a carriageway (kerb included)?
+func _on_carriageway_poly(poly: PackedVector2Array) -> bool:
+	if _plan and _plan.over_poly(poly):  # D-227 under a bridge, in its ramp or bank
+		return true
+	for i in poly.size():
+		var a := poly[i]
+		var b := poly[(i + 1) % poly.size()]
+		var n := maxi(1, ceili(a.distance_to(b)))
+		for k in n:
+			if _on_carriageway(a.lerp(b, float(k) / n), 0.0):
+				return true
+	return _on_carriageway(_centre(poly), 0.0)
+
+
+# D-224: the footprint moved off the road by up to max_shift_m, else cut back along the road; empty when too little is left.
+func _off_carriageway(poly: PackedVector2Array) -> PackedVector2Array:
+	var c := _centre(poly)
+	for d: float in [1.0, 2.0, 3.0, 4.0, 5.0, 6.0]:
+		for k in 16:
+			var by := Vector2.from_angle(TAU * k / 16.0) * d
+			var moved := PackedVector2Array()
+			for p in poly:
+				moved.append(p + by)
+			if not _on_carriageway_poly(moved) and not _overlaps_built(moved, c):
+				return moved
+	return PackedVector2Array()
+
+
+# Would this footprint stand in another building of the sources (other than the one round `own`)?
+func _overlaps_built(poly: PackedVector2Array, own: Vector2) -> bool:
+	for i: int in _bld_hash.get(Vector2i(floori(own.x / STREET_GRID), floori(own.y / STREET_GRID)), []):
+		if not Geometry2D.intersect_polygons(poly, _houses[i][0]).is_empty():
+			return true
+	return false
+
+
 func _clear_of_buildings(p: Vector2, r: float) -> bool:
 	var pad := float(_veg.data.placement.clearance_building_m) + r
 	for i: int in _bld_hash.get(Vector2i(floori(p.x / STREET_GRID), floori(p.y / STREET_GRID)), []):
@@ -1576,9 +1989,18 @@ func _plant(kind: String, rng: RandomNumberGenerator, p: Vector2, yaw := NAN, cl
 		ignore_no_plant := false, scale_mult := 1.0) -> bool:
 	if _water.is_water(p) or not _in_map(p):
 		return false
+	for c in _craters:
+		if c.clears(p.x - c.map.x, p.y - c.map.y):
+			return false
+	if not _rail_line.clear(p, 1.5 if kind.begins_with("tree_") else 0.0):  # D-227
+		return false
 	for r in _no_plant if not ignore_no_plant else []:
 		if r.has_point(p):
 			return false
+	if not clutter and not ignore_no_plant and _lots.on(p):  # D-227 N: nothing grows out of a car park but what it brings itself
+		return false
+	if _plan and not ignore_no_plant and _plan.refuses(kind, p, clutter):  # D-227 nothing grows through a bridge
+		return false
 	var cell: Dictionary = _cells[_grid.cell_of(Vector3(p.x, 0, p.y))]
 	var b: VegetationBuilder = _clutter if clutter else _veg
 	var variant := rng.randi_range(0, int(b.kinds[kind].meshes.size()) - 1)
@@ -1651,7 +2073,7 @@ func _build_vegetation() -> int:
 	var sz: Array = nt.get("street_size_mult", [1.0, 1.0])
 	for idx in _ways.size():
 		var w: Dictionary = _ways[idx]
-		if not (bool(w.drivable) and _streets.has_sidewalks(w.kind)):
+		if w.has("bricks") or not (bool(w.drivable) and _streets.has_sidewalks(w.kind)):  # D-227 downtown has its own trees
 			continue
 		var off := float(w.half) + float(sw.parkway_m) * 0.5
 		var carried := rng.randf() * float(pl.street_tree_spacing_m)
@@ -1822,7 +2244,7 @@ func _on_map_clear(p: Vector2, r: float) -> bool:
 func _along_ways(kinds: Array, spacing: float, rng: RandomNumberGenerator, fn: Callable, alleys_only := false) -> void:
 	for idx in _ways.size():
 		var w: Dictionary = _ways[idx]
-		if not w.kind in kinds:
+		if w.has("bricks") or not w.kind in kinds:  # D-227 downtown: main_street_things.gd
 			continue
 		if w.kind == "service" and alleys_only and w.surface != _streets.data.default_surface.alley:
 			continue
@@ -1907,18 +2329,19 @@ func _build_clutter() -> int:
 			var n := rng.randi_range(int(pl.jam_cars[0]), int(pl.jam_cars[1]))
 			for i in n:
 				var context := "crashed" if i == 0 and rng.randf() < float(pl.jam_crash_chance) else "traffic"
-				var kind := _car_kind(rng, context)
-				var half_len := _car_length(kind) * 0.5
+				var half_len := CAR_LENGTH * 0.5
 				at += facing * half_len
 				if not _on_a_road(at) or not _on_map_clear(at, 1.0):
 					break
 				var skew := rng.randf_range(-0.6, 0.6) if context == "crashed" else rng.randf_range(-float(pl.jam_skew), float(pl.jam_skew))
-				if _car(rng, at, _yaw_z(facing) + skew, kind) and rng.randf() < float(pl.loot_traffic_chance):
+				if _car(rng, at, _yaw_z(facing) + skew, context) and rng.randf() < float(pl.loot_traffic_chance):
 					_loot_spot(at, _yaw_z(facing) + skew, "car_trunk", "Car Trunk", Vector3(2.3, 1.7, 4.9))
 				count[0] += 1
 				at += facing * (half_len + rng.randf_range(float(pl.jam_gap_m[0]), float(pl.jam_gap_m[1])) - 4.6)
 	_along_ways(pl.jam_kinds, float(pl.jam_spacing_m), rng, f5)
-	# Parking lots (D-116): stalls either side of every OSM parking aisle, part full.
+	# Car parks (D-116, D-227 N): between the lines of the lots; the aisles of the places that bring their own asphalt as before.
+	count[0] += _lots.cars(self, rng, float(pl.loot_parking_chance))
+	rng.seed = 6869
 	for w: Dictionary in _ways:
 		if w.get("service", "") != "parking_aisle":
 			continue
@@ -1936,9 +2359,9 @@ func _build_clutter() -> int:
 						continue
 					var out := dir.orthogonal() * side
 					var sp := a + dir * t + out * (float(w.half) + float(pl.parking_depth_m))
-					if _on_map_clear(sp, 1.0) and _clear_of_roads(sp, 0.3):
+					if _on_map_clear(sp, 1.0) and _clear_of_roads(sp, 0.3) and _own_asphalt(sp):
 						var yaw := _yaw_z(out * (1.0 if rng.randf() < 0.7 else -1.0)) + rng.randf_range(-0.08, 0.08)
-						if _car(rng, sp, yaw, _car_kind(rng, "parking")) and rng.randf() < float(pl.loot_parking_chance):
+						if _car(rng, sp, yaw, "parking") and rng.randf() < float(pl.loot_parking_chance):
 							_loot_spot(sp, yaw, "car_trunk", "Car Trunk", Vector3(2.3, 1.7, 4.9))
 						count[0] += 1
 				t += float(pl.parking_stall_m)
@@ -1993,8 +2416,8 @@ func _build_clutter() -> int:
 				var cp := edge + toward * float(pl.driveway_offset_m) + toward.orthogonal() * rng.randf_range(-2.5, 2.5)
 				var cy := _yaw_z(toward) + rng.randf_range(-0.08, 0.08) + (PI if rng.randf() < 0.5 else 0.0)
 				if _on_map_clear(cp, 1.2) and _clear_of_roads(cp, 2.6):
-					var sink := float(pl.driveway_flat_sink_m) if rng.randf() < float(pl.driveway_flat_chance) else 0.0
-					if _car(rng, cp, cy, _car_kind(rng, "driveway"), sink) and rng.randf() < float(pl.loot_car_chance):
+					var sink := rng.randf() < float(pl.driveway_flat_chance)
+					if _car(rng, cp, cy, "driveway", sink) and rng.randf() < float(pl.loot_car_chance):
 						_loot_spot(cp, cy, "car_trunk", "Car Trunk", Vector3(2.3, 1.7, 4.9))
 					count[0] += 1
 			if rng.randf() < float(pl.porch_loot_chance):
@@ -2020,9 +2443,18 @@ func _build_clutter() -> int:
 	return count[0]
 
 
+# D-227 N: is p on the asphalt a place (tools/places) brings along?
+func _own_asphalt(p: Vector2) -> bool:
+	if _place_lots.is_empty():
+		_place_lots = CarPads.place_lots()
+	return _place_lots.any(func(q: PackedVector2Array) -> bool: return Geometry2D.is_point_in_polygon(p, q))
+
+
 # Loot spot (D-056) at map point p: an invisible searchable box around a clutter prop, written into the cell as
 # LootSpots/L<n> with a stable container_id c<x>_<z>_<n>. Capped per cell (placement.loot_spots_per_cell_max).
 func _loot_spot(p: Vector2, yaw: float, table: String, label: String, size: Vector3) -> void:
+	if not _in_map(p):  # D-227 N: a story scene at the very edge of the part that is built
+		return
 	var cell: Dictionary = _cells[_grid.cell_of(Vector3(p.x, 0, p.y))]
 	if cell.loot.size() < int(_clutter.data.placement.loot_spots_per_cell_max):
 		cell.loot.append([table, label, _on_ground(p, -0.05), yaw, size])
@@ -2064,35 +2496,33 @@ func _add_loot_spots(c: Vector2i, root: Node3D, spots: Array) -> void:
 		holder.add_child(body)
 
 
+# D-225: the cell's cars, the same way reskin_cars.tscn does it in finished cells.
+func _plant_cars(root: Node3D, spots: Array) -> void:
+	if _car_planter == null:
+		_car_planter = CarPlanter.new(RoadLines.new())
+	_car_planter.paving = GroundTris.new()  # D-227 N: the wheels stand on the road, not in it
+	var paved := GroundTris.paving(root)
+	for k: String in paved:
+		_car_planter.paving.add(paved[k], k)
+	root.set_meta(CarReskin.SPOTS, spots)
+	root.set_meta(CarReskin.META, CarReskin.VERSION)
+	_car_planter.plant(root, spots)
+
+
 func _plant_clutter_free(rng: RandomNumberGenerator, kind: String, p: Vector2, yaw: float) -> void:
 	if _in_map(p) and (kind == "road_barrier" or not _on_carriageway(p, 0.3)):  # checkpoint barriers block the road on purpose
 		_plant(kind, rng, p, yaw, true)
 
 
-# A car of clutter kind `kind` (D-116: the Sketchfab vehicles + the covered car), sunk `sink` m (flat tyres).
-func _car(rng: RandomNumberGenerator, p: Vector2, yaw: float, kind: String, sink := 0.0) -> bool:
-	if not _in_map(p):
+# A spot for a car (D-225): place = "driveway" / "parking" / "traffic" / "crashed" / "lawn" / "story", flat = it has stood here long. CarPlanter keeps about half of
+# the spots and picks body, state, colour and wear when the cell is finished. A few in driveways are under a tarp (clutter kind covered_car).
+func _car(rng: RandomNumberGenerator, p: Vector2, yaw: float, place: String, flat := false) -> bool:
+	if not _in_map(p) or not _rail_line.clear(p, 1.0):
 		return false
-	return _plant(kind, rng, p, yaw, true, -0.05 - sink)
-
-
-# A weighted pick from placement.car_kinds[context] ("driveway", "parking", "traffic", "crashed").
-func _car_kind(rng: RandomNumberGenerator, context: String) -> String:
-	var weights: Dictionary = _clutter.data.placement.car_kinds[context]
-	var total := 0.0
-	for k: String in weights:
-		total += float(weights[k])
-	var r := rng.randf() * total
-	for k: String in weights:
-		r -= float(weights[k])
-		if r <= 0.0:
-			return k
-	return str(weights.keys()[0])
-
-
-# Length of a car kind in metres (its fit.length_m; 4.8 for anything without one).
-func _car_length(kind: String) -> float:
-	return float(_clutter.data.props.get(kind, {}).get("fit", {}).get("length_m", 4.8))
+	if place == "driveway" and rng.randf() < float(_clutter.data.placement.tarp_chance):
+		return rng.randf() < 0.5 and _plant("covered_car", rng, p, yaw, true, -0.05)
+	_cells[_grid.cell_of(Vector3(p.x, 0, p.y))].cars.append({"at": _on_ground(p, 0.0) + Vector3.UP * (_relay.road_over(p) if place in ["traffic", "crashed"] else 0.0), "yaw": yaw, "place": place, "flat": flat})
+	return true
 
 
 # [closest point, direction, half width, way index] on the nearest drivable non-alley street within max_d, or [].
@@ -2162,7 +2592,7 @@ func _finish_cell(c: Vector2i, world: Node3D) -> void:
 		root.add_child(bed)
 		_add_trimesh(bed, cell.bed_faces)
 	_water.add_cell(_grid.rect_of(c), root, cell.far_st)
-	if cell.b_count > 0 or not cell.b_faces.is_empty():  # D-159 a water tower / mast can stand alone
+	if cell.b_count > 0 or not cell.b_faces.is_empty() or not cell.house_faces.is_empty():  # D-159 a water tower / mast can stand alone
 		var buildings := StaticBody3D.new()
 		buildings.name = "Buildings"
 		root.add_child(buildings)
@@ -2171,19 +2601,33 @@ func _finish_cell(c: Vector2i, world: Node3D) -> void:
 		_add_mesh(buildings, "Roofs", cell.roof_st, _mats.roof)
 		if cell.has("skyline_st"):  # D-159 steeples, towers, silos
 			_add_mesh(buildings, "Skyline", cell.skyline_st, _mats.roof)
-		_add_trimesh(buildings, cell.b_faces)
+		_add_trimesh(buildings, cell.b_faces, "Kept")
+		_add_trimesh(buildings, cell.house_faces, "Houses")
 	var surfaces: Array = cell.streets.keys()
 	surfaces.sort()
 	for id: String in surfaces:
 		var st: SurfaceTool = cell.streets[id]
 		st.generate_tangents()
 		_add_mesh(root, "Street_" + id, st, _mats["street_" + id], false)
+	_relay.bridges(root, cell, _grid.rect_of(c), _mats)  # D-221
+	_tag_bridges(cell)
+	if _rails:  # D-227
+		_rails.sweep(cell)
 	_veg.build_cell(root, cell.veg)
 	_clutter.build_cell(root, cell.clutter)
 	_signs.build_cell(root, cell.signs)
+	if _rails:  # D-227
+		_rails.add_cell(root, _grid.rect_of(c))
 	_add_boundary(c, root)
 	root.add_child(cell.spawns)
 	_add_loot_spots(c, root, cell.loot)
+	OpenHouse.add(root, cell.open_houses, _mats.trim)  # D-224
+	root.set_meta(HouseSwap.META, HouseSwap.version)
+	root.set_meta("porch_steps", 1)  # the houses bring the ramps over their steps along
+	_relay.onto_decks(root)  # D-221
+	root.set_meta(RoadRelay.META, RoadRelay.VERSION)  # built on the level bed: relay_roads must not lift it again
+	_plant_cars(root, cell.cars)  # D-225
+	_relay.far_bridges(cell.far_st, _grid.rect_of(c))  # D-227
 	var far: Node3D = cell.far_root
 	var mi := MeshInstance3D.new()
 	mi.name = "Shell"
@@ -2201,6 +2645,21 @@ func _finish_cell(c: Vector2i, world: Node3D) -> void:
 	world.add_child(root)  # in the tree so the navmesh parser sees global transforms
 
 
+# D-227: names, warnings, marks and rust on the piers, abutments and ramp walls, with the pictures of wall_art.json.
+func _tag_bridges(cell: Dictionary) -> void:
+	for w: Array in _relay.bridge_walls:
+		var key := Vector2(w[0].x, w[0].z)
+		var roll := BuildingLooks.rand01(key, 227)
+		var kind := "tag" if roll < 0.42 else ("mark" if roll < 0.52 else ("warn" if roll < 0.62 else ("mural" if roll > 0.93 and w[3] > 3.6 and w[4] > 7.0 else "")))
+		if kind != "":
+			var size: float = minf({"tag": 2.6, "mark": 1.1, "warn": 2.3, "mural": 7.0}[kind], (w[3] - 0.3) / float(_wall_art.data.kinds[kind].aspect))
+			var along: float = (BuildingLooks.rand01(key, 228) - 0.5) * maxf(w[4] - size, 0.0)
+			var up: float = 0.0 if kind == "mural" else minf(0.0, 1.5 - w[3] * 0.5)
+			_wall_art._decal(cell, kind, key, w[0] + w[1] * along + Vector3.UP * up, w[1], w[2], 229, size)
+		if w[3] > 2.6 and BuildingLooks.rand01(key, 230) < 0.7:
+			_wall_art._decal(cell, "rust", key, w[0] + w[1] * (BuildingLooks.rand01(key, 231) - 0.5) * maxf(w[4] - 1.0, 0.0) + Vector3.UP * (w[3] * 0.5 - 1.3), w[1], w[2], 232)
+
+
 # The drawn parts of a cell's generated buildings, except the flat roofs (they share "Roofs" with tractors and car spills).
 func _building_meshes(cell: Dictionary) -> Array[MeshInstance3D]:
 	var holder := Node3D.new()
@@ -2214,9 +2673,13 @@ func _building_meshes(cell: Dictionary) -> Array[MeshInstance3D]:
 		cell.pitched_st.generate_tangents()
 		_add_mesh(holder, "PitchedRoofs", cell.pitched_st, _mats.pitched_roof)
 	var vis := float(_looks.data.details.detail_visible_m)
+	for i in 4:  # D-224
+		(cell.fine_st[i] as SurfaceTool).index()
+		_add_mesh(holder, "Fine%d" % i, cell.fine_st[i], _mats.trim, true, float(_looks.data.details.fine_visible_m))
 	(cell.trim_st as SurfaceTool).index()  # D-218 a third less memory; the order of the triangles stays (porch_steps.gd)
-	_add_mesh(holder, "Trim", cell.trim_st, _mats.trim, true, vis)
+	_add_mesh(holder, "Trim", cell.trim_st, _mats.trim)  # D-224 windows and doors: as far as the cell itself
 	_add_mesh(holder, "Boards", cell.boards_st, _mats.boards, false, vis)
+	_add_mesh(holder, "FlatRoofs", cell.roof_st if houses_only else cell.flat_st, _mats.roof)
 	var out: Array[MeshInstance3D] = []
 	for mi in holder.get_children():
 		holder.remove_child(mi)
@@ -2252,7 +2715,7 @@ func _add_boundary(c: Vector2i, root: Node3D) -> void:
 		body.add_child(shape)
 
 
-func _bake_navigation(world: Node3D, batch: Array[Vector2i]) -> int:
+static func nav_template() -> NavigationMesh:
 	var template := NavigationMesh.new()
 	template.cell_size = 0.25
 	template.cell_height = 0.25
@@ -2262,8 +2725,22 @@ func _bake_navigation(world: Node3D, batch: Array[Vector2i]) -> int:
 	template.geometry_parsed_geometry_type = NavigationMesh.PARSED_GEOMETRY_STATIC_COLLIDERS
 	template.geometry_source_geometry_mode = NavigationMesh.SOURCE_GEOMETRY_ROOT_NODE_CHILDREN
 	template.geometry_collision_mask = 0xFFFFFFFF & ~(BED_LAYER | WaterBuilder.SURFACE_LAYER | 8)  # no paths through water; loot spots (layer 4 only) are walk-through
+	return template
+
+
+# D-224 C: ground as rough as the bomb crater gives thousands of tiny polygons; no islands on its walls and a coarser fit (NavStep walks by the ground itself).
+static func nav_rough(nm: NavigationMesh) -> void:
+	nm.region_min_size = 6.0
+	nm.detail_sample_distance = 12.0
+	nm.detail_sample_max_error = 3.0
+
+
+func _bake_navigation(world: Node3D, batch: Array[Vector2i]) -> int:
+	var template := nav_template()
 	var source := NavigationMeshSourceGeometryData3D.new()
+	var maps := NavFaces.take_out(world)  # D-224 C: the crater's height map has empty corners the parser would choke on
 	NavigationServer3D.parse_source_geometry_data(template, source, world)
+	NavFaces.add(source, maps)
 	var total := 0
 	var done := 0
 	for c: Vector2i in batch:
@@ -2274,6 +2751,8 @@ func _bake_navigation(world: Node3D, batch: Array[Vector2i]) -> int:
 		nm.edge_max_error = 1.0  # Godot: tile-aligned borders need <= 1.0
 		nm.filter_baking_aabb = AABB(Vector3(r.position.x - NAV_BORDER, -200.0, r.position.y - NAV_BORDER),
 			Vector3(r.size.x + NAV_BORDER * 2.0, 400.0, r.size.y + NAV_BORDER * 2.0))
+		if _far_holes.any(func(h: Rect2) -> bool: return h.intersects(r)):
+			nav_rough(nm)
 		NavigationServer3D.bake_from_source_geometry_data(nm, source)
 		var region := NavigationRegion3D.new()
 		region.name = "Navigation"
@@ -2408,7 +2887,7 @@ func _add_mesh(parent: Node, node_name: String, st: SurfaceTool, mat: Material, 
 	parent.add_child(mi)
 
 
-func _add_trimesh(body: StaticBody3D, faces: PackedVector3Array) -> void:
+func _add_trimesh(body: StaticBody3D, faces: PackedVector3Array, called := "") -> void:
 	if faces.is_empty():
 		return
 	var shape := CollisionShape3D.new()
@@ -2416,6 +2895,8 @@ func _add_trimesh(body: StaticBody3D, faces: PackedVector3Array) -> void:
 	concave.backface_collision = true
 	concave.set_faces(faces)
 	shape.shape = concave
+	if called != "":
+		shape.name = called
 	body.add_child(shape)
 
 

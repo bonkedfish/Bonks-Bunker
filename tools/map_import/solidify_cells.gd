@@ -11,6 +11,8 @@ const SolidGround := preload("res://tools/map_import/solid_ground.gd")
 const GroundTris := preload("res://tools/map_import/ground_tris.gd")
 const PorchSteps := preload("res://tools/map_import/porch_steps.gd")
 
+static var keep_old := true   # false: relay_roads.gd kept the cells already (<cells>_before_roads)
+
 var _dir := ""
 var _keep := ""
 var _paving := {}   # Vector2i -> GroundTris.paving() of cells near the one being done
@@ -31,8 +33,9 @@ func _ready() -> void:
 			_dir = a.trim_prefix("--dir=")
 			ResourceLoader.set_abort_on_missing_resources(false)
 	_keep = _dir + "_before_solid"
-	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(_keep))
-	FileAccess.open(_keep + "/.gdignore", FileAccess.WRITE).close()  # not scanned, imported or exported
+	if keep_old:
+		DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(_keep))
+		FileAccess.open(_keep + "/.gdignore", FileAccess.WRITE).close()  # not scanned, imported or exported
 	var grid := CellGrid.from_config(cfg)
 	var todo: Array[Vector2i] = []
 	for f in DirAccess.get_files_at(_dir):
@@ -66,7 +69,7 @@ func _ready() -> void:
 		var stairs := maxi(0, PorchSteps.apply(cell, around))
 		var ms := Time.get_ticks_msec() - t
 		var size0 := _size(path)
-		var err := _replace(cell, c, not ground_done)
+		var err := _replace(cell, c, not ground_done and keep_old)
 		cell.free()
 		if err != "":
 			n.failed += 1

@@ -23,3 +23,16 @@ static func exit_point(p: Vector2, rect: Rect2, buffer: float, margin := 5.0) ->
 	if m == d_top:
 		return Vector2(p.x, r.position.y - margin)
 	return Vector2(p.x, r.end.y + margin)
+
+
+static func in_any(p: Vector2, rects: Array) -> bool:  # D-227
+	for r: Rect2 in rects:
+		if r.has_point(p):
+			return true
+	return false
+
+
+# The nearest point `margin` metres inside a rect.
+static func into(p: Vector2, r: Rect2, margin := 3.0) -> Vector2:
+	var q := r.grow(-margin)
+	return Vector2(clampf(p.x, q.position.x, q.end.x), clampf(p.y, q.position.y, q.end.y))

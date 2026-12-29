@@ -1,0 +1,15 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/car.gdshader" id="1_phat7"]
+[ext_resource type="Texture2D" path="res://assets/textures/w_leather/arm.jpg" id="2_e8ct2"]
+[ext_resource type="Texture2D" path="res://assets/cars/letters.png" id="3_8rugu"]
+[ext_resource type="Texture2D" path="res://assets/textures/w_mask/mask.png" id="4_7uwp6"]
+[ext_resource type="Texture2D" path="res://assets/bikes/tread.png" id="5_bwoxy"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_phat7")
+shader_parameter/mask = ExtResource("4_7uwp6")
+shader_parameter/leather = ExtResource("2_e8ct2")
+shader_parameter/tread = ExtResource("5_bwoxy")
+shader_parameter/letters = ExtResource("3_8rugu")

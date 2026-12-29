@@ -142,7 +142,7 @@ func _build(bc: Node, rng: RandomNumberGenerator, sc: Dictionary, frame: Array) 
 		if pc.has("prop"):
 			bc._plant(str(pc.prop), rng, at, yaw, true, 0.0)
 		elif pc.has("car"):
-			bc._car(rng, at, yaw, bc._car_kind(rng, str(pc.car)))
+			bc._car(rng, at, yaw, str(pc.car))
 		elif pc.has("decal"):
 			bc._decals._add(bc, rng, str(pc.decal), at, yaw)
 		elif pc.has("trail"):

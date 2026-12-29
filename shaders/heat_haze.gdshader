@@ -11,7 +11,7 @@ void vertex() {
 	// cylindrical billboard: keep world up, turn to face the camera
 	vec3 centre = MODEL_MATRIX[3].xyz;
 	vec3 to_cam = CAMERA_POSITION_WORLD - centre;
-	vec3 right = normalize(cross(vec3(0.0, 1.0, 0.0), to_cam));
+	vec3 right = normalize(cross(vec3(0.0, 1.0, 0.0), to_cam) + vec3(1e-5, 0.0, 0.0));
 	float sx = length(MODEL_MATRIX[0].xyz);
 	float sy = length(MODEL_MATRIX[1].xyz);
 	vec3 world = centre + right * VERTEX.x * sx + vec3(0.0, 1.0, 0.0) * VERTEX.y * sy;

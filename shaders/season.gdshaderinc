@@ -20,6 +20,15 @@ float season_hash(vec3 p) {
 	return fract((p.x + p.y) * p.z);
 }
 
+// Smooth noise 0..1 in the world, for surfaces that have none of their own.
+float season_noise(vec3 p) {
+	vec3 i = floor(p);
+	vec3 f = fract(p);
+	f = f * f * (3.0 - 2.0 * f);
+	return mix(mix(mix(season_hash(i), season_hash(i + vec3(1, 0, 0)), f.x), mix(season_hash(i + vec3(0, 1, 0)), season_hash(i + vec3(1, 1, 0)), f.x), f.y),
+		mix(mix(season_hash(i + vec3(0, 0, 1)), season_hash(i + vec3(1, 0, 1)), f.x), mix(season_hash(i + vec3(0, 1, 1)), season_hash(i + vec3(1, 1, 1)), f.x), f.y), f.z);
+}
+
 // How "leafy green" a vertex colour is (0 for bark, buildings, grey stone).
 float season_green(vec3 c) {
 	return clamp((c.g - max(c.r, c.b)) * 8.0 + 0.2 * step(0.02, c.g - c.b), 0.0, 1.0);
@@ -49,6 +58,10 @@ vec3 season_snow(vec3 col, float up, float n) {
 	return mix(col, snow_color, clamp(cover, 0.0, 1.0));
 }
 
+// D-224: under about 0.6 (snow or ash out of the weather, not a whole winter) it lies in patches that grow together, instead of an even veil.
 float season_snow_cover(float up, float n) {
-	return clamp(snow * smoothstep(0.45, 0.8, up) * smoothstep(0.0, 0.35, snow + n * 0.5 - 0.25), 0.0, 1.0);
+	float flat_up = smoothstep(0.45, 0.8, up);
+	float full = snow * smoothstep(0.0, 0.35, snow + n * 0.5 - 0.25);
+	float thin = smoothstep(0.66 - snow * 0.8, 0.92 - snow * 0.8, n) * min(snow * 6.0, 0.9);
+	return clamp(mix(thin, full, smoothstep(0.55, 0.8, snow)) * flat_up, 0.0, 1.0);
 }

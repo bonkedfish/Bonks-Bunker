@@ -196,6 +196,9 @@
 			"heal": 25.0
 		}
 	},
+	"yield_heart": {"name": "Something Still Warm", "category": "junk", "weight": 3.0, "value": 600.0},
+	"trinitite_shard": {"name": "Green Glass", "category": "junk", "weight": 0.4, "value": 25.0},
+	"revolver_halflife": {"name": "Half-Life", "category": "weapon", "weight": 2.8, "value": 3500.0, "fixed_rarity": "unique"},
 	"painkillers": {
 		"name": "Painkillers",
 		"category": "aid",
@@ -204,6 +207,31 @@
 		"use": {
 			"seconds": 1.0,
 			"heal": 15.0
+		}
+	},
+	"key_isolation": {"name": "Isolation Key Card", "category": "quest", "weight": 0.0, "value": 0.0},
+	"lot_sheet": {"name": "Lot 7 Batch Sheet", "category": "quest", "weight": 0.0, "value": 0.0},
+	"trauma_kit": {"name": "Trauma Kit", "category": "aid", "weight": 0.6, "value": 90.0, "use": {"seconds": 4.0, "heal": 80.0}},
+	"adrenaline_pen": {"name": "Adrenaline Pen", "category": "aid", "weight": 0.1, "value": 70.0, "use": {"seconds": 0.8, "heal": 10.0, "effect": "adrenaline"}},
+	"pudding_cup": {"name": "Hospital Pudding", "category": "food", "weight": 0.2, "value": 6.0, "use": {"seconds": 1.2, "food": 18.0}},
+	"ward_tomato": {"name": "Incubator Tomato", "category": "food", "weight": 0.2, "value": 14.0, "use": {"seconds": 1.0, "food": 15.0, "heal": 8.0}},
+	"helmet_flux": {"name": "Flux's Hood", "category": "armor", "weight": 2.5, "value": 1900.0, "fixed_rarity": "unique"},
+	"diploma": {"name": "Certificate of Completion", "category": "junk", "weight": 0.1, "value": 60.0},
+	"hammer_final_grade": {"name": "The Final Grade", "category": "weapon", "weight": 4.0, "value": 2500.0, "fixed_rarity": "unique"},
+	"axe_second_opinion": {"name": "Second Opinion", "category": "weapon", "weight": 4.0, "value": 2400.0, "fixed_rarity": "unique"},
+	"bat_dnd": {"name": "Do Not Disturb", "category": "weapon", "weight": 3.0, "value": 2600.0, "fixed_rarity": "unique"},
+	"iron_seven": {"name": "Seven Iron", "category": "weapon", "weight": 1.6, "value": 60.0},
+	"driver_handicap": {"name": "The Handicap", "category": "weapon", "weight": 1.8, "value": 2800.0, "fixed_rarity": "unique"},
+	"iodine_tablets": {
+		"name": "Iodine Tablets",
+		"category": "aid",
+		"weight": 0.1,
+		"value": 30.0,
+		"use": {
+			"seconds": 1.5,
+			"cures": {
+				"radiation": 2.5
+			}
 		}
 	},
 	"canned_beans": {
@@ -906,5 +934,56 @@
 		"category": "gear",
 		"weight": 0.17,
 		"value": 95.0
-	}
+	},
+	"runza_cold": {
+		"name": "Cold Runza",
+		"category": "food",
+		"weight": 0.3,
+		"value": 7.0,
+		"use": {
+			"seconds": 2.5,
+			"food": 45.0
+		}
+	},
+	"movie_popcorn": {
+		"name": "Popcorn, Bathtub Size",
+		"category": "food",
+		"weight": 0.3,
+		"value": 4.0,
+		"use": {
+			"seconds": 3.0,
+			"food": 22.0
+		}
+	},
+	"key_armoury": {
+		"name": "Armoury Key",
+		"category": "quest",
+		"weight": 0.0,
+		"value": 0.0
+	},
+	"key_pharmacy": {
+		"name": "Pharmacy Cage Key",
+		"category": "quest",
+		"weight": 0.0,
+		"value": 0.0
+	},
+	"key_projection": {
+		"name": "Projection Room Key",
+		"category": "quest",
+		"weight": 0.0,
+		"value": 0.0
+	},
+	"key_site3": {"name": "Clean Room Card, Fairfield 407", "category": "quest", "weight": 0.0, "value": 0.0},
+	"key_crowne": {"name": "Night Manager's Card, Crowne Floor 5", "category": "quest", "weight": 0.0, "value": 0.0},
+	"guest_pass": {"name": "Guest Pass, Kearney Country Club", "category": "quest", "weight": 0.0, "value": 0.0},
+	"key_kcc_dues": {"name": "Key to the Dues", "category": "quest", "weight": 0.0, "value": 0.0},
+	"hole_in_one_ball": {"name": "Walter's Hole-in-One Ball", "category": "junk", "weight": 0.05, "value": 380.0},
+	"club_silver_cup": {"name": "Silver Cup, Somebody Else's Name", "category": "junk", "weight": 0.9, "value": 34.0},
+	"club_blazer_button": {"name": "Gold Blazer Button", "category": "junk", "weight": 0.02, "value": 9.0},
+	"brass_bell": {"name": "Brass Desk Bell (Still Rings)", "category": "junk", "weight": 0.6, "value": 420.0},
+	"champion_belt": {"name": "The Belt", "category": "armor", "weight": 3.0, "value": 1900.0, "fixed_rarity": "unique"},
+	"soda_green_river": {"name": "Green River", "category": "food", "weight": 0.4, "value": 8.0, "use": {"seconds": 1.5, "water": 26.0, "heal": 4.0}},
+	"donut_dozen": {"name": "Box of Old Donuts", "category": "food", "weight": 0.6, "value": 9.0, "use": {"seconds": 2.5, "food": 34.0}},
+	"coffee_real": {"name": "Real Coffee", "category": "food", "weight": 0.3, "value": 24.0, "use": {"seconds": 2.0, "water": 14.0, "heal": 14.0}},
+	"chest_apron": {"name": "Roaster's Apron", "category": "armor", "weight": 3.0, "value": 95.0}
 }

@@ -1,6 +1,19 @@
 {
 	"note": "Raider barks (D-060/D-062): subtitles from raider bodies (bark_prefix raider_ / copperhead_) and Bonk's lines when the party reaches the downtown bars. Placeholder text: edit freely.",
 	"barks": {
+		"fighter_new_guy_aggro": ["Is there, like, a signal?", "My mom thinks I'm at the library."],
+		"fighter_new_guy_death": ["Okay. Okay. That's the floor."],
+		"fighter_corn_dog_aggro": ["They call me Corn Dog. I did not pick it.", "Mustard or no mustard?"],
+		"fighter_corn_dog_death": ["...no mustard..."],
+		"fighter_pastor_aggro": ["Brother, I forgive you. In advance.", "Turn the other one. I'll wait."],
+		"fighter_pastor_death": ["Amen. Ow. Amen."],
+		"fighter_mother_aggro": ["Hands where I can hit them.", "I have been up since four. Come here."],
+		"fighter_mother_death": ["...somebody check on the twins..."],
+		"fighter_big_row_aggro": ["You're about knee-high.", "I seen hail scarier than you."],
+		"fighter_big_row_death": ["Timber."],
+		"fighter_accountant_aggro": ["Let us go through your figures.", "This will be itemised."],
+		"fighter_accountant_enrage": ["I see. We are rounding up."],
+		"fighter_accountant_death": ["...that... does not... balance."],
 		"raider_aggro": [
 			"Fresh meat on the bricks!",
 			"Toll's everything you're carrying.",

@@ -74,13 +74,7 @@ func _ready() -> void:
 		_flicker_base = _flicker.light_energy
 	if _stage:
 		_stage_base = _stage.light_energy
-	for m: String in ["Mesh_bulbs", "Mesh_stampede"]:
-		var mi := lm.get_node_or_null(m) as MeshInstance3D
-		if mi and mi.material_override is ShaderMaterial:
-			if m == "Mesh_bulbs":
-				_bulbs.append(mi.material_override)
-			else:
-				_herd = mi.material_override
+	looks_shown()
 	for i in 2:  # the slot hospital's patients: dark
 		var o := lm.get_node_or_null("OutOfOrder_%d" % i)
 		if o:
@@ -93,6 +87,19 @@ func _ready() -> void:
 	for s: Dictionary in _c.shots:
 		_shot_in.append(_rng.randf_range(s.every_s[0], s.every_s[1]))
 	_set_on(false)
+
+
+# D-221 also called by LandmarkLooks when the hall's meshes have (again) been loaded.
+func looks_shown() -> void:
+	_bulbs.clear()
+	_herd = null
+	for m: String in ["Mesh_bulbs", "Mesh_stampede"]:
+		var mi := get_parent().get_node_or_null(m) as MeshInstance3D
+		if mi and mi.material_override is ShaderMaterial:
+			if m == "Mesh_bulbs":
+				_bulbs.append(mi.material_override)
+			else:
+				_herd = mi.material_override
 
 
 func _process(delta: float) -> void:

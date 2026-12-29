@@ -6,6 +6,7 @@
 //   grime road dirt in splotches, more low down and on the knees (D-164)
 //   blood dark red stains, splashed on the front of the body (D-164)
 //   tear  dark slits / holes in the cloth (D-164)
+//   glow  a sick green light in the skin of the dead in a radiation storm (D-224, WeatherDead)
 // Splotch shapes come from noise on the model-space position, so they stay put on the body as it moves.
 // Depends on: nothing.
 shader_type spatial;
@@ -17,6 +18,7 @@ instance uniform float grime = 0.0;
 instance uniform float blood = 0.0;
 instance uniform float tear = 0.0;
 instance uniform float body_h = 1.8;
+instance uniform float glow = 0.0;
 uniform vec3 dust_color : source_color = vec3(0.62, 0.52, 0.38);
 uniform vec3 grime_color : source_color = vec3(0.2, 0.17, 0.13);
 uniform vec3 blood_color : source_color = vec3(0.28, 0.03, 0.02);
@@ -64,5 +66,12 @@ void fragment() {
 		ROUGHNESS = 1.0;
 		SPECULAR = 0.1;
 		ALPHA = a;
+	}
+	if (glow > 0.0) {  // brightest at the rim and in veins
+		float rim = pow(1.0 - abs(dot(NORMAL, VIEW)), 2.0);
+		float vein = smoothstep(0.1, 0.0, abs(n3(v_p * 11.0 + 5.0) - 0.5));
+		float g = glow * (0.03 + rim * 0.16 + vein * 0.12);
+		EMISSION = vec3(0.16, 1.0, 0.3) * g;
+		ALPHA = max(ALPHA, clamp(g * 1.5, 0.0, 0.4));
 	}
 }

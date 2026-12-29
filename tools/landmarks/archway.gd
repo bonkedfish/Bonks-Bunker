@@ -153,7 +153,11 @@ static func _tower(k: LandmarkKit, tw: Dictionary, tz: float, toward: float, sta
 	k.block(Vector3(-hw - 0.35, y1 - 0.6, z_lo - 0.35), Vector3(hw + 0.35, y1, z_hi + 0.35), "stone")
 	k.block(Vector3(-hw + t, room_top, z_lo + t), Vector3(hw - t, room_top + 0.2, z_hi - t), "plaster")
 	for y: float in [deck_y - 0.2, 15.2]:   # D-218 string courses, tall windows between brick piers
-		k.block(Vector3(-hw - 0.10, y, z_lo - 0.10), Vector3(hw + 0.10, y + 0.32, z_hi + 0.10), "stone", false)
+		# D-221 four bands round the outside: one slab through the tower hung over the stairs as a floor you walk through
+		k.block(Vector3(-hw - 0.10, y, z_lo - 0.10), Vector3(hw + 0.10, y + 0.32, z_lo), "stone", false)
+		k.block(Vector3(-hw - 0.10, y, z_hi), Vector3(hw + 0.10, y + 0.32, z_hi + 0.10), "stone", false)
+		k.block(Vector3(-hw - 0.10, y, z_lo), Vector3(-hw, y + 0.32, z_hi), "stone", false)
+		k.block(Vector3(hw, y, z_lo), Vector3(hw + 0.10, y + 0.32, z_hi), "stone", false)
 	for s: float in [-1.0, 1.0]:
 		for i in 3:
 			var wx := Transform3D(Basis(Vector3.UP, PI * 0.5), Vector3(s * (hw + 0.02), 10.4, tz - 3.4 + i * 3.4))

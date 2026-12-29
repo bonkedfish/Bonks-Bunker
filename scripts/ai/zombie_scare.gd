@@ -3,10 +3,10 @@
 #   All peers: traits come from ScareRules.roles(net_style seed), so everyone agrees on who is a crawler or a
 #     stumbler without sending more than one int. apply_look() sets the animator up (stumble walk, crawl clips,
 #     legs hidden) and the hit-capsule height.
-#   Host: host_step() runs before the zombie moves and returns a speed multiplier (0 = stand still and face the
+#   The PC that runs the zombie (D-221): run_step() runs before the zombie moves and returns a speed multiplier (0 = stand still and face the
 #     target): the spotting scream + sprint (and the call that pulls in others nearby), lurkers waiting against a
 #     wall until you're close, night stalkers that freeze while watched and creep while not, feigners lying down
-#     and getting back up. chase_point() sends flankers to your side when others are chasing you too.
+#     and getting back up (host_pose(), always the host). chase_point() sends flankers to your side when others are chasing you too.
 # Depends on: ScareRules, ZombieBrain, DataLoader, data/tuning/scare.json, DayNight (group "daynight").
 class_name ZombieScare
 extends RefCounted
@@ -18,7 +18,8 @@ enum Pose { NORMAL, DOWN, RISE }
 
 static var tuning: Dictionary = {}
 static var roles_off := false  # tests that need plain zombies switch every trait off
-static var _chasers: Dictionary = {}  # target instance id -> [frame, count this frame, count last frame]
+const CHASE_FRAMES := 8  # D-227 far ones think only every 2nd or 4th tick: whoever chased within these counts
+static var _chasers: Dictionary = {}  # target instance id -> [frame of the last count, how many, {chaser id: frame}]
 
 var roles: Dictionary = {}
 var _id := ""
@@ -27,6 +28,7 @@ var lurk_face := Vector3.ZERO
 var _scream_left := 0.0
 var _sprint_left := 0.0
 var _scream_cd := 0.0
+var _scream_ms := -1000000  # host: when it last screamed on another PC's word
 var _engaged := false
 var _stalk_time := 0.0
 var _pose_left := 0.0
@@ -88,6 +90,7 @@ func host_activate(z) -> void:
 	_scream_left = 0.0
 	_sprint_left = 0.0
 	_scream_cd = 0.0
+	_scream_ms = -1000000
 	_engaged = false
 	_stalk_time = 0.0
 	_pose_left = 0.0
@@ -115,25 +118,50 @@ func host_activate(z) -> void:
 		z._set_destination(z._home, true)
 
 
-# Host, each physics step (after the brain ticked). Returns the speed multiplier for this step.
-func host_step(z, delta: float, target_ok: bool, target_dist: float) -> float:
-	_scream_cd = maxf(_scream_cd - delta, 0.0)
+# Host, each physics step, whoever runs the body (D-221): a feigner lying there gets back up.
+func host_pose(z, delta: float) -> void:
 	match z.net_pose:
 		Pose.DOWN:
-			z.brain.reset()
 			_pose_left -= delta
 			if _pose_left <= 0.0:
 				_pose_left = float(tuning.feign.rise_s)
 				z.net_pose = Pose.RISE
-			return 0.0
 		Pose.RISE:
-			z.brain.reset()
 			_pose_left -= delta
 			if _pose_left <= 0.0:
 				z.net_pose = Pose.NORMAL
 				z.health.current = z.health.max_health * float(tuning.feign.revive_fraction)
 				z.hear(z._last_seen if z._last_seen != Vector3.ZERO else z.global_position)
-			return 0.0
+
+
+# D-221: this PC runs the body from now on.
+func take_over(lurks: bool, face: Vector3) -> void:
+	lurking = lurks
+	lurk_face = face
+	_scream_left = 0.0
+	_sprint_left = 0.0
+	_engaged = true  # it has screamed already, or it will on the next chase
+	_stalk_time = 0.0
+
+
+# Host: a runner says this one screams; not more often than it could.
+func host_may_scream() -> bool:
+	var now := Time.get_ticks_msec()
+	if now - _scream_ms < float(tuning.scream.cooldown_s) * 750.0:
+		return false
+	_scream_ms = now
+	return true
+
+
+# The PC that runs it, each physics step (after the brain ticked). Returns the speed multiplier for this step.
+func run_step(z, delta: float, target_ok: bool, target_dist: float) -> float:
+	_scream_cd = maxf(_scream_cd - delta, 0.0)
+	if z.net_pose != Pose.NORMAL:
+		z.brain.reset()
+		_scream_left = 0.0
+		_sprint_left = 0.0
+		lurking = false
+		return 0.0
 	var chasing: bool = z.brain.state == ZombieBrain.State.CHASE or z.brain.state == ZombieBrain.State.ATTACK
 	if _scream_left > 0.0:
 		_scream_left -= delta
@@ -162,7 +190,10 @@ func host_step(z, delta: float, target_ok: bool, target_dist: float) -> float:
 		if bool(roles.get("screamer", false)) and _scream_cd <= 0.0 and target_dist > float(tuning.scream.min_distance_m):
 			_scream_cd = float(tuning.scream.cooldown_s)
 			_scream_left = float(tuning.scream.seconds)
-			z.host_scream()
+			if z.multiplayer.is_server():
+				z.host_scream()
+			else:
+				z._net.claim(z, "scream", z._target)
 			return 0.0
 	if _sprint_left > 0.0:
 		_sprint_left -= delta
@@ -190,15 +221,18 @@ func chase_point(z, target: Node3D, target_dist: float) -> Vector3:
 	var key := target.get_instance_id()
 	var frame := Engine.get_physics_frames()
 	if not _chasers.has(key):
-		_chasers[key] = [frame, 0, 0]
+		_chasers[key] = [-CHASE_FRAMES, 0, {}]
 	var e: Array = _chasers[key]
-	if int(e[0]) != frame:  # new physics frame: last frame's count becomes the one we read
-		e[2] = e[1]
-		e[1] = 0
+	var who: Dictionary = e[2]
+	who[z.get_instance_id()] = frame
+	if absi(frame - int(e[0])) >= CHASE_FRAMES:
+		for id: int in who.keys():
+			if absi(frame - int(who[id])) > CHASE_FRAMES:
+				who.erase(id)
 		e[0] = frame
-	e[1] = int(e[1]) + 1
+		e[1] = who.size()
 	var f: Dictionary = tuning.flank
-	if bool(roles.get("flanker", false)) and int(e[2]) >= int(f.min_chasers) and target_dist > float(f.until_m):
+	if bool(roles.get("flanker", false)) and int(e[1]) >= int(f.min_chasers) and target_dist > float(f.until_m):
 		_flank_in -= z.get_physics_process_delta_time()
 		if _flank_in <= 0.0:  # re-aim twice a second, so the path isn't recomputed every step
 			_flank_in = 0.5

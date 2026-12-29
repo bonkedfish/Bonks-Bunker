@@ -107,6 +107,25 @@ static func _finish(src: Material, mi: MeshInstance3D, s: int, def: Dictionary) 
 	return m
 
 
+# What apply() will read for this model (LookFiles).
+static func files(model: Node, def: Dictionary) -> Array:
+	var out := []
+	for mi: MeshInstance3D in model.find_children("*", "MeshInstance3D", true, false):
+		if mi.mesh == null or mi.skin == null:
+			continue
+		for s in mi.mesh.get_surface_count():
+			var src := mi.get_active_material(s) as BaseMaterial3D
+			out.append(TABLE_DIR + table_key(def, mi, s) + ".res")
+			if src and src.albedo_texture:
+				var dir := src.albedo_texture.resource_path.get_base_dir()
+				var file := _tex_file(src.albedo_texture)
+				out.append(dir.path_join(str((data().get("normals", {}) as Dictionary).get(file, file.replace("_diffuse", "_normal")))))
+				var rule := _rule(str(mi.name), file)
+				if rule.has("gloss"):
+					out.append(dir.path_join(str(rule.gloss)))
+	return out
+
+
 static func _from_plain(src: BaseMaterial3D, rule: Dictionary, tint: Array) -> ShaderMaterial:
 	var m := ShaderMaterial.new()
 	var hair := str(rule.kind) == "hair"
@@ -135,7 +154,7 @@ static func _from_plain(src: BaseMaterial3D, rule: Dictionary, tint: Array) -> S
 	if rule.has("gloss") and src.albedo_texture:
 		var g := src.albedo_texture.resource_path.get_base_dir().path_join(str(rule.gloss))
 		if ResourceLoader.exists(g):
-			m.set_shader_parameter("gloss_tex", load(g))
+			m.set_shader_parameter("gloss_tex", LookFiles.fetch(g))
 	if src.transparency != BaseMaterial3D.TRANSPARENCY_DISABLED:
 		m.set_shader_parameter("alpha_cut", float(rule.get("alpha_cut", 0.4)))
 	return m
@@ -149,7 +168,7 @@ static func normal_beside(tex: Texture2D) -> Texture2D:
 	var file := _tex_file(tex)
 	var want := str(names.get(file, file.replace("_diffuse", "_normal")))
 	var p := tex.resource_path.get_base_dir().path_join(want)
-	return load(p) as Texture2D if want != file and ResourceLoader.exists(p) else null
+	return LookFiles.fetch(p) as Texture2D if want != file and ResourceLoader.exists(p) else null
 
 
 static func _rule(mesh_name: String, file: String) -> Dictionary:
@@ -190,7 +209,7 @@ static func table_key(def: Dictionary, mi: MeshInstance3D, s: int) -> String:
 static func set_table(m: ShaderMaterial, key: String) -> bool:
 	if not _tables.has(key):
 		var p := TABLE_DIR + key + ".res"
-		_tables[key] = load(p) if ResourceLoader.exists(p) else null
+		_tables[key] = LookFiles.fetch(p) if ResourceLoader.exists(p) else null
 		if _tables[key] == null and OS.is_debug_build():
 			print("CharacterShading: no occlusion table %s (run tests/bake_char_ao)" % key)
 	m.set_shader_parameter("cs_baked", _tables[key] != null)

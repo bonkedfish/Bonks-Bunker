@@ -3,7 +3,9 @@
 # Sound effects / Ambience volume sliders (D-077): applied while dragging, saved by Sfx when the panel closes.
 # "Show performance stats" (the bottom-right debug readout, same as F3): saved by the DebugOverlay.
 # D-208: "Camera bob when walking" (HeadBob, saved in user://settings.cfg) and "Change key bindings..." (KeybindPanel).
+# D-221: "Dark box behind text" (CaptionBox strength).
 # D-216: Music volume; "Reduce flashing lights" (FlashSetting).
+# D-221 F: "Keep it smooth" (SmoothGuard), "Graphics driver" (RenderDriver, exported Windows game only), "Open crash notes" (SessionNote, once there is one).
 # Doesn't pause (co-op). Leaves Esc alone while the inventory, a loot window or a dialogue choice is open.
 # Builds its controls in code. Group "settings_menu". Depends on: Graphics autoload, groups
 # "inventory_ui", "loot_ui", "subtitles", "debug_overlay"; Main's menu ($UI/Menu, read through the parent); Sfx autoload.
@@ -50,6 +52,14 @@ func _ready() -> void:
 	_gpu.add_theme_font_size_override("font_size", 12)
 	_gpu.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	box.add_child(_gpu)
+	if Graphics.guard:  # D-221 F
+		var smooth := CheckButton.new()
+		smooth.text = "Keep it smooth (softer picture when slow)"
+		smooth.button_pressed = Graphics.guard.enabled()
+		smooth.toggled.connect(Graphics.guard.set_enabled)
+		box.add_child(smooth)
+	if RenderDriver.can_change():
+		_driver_choice(box)
 	_sfx = _volume_slider(box, "Sound effects", "SFX")
 	_amb = _volume_slider(box, "Ambience", "Ambience")
 	_music = _volume_slider(box, "Music", "Music")  # D-216 L
@@ -67,10 +77,26 @@ func _ready() -> void:
 	calm.button_pressed = FlashSetting.reduced()
 	calm.toggled.connect(func(on: bool) -> void: FlashSetting.set_reduced(on))
 	box.add_child(calm)
+	var cap_label := Label.new()  # D-221
+	cap_label.text = "Dark box behind text"
+	box.add_child(cap_label)
+	var cap := HSlider.new()
+	cap.min_value = 0.0
+	cap.max_value = 1.0
+	cap.step = 0.05
+	cap.value = CaptionBox.strength()
+	cap.value_changed.connect(func(v: float) -> void: CaptionBox.set_strength(v, false))
+	cap.drag_ended.connect(func(_c: bool) -> void: CaptionBox.set_strength(cap.value))
+	box.add_child(cap)
 	var keys := Button.new()  # D-208 rebind keys
 	keys.text = "Change key bindings..."
 	keys.pressed.connect(_open_keys)
 	box.add_child(keys)
+	if not SessionNote.crash_notes().is_empty():  # D-221 F
+		var notes := Button.new()
+		notes.text = "Open crash notes..."
+		notes.pressed.connect(func() -> void: OS.shell_open(ProjectSettings.globalize_path(SessionNote.DIR)))
+		box.add_child(notes)
 	var resume := Button.new()
 	resume.text = "Back"
 	resume.pressed.connect(close)
@@ -108,6 +134,24 @@ func _refresh() -> void:
 		_graphics.add_item(t)
 	_graphics.select(maxi(CHOICES.find(Graphics.choice), 0))
 	_gpu.text = "GPU: %s   now: %s" % [Graphics.adapter_name, Graphics.tier.capitalize()]
+
+
+# D-221 F Vulkan or Direct3D 12, from the next start on.
+func _driver_choice(box: VBoxContainer) -> void:
+	var row := HBoxContainer.new()
+	var label := Label.new()
+	label.text = "Graphics driver"
+	label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	row.add_child(label)
+	var pick := OptionButton.new()
+	for d: String in RenderDriver.CHOICES:
+		pick.add_item(RenderDriver.NAMES[d])
+	pick.select(RenderDriver.CHOICES.find(RenderDriver.choice()))
+	pick.item_selected.connect(func(i: int) -> void:
+		RenderDriver.set_choice(RenderDriver.CHOICES[i])
+		label.text = "Graphics driver" if RenderDriver.CHOICES[i] == RenderDriver.used() else "Graphics driver (at the next start)")
+	row.add_child(pick)
+	box.add_child(row)
 
 
 func _volume_slider(box: VBoxContainer, text: String, bus: String) -> HSlider:
@@ -154,7 +198,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _other_ui_wants_esc() -> bool:
-	for group in ["inventory_ui", "loot_ui"]:
+	for group in ["inventory_ui", "loot_ui", "shop_ui"]:
 		var ui := get_tree().get_first_node_in_group(group)
 		if ui and ui.visible:
 			return true

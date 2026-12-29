@@ -19,6 +19,7 @@
 		["^ppl_skin_m_colin", {"sss": 0.05}],
 		["^ppl_gear", {"cs_sat_knee": 0.9, "cs_sat_slope": 0.8, "cs_lum_knee": 0.45, "cs_lum_slope": 0.5, "cs_dust": 0.12, "cs_soil": 0.06, "cs_fade": 0.05, "cs_fuzz_amount": 0.1, "specular": 0.5}],
 		["^ppl_cas", {"cs_sat_knee": 0.75, "cs_sat_slope": 0.6, "cs_lum_knee": 0.36, "cs_lum_slope": 0.5, "cs_dust": 0.03, "cs_soil": 0.03, "cs_fade": 0.03}],
+		["^ppl_vnd", {"cs_sat_knee": 0.75, "cs_sat_slope": 0.6, "cs_lum_knee": 0.34, "cs_lum_slope": 0.5, "cs_dust": 0.16, "cs_soil": 0.08}],
 		["^ppl_ev", {"cs_sat_knee": 0.75, "cs_sat_slope": 0.6, "cs_lum_knee": 0.34, "cs_lum_slope": 0.5, "cs_dust": 0.2, "cs_soil": 0.08}]
 	],
 	"surfaces": [

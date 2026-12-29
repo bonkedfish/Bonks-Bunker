@@ -1,6 +1,6 @@
 # VegetationBuilder — scatters instanced props for the map importer (D-043, D-044): vegetation from
 # data/art/vegetation.json and street clutter from data/art/clutter.json (one builder per data file).
-# Makes the shared assets once into out_dir: generated TreeMesh / CarMesh variants and reduced-LOD copies of the
+# Makes the shared assets once into out_dir: generated TreeMesh variants and reduced-LOD copies of the
 # approved Poly Haven models (whole glTF meshes as variants, or "nodes" regexes merging parts of a modular set into
 # one prop), alpha-scissor materials. Then for each cell turns a list of placements into MultiMeshInstance3D nodes
 # per kind/variant and block_m block (so visibility ranges cull per block) plus one StaticBody3D of simple colliders.
@@ -10,12 +10,10 @@
 # (it used to be 3 m for everything - stumps had an invisible column that stopped players and discs).
 # Species and plants (D-098): "species" become kinds tree_<id> (trunk colliders unless a
 # bush), "plants" become kinds by id (PlantMesh: tall grass, wildflowers, reeds; no collision, no shadows).
-# Vehicles (D-116): a prop with "fit" {length_m, flip} is turned so its long side runs along +Z (flip = turn it
-# round so the front faces +Z), scaled to that length, centred and stood on y = 0 - downloaded models come in
-# every unit and orientation. Its LODs are regenerated after (the other props keep the one reduced lod_ratio mesh).
+# Cars (D-225) are not clutter: car_planter.gd plants them.
 # Trees, bushes, stumps, fallen wood (D-219): the grown meshes of assets/nature/trees/, planted with their three distances by TreePlanter
 # (same as reskin_trees.tscn does in finished cells); this builder only places them and makes their colliders.
-# Depends on: DataLoader, TreePlanter, TreeReskin, PlantMesh, CarMesh, imported glTFs under models_dir.
+# Depends on: DataLoader, TreePlanter, TreeReskin, PlantMesh, imported glTFs under models_dir.
 class_name VegetationBuilder
 extends RefCounted
 
@@ -30,6 +28,22 @@ var rust: Dictionary = {}  # D-138 decay.json "rust", set by build_cells before 
 var _rust_mats := {}  # original material -> its vertex-colour copy
 
 
+static var stand_ins := false  # D-227 tests in a copy without the downloaded models: a small box stands for each missing one
+
+
+static func _load_model(path: String, names: Array) -> Node:
+	if ResourceLoader.exists(path) or not stand_ins:
+		return (load(path) as PackedScene).instantiate()
+	var root := Node3D.new()
+	for n: String in (names if not names.is_empty() else ["a", "b", "c", "d"]):
+		var mi := MeshInstance3D.new()
+		mi.name = n.replace("^", "").replace("$", "").replace(".*", "")
+		mi.mesh = BoxMesh.new()
+		mi.mesh.size = Vector3.ONE * 0.05
+		root.add_child(mi)
+	return root
+
+
 func _init(data_path := DATA_PATH, node_name := "Vegetation") -> void:
 	holder_name = node_name
 	data = DataLoader.load_json(data_path)
@@ -39,7 +53,7 @@ func _init(data_path := DATA_PATH, node_name := "Vegetation") -> void:
 			return
 	for id: String in data.props:
 		var path := "%s/%s" % [data.models_dir, data.props[id].gltf]
-		if not ResourceLoader.exists(path):
+		if not ResourceLoader.exists(path) and not stand_ins:
 			error = "model %s not imported - run tools/assets/fetch_models.tscn, then open the editor once" % path
 			return
 
@@ -56,11 +70,9 @@ func make_assets() -> void:
 		_tree_kinds()
 	if data.has("plants"):
 		_make_plants(dir, vc_mat)
-	if data.has("cars"):
-		_make_cars(dir, vc_mat)
 	for id: String in data.props:
 		var p: Dictionary = data.props[id]
-		var root := (load("%s/%s" % [data.models_dir, p.gltf]) as PackedScene).instantiate()
+		var root := _load_model("%s/%s" % [data.models_dir, p.gltf], p.get("nodes", []))
 		var found: Array = []
 		_find_meshes(root, found)
 		var meshes: Array = []
@@ -80,18 +92,10 @@ func make_assets() -> void:
 		else:
 			for i in mini(int(p.get("variants", 1)), found.size()):
 				meshes.append(_merged([found[i]], root, float(p.lod_ratio)))
-		if id.begins_with("car_") and data.has("vehicle_wear"):  # D-163 worn copies: faded, dirty, dented, smashed glass
-			var wrng := RandomNumberGenerator.new()
-			wrng.seed = id.hash() + 163
-			var base_n := meshes.size()
-			for k in int(data.vehicle_wear.variants):
-				meshes.append(VehicleWear.worn(meshes[k % base_n], wrng, data.vehicle_wear, _rust_mats))
 		var rust_amount := DecayMesh.rust_amount(rust, id) if not rust.is_empty() else -1.0
 		for i in meshes.size():
 			if rust_amount > 0.0:  # D-138: before the fit, which rebuilds the LODs
 				meshes[i] = DecayMesh.rusted(meshes[i], rust_amount, rust, id.hash() + i, _rust_mats)
-			if p.has("fit"):
-				meshes[i] = _fit(meshes[i], p.fit)
 			ResourceSaver.save(meshes[i], "%s/%s_%d.res" % [dir, id, i], ResourceSaver.FLAG_CHANGE_PATH)
 		root.free()
 		kinds[id] = {"meshes": meshes, "visible_m": float(p.visible_m), "shadows": bool(p.shadows),
@@ -140,25 +144,6 @@ func _make_plants(dir: String, _vc_mat: Material) -> void:
 			"collide_box": [], "collide": ""}
 
 
-# One kind "car" whose variants are every body type x paint (burned ones included), generated by CarMesh.
-func _make_cars(dir: String, mat: Material) -> void:
-	var c: Dictionary = data.cars
-	var rng := RandomNumberGenerator.new()
-	rng.seed = 1977
-	var meshes: Array = []
-	var paints: Array = c.paints
-	for body: String in c.bodies:
-		for i in int(c.variants_per_body):
-			var burned := i == int(c.variants_per_body) - 1 and bool(c.burned_last)
-			var paint := _color(paints[rng.randi_range(0, paints.size() - 1)])
-			var m := CarMesh.build(rng, body, paint, burned, float(c.rust))
-			m.surface_set_material(0, mat)
-			ResourceSaver.save(m, "%s/car_%s_%d.res" % [dir, body, i], ResourceSaver.FLAG_CHANGE_PATH)
-			meshes.append(m)
-	kinds["car"] = {"meshes": meshes, "visible_m": float(c.visible_m), "shadows": true,
-		"collide_radius": 0.0, "collide_box": [], "collide": "box"}
-
-
 # How a tree kind shows in the far shell (build_cells._far_tree): "round", "cone", "bare", or "" (bushes, plants:
 # nothing far away).
 func far_style(kind: String) -> String:
@@ -181,7 +166,7 @@ func scale_range(kind: String) -> Vector2:
 		return Vector2(float(data.plants[kind].height_m[0]), float(data.plants[kind].height_m[1]))
 	if kind.begins_with("tree_"):
 		return Vector2(float(data.trees.height_m[0]), float(data.trees.height_m[1]))
-	if kind == "car" or not data.props.has(kind):  # D-138 generated decay kinds have no props entry
+	if not data.props.has(kind):  # D-138 generated decay kinds have no props entry
 		return Vector2.ONE
 	var s: Array = data.props[kind].scale
 	return Vector2(float(s[0]), float(s[1]))
@@ -370,29 +355,6 @@ func _merged(parts: Array, root: Node, ratio: float) -> ArrayMesh:
 	return out
 
 
-# A copy of `mesh` turned long side along +Z (+ 180 degrees if fit.flip), scaled to fit.length_m long, centred
-# on x/z and with its lowest point at y = 0. Normals and tangents turn with it.
-func _fit(mesh: ArrayMesh, fit: Dictionary) -> ArrayMesh:
-	var box := mesh.get_aabb()
-	var basis := Basis.IDENTITY
-	if box.size.x > box.size.z:
-		basis = Basis(Vector3.UP, PI * 0.5)
-	if bool(fit.get("flip", false)):
-		basis = Basis(Vector3.UP, PI) * basis
-	var length := maxf(box.size.x, box.size.z)
-	var s := float(fit.length_m) / maxf(length, 0.001)
-	var c := box.get_center()
-	var xf := Transform3D(basis.scaled(Vector3.ONE * s), Vector3.ZERO) * Transform3D(Basis.IDENTITY, Vector3(-c.x, -box.position.y, -c.z))
-	var im := ImporterMesh.new()  # fresh LODs, so far cars cost a fraction of near ones
-	for i in mesh.get_surface_count():
-		var st := SurfaceTool.new()
-		st.begin(Mesh.PRIMITIVE_TRIANGLES)
-		st.append_from(mesh, i, xf)
-		im.add_surface(Mesh.PRIMITIVE_TRIANGLES, st.commit_to_arrays(), [], {}, mesh.surface_get_material(i))
-	im.generate_lods(60.0, 25.0, [])
-	return im.get_mesh()
-
-
 # The surface's arrays with the imported LOD index buffer closest to ratio x the full index count.
 func _lod_arrays(src: Mesh, s: int, ratio: float) -> Array:
 	var arrays := src.surface_get_arrays(s)
@@ -430,7 +392,3 @@ func _u16(bytes: PackedByteArray) -> PackedInt32Array:
 	for i in out.size():
 		out[i] = bytes.decode_u16(i * 2)
 	return out
-
-
-func _color(c: Array) -> Color:
-	return Color(float(c[0]), float(c[1]), float(c[2]))

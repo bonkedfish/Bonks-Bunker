@@ -74,11 +74,11 @@ func _ready() -> void:
 		_labels.append(l)
 	var streamer := get_tree().get_first_node_in_group("world_streamer")
 	if streamer and streamer.has_signal("cell_loaded"):
-		streamer.cell_loaded.connect(func(_c: Vector2i) -> void: _snap.call_deferred())
+		streamer.cell_loaded.connect(func(c: Vector2i) -> void: _snap.call_deferred(streamer.grid.rect_of(c)))  # D-221 F only what stands there
 	_snap.call_deferred()
 
 
-func _snap() -> void:
+func _snap(only := Rect2()) -> void:
 	if not is_inside_tree() or _todo.is_empty():
 		return
 	var space := get_world_3d().direct_space_state
@@ -87,6 +87,8 @@ func _snap() -> void:
 		var t := _todo[i]
 		var xz: Vector2 = flags[t.y] if t.x == 0 else (Vector2(signs[t.y][0], signs[t.y][1]) if t.x == 1 else Vector2(bits[t.y][1], bits[t.y][2]))
 		var top := global_transform * Vector3(xz.x, 60.0, xz.y)
+		if only.has_area() and not only.grow(1.0).has_point(Vector2(top.x, top.z)):
+			continue
 		var hit := _ground(space, top, skip)
 		if hit.is_empty():
 			continue

@@ -2,15 +2,20 @@
 # always up, about view_m across. Shows landmark / bar markers, teammates, Bonk and a diamond per tracked quest
 # objective (pinned to the edge when it's off the map), teammates in their own colour with their name (D-092), your disc golf basket and tee pad during a round (D-076), street names
 # (upright, from the map meta, D-070), plus a north tick. Hidden when you have no body or a
-# full-screen window (map, quest book, inventory, pause) is open. Redraws 20x a second. Presentation only.
+# full-screen window (map, quest book, inventory, pause) is open. Redraws 20x a second while you move or turn, 4x while you
+# stand (D-221); street names near you are picked out only every NEAR_STEP metres. Presentation only.
 # Depends on: world/generated/map/world_map.json (+ texture), MapPlaces + Discoveries (D-208: discovered places only), MapIcons (D-211), Player (groups "local_player", "players"), Bonk
 # (group "bonk"), QuestBookUI (group "quest_book"), QuestDirector (group "quests"), QuestRules, DiscGolfDirector (group "disc_golf").
 extends Control
+
+var away := false  # D-226 a futsal match has its own radar (Hud)
 
 const META_PATH := "res://world/generated/map/world_map.json"
 const SIZE := 150.0  # D-202: 40% smaller (was 210); D-207 a bit bigger again (was 126)
 const VIEW_M := 480.0          # metres across the minimap (D-207 zoomed out, was 360)
 const REDRAW_SECONDS := 0.05
+const IDLE_SECONDS := 0.25
+const NEAR_STEP := 40.0
 const COVERING := ["world_map_ui", "quest_book", "inventory_ui", "pause_menu", "crafting_ui"]
 
 var _meta: Dictionary = {}
@@ -21,6 +26,10 @@ var _font: Font
 var _redraw := 0.0
 var _border := StyleBoxFlat.new()
 var _me: Node3D
+var _near: Array = []          # D-221 streets in reach: [name, x, z, turn, half width of the name in px]
+var _near_at := Vector2.INF
+var _drawn_at := Vector3.INF
+var _drawn_yaw := INF
 
 
 func _ready() -> void:
@@ -48,14 +57,30 @@ func _process(delta: float) -> void:
 	for g: String in COVERING:
 		var n := get_tree().get_first_node_in_group(g) as CanvasItem
 		show_it = show_it and not (n and n.visible)
+	show_it = show_it and not away
 	if visible != show_it:
 		visible = show_it
 	if not visible:
 		return
 	_redraw -= delta
-	if _redraw <= 0.0:
-		_redraw = REDRAW_SECONDS
+	if _redraw > IDLE_SECONDS - REDRAW_SECONDS:
+		return  # drawn less than REDRAW_SECONDS ago
+	if _redraw <= 0.0 or absf(_me.rotation.y - _drawn_yaw) > 0.004 or _me.global_position.distance_squared_to(_drawn_at) > 0.04:
+		_redraw = IDLE_SECONDS
+		_drawn_at = _me.global_position
+		_drawn_yaw = _me.rotation.y
 		queue_redraw()
+
+
+# D-221 the street names that can be on the map from here, with their widths: the full list is thousands long.
+func _pick_streets(at: Vector2) -> void:
+	_near_at = at
+	_near.clear()
+	var reach := VIEW_M * 0.75 + NEAR_STEP
+	for st: Array in _meta.get("streets", []):
+		if absf(float(st[1]) - at.x) <= reach and absf(float(st[2]) - at.y) <= reach:
+			_near.append([str(st[0]), float(st[1]), float(st[2]), float(st[3]),
+				_font.get_string_size(str(st[0]), HORIZONTAL_ALIGNMENT_LEFT, -1, 8).x * 0.5])
 
 
 func _draw() -> void:
@@ -71,20 +96,17 @@ func _draw() -> void:
 	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 	# Street names along the streets, kept upright (D-070).
 	var inner_rect := Rect2(Vector2.ZERO, size).grow(-7.0)
-	var reach := VIEW_M * 0.75
-	for st: Array in _meta.get("streets", []):
-		var sx := float(st[1])
-		var sz := float(st[2])
-		if absf(sx - _me.global_position.x) > reach or absf(sz - _me.global_position.z) > reach:
-			continue
-		var sp := _screen(Vector3(sx, 0.0, sz), c, yaw)
+	var here := Vector2(_me.global_position.x, _me.global_position.z)
+	if here.distance_to(_near_at) > NEAR_STEP:
+		_pick_streets(here)
+	for st: Array in _near:
+		var sp := _screen(Vector3(st[1], 0.0, st[2]), c, yaw)
 		if not inner_rect.has_point(sp):
 			continue
-		var ang := wrapf(float(st[3]) + yaw, -PI * 0.5, PI * 0.5)
-		var w := _font.get_string_size(str(st[0]), HORIZONTAL_ALIGNMENT_LEFT, -1, 8).x
+		var ang := wrapf(st[3] + yaw, -PI * 0.5, PI * 0.5)
 		draw_set_transform(sp, ang, Vector2.ONE)
-		draw_string_outline(_font, Vector2(-w * 0.5, 3.5), str(st[0]), HORIZONTAL_ALIGNMENT_LEFT, -1, 8, 2, Color(0, 0, 0, 0.8))
-		draw_string(_font, Vector2(-w * 0.5, 3.5), str(st[0]), HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color(0.92, 0.9, 0.82))
+		draw_string_outline(_font, Vector2(-st[4], 3.5), st[0], HORIZONTAL_ALIGNMENT_LEFT, -1, 8, 2, Color(0, 0, 0, 0.8))
+		draw_string(_font, Vector2(-st[4], 3.5), st[0], HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color(0.92, 0.9, 0.82))
 	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 	# Landmark and point-of-interest markers that are on the map.
 	var disc := get_tree().get_first_node_in_group("discoveries")

@@ -25,9 +25,13 @@ func _ready() -> void:
 	var changed := 0
 	var failed := 0
 	var links := 0
+	var seen := 0
 	for f in DirAccess.get_files_at(_dir):
 		if not f.ends_with(".scn") or not f.begins_with(prefix):
 			continue
+		seen += 1
+		if seen % 4 == 0:  # let the renderer free what was loaded: 500 cells in one frame crashed it (D-226)
+			await get_tree().process_frame
 		var path := _dir + "/" + f
 		var size0 := _size(path)
 		before += size0

@@ -35,6 +35,7 @@ var _t := 0.0
 
 
 func _ready() -> void:
+	add_to_group("fx")
 	c = DataLoader.load_json(DATA_PATH)
 	if c.is_empty():
 		set_process(false)
@@ -102,6 +103,14 @@ func _process(delta: float) -> void:
 				break
 
 
+# D-224: is a fire burning within `m` of this point (near this PC's camera: the only ones it knows)?
+func fire_near(at: Vector3, m: float) -> bool:
+	for s: Array in _fire_spots:
+		if (s[0] as Vector3).distance_squared_to(at) < m * m:
+			return true
+	return false
+
+
 func _gather(eye: Vector3) -> void:
 	if _streamer == null:
 		_streamer = get_tree().get_first_node_in_group("world_streamer")
@@ -120,16 +129,33 @@ func _gather(eye: Vector3) -> void:
 					_fire_spots.append([p, "burn"])
 				elif s[0] == "drip" and p.distance_to(eye) < float(c.drip.reach_m):
 					_drip_spots.append(p)
-		for g: Node in cell.find_children("barrel_*", "MultiMeshInstance3D", true, false):
-			_from_mm(g as MultiMeshInstance3D, eye, fr, float(c.barrel_lit_chance), true)
-		for g: Node in cell.find_children("manhole_*", "MultiMeshInstance3D", true, false):
-			_from_mm(g as MultiMeshInstance3D, eye, float(c.steam.reach_m), float(c.manhole_steam_chance), false)
+		for m: MultiMeshInstance3D in _groups_of(cell):
+			if str(m.name).begins_with("barrel_"):
+				_from_mm(m, eye, fr, float(c.barrel_lit_chance), true)
+			else:
+				_from_mm(m, eye, float(c.steam.reach_m), float(c.manhole_steam_chance), false)
+
+
+# D-221 F a cell's barrels and manholes, looked for once (4-6 ms twice a second before). Clutter is put in with the cell and doesn't change.
+func _groups_of(cell: Node) -> Array:
+	if not cell.has_meta("fx_groups"):
+		var found := []
+		var clutter := cell.get_node_or_null("Clutter")
+		for m: Node in clutter.get_children() if clutter else cell.find_children("*", "MultiMeshInstance3D", true, false):
+			if m is MultiMeshInstance3D and (str(m.name).begins_with("barrel_") or str(m.name).begins_with("manhole_")):
+				found.append(m)
+		if clutter == null:
+			return found
+		cell.set_meta("fx_groups", found)
+	return (cell.get_meta("fx_groups") as Array).filter(func(m: Variant) -> bool: return is_instance_valid(m))
 
 
 func _from_mm(mmi: MultiMeshInstance3D, eye: Vector3, reach: float, chance: float, fire: bool) -> void:
 	var mm := mmi.multimesh
+	if not MeshPlaces.known(mm):  # D-227 looked at again in a moment
+		return
 	for i in mm.instance_count:
-		var xf := mmi.global_transform * mm.get_instance_transform(i)
+		var xf := mmi.global_transform * MeshPlaces.at(mm, i)
 		var p := xf.origin
 		if p.distance_to(eye) > reach or _hash01(p) > chance:
 			continue

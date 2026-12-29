@@ -6,6 +6,7 @@
 shader_type spatial;
 render_mode cull_disabled;
 
+#include "res://shaders/season.gdshaderinc"
 #include "res://shaders/house_common.gdshaderinc"
 
 uniform sampler2D albedo_tex : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
@@ -83,8 +84,16 @@ void fragment() {
 	float green = smoothstep(0.52, 0.72, big * 0.7 + hc_noise(UV * 6.0) * 0.4) * shady * moss * (kind == 3 ? 0.3 : 1.0);
 	alb = mix(alb, moss_color * (0.6 + lum), green * 0.85);
 	alb *= mix(1.0, 0.72, wetness);
+	rough = mix(rough, rough * 0.65, wetness);
+	if (snow > 0.0) {  // D-224 snow and ash lie on it here (was a second pass over the whole roof); it slides off steep and warm parts first
+		float sc = season_snow_cover(clamp(normalize(world_n).y + 0.12, 0.0, 1.0), big * 0.6 + hc_noise(world_p.xz * 5.3) * 0.25 + smoothstep(0.0, 3.0, UV.y) * 0.18);
+		alb = mix(alb, snow_color, sc);
+		rough = mix(rough, 0.75, sc);
+		metal *= 1.0 - sc;
+		nrm = mix(nrm, vec3(0.5, 0.5, 1.0), sc * 0.6);
+	}
 	ALBEDO = alb;
-	ROUGHNESS = mix(rough, rough * 0.65, wetness);
+	ROUGHNESS = rough;
 	METALLIC = metal;
 	NORMAL_MAP = nrm;
 }

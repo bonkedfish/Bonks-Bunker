@@ -1,0 +1,768 @@
+{
+	"barks": {
+		"ven_roz_idle": [
+			"Nine mil, forty-four, twelve gauge! Every round counted twice!",
+			"No refunds. No returns. Definitely no test fires.",
+			"If it jams, you were holding it wrong. If it doesn't, you're welcome.",
+			"Buy two boxes, get a look of mild approval.",
+			"I can hear you fine. Louder.",
+			"Raiders get the raider price. It's a different kind of transaction."
+		],
+		"ven_roz_greet": [
+			"You look under-armed. Come here.",
+			"Kettler's Lead Exchange. Hands where I can see them, caps where I can count them.",
+			"Oh good, a customer with all their fingers."
+		],
+		"ven_roz_busy": [
+			"One at a time. That's how you load 'em and that's how I serve 'em.",
+			"WHAT? Wait your turn!"
+		],
+		"ven_mai_idle": [
+			"Hot beans! Clean bandages! Never the other way round!",
+			"Drink water. I'm not asking.",
+			"If it's glowing, don't eat it. If it's humming, REALLY don't eat it.",
+			"Walk, don't run! ...Unless something's chasing you. Then run.",
+			"Ice pack fixes everything. I have no ice. Moving on.",
+			"Wash your hands! With what, I don't care!"
+		],
+		"ven_mai_greet": [
+			"Sit. Let me look at that. ...Which one? ALL of it.",
+			"Hello, hello! Have you eaten today? Don't lie to a nurse.",
+			"You're limping. You're bleeding. You're a customer!"
+		],
+		"ven_mai_busy": [
+			"I have one pair of hands and they're washed. Wait.",
+			"Take a number. The number is two."
+		],
+		"ven_lamar_idle": [
+			"Kevlar! Leather! Denim with reinforced dignity!",
+			"I can let that out for you. I can also take the bullet holes in.",
+			"You can't choose the apocalypse. You CAN choose the jacket.",
+			"Sir. SIR. That is a trash bag.",
+			"Black goes with everything. So does blood, thankfully.",
+			"Measure twice, get bitten never."
+		],
+		"ven_lamar_greet": [
+			"Oh, no. Who did this to you? You dressed YOURSELF?",
+			"Whitlock and Nobody, Fine Tailoring. I'm Whitlock.",
+			"Arms out. ...Forty-two regular. And mostly dried mud."
+		],
+		"ven_lamar_busy": [
+			"Patience. One does not rush a hem.",
+			"I am with a client. I realize how that sounds out here."
+		],
+		"ven_jo_idle": [
+			"Gas! Scrap! Parts! Parts of parts!",
+			"It's not junk, it's pre-assembled!",
+			"If it rolls, I'll fix it. If it doesn't, I'll add wheels.",
+			"Don't touch that. Or that. That one's fine. No it isn't.",
+			"Who needs a car battery? You do. You just don't know it yet.",
+			"Bring me your broken, your bent, your weird noises."
+		],
+		"ven_jo_greet": [
+			"Hey! Is that thing leaking or is that you?",
+			"Vance Used Everything. If I don't have it, it wasn't bolted down properly.",
+			"Whoa, whoa, park it in neutral. What d'you need?"
+		],
+		"ven_jo_busy": [
+			"Hang on, I got a spring under tension here. Seriously. Don't breathe.",
+			"Gimme a sec, I'm elbow deep."
+		],
+		"ven_quill_idle": [
+			"Curiosities! Relics! A duck of uncertain rubber!",
+			"One legendary object daily! Its legend is included in the price!",
+			"Everything here has a story. Most of them end badly.",
+			"That gnome blinks. I have the paperwork.",
+			"Please don't feed the exhibits.",
+			"Office hours are now. Office hours are always."
+		],
+		"ven_quill_greet": [
+			"Ah! A student! No? A buyer! Even better, they do the reading.",
+			"Welcome to the Cabinet of Reasonable Prices. I decide what's reasonable.",
+			"Closer, closer. It only bites administrators."
+		],
+		"ven_quill_busy": [
+			"One moment, I am losing an argument with a mannequin.",
+			"Take a seat. That chair is also for sale."
+		],
+		"ven_dutch_idle": [
+			"Three-oh-eight! Five-five-six! Jerky! That's the food groups!",
+			"Season's open. On everything. Forever.",
+			"You shoulda seen the one I missed.",
+			"Quiet. ...No, nothing. Thought I heard a buck.",
+			"Bait's in the green bucket. Lunch is in the blue bucket. I think.",
+			"Seventeen point buck, right over there. Every year. Never got him."
+		],
+		"ven_dutch_greet": [
+			"Well hey there. You hunt, or do you just get hunted?",
+			"Dutch's Bait, Bullets and Regret. We're outta bait.",
+			"Easy, easy, walk slow. You'll spook the customers."
+		],
+		"ven_dutch_busy": [
+			"Hold on now, I'm in the middle of a story.",
+			"Shhh. I'll get to ya."
+		]
+	},
+	"trees": {
+		"ven_roz_talk": {
+			"start": "start",
+			"nodes": {
+				"start": {
+					"speaker": "Roz",
+					"text": "Kettler's Lead Exchange. We exchange lead. Usually I give it to you and you give it to somebody else.",
+					"choices": [
+						{
+							"text": "Let's trade.",
+							"next": "trade"
+						},
+						{
+							"text": "Did you always sell guns?",
+							"next": "q0"
+						},
+						{
+							"text": "Isn't it dangerous downtown?",
+							"next": "q1"
+						},
+						{
+							"text": "Any advice?",
+							"next": "q2"
+						},
+						{
+							"text": "See you around.",
+							"next": "bye"
+						}
+					]
+				},
+				"menu": {
+					"speaker": "Roz",
+					"text": "Still here? I charge by the box, not by the hour.",
+					"choices": [
+						{
+							"text": "Let's trade.",
+							"next": "trade"
+						},
+						{
+							"text": "Did you always sell guns?",
+							"next": "q0"
+						},
+						{
+							"text": "Isn't it dangerous downtown?",
+							"next": "q1"
+						},
+						{
+							"text": "Any advice?",
+							"next": "q2"
+						},
+						{
+							"text": "See you around.",
+							"next": "bye"
+						}
+					]
+				},
+				"trade": {
+					"speaker": "Roz",
+					"text": "Let's see it. Muzzle at the floor, please. I like these boots.",
+					"shop": "roz",
+					"end": true
+				},
+				"bye": {
+					"speaker": "Roz",
+					"text": "Shoot straight, hon. Bring back the brass.",
+					"end": true
+				},
+				"q0": {
+					"speaker": "Roz",
+					"text": "Thirty years at the sporting goods counter. Fishing licenses, mostly. Then one Tuesday everybody wanted the other counter.",
+					"choices": [
+						{
+							"text": "Let's trade.",
+							"next": "trade"
+						},
+						{
+							"text": "Something else.",
+							"next": "menu"
+						}
+					]
+				},
+				"q1": {
+					"speaker": "Roz",
+					"text": "Four bars full of raiders inside three blocks. You know what they never do? Rob the lady with the shotguns. They're idiots, not THAT kind of idiots.",
+					"choices": [
+						{
+							"text": "Let's trade.",
+							"next": "trade"
+						},
+						{
+							"text": "Something else.",
+							"next": "menu"
+						}
+					]
+				},
+				"q2": {
+					"speaker": "Roz",
+					"text": "Shotgun indoors, rifle outdoors, pistol when you're out of both. And count your shots out loud. It keeps you honest and it scares the piss out of raiders.",
+					"choices": [
+						{
+							"text": "Let's trade.",
+							"next": "trade"
+						},
+						{
+							"text": "Something else.",
+							"next": "menu"
+						}
+					]
+				}
+			}
+		},
+		"ven_mai_talk": {
+			"start": "start",
+			"nodes": {
+				"start": {
+					"speaker": "Mai",
+					"text": "Hot Beans and Bandages, school nurse's office, now outdoors. You don't need a note from your parents anymore.",
+					"choices": [
+						{
+							"text": "Let's trade.",
+							"next": "trade"
+						},
+						{
+							"text": "You were the nurse here?",
+							"next": "q0"
+						},
+						{
+							"text": "Is the food safe?",
+							"next": "q1"
+						},
+						{
+							"text": "Can you patch me up?",
+							"next": "q2"
+						},
+						{
+							"text": "See you around.",
+							"next": "bye"
+						}
+					]
+				},
+				"menu": {
+					"speaker": "Mai",
+					"text": "Stand up straight. What else hurts?",
+					"choices": [
+						{
+							"text": "Let's trade.",
+							"next": "trade"
+						},
+						{
+							"text": "You were the nurse here?",
+							"next": "q0"
+						},
+						{
+							"text": "Is the food safe?",
+							"next": "q1"
+						},
+						{
+							"text": "Can you patch me up?",
+							"next": "q2"
+						},
+						{
+							"text": "See you around.",
+							"next": "bye"
+						}
+					]
+				},
+				"trade": {
+					"speaker": "Mai",
+					"text": "Beans on the left, bandages on the right. Please do not mix them up. Somebody did. Once.",
+					"shop": "mai",
+					"end": true
+				},
+				"bye": {
+					"speaker": "Mai",
+					"text": "Drink. Water. And stop getting bitten!",
+					"end": true
+				},
+				"q0": {
+					"speaker": "Mai",
+					"text": "Eleven years at Kenwood. Six hundred kids and every one had a stomach ache on math test day. I miss it. Now they come in with BITES and say it's fine.",
+					"choices": [
+						{
+							"text": "Let's trade.",
+							"next": "trade"
+						},
+						{
+							"text": "Something else.",
+							"next": "menu"
+						}
+					]
+				},
+				"q1": {
+					"speaker": "Mai",
+					"text": "Nothing is safe. The beans are sealed, the water's boiled, the jerky is a personal choice.",
+					"choices": [
+						{
+							"text": "Let's trade.",
+							"next": "trade"
+						},
+						{
+							"text": "Something else.",
+							"next": "menu"
+						}
+					]
+				},
+				"q2": {
+					"speaker": "Mai",
+					"text": "I can sell you a bandage and look at you with concern. The concern is free.",
+					"choices": [
+						{
+							"text": "Let's trade.",
+							"next": "trade"
+						},
+						{
+							"text": "Something else.",
+							"next": "menu"
+						}
+					]
+				}
+			}
+		},
+		"ven_lamar_talk": {
+			"start": "start",
+			"nodes": {
+				"start": {
+					"speaker": "Lamar",
+					"text": "Whitlock and Nobody, Fine Tailoring and Ballistics. I do alterations. Mostly I alter whether you live.",
+					"choices": [
+						{
+							"text": "Let's trade.",
+							"next": "trade"
+						},
+						{
+							"text": "Who's Nobody?",
+							"next": "q0"
+						},
+						{
+							"text": "Why at the high school?",
+							"next": "q1"
+						},
+						{
+							"text": "What should I wear?",
+							"next": "q2"
+						},
+						{
+							"text": "See you around.",
+							"next": "bye"
+						}
+					]
+				},
+				"menu": {
+					"speaker": "Lamar",
+					"text": "Shoulders back. There. Already ten percent harder to kill.",
+					"choices": [
+						{
+							"text": "Let's trade.",
+							"next": "trade"
+						},
+						{
+							"text": "Who's Nobody?",
+							"next": "q0"
+						},
+						{
+							"text": "Why at the high school?",
+							"next": "q1"
+						},
+						{
+							"text": "What should I wear?",
+							"next": "q2"
+						},
+						{
+							"text": "See you around.",
+							"next": "bye"
+						}
+					]
+				},
+				"trade": {
+					"speaker": "Lamar",
+					"text": "Try it on. The mirror is broken, so I will be your mirror. Be brave.",
+					"shop": "lamar",
+					"end": true
+				},
+				"bye": {
+					"speaker": "Lamar",
+					"text": "Wear it well. Or at least wear it.",
+					"end": true
+				},
+				"q0": {
+					"speaker": "Lamar",
+					"text": "My partner. He's the one that's left when I count the partners I have. It looked better on the sign than 'Whitlock and Grief'.",
+					"choices": [
+						{
+							"text": "Let's trade.",
+							"next": "trade"
+						},
+						{
+							"text": "Something else.",
+							"next": "menu"
+						}
+					]
+				},
+				"q1": {
+					"speaker": "Lamar",
+					"text": "The drama club's costume room. Forty years of capes, corsets and one very good suit of armor. Aluminum, sadly. We don't speak of who found out.",
+					"choices": [
+						{
+							"text": "Let's trade.",
+							"next": "trade"
+						},
+						{
+							"text": "Something else.",
+							"next": "menu"
+						}
+					]
+				},
+				"q2": {
+					"speaker": "Lamar",
+					"text": "Kevlar on the chest, always. A helmet, even if it ruins the hair. And moto pants: the road takes your skin before the dead do.",
+					"choices": [
+						{
+							"text": "Let's trade.",
+							"next": "trade"
+						},
+						{
+							"text": "Something else.",
+							"next": "menu"
+						}
+					]
+				}
+			}
+		},
+		"ven_jo_talk": {
+			"start": "start",
+			"nodes": {
+				"start": {
+					"speaker": "Jo",
+					"text": "Vance Used Everything. I sell gas, scrap, tape and hope. We're low on hope.",
+					"choices": [
+						{
+							"text": "Let's trade.",
+							"next": "trade"
+						},
+						{
+							"text": "Can you fix my bike?",
+							"next": "q0"
+						},
+						{
+							"text": "Where do you find this stuff?",
+							"next": "q1"
+						},
+						{
+							"text": "You buy scrap?",
+							"next": "q2"
+						},
+						{
+							"text": "See you around.",
+							"next": "bye"
+						}
+					]
+				},
+				"menu": {
+					"speaker": "Jo",
+					"text": "Yeah? What else is falling off?",
+					"choices": [
+						{
+							"text": "Let's trade.",
+							"next": "trade"
+						},
+						{
+							"text": "Can you fix my bike?",
+							"next": "q0"
+						},
+						{
+							"text": "Where do you find this stuff?",
+							"next": "q1"
+						},
+						{
+							"text": "You buy scrap?",
+							"next": "q2"
+						},
+						{
+							"text": "See you around.",
+							"next": "bye"
+						}
+					]
+				},
+				"trade": {
+					"speaker": "Jo",
+					"text": "Dig through it. If it cuts you, that's how you know it's quality steel.",
+					"shop": "jo",
+					"end": true
+				},
+				"bye": {
+					"speaker": "Jo",
+					"text": "Keep the shiny side up!",
+					"end": true
+				},
+				"q0": {
+					"speaker": "Jo",
+					"text": "Tape and gas fix ninety percent of a bike. The other ten percent is not riding it into a cow. Buy the tape.",
+					"choices": [
+						{
+							"text": "Let's trade.",
+							"next": "trade"
+						},
+						{
+							"text": "Something else.",
+							"next": "menu"
+						}
+					]
+				},
+				"q1": {
+					"speaker": "Jo",
+					"text": "The arcade over there had six hundred solenoids and no guards. Then every car on I-80. Nobody's coming back for their alternator.",
+					"choices": [
+						{
+							"text": "Let's trade.",
+							"next": "trade"
+						},
+						{
+							"text": "Something else.",
+							"next": "menu"
+						}
+					]
+				},
+				"q2": {
+					"speaker": "Jo",
+					"text": "I buy everything, everybody here does. But I'm the one who gets EXCITED about it.",
+					"choices": [
+						{
+							"text": "Let's trade.",
+							"next": "trade"
+						},
+						{
+							"text": "Something else.",
+							"next": "menu"
+						}
+					]
+				}
+			}
+		},
+		"ven_quill_talk": {
+			"start": "start",
+			"nodes": {
+				"start": {
+					"speaker": "Quill",
+					"text": "The Cabinet of Reasonable Prices. Each morning I put out one truly remarkable object, and eleven others so it doesn't feel lonely.",
+					"choices": [
+						{
+							"text": "Let's trade.",
+							"next": "trade"
+						},
+						{
+							"text": "Are you really a professor?",
+							"next": "q0"
+						},
+						{
+							"text": "Where does the rare one come from?",
+							"next": "q1"
+						},
+						{
+							"text": "What's the strangest thing you've sold?",
+							"next": "q2"
+						},
+						{
+							"text": "See you around.",
+							"next": "bye"
+						}
+					]
+				},
+				"menu": {
+					"speaker": "Quill",
+					"text": "Yes? A question? There are no stupid questions. There are stupid purchases.",
+					"choices": [
+						{
+							"text": "Let's trade.",
+							"next": "trade"
+						},
+						{
+							"text": "Are you really a professor?",
+							"next": "q0"
+						},
+						{
+							"text": "Where does the rare one come from?",
+							"next": "q1"
+						},
+						{
+							"text": "What's the strangest thing you've sold?",
+							"next": "q2"
+						},
+						{
+							"text": "See you around.",
+							"next": "bye"
+						}
+					]
+				},
+				"trade": {
+					"speaker": "Quill",
+					"text": "Look with your eyes, then with your caps. In that order, please.",
+					"shop": "quill",
+					"end": true
+				},
+				"bye": {
+					"speaker": "Quill",
+					"text": "Class dismissed! Mind the gnome.",
+					"end": true
+				},
+				"q0": {
+					"speaker": "Quill",
+					"text": "Of Comparative Everything. The university stopped paying me in the spring everything ended. I have not stopped lecturing. Those two facts are unrelated.",
+					"choices": [
+						{
+							"text": "Let's trade.",
+							"next": "trade"
+						},
+						{
+							"text": "Something else.",
+							"next": "menu"
+						}
+					]
+				},
+				"q1": {
+					"speaker": "Quill",
+					"text": "I dig, I trade, I win at cards against people who are worse at cards. Tomorrow there'll be another. There is always another. That's what keeps me up at night.",
+					"choices": [
+						{
+							"text": "Let's trade.",
+							"next": "trade"
+						},
+						{
+							"text": "Something else.",
+							"next": "menu"
+						}
+					]
+				},
+				"q2": {
+					"speaker": "Quill",
+					"text": "A box marked 'DO NOT'. That was all it said. The gentleman came back the next day and asked to buy the lid.",
+					"choices": [
+						{
+							"text": "Let's trade.",
+							"next": "trade"
+						},
+						{
+							"text": "Something else.",
+							"next": "menu"
+						}
+					]
+				}
+			}
+		},
+		"ven_dutch_talk": {
+			"start": "start",
+			"nodes": {
+				"start": {
+					"speaker": "Dutch",
+					"text": "Dutch's Bait, Bullets and Regret. Bullets I sell. Regret's on the house.",
+					"choices": [
+						{
+							"text": "Let's trade.",
+							"next": "trade"
+						},
+						{
+							"text": "Regret?",
+							"next": "q0"
+						},
+						{
+							"text": "Good spot, by the elevator?",
+							"next": "q1"
+						},
+						{
+							"text": "Tips on long shots?",
+							"next": "q2"
+						},
+						{
+							"text": "See you around.",
+							"next": "bye"
+						}
+					]
+				},
+				"menu": {
+					"speaker": "Dutch",
+					"text": "I got nowhere to be. You?",
+					"choices": [
+						{
+							"text": "Let's trade.",
+							"next": "trade"
+						},
+						{
+							"text": "Regret?",
+							"next": "q0"
+						},
+						{
+							"text": "Good spot, by the elevator?",
+							"next": "q1"
+						},
+						{
+							"text": "Tips on long shots?",
+							"next": "q2"
+						},
+						{
+							"text": "See you around.",
+							"next": "bye"
+						}
+					]
+				},
+				"trade": {
+					"speaker": "Dutch",
+					"text": "Go on, shoulder it. Look through it. Now think about what you're gonna name it.",
+					"shop": "dutch",
+					"end": true
+				},
+				"bye": {
+					"speaker": "Dutch",
+					"text": "Watch the tree line. And if you see him, seventeen points, you never saw him.",
+					"end": true
+				},
+				"q0": {
+					"speaker": "Dutch",
+					"text": "Should've bought the lake cabin. Should've called my brother. Should've taken the shot at the seventeen-pointer instead of eating my sandwich.",
+					"choices": [
+						{
+							"text": "Let's trade.",
+							"next": "trade"
+						},
+						{
+							"text": "Something else.",
+							"next": "menu"
+						}
+					]
+				},
+				"q1": {
+					"speaker": "Dutch",
+					"text": "Best in the county. Spilled corn brings the deer, deer bring me. The fella on the roof with the headphones brings the weird noises, but he's no trouble.",
+					"choices": [
+						{
+							"text": "Let's trade.",
+							"next": "trade"
+						},
+						{
+							"text": "Something else.",
+							"next": "menu"
+						}
+					]
+				},
+				"q2": {
+					"speaker": "Dutch",
+					"text": "Breathe out, wait, squeeze. Aim a hair high past the second fence line. And don't talk to it first. I always talk to 'em first.",
+					"choices": [
+						{
+							"text": "Let's trade.",
+							"next": "trade"
+						},
+						{
+							"text": "Something else.",
+							"next": "menu"
+						}
+					]
+				}
+			}
+		}
+	}
+}

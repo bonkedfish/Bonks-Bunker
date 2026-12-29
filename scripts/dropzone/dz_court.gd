@@ -95,7 +95,7 @@ func _ready() -> void:
 	torus.rings = 16
 	torus.ring_segments = 4
 	_ring = _flat_mesh(torus, Color(1.0, 0.85, 0.2, 0.8))
-	multiplayer.peer_connected.connect(_on_peer_connected)
+	NetState.on_join(self, _on_peer_connected)  # D-221
 
 
 func _flat_mesh(mesh: PrimitiveMesh, col: Color) -> MeshInstance3D:

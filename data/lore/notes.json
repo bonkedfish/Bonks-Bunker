@@ -1,0 +1,1165 @@
+{
+	"note": "D-226 everything to read in the places: hospital, restaurants, stores, motels ... (PlaceNotes puts them there, NoteReader shows them). place = landmark id, at = [x, y, z] in its frame (metres, y from the ground), yaw in degrees (a sheet on a wall looks to +z, a terminal to -z), look = paper | clipboard | terminal | tape | wall | none (words already on the wall). Optional: flag = quest flag set by reading it, requires = flags without which only \"before\" is shown, sound. Up to 900 letters. Edit freely: nothing has to be built again.",
+	"notes": {
+		"reg_sheet": {
+			"place": "regional",
+			"at": [
+				32.0,
+				1.7,
+				16.72
+			],
+			"yaw": 180,
+			"look": "none",
+			"title": "words painted by the door",
+			"text": "NO MORE BUSES.\n\nThe paint is hospital white. Somebody has gone over it three times, and under it, small, in the same hand:\n\n\"It is not that we do not care. It is that we counted.\"",
+			"flag": "sq_ward_start"
+		},
+		"reg_bus9": {
+			"place": "regional",
+			"at": [
+				41.0,
+				0.1,
+				15.4
+			],
+			"yaw": 20,
+			"look": "clipboard",
+			"title": "Bus 9, driver's log",
+			"text": "Dee Hatch, District 7 buses, on loan to the government. They did not ask, they had a form.\n\nTRIP 1: Site 3 to Regional, 40 people. They sang.\nTRIP 6: 38 people. Blue wristbands now. One shot each before they board, \"for the road\".\nTRIP 11: 31 people. Nobody sings.\nTRIP 14: The hospital has locked its doors. A doctor shouted down from upstairs: do not bring me one more person with a blue band, and do not let them give YOU one.\nTRIP 15: Took a wrong turn on purpose. Pancakes.",
+			"flag": "sq_ward_start"
+		},
+		"reg_lobby": {
+			"place": "regional",
+			"at": [
+				7.6,
+				1.17,
+				-1.1
+			],
+			"yaw": -90,
+			"look": "clipboard",
+			"title": "Registration, day 5",
+			"text": "ARRIVALS FROM PROCESSING SITE 3\nName / Band / Complaint\n0901  \"tired\"\n0902  \"tired\"\n0903  \"very well, thank you\" (temperature 86.1)\n0904  \"tired\"\n...\n0909  no name given. Says he is thirsty. Says it politely. Pulse: we will try again later.\n\nNOTE from the desk: please stop writing \"dead\" in the column for insurance.",
+			"flag": "sq_ward_book"
+		},
+		"reg_queue": {
+			"place": "regional",
+			"at": [
+				10.4,
+				0.14,
+				-3.2
+			],
+			"yaw": 35,
+			"look": "paper",
+			"title": "Ticket B-114",
+			"text": "NOW SERVING: B-009\nYOUR NUMBER: B-114\nESTIMATED WAIT: 5 YEARS\n\nOn the back: \"Kids asleep by the plant. If they call us, wake them gently. If they don't, let them sleep.\""
+		},
+		"reg_gift": {
+			"place": "regional",
+			"at": [
+				12.3,
+				1.25,
+				-17.9
+			],
+			"yaw": 90,
+			"look": "paper",
+			"title": "Gift shop closing report",
+			"text": "Sold today: all water, all candy, all batteries, both umbrellas, one (1) porcelain clown.\nNot sold: Get Well Soon cards, 400.\n\nI am leaving the cards out. Take one. Take ten. Somebody ought to say it."
+		},
+		"reg_mri": {
+			"place": "regional",
+			"at": [
+				-10.84,
+				1.55,
+				-24.9
+			],
+			"yaw": 90,
+			"look": "wall",
+			"title": "MAGNET ROOM: please read, for once",
+			"text": "Day 13. The men in the white shirts came for 0909 with side arms. We told them about the magnet. They said they were authorised.\n\nThe magnet is not a member of the government.\n\nTwo pistols, a radio, a belt buckle and the man attached to the belt buckle. Everybody lived. He walks a bit sideways. They have not been back inside since.\n\nPLEASE REMOVE ALL METAL. PLEASE."
+		},
+		"reg_films": {
+			"place": "regional",
+			"at": [
+				-18.4,
+				0.9,
+				-15.3
+			],
+			"yaw": -90,
+			"look": "clipboard",
+			"title": "Reading room: Bus 9",
+			"text": "Chest films, 38 patients.\n\nFracture: none. Fluid: none. Heart: small, tidy, not moving.\n\nThe technician asked me to repeat the series because \"they keep turning round\". I looked. In film after film they have all turned the same way: south-east. I got a map. There is nothing out there but the interstate and the Archway.\n\nTime stamp on every one: 3:12 a.m."
+		},
+		"reg_pt": {
+			"place": "regional",
+			"at": [
+				8.2,
+				0.14,
+				-26.6
+			],
+			"yaw": 10,
+			"look": "paper",
+			"title": "House rules, therapy gym",
+			"text": "1. Forty mats, forty people. Sleep on YOUR mat.\n2. The parallel bars are for laundry.\n3. The treadmill is not a toy, Dennis.\n4. If the doors at the end of the hall start to breathe, everyone behind the exercise balls.\n5. Rule 4 is a real rule.\n6. Dennis."
+		},
+		"reg_infusion": {
+			"place": "regional",
+			"at": [
+				13.88,
+				1.23,
+				-26.0
+			],
+			"yaw": 90,
+			"look": "paper",
+			"title": "Chair 3",
+			"text": "They put me by the window because I said I liked the crane fields. In spring there were half a million of them on the river. This year they came back, too. I counted from the chair. Five hundred thousand and one.\n\nNobody told the cranes. I think that is the nicest thing I know."
+		},
+		"reg_lab": {
+			"place": "regional",
+			"at": [
+				-14.0,
+				1.05,
+				-5.0
+			],
+			"yaw": 180,
+			"look": "terminal",
+			"title": "Laboratory, sample 7",
+			"text": "LOT 7, vial from a Site 3 medic's bag.\nLABEL: vitamins A, C, D, \"and general readiness\".\nFOUND: salt water. Sugar. And something that is alive only when you are not.\n\nDay 11: It does nothing to a well person. It waits.\nDay 12: Put a radio beside the dish, on any channel. It leans towards the static.\nDay 12, later: At 3:12 it stood up.\n\nThis is not a cure and it is not a poison. It is a leash.",
+			"sound": "pa_click"
+		},
+		"reg_rx": {
+			"place": "regional",
+			"at": [
+				-13.3,
+				0.14,
+				1.4
+			],
+			"yaw": 15,
+			"look": "paper",
+			"title": "Pharmacy: who has the key",
+			"text": "The vault is locked and the key is NOT on me, so you can stop shaking me.\n\nSecurity keeps it on the hook marked \"Lost Property\", because nobody has ever asked for lost property.\n\nP.S. The iodine is for the glowing ones' victims, not for your thyroid podcast."
+		},
+		"reg_laundry": {
+			"place": "regional",
+			"at": [
+				-14.4,
+				1.05,
+				12.4
+			],
+			"yaw": 160,
+			"look": "paper",
+			"title": "Laundry: rope count",
+			"text": "Sheets, double: 212. Sheets, tied: 212.\nLength of rope: 380 feet.\nHeight of building: 28 feet.\n\nWe may have got carried away. But it was nice to have a project."
+		},
+		"reg_walt": {
+			"place": "regional",
+			"at": [
+				-13.4,
+				1.07,
+				24.5
+			],
+			"yaw": 160,
+			"look": "paper",
+			"title": "From W. Osterhaus, plant operator",
+			"text": "If the lights are on, that is me. You're welcome.\n\nThe small set feeds ONE thing: four machines upstairs in Isolation. Doctor Marsh wrote DO NOT TURN OFF on it and then she wrote it again on me. The men in white shirts bring the diesel, Tuesdays. They never ask about the rest of the building. Just: \"Is he still talking?\"\n\nI've been down here long enough to know a bad customer. If somebody wants to end it, I won't look up from my crossword. The card for that floor is with the chaplain. He said people would have to ask God for it first. I said, \"In the offering box, then.\" He said, \"Yes, in the offering box.\"",
+			"flag": "sq_ward_walt"
+		},
+		"reg_walt2": {
+			"place": "regional",
+			"at": [
+				-19.77,
+				1.65,
+				22.6
+			],
+			"yaw": 90,
+			"look": "wall",
+			"title": "Pinned over the bunk",
+			"text": "EDIE'S SHIFT AT GOOD SAMARITAN\nMon - nights\nTue - nights\nWed - nights\nThu - OFF, she is coming over\n\nUnder it, 211 Thursdays crossed out.\nThe 212th is circled. Next to it, another hand, smaller and neater:\n\n\"I brought the mop. You live like a raccoon. - E.\""
+		},
+		"reg_morgue": {
+			"place": "regional",
+			"at": [
+				-10.8,
+				1.08,
+				12.6
+			],
+			"yaw": -90,
+			"look": "clipboard",
+			"title": "Cold storage, the last page",
+			"text": "Drawers 1 to 18: occupied.\nDrawers 1 to 18: opened from the inside, 3:12 a.m.\n\nI am not a superstitious man. I went round and shut them all again and I said good night to each of them by name. In the morning they had closed their own doors.\n\nSix have a blue band. Those are the six that knocked."
+		},
+		"reg_storage": {
+			"place": "regional",
+			"at": [
+				-6.0,
+				1.06,
+				21.2
+			],
+			"yaw": 90,
+			"look": "clipboard",
+			"title": "Relief shipment, Site 3 to Regional",
+			"text": "600 blankets - received\n600 meals - received\n600 Runzas - \"voluntary contribution of the business community\" - received, delicious\n12 crates LOT 7 - REFUSED by Dr. Marsh\n12 crates LOT 7 - left on the lawn\n12 crates LOT 7 - carried in after dark by persons with very clean shirts\n11 crates LOT 7 - burned by W. Osterhaus, boiler 1\n\nSomebody ask Walt where the twelfth one is."
+		},
+		"reg_menu": {
+			"place": "regional",
+			"at": [
+				15.7,
+				1.62,
+				16.92
+			],
+			"yaw": 180,
+			"look": "wall",
+			"title": "TODAY IN THE CAFETERIA",
+			"text": "MONDAY: pudding\nTUESDAY: pudding, and a talk about pudding\nWEDNESDAY: soup. (Not THAT soup. Calm down.)\nTHURSDAY: the soup, thinner\nFRIDAY: pudding\nWEEKEND: please bring your own memories of food\n\nThe chef has turned. He is still in the kitchen. He still will not take requests."
+		},
+		"reg_chapel": {
+			"place": "regional",
+			"at": [
+				10.5,
+				1.03,
+				20.5
+			],
+			"yaw": 10,
+			"look": "paper",
+			"title": "The chaplain's list",
+			"text": "NAMES, so that somebody has them.\n\nIt goes on for nine pages, in pencil, both sides. A few have a small star. At the bottom of the ninth page:\n\n\"* = got better and walked home. There are eleven stars. I look at the stars first.\n\nThe card for the upstairs ward is in the box. Whoever takes it: he was a person. He asked me for a story every night. He liked the ones with fish.\n\nFerris Boone, chaplain, day 40\""
+		},
+		"reg_security": {
+			"place": "regional",
+			"at": [
+				20.1,
+				0.89,
+				24.1
+			],
+			"yaw": 90,
+			"look": "terminal",
+			"title": "Camera 14: the lawn",
+			"text": "DAY 14, 02:51  Three school buses. No plates.\nDAY 14, 02:58  Men in white shirts unload twelve crates. One waves at the camera.\nDAY 14, 03:12  Every patient on every camera sits up. Every one. They all look the same way.\nDAY 14, 03:13  They lie down again.\nDAY 14, 03:15  I have asked for a transfer.\nDAY 14, 03:16  There is nowhere left to be transferred to.",
+			"sound": "pa_click"
+		},
+		"reg_triage": {
+			"place": "regional",
+			"at": [
+				45.6,
+				1.6,
+				28.96
+			],
+			"yaw": 180,
+			"look": "wall",
+			"title": "HOW SICK ARE YOU?",
+			"text": "GREEN: you can read this sign and argue about it. Sit down.\nYELLOW: you can read this sign. Sit down nearer the desk.\nRED: somebody is reading this sign to you.\nBLACK: you are the sign.\nBLUE BAND: do not sit. Do not touch the children. Tell a nurse. Tell her exactly this: \"I had the vitamin.\""
+		},
+		"reg_marsh1": {
+			"place": "regional",
+			"at": [
+				36.2,
+				1.22,
+				28.65
+			],
+			"yaw": 90,
+			"look": "terminal",
+			"title": "Dr. O. Marsh, emergency, log",
+			"text": "DAY 9. Every person we lost this week had a blue band. Not one person without a band has got up again. I have checked it four times because I would like to be wrong.\n\nDAY 14. I have closed the doors. The town is out there calling us cowards. I am letting them. If I tell them we are not keeping them out, we are keeping this IN, half of them will come and look.\n\nDAY 15. One patient is different. Bed nine. He died on Tuesday and has not stopped talking since. I have moved him upstairs. Ask Walt in the plant room; he keeps the current on.",
+			"flag": "sq_ward_log",
+			"sound": "pa_click"
+		},
+		"reg_lounge": {
+			"place": "regional",
+			"at": [
+				38.3,
+				0.89,
+				47.0
+			],
+			"yaw": 10,
+			"look": "paper",
+			"title": "The last hand",
+			"text": "Pruitt: three queens.\nDelgado Jr.: two pair and an attitude.\nMe: nothing, as always.\n\nThe stakes were who goes upstairs to turn Bed Nine on his side. I have never been so happy to have nothing. Pruitt went. She folded her cards face down so we could finish when she comes back.\n\nNobody touch them."
+		},
+		"reg_ems": {
+			"place": "regional",
+			"at": [
+				69.6,
+				1.62,
+				39.83
+			],
+			"yaw": 180,
+			"look": "wall",
+			"title": "Radio log, ambulance base",
+			"text": "Good Sam: \"Can you take six?\"\nUs: \"We can take six.\"\nGood Sam: \"They're ours, not from the hotels.\"\nUs: \"Then we can take sixty.\"\n\nGood Sam: \"There's a nurse here, Edie, wants to know if Walt is eating.\"\nUs: \"Walt says yes.\"\nGood Sam: \"She says he's lying.\"\nUs: \"Walt says yes, he's lying.\""
+		},
+		"reg_iso_glass": {
+			"place": "regional",
+			"at": [
+				44.8,
+				0.14,
+				44.6
+			],
+			"yaw": 30,
+			"look": "paper",
+			"title": "Written on a paper towel",
+			"text": "They took my shoes, my phone and my band number. I asked what the shot was. The man said vitamins. I asked him to have one too. He laughed for much too long.\n\nIf my sister asks, I was brave. If my sister does not ask, tell her anyway."
+		},
+		"reg_board": {
+			"place": "regional",
+			"at": [
+				-1.92,
+				5.25,
+				-16.6
+			],
+			"yaw": 90,
+			"look": "wall",
+			"title": "2 NORTH: who is where",
+			"text": "1 - tidy, discharged, walked home (*)\n2 - staff only. We live here now. Knock.\n3 - will not open. Slide the tray under.\n4 - Walter is 80 today!! Cake at 3.\n5 - do not enter, ceiling\n6 - do not enter, no ceiling\n\nCHARGE NURSE: Pruitt\nTODAY'S GOAL: tomorrow"
+		},
+		"reg_bed1": {
+			"place": "regional",
+			"at": [
+				-19.5,
+				4.42,
+				-26.0
+			],
+			"yaw": 100,
+			"look": "paper",
+			"title": "Left on a made bed",
+			"text": "Dear Room One,\n\nThank you. I came in with a leg and went out with a leg, which I understand was not the usual result this month. I made the bed. My mother would have known.\n\nThere is half a crossword in the drawer. 14 across is not \"apocalypse\", I tried."
+		},
+		"reg_bed2": {
+			"place": "regional",
+			"at": [
+				-8.57,
+				4.35,
+				-27.3
+			],
+			"yaw": 40,
+			"look": "paper",
+			"title": "The Pudding Accord",
+			"text": "We, the undersigned night shift, agree:\n1. Pudding is money.\n2. Chocolate is worth two vanilla.\n3. Butterscotch is not pudding, it is a cry for help.\n4. Whoever sleeps in the bed by the window listens for the stairs.\n5. We do not talk about the noise from 9.\n\n(signed) Pruitt, Delgado Jr., Tam, \"Dr. Dave\" (dentist)"
+		},
+		"reg_bed3": {
+			"place": "regional",
+			"at": [
+				-4.9,
+				3.62,
+				-26.4
+			],
+			"yaw": -30,
+			"look": "paper",
+			"title": "Room 3, to whoever breaks in",
+			"text": "Good work on the door. It took me two beds, a dresser and a bad shoulder.\n\nI took my own band off with a butter knife. I have been well for thirty days. So it can be done. Tell them that it can be done, and that I went out of the window on 380 feet of sheets, of which I needed about nine."
+		},
+		"reg_bed4": {
+			"place": "regional",
+			"at": [
+				4.9,
+				4.37,
+				-28.1
+			],
+			"yaw": 0,
+			"look": "paper",
+			"title": "Card, eighty candles",
+			"text": "HAPPY BIRTHDAY WALTER\n\nFrom everybody on 2 North. You are the oldest person here and the only one who still does his exercises. We could not find eighty candles so we found eight and please imagine the rest.\n\nInside, shaky: \"Best party since the war. Which war? You pick.\""
+		},
+		"reg_or2": {
+			"place": "regional",
+			"at": [
+				-18.4,
+				3.62,
+				2.2
+			],
+			"yaw": 80,
+			"look": "clipboard",
+			"title": "Theatre 2: ready",
+			"text": "Everything in this room is sterile. I have done it again every morning for ninety-one mornings. Somebody will be brought in and they will need it to be ready.\n\nDay 92: Nobody was brought in. Did it again. It is the only thing I know how to do about any of this.\n\n- Tam, scrub nurse"
+		},
+		"reg_or3": {
+			"place": "regional",
+			"at": [
+				-19.77,
+				5.1,
+				14.8
+			],
+			"yaw": 90,
+			"look": "wall",
+			"title": "OPERATING LIST, THEATRE 3",
+			"text": "09:00  Bear, one eye, stuffing low - Dr. Dave (dentist)\n09:30  Rabbit, ear reattachment - SUCCESS\n10:00  Robot - \"try new batteries\"\n10:30  Bear again. It was not the eye, it was love.\n\nAUDIENCE: ages 4 to 9, no pushing, masks on.\n\nNobody on this list has died."
+		},
+		"reg_or4": {
+			"place": "regional",
+			"at": [
+				-14.0,
+				4.39,
+				22.1
+			],
+			"yaw": 0,
+			"look": "paper",
+			"title": "Staff dinner",
+			"text": "Seating plan for six. Menu: beans, beans \"en croute\", one apple in six slices.\n\nWe sit at a proper table, we use the good forceps, and for one hour nobody says anything true. Pruitt does her impression of the hospital board. Then we wash up and go back.\n\nIf you find this: sit. There's a chair."
+		},
+		"reg_nursery": {
+			"place": "regional",
+			"at": [
+				12.0,
+				3.62,
+				8.6
+			],
+			"yaw": -20,
+			"look": "paper",
+			"title": "Night nurse, nursery",
+			"text": "All the babies went home. I want that written down. Every one. I carried the last of them to the bus stop myself, and then I read what was on the bus and I carried him back, and then I walked him to his grandmother on the far side of the park. Six miles, there and back, in clogs.\n\nThe cots looked so empty that I put flour sacks in them. I know they are flour sacks. I sing anyway."
+		},
+		"reg_nicu": {
+			"place": "regional",
+			"at": [
+				20.2,
+				4.4,
+				23.0
+			],
+			"yaw": 90,
+			"look": "paper",
+			"title": "Incubator tomatoes",
+			"text": "Warm, humid, light on a timer. If it can keep a two-pound person going it can manage a tomato.\n\nUnit 1: tomato\nUnit 2: tomato\nUnit 3: a pepper that thinks it is a tomato\nUnit 4: do not open 4. It is basil. It has plans."
+		},
+		"reg_families": {
+			"place": "regional",
+			"at": [
+				10.4,
+				4.37,
+				-16.6
+			],
+			"yaw": 0,
+			"look": "paper",
+			"title": "Family lounge: messages",
+			"text": "JEAN - gone to look for coffee, back in 5\nJEAN - it has been 5 days\nJEAN - Dad says stay here, so I'm staying\nTo JEAN's dad: I walked her to the police station. She is fine. She drives a hard bargain. - Dee, Bus 9"
+		},
+		"reg_pruitt": {
+			"place": "regional",
+			"at": [
+				24.25,
+				4.95,
+				17.45
+			],
+			"yaw": -90,
+			"look": "none",
+			"title": "writing on the plastic",
+			"text": "BEFORE YOU GO IN\n1. Suit.\n2. He is polite. Do not be fooled, and do not be rude.\n3. NOBODY touches the plugs. While the four machines run you cannot hurt him and he cannot die.\n4. If he asks what time it is, it is never 3:12.\n\nPruitt"
+		},
+		"reg_tape": {
+			"place": "regional",
+			"at": [
+				32.2,
+				4.44,
+				31.4
+			],
+			"yaw": 0,
+			"look": "tape",
+			"title": "Tape: Bed Nine, day 33",
+			"text": "\"Say your name for the tape.\"\n\"I had one when I got on the bus.\"\n\"How do you feel?\"\n\"Thirsty. Tall. ...Is it Tuesday? They like to know if I'm still talking. On Tuesdays I talk.\"\n\"What do you hear at night?\"\n\"The same as you, Doctor. It says: get up. Only you don't have to.\"\n(four machines, breathing)\n\"Could you turn them off?\"\n\"...Not yet. I'm sorry. Not until I know how to undo it.\"\n\"All right. Could you do the one with the fish, then?\"",
+			"sound": "relay_on"
+		},
+		"reg_marsh2": {
+			"place": "regional",
+			"at": [
+				33.5,
+				4.42,
+				48.35
+			],
+			"yaw": 0,
+			"look": "terminal",
+			"title": "Dr. O. Marsh, discharge summary",
+			"text": "PATIENT 0909. Died day 15, discharged today. Thank you.\n\nLot 7 does not make them get up. It makes them LISTEN. What gets them up is the hum, at 3:12, from under the Archway. Turn that off and they are only sad. I told the men in the white shirts I would never tell anyone, so please consider yourself no one.\n\nA band comes off with a butter knife. If it comes off in the first week, you live. Room 3 is the proof. Tell the town. Tell them we did not close the doors because we were afraid of them.\n\nI have gone to find somebody who fixes escalators.\n\nO. Marsh",
+			"requires": [
+				"boss_bed_nine_dead"
+			],
+			"before": "ISOLATION WARD 9\nPATIENT 0909: ON LIFE SUPPORT, DAY 1,911\nDISCHARGE SUMMARY: cannot be opened while the patient is here.\n\nUnder the keyboard a yellow note: \"He goes first. Then you may read my mail.\"",
+			"flag": "sq_ward_filed",
+			"sound": "pa_click"
+		},
+		"reg_lot7": {
+			"place": "regional",
+			"at": [
+				38.2,
+				4.32,
+				50.8
+			],
+			"yaw": 90,
+			"look": "clipboard",
+			"title": "The twelfth crate",
+			"text": "LOT 7 / 5,000 DOSES / PROPERTY OF THE OFFICE\nDELIVER TO: every county along the river, by the first of the month.\n\nSomebody has crossed out every county but this one. In red, across all of it: \"KEARNEY: works. Proceed.\"\n\nAnd in pencil, small: \"It took eleven crates to warm the boiler for a week. I am keeping this one so nobody can say I made it up. W.O.\""
+		},
+		"reg_pad": {
+			"place": "regional",
+			"at": [
+				32.0,
+				7.98,
+				41.4
+			],
+			"yaw": 0,
+			"look": "paper",
+			"title": "Weighted down with a brick",
+			"text": "From up here you see both: the tower in the park to the east, and the high school to the west with its lights on when nobody should be home.\n\nI asked the men in the helicopter for a ride. They said there was one seat and it was for the paperwork.\n\nIt is a good roof. Bring a chair. Watch the cranes. Do not wave at anything that waves first."
+		},
+		"mcd_log": {
+			"place": "mcdonalds",
+			"at": [
+				-0.2,
+				1.17,
+				1.55
+			],
+			"yaw": 10,
+			"look": "paper",
+			"title": "Shift log",
+			"text": "DAY 1: Everybody came. Everybody paid. Someone tipped.\nDAY 3: Out of everything but buns. Sold buns.\nDAY 4: Ice cream machine is working. It has never worked. Nobody is to go near it.\nDAY 5: It hums. At night. Twelve past three.\nDAY 6: Unplugged it. It still hums, so it was never the machine."
+		},
+		"mcd_band": {
+			"place": "mcdonalds",
+			"at": [
+				-6.6,
+				0.66,
+				-8.6
+			],
+			"yaw": 20,
+			"look": "paper",
+			"title": "In the lost and found",
+			"text": "A paper wristband, blue, child's size. 0412. Cut through clean.\n\nWith it, a napkin: \"Told the man it fell in the fryer. He wrote that DOWN. She is seven and she had two milkshakes and she is going to be fine. - Dee, Bus 9\""
+		},
+		"runza_truck": {
+			"place": "runza",
+			"at": [
+				-2.25,
+				1.17,
+				1.25
+			],
+			"yaw": -8,
+			"look": "paper",
+			"title": "Taped to the till",
+			"text": "A man with a clipboard has requisitioned the truck. 600 Runzas, \"voluntary\". I asked who for. He said Processing Site 3. I asked for a signature. He drew an eagle.\n\nIt's not even a good eagle."
+		},
+		"runza_edie": {
+			"place": "runza",
+			"at": [
+				-10.8,
+				0.93,
+				4.4
+			],
+			"yaw": 15,
+			"look": "paper",
+			"title": "Napkin, folded twice",
+			"text": "Walt,\nStopped for lunch. There is nobody here, so I made it myself and left the money. Forty-one years I have asked you to try the one with sauerkraut and now I am finally eating one in peace.\nI miss you so much I could throw it at you.\nNext stop: yours.\nE."
+		},
+		"taco_chores": {
+			"place": "taco_bell",
+			"at": [
+				4.6,
+				0.63,
+				-3.2
+			],
+			"yaw": 0,
+			"look": "paper",
+			"title": "CHORES (Kyle)",
+			"text": "MON: Kyle - latrine\nTUE: Kyle - latrine\nWED: Kyle - guard duty (NOT ALONE)\nTHU: Kyle - latrine, and think about Wednesday\nFRI: everybody off, movie night at the Cinema\nSAT: Kyle - apologise to the Phillips crew\nSUN: raid\n\nIf Copperhead asks, Kyle is \"in training\"."
+		},
+		"taco_clip": {
+			"place": "taco_bell",
+			"at": [
+				2.0,
+				0.63,
+				-1.0
+			],
+			"yaw": 25,
+			"look": "clipboard",
+			"title": "Taken off a man in a white shirt",
+			"text": "SURFACE NOTES. Local armed groups are useful: they keep the remainder indoors. Do not engage. Do not feed.\n\nIn crayon underneath: \"REMAINDER?? We are a BUSINESS. - Kyle\""
+		},
+		"wendys_purse": {
+			"place": "wendys",
+			"at": [
+				4.9,
+				1.0,
+				-9.0
+			],
+			"yaw": 0,
+			"look": "paper",
+			"title": "Letter in a purse",
+			"text": "To the hospital on 22nd Avenue:\nYou took my husband in through the back when the front was shut. A nurse named Pruitt held the door with her foot. You told everyone you were full. You were not full, you were careful. I have hated you for a month and I would like it back, please, the month.\nR."
+		},
+		"wendys_oil": {
+			"place": "wendys",
+			"at": [
+				5.4,
+				0.93,
+				10.2
+			],
+			"yaw": 8,
+			"look": "clipboard",
+			"title": "Fryer log",
+			"text": "Oil changed: Mon, Thu, Mon, Thu\nOil changed: by whom? The key is in my pocket.\nOil changed: 3:12 a.m., every night this week.\n\nI don't know who is breaking in to do our job, but he does the corners."
+		},
+		"arbys_tips": {
+			"place": "arbys",
+			"at": [
+				-0.2,
+				1.4,
+				2.05
+			],
+			"yaw": 0,
+			"look": "paper",
+			"title": "Behind the tip jar",
+			"text": "TIPS GO TO DENISE'S BUS TICKET\n\nUPDATE: There are buses now. They are free. Denise, do not take a free bus. Nobody who can count to three gives away a bus.\n\nUPDATE: Denise took the car. Denise is smart."
+		},
+		"arbys_sign": {
+			"place": "arbys",
+			"at": [
+				-0.3,
+				0.93,
+				13.0
+			],
+			"yaw": -10,
+			"look": "paper",
+			"title": "Training card 7",
+			"text": "WHEN THE CUSTOMER GROANS:\n- Smile.\n- Repeat the order back.\n- Check for a pulse (NEW).\n- If no pulse, do not upsell.\n- Offer a seat near the window. They like to look south-east."
+		},
+		"perk_list": {
+			"place": "perkins",
+			"at": [
+				9.0,
+				0.55,
+				8.4
+			],
+			"yaw": 30,
+			"look": "clipboard",
+			"title": "Trip 15",
+			"text": "PASSENGERS, BUS 9: 31\nSite 3 to Regional. (crossed out)\nSite 3 to PANCAKES.\n\nI shut the engine off in the lot, took out the butter knives and we cut every one of those bands off over the syrup. I told them: I am going to go and check a tyre and it will take me an hour.\n\nWhen I came back there were 31 plates and nobody. Best tip I ever had.\nDee Hatch"
+		},
+		"perk_pad": {
+			"place": "perkins",
+			"at": [
+				3.0,
+				1.17,
+				-2.35
+			],
+			"yaw": 0,
+			"look": "paper",
+			"title": "Order pad",
+			"text": "31 x pancakes\n31 x \"whatever he's having\"\n1 x coffee, black, for the driver, on the house until the world ends\n\n(second page)\nThe world ended. Coffee still on the house. A deal's a deal."
+		},
+		"qdoba_bag": {
+			"place": "qdoba",
+			"at": [
+				-13.6,
+				0.55,
+				-2.6
+			],
+			"yaw": 10,
+			"look": "paper",
+			"title": "In a student's backpack",
+			"text": "Mom, I'm not at the dorm, don't go to the dorm. I'm with some people on campus who are... botanists. They grow things. They also keep a list of who goes missing, and it is a better list than the police have.\n\nIf a man offers you vitamins say you are allergic to men.\nLove, T."
+		},
+		"qdoba_flyer": {
+			"place": "qdoba",
+			"at": [
+				-8.2,
+				1.17,
+				-0.95
+			],
+			"yaw": -12,
+			"look": "paper",
+			"title": "Flyer",
+			"text": "FREE VITAMINS! FREE BED! FREE RIDE!\nBring yourself. No need to bring anyone who will ask.\nPROCESSING SITE 3 - at the big hotel by the interstate. Follow the clean shirts.\n\nOn the back, in ball pen: \"count the things on this that are free and be afraid\""
+		},
+		"conoco_diesel": {
+			"place": "conoco",
+			"at": [
+				7.4,
+				1.17,
+				-0.6
+			],
+			"yaw": 90,
+			"look": "clipboard",
+			"title": "Diesel, account 7",
+			"text": "EVERY TUESDAY: 400 gal, white tanker, driver in a white shirt, pays with a signature.\nDELIVER TO: Regional hospital, plant room, attn. W. Osterhaus\nI asked what a shut hospital wants with 400 gallons. He said: \"One patient.\"\nI said that's a thirsty patient. He said: \"Yes.\""
+		},
+		"conoco_map": {
+			"place": "conoco",
+			"at": [
+				7.2,
+				0.93,
+				8.3
+			],
+			"yaw": 0,
+			"look": "paper",
+			"title": "Directions for tourists",
+			"text": "ARCHWAY: straight on, you can't miss it, it's across the whole road.\nHOTELS: other side of the ramp. Full. They say they are not full. They're full.\nHOSPITAL: do not.\nANYWHERE ELSE: yes. Good idea. Go now."
+		},
+		"p66_toll": {
+			"place": "phillips66",
+			"at": [
+				3.0,
+				1.17,
+				-5.9
+			],
+			"yaw": 180,
+			"look": "paper",
+			"title": "TOLLS",
+			"text": "On foot: 5 caps\nBicycle: 5 caps and a compliment\nCar: the car\nPeople in white shirts: they don't pay. We don't stop them. We did once.\nKyle: 50 caps, he knows why"
+		},
+		"p66_kyle": {
+			"place": "phillips66",
+			"at": [
+				4.4,
+				0.93,
+				4.2
+			],
+			"yaw": -15,
+			"look": "paper",
+			"title": "Invitation",
+			"text": "YOU ARE INVITED\nWhat: Kyle's birthday\nWhere: Cinema 8, big screen\nWhen: again\nBring: ammo, chips, an apology if you owe him one\n\nHe's turned nineteen four times. Nobody has the heart."
+		},
+		"caseys_dee": {
+			"place": "caseys",
+			"at": [
+				-10.6,
+				1.17,
+				-1.35
+			],
+			"yaw": 0,
+			"look": "clipboard",
+			"title": "Bus 9, fuel and remarks",
+			"text": "Dee Hatch. Fuel, 3 a.m.\n\nThe others have stopped looking in the mirror. I look. At twelve minutes past three every head on the bus turned to the right, all at once, like wheat. There was nothing on the right but dark.\n\nThe boy in row four didn't turn. He had picked his band off and eaten it. Remember that, Dee. THE BAND."
+		},
+		"caseys_pizza": {
+			"place": "caseys",
+			"at": [
+				-4.0,
+				0.93,
+				3.2
+			],
+			"yaw": 12,
+			"look": "paper",
+			"title": "To the morning shift",
+			"text": "Breakfast pizza is the only institution in this state that has not failed me.\n\nI have hidden the last dough. It is in the last place a raider would look: under \"salad\"."
+		},
+		"m6_mom": {
+			"place": "motel6",
+			"at": [
+				-18.58,
+				0.7,
+				-3.35
+			],
+			"yaw": 0,
+			"look": "paper",
+			"title": "Room 104, nightstand",
+			"text": "Kyle honey,\nI know you are with the men in the cinema. I am not angry. Are they feeding you. You left your good coat.\nI told them at the front that you are nineteen because you ARE, you have always been bad with years.\nWear the coat. Shoot straight. Call your grandmother.\nMom, room 104"
+		},
+		"m6_stock": {
+			"place": "motel6",
+			"at": [
+				-14.38,
+				4.2,
+				-3.35
+			],
+			"yaw": 0,
+			"look": "paper",
+			"title": "Quartermaster, upper floor",
+			"text": "Towels: 40. Bibles: 40. Bullets: 11.\nWe are the best-dried and best-read gang in the county.\n\nREQUEST: more bullets.\nREPLY FROM COPPERHEAD: read faster."
+		},
+		"s8_ball": {
+			"place": "super8",
+			"at": [
+				-26.1,
+				1.07,
+				-4.2
+			],
+			"yaw": 20,
+			"look": "paper",
+			"title": "Room 102: what they did",
+			"text": "We were at the big hotel nine days. It was nice! That's the thing. There were towels.\n\nThen everyone had to go through the ballroom one at a time. In one door: name. In the middle: a shot. Out the other door: a number. My husband said he had to use the bathroom and we climbed out over the waterslide.\n\nIf you had a number, go to Regional and ask for Marsh. If she shouts at you, good. She only shouts at the ones she can save."
+		},
+		"s8_suit": {
+			"place": "super8",
+			"at": [
+				-18.6,
+				0.13,
+				3.6
+			],
+			"yaw": 0,
+			"look": "paper",
+			"title": "Room 122: a resignation",
+			"text": "To the Office. I quit.\n\nI have dyed all nine shirts with coffee. I am practising slouching. I said \"dang\" to a man today and he said it back.\n\nI was told we were the ones who planned for this. I have now read the plan. It has a date on it, and the date is a Friday."
+		},
+		"vic_watch": {
+			"place": "victorian_inn",
+			"at": [
+				4.2,
+				1.07,
+				12.8
+			],
+			"yaw": -10,
+			"look": "clipboard",
+			"title": "Room 109: observation post",
+			"text": "SUBJECT: Jenkins, E., maintenance. On top of the machine, day and night. Sells jerky.\nTHREAT: none.\nUSEFUL: yes, he oils it.\n\nSUBJECT: light on the grain elevator, Grand Ave. Corrects our spelling.\nTHREAT: we have taken it to a committee.\n\nSUBJECT: hospital, 22nd Ave. Patient 0909 still talking. Keep the diesel coming."
+		},
+		"vic_moon": {
+			"place": "victorian_inn",
+			"at": [
+				-2.3,
+				0.58,
+				6.9
+			],
+			"yaw": 0,
+			"look": "paper",
+			"title": "Room 126: honeymoon",
+			"text": "We got the room with the heart-shaped mirror. We got four days of it.\n\nThe owner's sign says no smoking, no pets, no crying in the hall. We only broke the last one, and only because it was funny.\n\nIf the world wants us back it can knock."
+		},
+		"ranch_guns": {
+			"place": "pizza_ranch",
+			"at": [
+				4.6,
+				0.63,
+				9.2
+			],
+			"yaw": 0,
+			"look": "paper",
+			"title": "In the footlocker",
+			"text": "Bought these to scare coyotes. Used them on worse.\n\nMy neighbour out by the Archway won't leave his field. I went and asked him. He said the beans aren't in. I said, friend, there is a hole where your barn was. He said it's good drainage.\n\nI left him a pie. That was before he got tall."
+		},
+		"ranch_buffet": {
+			"place": "pizza_ranch",
+			"at": [
+				2.2,
+				0.66,
+				-13.3
+			],
+			"yaw": 10,
+			"look": "paper",
+			"title": "Buffet: revised rules",
+			"text": "1. One plate.\n2. One HUMAN plate.\n3. The dead may look.\n4. If you find a tooth it is a free drink.\n5. We ran out of drinks. Keep the tooth."
+		},
+		"lob_banquet": {
+			"place": "red_lobster",
+			"at": [
+				0.4,
+				1.17,
+				0.25
+			],
+			"yaw": 0,
+			"look": "paper",
+			"title": "Banquet order, 40 persons",
+			"text": "CLIENT: \"The Office\", from the hotel\nOCCASION: \"successful first week\"\nTOAST: \"To general readiness!\"\n\nThey clapped in time. All forty. Then the tall one paid with a coupon and said to enjoy the weather while it was ours.\nI gave them yesterday's biscuits. I want that on the record."
+		},
+		"lob_tank": {
+			"place": "red_lobster",
+			"at": [
+				3.1,
+				0.93,
+				11.4
+			],
+			"yaw": 15,
+			"look": "paper",
+			"title": "For the tank",
+			"text": "Released today, Kearney Lake: 14 lobsters.\n\nI know it's fresh water. I know. But I opened the door for them, and they went in like gentlemen."
+		},
+		"okl_band": {
+			"place": "okellys",
+			"at": [
+				2.4,
+				1.17,
+				-1.35
+			],
+			"yaw": 0,
+			"look": "paper",
+			"title": "Friday nights",
+			"text": "LIVE MUSIC: cancelled (dead)\nDEAD MUSIC: cancelled (live)\n\nThe man on the accordion turned mid-song. He finished the song. We gave him a hand. He tried to take it."
+		},
+		"okl_suits": {
+			"place": "okellys",
+			"at": [
+				6.0,
+				0.93,
+				11.3
+			],
+			"yaw": -12,
+			"look": "paper",
+			"title": "Overheard at table 9",
+			"text": "\"...no, Regional has stopped answering. She's locked it.\"\n\"With ours inside?\"\n\"With HIM inside.\"\n\"Then leave him there. Send diesel. If he goes on talking, the lot is good.\"\n\"And the town?\"\n\"The town has a storm on Thursday.\"\n\nThey split the bill to the cent. I have never trusted that."
+		},
+		"hyv_receipt": {
+			"place": "hy_vee",
+			"at": [
+				-9.0,
+				1.02,
+				-17.6
+			],
+			"yaw": 0,
+			"look": "paper",
+			"title": "Receipt, 14 metres long",
+			"text": "PROCESSING SITE 3 - aisles 4 to 9, all of it\nTOTAL: $61,204.18\nPAID: with a badge\n\nTwo boys from the high school loaded it. They had badges too, brand new, too big for them. \"Hall monitors,\" one said. He was proud. I gave him an apple. I think about that apple."
+		},
+		"hyv_produce": {
+			"place": "hy_vee",
+			"at": [
+				-23.8,
+				0.75,
+				-4.4
+			],
+			"yaw": 0,
+			"look": "paper",
+			"title": "Crate of optimism",
+			"text": "Seeds, saved from everything that rotted here: tomato, pepper, squash, melon.\n\nSent a packet over to the hospital with Edie from Good Sam, she was going that way with a mop. She said there's a girl there with incubators and ideas.\n\nIf you take some, plant some."
+		},
+		"men_org": {
+			"place": "menards",
+			"at": [
+				5.2,
+				1.05,
+				-5.6
+			],
+			"yaw": 90,
+			"look": "paper",
+			"title": "ORG CHART",
+			"text": "COPPERHEAD (downtown)\n   |\nREGIONAL MANAGER, 2ND AVENUE: Big Deb\n   |-- Lumber: Tiny\n   |-- Doors: Other Tiny\n   |-- Paint: closed, fumes, great fumes\n   |-- Kyle\n\nQuarterly goal: more doors. Nobody attacks a man with this many doors."
+		},
+		"men_ply": {
+			"place": "menards",
+			"at": [
+				-5.9,
+				1.02,
+				-14.6
+			],
+			"yaw": 0,
+			"look": "paper",
+			"title": "Paid in pudding",
+			"text": "SOLD: 40 sheets plywood, 6 boxes screws\nTO: W. Osterhaus, Regional hospital\nPAID: 200 pudding cups, chocolate\n\nAsked him what he's keeping out. He said, \"Nothing. Best job I ever did, too. It opens the other way.\""
+		},
+		"tgt_shirts": {
+			"place": "target",
+			"at": [
+				-5.5,
+				1.02,
+				-13.6
+			],
+			"yaw": 0,
+			"look": "paper",
+			"title": "Bulk sale",
+			"text": "200 WHITE SHIRTS, men's M\nEvery Monday. One customer. Never tries one on.\n\nI asked what happens to last week's. He said: \"They are no longer clean.\"\nI didn't ask any more after that. I put him down for the loyalty card."
+		},
+		"tgt_fit": {
+			"place": "target",
+			"at": [
+				-18.4,
+				0.63,
+				10.8
+			],
+			"yaw": 0,
+			"look": "paper",
+			"title": "Fitting room 3",
+			"text": "I've been in here since the sirens. It's the best room in the store: a lock, a bench and a mirror, so there are two of me.\n\nWe disagree about whether to go out. She says wait. I said that yesterday."
+		},
+		"wal_edie": {
+			"place": "walgreens",
+			"at": [
+				-2.4,
+				1.05,
+				12.2
+			],
+			"yaw": 0,
+			"look": "paper",
+			"title": "Taken: 1 bottle, heart, W. Osterhaus",
+			"text": "I left four dollars and a casserole dish. The dish is worth more.\n\nHe forgets to take them. He forgets that he forgets. It is about five miles to Regional and I'm told not to walk it, by people who are not married to him.\n\nEdith Osterhaus, R.N., Good Samaritan\nNext: the World, for one hour. I've earned one hour."
+		},
+		"wal_recall": {
+			"place": "walgreens",
+			"at": [
+				11.2,
+				1.05,
+				-7.8
+			],
+			"yaw": 90,
+			"look": "paper",
+			"title": "RECALL NOTICE",
+			"text": "PRODUCT: vitamins, LOT 7\nREASON: (black bar)\nIF DISPENSED: note the name and look south-east.\nIF SWALLOWED: it is an injection. How.\nDO NOT return. DO NOT destroy. DO NOT open near a radio.\n\nThis notice is recalled."
+		},
+		"mc25_pit": {
+			"place": "mcdonalds_25th",
+			"at": [
+				9.0,
+				0.86,
+				-7.8
+			],
+			"yaw": 0,
+			"look": "paper",
+			"title": "From the ball pit",
+			"text": "Day 3 in the ball pit. They can't find you in the ball pit. There's a science to it.\n\nThere is someone else in here. We have not spoken. Sometimes a ball comes up, politely, from the other side."
+		},
+		"mc25_drive": {
+			"place": "mcdonalds_25th",
+			"at": [
+				-0.9,
+				1.17,
+				0.4
+			],
+			"yaw": 0,
+			"look": "paper",
+			"title": "Headset transcript",
+			"text": "CREW: Welcome, can I take your order?\nCAR: How many buses have gone by?\nCREW: ...Nine tonight, sir.\nCAR: Were the lights on inside?\nCREW: Yes, sir. They were all looking at me.\nCAR: Large fries."
+		},
+		"gs_board": {
+			"place": "hospital",
+			"at": [
+				2.6,
+				0.86,
+				-6.6
+			],
+			"yaw": 0,
+			"look": "clipboard",
+			"title": "Good Samaritan: arrangements",
+			"text": "REGIONAL takes the people from the hotels.\nWE take everybody else.\nThat was the deal, and Marsh kept it. When people tell you they shut their doors on 22nd Avenue, tell them who sent us sixty units of blood the same night, with a note: \"for yours, not for ours, ours don't need it any more\"."
+		},
+		"gs_edie": {
+			"place": "hospital",
+			"at": [
+				-17.2,
+				1.08,
+				-5.2
+			],
+			"yaw": 40,
+			"look": "paper",
+			"title": "Locker 9: E. Osterhaus",
+			"text": "Shift swap request: ALL OF THEM.\n\nI have done two hundred and eleven Thursdays here because somebody had to. Today everyone on my ward is either better or past minding. I am going across town to see my husband.\n\nI'm taking the mop. It has a good handle.\nFirst stop the drugstore. He'll be out of pills."
+		},
+		"pol_buses": {
+			"place": "police",
+			"at": [
+				-22.8,
+				0.95,
+				-9.4
+			],
+			"yaw": 0,
+			"look": "paper",
+			"title": "Dispatch log",
+			"text": "03:14 Caller reports school buses. At this hour. Told: federal matter.\n03:15 Caller asks which federal. Good question. Rang the number. It played static. Same bit, over and over.\n03:31 A Ms. Hatch at the front desk, wants to hand in thirty-one wristbands and a bus. Took the bands. Told her to keep the bus."
+		},
+		"pol_chief": {
+			"place": "police",
+			"at": [
+				13.6,
+				0.95,
+				-16.2
+			],
+			"yaw": 20,
+			"look": "paper",
+			"title": "From the chief's blotter",
+			"text": "Asked the men with the clipboards for their warrant.\nThey showed me the date on it.\nIt was signed four days BEFORE.\n\nLocked the armoury. Gave the key to nobody I like, so they can't be made to feel bad about it."
+		},
+		"wt_edie": {
+			"place": "world_theatre",
+			"at": [
+				9.4,
+				0.45,
+				2.4
+			],
+			"yaw": 15,
+			"look": "paper",
+			"title": "Row F, seat 9",
+			"text": "I sat for one hour. The projector was running, I don't know for whom. It was the one with the train. Walt proposed during this picture in 1979. He said \"Edie, if this train makes it, will you\" and I said \"hush, Walter, I'm watching\".\n\nThe train made it.\n\nIt always does. That's why I came."
+		},
+		"wt_proj": {
+			"place": "world_theatre",
+			"at": [
+				0.6,
+				4.32,
+				-13.9
+			],
+			"yaw": 0,
+			"look": "paper",
+			"title": "Projectionist's trunk",
+			"text": "As long as there is current, there is a two o'clock show. Attendance yesterday: eleven dead, one nurse with a mop. The dead sit very well. At the end they stay for the names.\n\nI've run out of films, so I splice. In my version the ship turns round."
+		},
+		"cin_kyle": {
+			"place": "cinema8",
+			"at": [
+				9.6,
+				1.15,
+				-6.2
+			],
+			"yaw": 0,
+			"look": "paper",
+			"title": "Card, signed by everyone",
+			"text": "KYLE\nHappy 19th (4th edition).\nYou can't shoot, you can't cook and you fell off the roof on Wednesday, and there's not one of us who wouldn't come and get you.\n- Taco Bell, Phillips, Menards, the Motel, and the Tinys\n\nP.S. Your mother is in 104. She has a coat for you. GO."
+		},
+		"cin_lost": {
+			"place": "cinema8",
+			"at": [
+				21.2,
+				0.86,
+				-8.8
+			],
+			"yaw": 20,
+			"look": "paper",
+			"title": "Lost property",
+			"text": "1 umbrella\n2 left shoes\n1 badge with an eagle on it - DO NOT touch, it gets warm at night, around three\n1 set of teeth, claimed, returned, claimed again"
+		},
+		"col_rules": {
+			"place": "collins_park",
+			"at": [
+				-14.5,
+				0.87,
+				-16.2
+			],
+			"yaw": 12,
+			"look": "paper",
+			"title": "Rules of the day",
+			"text": "BUS 9 SUMMER GAMES. ONE DAY ONLY.\n\n1. Nobody is a number today. Numbers are for shirts.\n2. The water runs twenty minutes in every hour. Orv has the key. Be nice to Orv.\n3. Grown-ups bat last.\n4. The merry-go-round is not broken, it is tired.\n5. If somebody tells you he is thirsty and says it very politely, do not give him your cup. Come and get me.\n\n- Dee"
+		},
+		"col_orv": {
+			"place": "collins_park",
+			"at": [
+				38.01,
+				0.66,
+				-24.47
+			],
+			"yaw": -20,
+			"look": "clipboard",
+			"title": "Diamond 2, Thursdays",
+			"text": "Orville Kessler, Parks and Recreation. Nobody told me to stop.\n\nLined the diamond. No game.\nLined the diamond. No game.\nLined the diamond. Two men in suits asked about my water. The pad runs off the tower, I said, it only needs to fall down. They filled one small bottle and thanked me like it hurt.\nLined the diamond. GAME. A bus with a goat on it and thirty-one kids. Somebody stole home. I had to go and look at the pump for a while.\nLined the diamond. No game. Left the bases out.\nLined the diamond. Bit by the visiting team. Will finish the third base line and then sit down."
+		},
+		"col_score": {
+			"place": "collins_park",
+			"at": [
+				2.05,
+				1.05,
+				0.5
+			],
+			"yaw": 70,
+			"look": "paper",
+			"title": "Score sheet",
+			"text": "KIDS 31, EVERYBODY ELSE 4\n\nOne run each. That is not how it is scored, but it is how it was scored.\n\nWalks: Dee Hatch, on purpose.\nErrors: the whole grown-up outfield. The dog.\nStolen: home (Jo, 9). One bag of sunflower seeds (Jo, 9).\nLunch: forty-one sandwiches packed by Marisol, fourth floor. Forty-one kids were supposed to come. The ones who came ate for the others, and then nobody talked for a bit, and then somebody yelled PLAY BALL.\n\nCalled on account of dark. Nobody had the heart to look for the light switch."
+		},
+		"col_sample": {
+			"place": "collins_park",
+			"at": [
+				-42.9,
+				1.0,
+				9.6
+			],
+			"yaw": -90,
+			"look": "paper",
+			"title": "Form 22-W, carbon copy",
+			"text": "SAMPLE: water, 1 bottle\nTAKEN AT: Collins Park, spray ground, last post on the south side\nSOURCE: town tower, by gravity\nRESULT: clean\n\nACTION: none. Do not circulate.\n\nREASON: People walk toward clean water. We have only just got them to stand in line.\n\nUnder it, in chalk-white pencil: \"Then why did you drink the bottle, son. - O.K.\""
+		},
+		"col_bands": {
+			"place": "collins_park",
+			"at": [
+				-2.32,
+				1.5,
+				1.0
+			],
+			"yaw": -90,
+			"look": "wall",
+			"title": "Lost and found",
+			"text": "1 shoe, left\n1 retainer\n1 mitten (July)\n31 wristbands, blue, cut off with the good scissors\n\nThe wristbands are not to be given back, whoever asks and whatever form he has.\n\nIf the hospital on 22nd wants to know: we went north.\n\nWe did not go north. - Dee"
+		},
+		"via_troll": {"place": "viaduct_second", "at": [-3.75, 0.78, 7.3], "yaw": 20, "look": "paper", "title": "Toll of the Troll", "text": "YOU ARE UNDER THE 2ND AVENUE VIADUCT. IT HAS A TROLL. HELLO.\n\nTOLL TO PASS UNDER:\nOn foot: one can (full).\nBicycle: one can.\nShopping cart: the cart.\nDead: free, please keep moving.\nGovernment: no.\n\nTOLL TO PASS OVER: I can't stop you. I will be disappointed, though, and you will hear it, because it echoes.\n\nCarts are returned to the cart return. We are not animals.\n\n- The Troll (Gene, formerly of 19th Street, which ends here. So did I.)"},
+		"via_bus4": {"place": "viaduct_second", "at": [-4.4, 0.06, -20.9], "yaw": 75, "look": "clipboard", "title": "Bus 4, driver's log", "text": "District 7 buses, on loan to the government.\n\nTRIP 9: Site 3 to Regional by 2nd Avenue. 36 people. Fog.\nThe box truck in front of us went through the rail at the top of the viaduct. It did not fall. It is still thinking about it.\nI backed 200 metres down the ramp with 36 people telling me how.\n\nParked underneath so nobody in a helicopter could wave us on. Opened both doors. Said: folks, I am going to look at this tyre for ten minutes and I am a very slow counter.\n\nTRIP 10: 0 people. Tyre is fine.\n\nDee in Bus 9 says she is taking a wrong turn too. She says pancakes."},
+		"via_truck": {"place": "viaduct_second", "at": [14.6, 0.05, -101.0], "yaw": 200, "look": "paper", "title": "Delivery slip, face up in the road", "text": "LOT 7 / BLANKETS, GREY, 400\nLOT 7 / WRISTBANDS, BLUE, 6,000\nLOT 7 / FOLDING CHAIRS, 0 (see complaint)\nFROM: the Office. TO: Processing Site 3.\nDRIVER: do not stop. Do not chat. Do not brake on the viaduct in fog.\n\nPencil, underneath: \"He braked on the viaduct in fog.\"\n\nOther pencil: \"DON'T STAND HERE. It creaks on Tuesdays.\""},
+		"via_weigh": {"place": "viaduct_m", "at": [1.75, 0.5, 1.35], "yaw": 35, "look": "paper", "title": "Weigh Station ledger", "text": "MON  1 handcart. Weighed 60 lb. Tax: 20. Now weighs 40, so next time the tax is less. You're welcome.\nTUE  1 motorbike. Would not stop to be weighed. Estimated: fast.\nWED  Repainted the sign. We had written WAY STATION. The man on the grain elevator told us over the loudspeaker. Twice. He says a way station is where you rest and a weigh station is where you are robbed by the pound.\nTHU  He is right, that's us.\nFRI  Lookout reports men in white shirts counting the axles that go over us. Asked them what for. They said \"we'll need the bridges\". Nobody asked who we is."},
+		"via_line": {"place": "viaduct_thirtieth", "at": [0.15, 0.42, 6.35], "yaw": 60, "look": "clipboard", "title": "Track inspector's book", "text": "Union Pacific, main line, mile by mile, Lorna Beck. I have walked these three tracks for nineteen years.\n\nBEFORE: 110 trains a day. You set your heart by it.\nDAY 1: 31 trains, all eastbound, none answered the radio.\nDAY 2: 1 train. No crew.\nDAY 3: chalk mark on the pier. Then another. I'm keeping count, somebody will want to know.\n\nAt 3:12 every night the rail sings. Put your ear on it: it comes from the east, from the big arch over the interstate, and it is not a train. The dead on the crossing all turn their heads. Then it stops and they look embarrassed.\n\nPlanted beans under the viaduct. No rain, but no acid either. A roof is a roof."}
+	}
+}

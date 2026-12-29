@@ -17,6 +17,7 @@ class_name PhysPropDirector
 extends Node3D
 
 const DATA_PATH := "res://data/tuning/physics_props.json"
+const MADE_AT_ONCE := 3
 
 var t: Dictionary
 var noise_events := 0          # host: impacts that made a noise (tests)
@@ -28,6 +29,7 @@ var _rest := {}                # id -> Transform3D where a moved prop came to re
 var _broken := {}              # id -> true
 var _spots := {}               # id -> [kind, Transform3D (body centre)]
 var _spot_cell := {}           # id -> Vector2i
+var _by_cell := {}             # D-227 Vector2i -> ids: only the cells round people are looked through (thousands of spots twice a second before)
 var _seen_cells := {}          # Vector2i -> the cell node's instance id when its spots were read
 var _speed := {}               # host: id -> speed last physics tick
 var _noise_cd := {}            # host: id -> seconds until it may make a noise again
@@ -62,7 +64,7 @@ func _ready() -> void:
 	_q.collision_mask = int(t.layer)
 	for i in 4:
 		_shards.append(_shard_emitter())
-	multiplayer.peer_connected.connect(_on_peer_connected)
+	NetState.on_join(self, _on_peer_connected)  # D-221
 
 
 func _build_kind(k: String, d: Dictionary) -> void:
@@ -174,12 +176,38 @@ func _physics_process(delta: float) -> void:
 
 # --- spots ------------------------------------------------------------------------
 
+# D-221 the spots of cells that are gone are forgotten (a long ride left thousands behind, looked through twice a second); not those of props
+# that were moved or broken: they must be so when somebody comes back.
+func _forget_spots() -> void:
+	var gone := {}
+	for c: Vector2i in _seen_cells.keys():
+		if not _streamer.near_loaded.has(c):
+			gone[c] = true
+			_seen_cells.erase(c)
+	if gone.is_empty():
+		return
+	for id: int in _spots.keys():
+		if gone.has(_spot_cell[id]) and not (_rest.has(id) or _broken.has(id) or _bodies.has(id) or _visuals.has(id)):
+			(_by_cell.get(_spot_cell[id], []) as Array).erase(id)
+			_spots.erase(id)
+			_spot_cell.erase(id)
+			_clutter_src.erase(id)
+
+
 func _read_spots() -> void:
+	_forget_spots()
+	var read := false
 	for c: Vector2i in _streamer.near_loaded:
 		var cell: Node = _streamer.near_loaded[c]
 		if int(_seen_cells.get(c, 0)) == cell.get_instance_id():
 			continue  # read already (a reloaded cell is a new node: read again, its clutter copies are new)
+		if read:
+			_scan_in = 0.0  # D-227 one new cell a frame
+			return
+		if not _places_known(cell):
+			continue  # D-227 the places of its trash cans are on their way from the graphics card
 		var holder := cell.get_node_or_null("PhysSpots")
+		read = true
 		_seen_cells[c] = cell.get_instance_id()
 		_read_clutter(c, cell)
 		if holder == null:
@@ -193,7 +221,37 @@ func _read_spots() -> void:
 			var id := _id(c, i)
 			var basis := Basis(Vector3.UP, float(s[2])) * Basis(Vector3.RIGHT, -float(s[3]))
 			_spots[id] = [kind, Transform3D(basis, (s[1] as Vector3) + Vector3.UP * float(_half[kind]))]
+			if not _spot_cell.has(id):
+				_by_cell.get_or_add(c, []).append(id)
 			_spot_cell[id] = c
+
+
+func _solid_at(solid: Dictionary, p: Vector3) -> CollisionShape3D:
+	for x in [-1, 0, 1]:
+		for z in [-1, 0, 1]:
+			for cs: Node in solid.get(Vector2i(floori(p.x) + x, floori(p.z) + z), []):
+				var s := cs as CollisionShape3D
+				if s and not s.disabled and Vector2(s.global_position.x - p.x, s.global_position.z - p.z).length() < 0.35:
+					return s
+	return null
+
+
+func _loose_kind(m: Node) -> String:
+	var fc: Dictionary = t.get("from_clutter", {})
+	var kind := ""
+	for prefix: String in fc:
+		if str(m.name).begins_with(prefix):
+			kind = str(fc[prefix])
+	return kind if t.kinds.has(kind) else ""
+
+
+func _places_known(cell: Node) -> bool:
+	var clutter := cell.get_node_or_null("Clutter")
+	var all := true
+	for m: Node in clutter.get_children() if clutter else []:
+		if m is MultiMeshInstance3D and _loose_kind(m) != "":
+			all = MeshPlaces.known((m as MultiMeshInstance3D).multimesh) and all
+	return all
 
 
 # D-173 clutter instances of the from_clutter kinds become spots 700.. of their cell; their static colliders go.
@@ -202,34 +260,35 @@ func _read_clutter(c: Vector2i, cell: Node) -> void:
 	var clutter := cell.get_node_or_null("Clutter")
 	if fc.is_empty() or clutter == null:
 		return
-	var cols := clutter.get_node_or_null("Colliders")
+	var solid := {}  # D-227 square metre -> colliders there (every can looked through all 700 of the cell before)
+	var holder := clutter.get_node_or_null("Colliders")
 	var n := 700
 	for m: Node in clutter.get_children():
 		var mmi := m as MultiMeshInstance3D
 		if mmi == null:
 			continue
-		var kind := ""
-		for prefix: String in fc:
-			if str(m.name).begins_with(prefix):
-				kind = str(fc[prefix])
-		if kind == "" or not t.kinds.has(kind):
+		var kind := _loose_kind(m)
+		if kind == "":
 			continue
 		for j in mmi.multimesh.instance_count:
 			if n >= 999:
 				return
-			var xf := mmi.global_transform * mmi.multimesh.get_instance_transform(j)
+			var xf := mmi.global_transform * MeshPlaces.at(mmi.multimesh, j)
 			var id := _id(c, n)
 			n += 1
 			_spots[id] = [kind, Transform3D(Basis(Vector3.UP, xf.basis.get_euler().y), xf.origin + Vector3.UP * float(_half[kind]))]
+			if not _spot_cell.has(id):
+				_by_cell.get_or_add(c, []).append(id)
 			_spot_cell[id] = c
-			_clutter_src[id] = [mmi, j, mmi.multimesh.get_instance_transform(j)]
-			if cols:
-				for cs: Node in cols.get_children():
-					var s := cs as CollisionShape3D
-					if s and not s.disabled and Vector2(s.global_position.x - xf.origin.x, s.global_position.z - xf.origin.z).length() < 0.35:
-						s.disabled = true
-						break
-			if _rest.has(id):
+			_clutter_src[id] = [mmi, j, MeshPlaces.at(mmi.multimesh, j)]
+			if holder and solid.is_empty():
+				for cs: Node in holder.get_children():
+					var q := (cs as Node3D).global_position
+					solid.get_or_add(Vector2i(floori(q.x), floori(q.z)), []).append(cs)
+			var s := _solid_at(solid, xf.origin)
+			if s:
+				s.disabled = true
+			if _rest.has(id) or _bodies.has(id) or _visuals.has(id):
 				_hide_static(id, true)
 
 
@@ -241,7 +300,7 @@ func _hide_static(id: int, hide_it: bool) -> void:
 	if not hide_it and _rest.has(id):
 		return
 	var mm: MultiMesh = (src[0] as MultiMeshInstance3D).multimesh
-	mm.set_instance_transform(int(src[1]), Transform3D(Basis.from_scale(Vector3.ONE * 0.0001), (src[2] as Transform3D).origin) if hide_it else src[2])
+	MeshPlaces.move(mm, int(src[1]), Transform3D(Basis.from_scale(Vector3.ONE * 0.0001), (src[2] as Transform3D).origin) if hide_it else src[2])
 
 
 # D-173 a "spill" kind that came to rest tipped over leaves litter fanned out from its mouth (every peer, pooled).
@@ -317,20 +376,32 @@ func _host_activate() -> void:
 	var per_cell := {}
 	for id: int in _bodies:
 		per_cell[_spot_cell[id]] = int(per_cell.get(_spot_cell[id], 0)) + 1
-	for id: int in _spots:
-		if _bodies.size() >= int(t.total_max):
-			break
-		if _bodies.has(id) or _broken.has(id):
-			continue
-		var c: Vector2i = _spot_cell[id]
-		if int(per_cell.get(c, 0)) >= int(t.per_cell_max) or not _streamer.near_loaded.has(c):
-			continue
-		var xf := _start_xf(id)
-		if not _near_any(players, xf.origin, active_m):
-			continue
-		_bodies[id] = _make_body(id, xf)
-		_hide_static(id, true)
-		per_cell[c] = int(per_cell.get(c, 0)) + 1
+	var made := 0
+	for c: Vector2i in _cells_near(players.map(func(p: Node3D) -> Vector3: return p.global_position), active_m):
+		for id: int in _by_cell.get(c, []):
+			if _bodies.size() >= int(t.total_max):
+				return
+			if int(per_cell.get(c, 0)) >= int(t.per_cell_max):
+				break
+			if _bodies.has(id) or _broken.has(id):
+				continue
+			var xf := _start_xf(id)
+			if not _near_any(players, xf.origin, active_m):
+				continue
+			_bodies[id] = _make_body(id, xf)
+			_hide_static(id, true)
+			per_cell[c] = int(per_cell.get(c, 0)) + 1
+			made += 1
+			if made >= MADE_AT_ONCE:   # D-227 the rest in the next frames
+				_scan_in = 0.0
+				return
+
+
+# The loaded cells with anything within r (and a little for props that were kicked over the border) of these places.
+func _cells_near(places: Array, r: float) -> Array:
+	return _streamer.near_loaded.keys().filter(func(c: Vector2i) -> bool:
+		var box: Rect2 = _streamer.grid.rect_of(c).grow(r + 10.0)
+		return places.any(func(p: Vector3) -> bool: return box.has_point(Vector2(p.x, p.z))))
 
 
 func _near_any(players: Array, p: Vector3, r: float) -> bool:
@@ -465,6 +536,24 @@ func host_shot(from: Vector3, to: Vector3) -> void:
 	b.apply_impulse((to - from).normalized() * float(t.shot_impulse), hit.position - b.global_position)
 
 
+# D-224 host: the tornado pulls loose things in and up. push = m/s a call at the middle, nothing at reach_m; glass breaks near it.
+func host_wind(at: Vector3, reach_m: float, push: float) -> void:
+	for id: int in _bodies.keys():
+		var b: RigidBody3D = _bodies[id]
+		var off := at - b.global_position
+		off.y = 0.0
+		var d := off.length()
+		if d > reach_m:
+			continue
+		var k := 1.0 - d / reach_m
+		if bool(t.kinds[_spots[id][0]].glass) and k > 0.6:
+			_host_break(id)
+			continue
+		var pull := off / maxf(d, 0.1)
+		b.sleeping = false
+		b.apply_central_impulse((pull * push + Vector3(-pull.z, 0.0, pull.x) * push * 1.2 + Vector3.UP * push * 1.6 * k) * k * b.mass)
+
+
 func _impact(_other: Node, id: int) -> void:
 	if not _bodies.has(id):
 		return
@@ -522,8 +611,26 @@ func _send_snapshot() -> void:
 		var q := xf.basis.get_rotation_quaternion()
 		_ids.append(id)
 		_xf.append_array([xf.origin.x, xf.origin.y, xf.origin.z, q.x, q.y, q.z, q.w])
-	if not _ids.is_empty() and multiplayer.get_peers().size() > 0:
-		_snap.rpc(_ids, _xf)
+	if _ids.is_empty() or multiplayer.get_peers().is_empty():
+		return
+	for p: Node3D in get_tree().get_nodes_in_group("players"):  # D-221 only the props near each guest, 30 a packet
+		var peer := int(p.get("peer_id"))
+		if peer <= 1 or not peer in multiplayer.get_peers():
+			continue
+		var ids := PackedInt32Array()
+		var xf := PackedFloat32Array()
+		for i in _ids.size():
+			var o := i * 7
+			if Vector3(_xf[o], _xf[o + 1], _xf[o + 2]).distance_to(p.global_position) > float(t.despawn_m):
+				continue
+			ids.append(_ids[i])
+			xf.append_array(_xf.slice(o, o + 7))
+			if ids.size() == 30:
+				_snap.rpc_id(peer, ids, xf)
+				ids = PackedInt32Array()
+				xf = PackedFloat32Array()
+		if not ids.is_empty():
+			_snap.rpc_id(peer, ids, xf)
 
 
 func _on_peer_connected(peer: int) -> void:
@@ -555,22 +662,29 @@ func _client_show() -> void:
 	var per_cell := {}
 	for id: int in _visuals:
 		per_cell[_spot_cell[id]] = int(per_cell.get(_spot_cell[id], 0)) + 1
-	for id: int in _spots:
-		if _visuals.size() >= int(t.total_max):
-			break
-		if _visuals.has(id) or _broken.has(id) or not _streamer.near_loaded.has(_spot_cell[id]):
-			continue
-		var c: Vector2i = _spot_cell[id]
-		var xf := _start_xf(id)
-		if int(per_cell.get(c, 0)) >= int(t.per_cell_max) or xf.origin.distance_to(eye) > active_m:
-			continue
-		var holder := Node3D.new()
-		holder.add_child(_mesh_node(id, _spots[id][0]))
-		add_child(holder)
-		holder.transform = xf
-		_visuals[id] = holder
-		_hide_static(id, true)
-		per_cell[c] = int(per_cell.get(c, 0)) + 1
+	var made := 0
+	for c: Vector2i in _cells_near([eye], active_m):
+		for id: int in _by_cell.get(c, []):
+			if _visuals.size() >= int(t.total_max):
+				return
+			if int(per_cell.get(c, 0)) >= int(t.per_cell_max):
+				break
+			if _visuals.has(id) or _broken.has(id):
+				continue
+			var xf := _start_xf(id)
+			if xf.origin.distance_to(eye) > active_m:
+				continue
+			var holder := Node3D.new()
+			holder.add_child(_mesh_node(id, _spots[id][0]))
+			add_child(holder)
+			holder.transform = xf
+			_visuals[id] = holder
+			_hide_static(id, true)
+			per_cell[c] = int(per_cell.get(c, 0)) + 1
+			made += 1
+			if made >= MADE_AT_ONCE:
+				_scan_in = 0.0
+				return
 
 
 @rpc("authority", "call_remote", "unreliable")

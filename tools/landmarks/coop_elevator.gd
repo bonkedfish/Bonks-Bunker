@@ -7,6 +7,7 @@
 extends RefCounted
 
 const Parts := preload("res://tools/landmarks/landmark_parts.gd")
+const TrainParts := preload("res://tools/rail/train_parts.gd")  # D-227
 const NPC := preload("res://scenes/resident_npc.tscn")
 
 
@@ -43,13 +44,7 @@ static func _rails(k: LandmarkKit, r: Dictionary) -> void:
 		x += float(r.tie_m)
 
 
+# D-227: the railway's own hopper car (was a red box); the wheels stand on _rails' heads.
 static func _hopper(k: LandmarkKit, h: Dictionary) -> void:
 	var p: Array = h.pos
-	var len := float(h.len)
-	var c := Vector3(p[0], 0.0, p[1])
-	k.box(c + Vector3(0, 2.6, 0), Vector3(len, 2.8, 3.0), "rust")
-	for i in 3:  # hopper chutes under the car
-		k.box(c + Vector3(-len * 0.3 + i * len * 0.3, 0.95, 0), Vector3(1.6, 0.6, 2.2), "rust", 0.0, false)
-	for sx: float in [-len * 0.38, len * 0.38]:
-		for sz: float in [-0.72, 0.72]:
-			k.box(c + Vector3(sx, 0.55, sz), Vector3(0.9, 0.7, 0.2), "steel", 0.0, false)
+	TrainParts.put(k, "hopper", Transform3D(Basis(Vector3.UP, PI * 0.5), Vector3(p[0], 0.27, p[1])), Vector4(0.47, 1.0 + 32.0, 0.85, 0.0))

@@ -10,6 +10,17 @@
 				"mag": {"grab": "mag_base", "from": ["0"], "pivot": [0, -0.06, -0.003], "hand": [0, -0.075, 0.0]}
 			}
 		},
+		"revolver_halflife": {
+			"parts": {
+				"crane": {"grab": "cylinder", "from": ["3.3"], "pivot": [-0.004, 0.037, -0.103], "axis": [0.0145, 0.0616, 0.998], "turn": 97, "hand": [-0.012, 0.05, -0.07]},
+				"cylinder": {"grab": "rod", "from": ["3.7", "3.4", "3.13"], "parent": "crane", "pivot": [0.00461, 0.06052, -0.07141], "axis": [0.0145, 0.0616, 0.998], "step": 60, "hand": [0.0015, 0.055, -0.147]},
+				"rounds_a": {"grab": "rounds", "from": ["2.0", "2.1"], "parent": "cylinder", "pivot": [-0.0074, 0.062, -0.071], "hand": [-0.0074, 0.062, -0.052]},
+				"rounds_b": {"grab": "rounds", "from": ["2.3", "2.5"], "shift": {"2.3": [0.0023, 0.0076, 0.0693]}, "parent": "cylinder", "pivot": [0.013, 0.069, -0.071], "hand": [0.013, 0.069, -0.052]},
+				"rounds_c": {"grab": "rounds", "from": ["2.2", "2.4"], "parent": "cylinder", "pivot": [0.009, 0.049, -0.071], "hand": [0.009, 0.049, -0.052]},
+				"hammer": {"from": ["3.11"], "pivot": [0.0075, 0.06, -0.034], "axis": [1, 0, 0], "turn": 34, "after_shot": 1},
+				"trigger": {"from": ["3.2"], "pivot": [0.005, 0.036, -0.055], "axis": [1, 0, 0], "turn": -18}
+			}
+		},
 		"revolver_44": {
 			"parts": {
 				"crane": {"grab": "cylinder", "from": ["3.3"], "pivot": [-0.004, 0.037, -0.103], "axis": [0.0145, 0.0616, 0.998], "turn": 97, "hand": [-0.012, 0.05, -0.07]},

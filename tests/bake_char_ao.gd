@@ -2,7 +2,7 @@
 # the chin, armpits, collars, folds, between the legs, round the feet - by casting rays from each vertex against the
 # whole dressed body and the ground. Saves one small per-vertex table per mesh surface (r = occlusion, gba = where the
 # vertex is in the body / its height) to assets/characters/ao/ for CharacterShading.set_table.
-# Run after changing any character mesh: godot --headless --path . res://tests/bake_char_ao.tscn [-- --ids=mx_bonk,mh]
+# Run after changing any character mesh: godot --headless --path . res://tests/bake_char_ao.tscn [-- --ids=mx_bonk,mh,kit]
 # (~3-10 s a body; existing tables are skipped unless --force). Then run --import once.
 # Depends on: CharacterAnimator, CharacterShading, AppearanceRules.
 extends Node3D
@@ -39,6 +39,15 @@ func _ready() -> void:
 					var over := AppearanceRules.dress(look)
 					if not (over.parts as Array).is_empty():
 						_body("mh_human", over, true)
+	if only.is_empty() or only.has("kit"):  # D-226 the futsal kits, with every hair
+		for b: String in d.bodies:
+			if ResourceLoader.exists(FutsalFigure.KIT % b):
+				for hs: String in d.hair_styles:
+					var look := AppearanceRules.default_look()
+					look.body = b; look.hair = hs
+					var kit := AppearanceRules.dress(look)
+					kit.path = FutsalFigure.KIT % b
+					_body("mh_human", kit)
 	var models: Dictionary = DataLoader.load_json(CharacterAnimator.DATA_PATH).models
 	var done := {}
 	for id: String in models:

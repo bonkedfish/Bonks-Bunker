@@ -9,7 +9,7 @@
 # when reached; a choice with "requires" (flag / "!flag" list) is only offered when it holds; a tree's "starts"
 # [{requires, node}] picks a different opening node by flags. A node's "encounter" names an action on the random
 # encounter the NPC belongs to (D-105), run by EncounterDirector (group "encounters"). A node's "companion" {"join" | "leave": id}
-# asks a companion along or sends him home (D-217). The conversation ends on an "end" node, if the talker leaves (Esc), walks
+# asks a companion along or sends him home (D-217). A node's "shop": "<vendor id>" opens that vendor's window for the talker (D-222, VendorDirector). The conversation ends on an "end" node, if the talker leaves (Esc), walks
 # off, goes down, or the NPC goes down.
 # Group "dialogue". Depends on: DialogueDB, QuestRules, QuestDirector (group "quests"), talkable NPCs, Player inventory (InventoryHolder), SubtitleUI (group "subtitles").
 extends Node
@@ -135,6 +135,10 @@ func _send_node(reply: String) -> void:
 	if node.get("end", false) or texts.is_empty():
 		_talker = 0
 	_show_line.rpc(str(node.speaker), str(node.text), reply, texts, talker, _npc.global_position, _subtitle_range(_npc))
+	if node.has("shop"):  # D-222
+		var shops := get_tree().get_first_node_in_group("vendor_director")
+		if shops:
+			shops.host_open(talker, _npc, str(node.shop))
 
 
 func _end() -> void:

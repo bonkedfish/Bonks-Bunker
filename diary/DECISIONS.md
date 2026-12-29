@@ -2045,4 +2045,217 @@ bar); ADS zoom per weapon (existing feel.ads_zoom); sway + walk bob + recoil kic
   (fall_* in data/tuning/player_movement.json, MovementRules.fall_damage; the landing speed counts as a drop, host only). Armor doesn't help,
   deep water saves you, not on the motorcycle, not for companions or enemies. Release beta2.0; the next ones are beta2.1, beta2.2 ...
   The public repo leaves out: Mixamo files and what is baked from them (assets/characters/ao), generated cells and backups, raw lidar.
+- **D-221** (2026-12-26, after the first real two-PC session of beta2.0: crash on joining and later, both sides stutter, slow start on a GTX 1080). (U) = user's pick.
+  1. (U) CHANGES D-002 for enemies: each PC loads its own area and runs the zombies near its player (perception, brain, movement, swipe claims).
+     The host still decides spawns, health, damage, loot, quests, saves, and checks what a runner sends. A cheating friend could affect zombies: accepted.
+  2. The host loads only collision around friends who are elsewhere, never their models and textures.
+  3. (U) Casino: weapons are put away automatically inside.
+- **D-222** (2026-12-27, user: "fix up the john pork vendor and make his stand more realistic, also add more vendors around the map and make the roads more realistic"). (U) = user's pick.
+  1. (U) Six new vendors, one in each part of town; guns and ammo, food / medicine / clothes, bike and scrap parts, oddities.
+  2. (U) Vendors buy and sell in bottle caps and pay about 25 % of an item's price. John Pork keeps his scrap barter lines as well.
+  3. (U) Roads "neglected": cracks, tar lines, patches, faded paint, some weeds, all flat to drive. All in shaders/street_surface.gdshader +
+     data/art/streets.json, no map rebuild: refresh_street_materials.tscn is enough. The old main photo (road_cracked) was nearly red and read as dirt.
 
+- **D-222 vendors in detail:**
+  1. (U) Six new vendors, one in each part of town: Roz (guns, downtown, Merryman lot), Mai (food and medicine, Kenwood Elementary near home), Lamar (clothes and armor,
+     Kearney High), Jo (bike and scrap parts, Big Apple lot, south), Professor Quill (oddities, one legendary piece a day, by Cope Stadium), Dutch (hunting guns, Bunge elevator, east).
+     Fictional adults, bodies of their own (ven_*, no shared bodies, D-215). Guns twice, because six vendors share four kinds: helper's pick.
+  2. (U) Vendors buy and sell. Price = the item's value in bottle caps (John Pork's old disc prices are the same numbers); they pay 25 % of the pile, rounded down. Rolled gear costs
+     by tier and condition (worn 0.7, standard 1, pristine 1.6, legendary 3; condition halves it at worst; mods added). Everybody buys everything sellable.
+  3. Never sellable: quest items, worthless things, equipped gear, casino chips (the cage cashes them), things the world gives away without end (Meepo, the three starter
+     discs), the Q.E.D., strange key, lottery ticket. One list: data/vendors/vendors.json "never".
+  4. Host decides everything (stock, caps, distance 6 m, weight up to where you could barely move). Fresh stock at 6:00 game time, what is left is saved. Vendors never run out of caps
+     and don't resell what you sold them: simplest reading of the request, open to change.
+  5. John Pork keeps his scrap barter lines; "Let's trade for caps" is new. His stand is a real one; places of the records board and the Meepo dock unchanged.
+  6. NOT decided, the user's call: vendors have no safe zone (D-101), so zombies can reach you while the window is open.
+
+- **D-223** (2026-12-27, user: "start working on realistic motorcycles"). (U) = user's pick.
+  1. (U) New detailed models, plus how they ride, how they sound and the rider's animation.
+  2. (U) The five bikes stay (same ids, saves keep working) and two new ones come: a big touring bagger and an old police bike.
+  3. (U) Weathered, different per bike: dust, rust, scratches, faded paint, some cleaner than others.
+  4. (U) Riding realistic but forgiving: heavier feel, real braking and grip per surface, few surprise crashes.
+- **D-223 in detail** (made in the cloud; helper's calls inside the user's picks):
+  1. The two new bikes: `bagger_1700` "Homesteader Grand Tour 1700" (V-twin, fork fairing, bags, top box, boards; streets everywhere, weight 1.0) and `patrol_900` "Constable Patrol 900"
+     (flat twin with shaft drive, screen, red / blue lamps, siren, radio box, "POLICE"; only within 1.1 km of downtown, about 8 % of the bikes there). Lamps and siren are only for show.
+  2. Two more bikes change the draw: an untouched parked bike in an old world may be another model now. Bikes somebody has moved or ridden keep model, colour, fuel and place.
+  3. Models are built by scripts (Blender's Python only for cutting outlines and shadow rays), not downloaded: no licence, no real makes, any number can be changed in bike_list.py.
+  4. Wear comes from the bike's id (fade, chips, rust, dust, oil): same on every PC, stays with the bike in the save.
+  5. Riding: D-083's manual clutch and D-085's turn_grip 2.0 stay. New: weight (a bike falls into the lean in 0.6 s dirt .. 1.2 s bagger, was 0.25 s for all), throttle and brakes build up, load goes
+     to the front, the front never locks, the rear may (slide, never a fall), Space + S = rear brake alone, engine braking per bike, grip by ground and rain. No new way to crash.
+  6. The ground is known by its collision body's name: "Terrain" counts as grass (dirt and grass can't be told apart there), "Paving" road, "Bridges" and all else concrete.
+  7. First person (V): the seated body's own arms and the real clocks; the rider sits up more than others see him, the horizon tilts 60 % of the lean.
+  8. Getting on / off is only for the eye (1.0 / 0.75 s): the bike can be started and ridden off at once, as before.
+  9. Engine sound is heard up to 170 m (was 90).
+
+- **D-224** (2026-12-27, user: "vendors should have a safe space, and also remove all buildings and trees from the roads, then rebuild houses so houses look realistic. a lot of the
+  houses just look boxy ..., then add more weather enviroments like acid storms and add a massive crater from the bombs that were dropped north of the archway in the empty field. along
+  with yr new houses, make some lootable and able to go inside. also add more real places like fast food restaurant and stores ... everything should be optimized to run good"). (U) = user's pick.
+  1. (U) Vendors get a safe zone (D-101 rule). My call: 25 m round the stand, so the town stays dangerous.
+  2. (U) No building, tree or other solid plant on any road.
+     H (houses, my calls): kinds follow age (distance from downtown) and footprint; everything stays on the real footprint, wings and porches are cut out of it. Closed houses are boarded, planked or
+     blind; an open one has its door standing open on its hinges, no boards. 1 in 5 or 6 open houses is nailed shut in front and open at the back. Insides are files of their own, loaded within 34 m.
+     A house whose rooms cannot all be walked to stays closed. Split levels, duplexes, flats, burned and caved-in houses are never open. No basements; upstairs only in two-storey houses with room for stairs.
+     Interior doors stand open and have no collider. HordeMotion no longer slams house doors (its drawn-over door floated). A footprint that touches a carriageway is moved up to 6 m, else dropped.
+  3. (U) All houses rebuilt; about 1 in 6, all over town, can be entered and looted, with varied floor plans; the rest are boarded up. Opens D-218's houses again on his request.
+  4. (U) The crater: radioactive, about 200 m wide, glowing pool, radiation hurts, a mutated boss and rare loot at the bottom, in the field north of the Archway.
+  5. (U) New weather: acid storm (burns you and your gear until you find a roof), radiation storm (glowing sky, fallout, stronger zombies), tornado (sirens, a real funnel, take shelter),
+     ash fall and snow (cold).
+  6. (U) New real places, all four groups: 2nd Avenue fast food, big stores, gas stations and motels, hospital / police / cinemas. Real names in plain lettering, no logos (as D-209).
+
+## D-225 12-27: all cars again (user 18:42: "have less cars in general ... more car variability, like style, model, color, wear, and replace them ... doors ... floating, redo all the cars and make them varried and realistic")
+Own fleet of 14+ body styles with states built into the mesh (doors, hoods and trunks open on their hinges), paint and wear per car in one shader, about HALF as many cars (my number), every lane passable on a
+motorcycle. The loose story_car_door panels, raised lid slabs and door_ajar panels on houses go. Supersedes the models of D-116 and the worn copies of D-163. Wrecks stay on roads, trees and buildings don't (D-224).
+- **D-224 W weather in detail** (helper's calls inside the user's picks; numbers in weather.json / weather_hazards.json):
+  1. Acid, radiation and tornado together come about once an hour (0.98 in 1,800 simulated hours): none in the first 20 minutes a world is played, at least 34 minutes between two, never one after another. 45 / 60 / 70 s of warning
+     (HUD line, the sky already turns, sirens for the tornado). Radiation more often at night, no tornado in winter, snow mostly in winter. The host can hold any weather from the pause menu, now a list.
+  2. "Outside" = nothing solid straight above (the lightning's test: any roof, porch or canopy; trees don't count). Only the tornado wants walls too (6 of 8 sides): a gas station canopy is no shelter from it.
+  3. Acid: about 110 s from full health to the ground on bare skin, worn armor keeps up to 70 % off and loses about 17 % condition in a whole storm, the weapon in hand less than half of that. Green puddles on paved ground burn for 3.5 minutes
+     after it. Zombies smoke but never die of it.
+  4. Radiation is an effect that adds up (1 dose in 50 s outside): from 1.5 doses it hurts, at 3 you throw up; it wears off by itself (100 s a dose) or with Iodine Tablets (new: pharmacies, the school nurse, Suit trucks, Mai). Id "radiation" in
+     effects.json: the crater can use the same one. Zombies outside: 25 % faster, 35 % less damage, a green glow. Bosses unchanged.
+  5. The tornado is one funnel, 12 m/s, on a line past somebody who is outdoors (45-260 m), never within 110 m of the bunker (450 m in a world's first hour). Within 120 m it pulls, in the core it lifts you up to 8 m; debris hurts within
+     38 m and wears armor. It throws riders off, kills zombies it runs over, flings loose props. Parked bikes, cars and houses stay as they are.
+  6. Snow and ash are a dusting in patches, not a winter: the trees are in leaf. They use the season's snow, so ground, roads, roofs, cars, grass, evergreens and footprints take it. Leaves of broad trees stay green. Cold is mild (6 % slower a dose);
+     a roof or a burning barrel warms you, padded clothes help.
+  7. "Reduce flashing lights" now also caps lightning at 22 % and stops the slipping picture lines of a radiation storm.
+     Places, my calls (helper P): 25 places. Footprints are the real ones (OSM / Microsoft). Hy-Vee, Menards and Target stand north of the map's edge in truth: they took over the biggest
+     nameless buildings on the same street (Hy-Vee 1657,828; Menards 1713,321; Target 1799,-2060). Every sign is in one house font (Oswald capitals), also where the brand uses a script.
+     Hospital: 60 x 30 m to walk into (ground floor and one ward floor), the tower and the south wing are closed. Cinema 8: three of the eight screens. Motels: 6 to 8 rooms open, the
+     others shut doors with drawn curtains. Special: pharmacy cage (Walgreens, hospital; one key item for both), armoury (police; key in the chief's desk), projection room (World Theatre).
+     Raiders hold Taco Bell, Phillips 66, Menards, Cinema 8 and the upper floor of Motel 6; zombies the rest. Doors between halls are 1.5 m wide: that is what the navmesh needs.
+     The plain POIs of Perkins, Conoco, Arby's, Red Lobster, Walgreens and McDonald's 25th St are replaced; their map ids stay, so what is discovered stays discovered.
+- **D-225** (2026-12-27, user: "have less cars in general, but also have more car variability, like style, model, color, wear, and replace them. also it looked like some doors were custom placed to look like
+  open doors, and they looked bad and were floating, redo all the cars and make them varried and realistic"). (U) = user's wish. Replaces the models and placement of D-116, the worn copies, lids and spills of D-163
+  and the loose doors of D-150 / D-044.
+  1. (U) Half the cars (536 -> 260 in the 31 cells of the cloud copy), at most four of a jam; groups stay loose, no long rows. A way of 2.3 m stays free on every road.
+  2. (U) A fleet of our own: 21 bodies (fifties sedan to 2018 crew cab, police, ambulance, school bus, box truck, grain truck, road tractor, trailer, farm tractor), invented makes, 96 body + state meshes. Built by scripts
+     (tools/vehicles/cars), no downloads, no licences.
+  3. (U) Nothing loose: open doors, hoods, trunks and tailgates are parts of the mesh, turned on their hinges, with the opening, sill, seats and engine behind them.
+  4. (U) Every car its own: 26 colours, two-tones, odd or primed panels, plates, lettering of four firms, wear 0.4 .. 1.0, broken lamps and panes, all from one seed in the MultiMesh custom data; two materials for all.
+  5. My call: farm trucks and tractors take over beyond 3.3 km from downtown; road tractors only on the big roads, half of them with a trailer; burned-out cars about 1 in 40 (car_fleet.json, places).
+  6. My call: the covered car (D-044) stays, half as many. The saloon in Bonk's garage, the RVs of the RV park and the Suits' collection truck stay as they were built.
+  7. The encounter driver's car has a real open hood (it was a floating slab too).
+- **D-224 C bomb crater in detail** (helper's calls inside the user's pick "Radioactive boss arena"):
+  1. Place: map (5696, 832), 40.67499 -99.03615, about 430 m north-north-east of the Archway. The field straight north of it is a lake on the map (OSM way 140214475), so it lies in the empty field beside that. No road or building
+     touched; the service road that ends at (5845, 896) leads to the rim.
+  2. Size: 200 m rim to rim, rim 8 m over the field, floor 25 m under it, pool 40 m wide. Two ways down: a haul road (467 m, at most 11 degrees, also for motorcycles) and a scramble on the south side. No other wall can be climbed.
+  3. The landmark brings its own ground; the map cells get a hole of exact squares. So the map can be made again without losing it, and it can be shaped again without touching the map.
+  4. Radiation is the one effect of the radiation storm. The place decides how far you fill up: rim 0.1 dose, low ledge 1.1, floor 1.9, pool 5. On the floor it starts to hurt after about 40 s, then up to 9 health a minute; the pool takes
+     about 190 a minute. Riot helmet, kevlar and riot legs together keep the floor harmless. Iodine Tablets take 2.5 doses.
+  5. Boss "The Yield": a farmer who would not leave, 5.4 m, 3,200 health, three phases (Planting, Germination, Harvest) with swing, slam, thrown boulder, charge, eruptions out of the ground and a wave from the pool that only a boulder
+     or a ledge stops. Hardest blow 36 of 100, shortest warning 0.57 s. With more players he takes less per hit, attacks sooner and calls more of the dead; warnings are never shorter. Drops "Half-Life", a revolver found nowhere else.
+     No boss has music in this game, so he has none.
+  6. Seen from I-80 as a low black rim, a tail fin and a column of steam (glowing green at night) on medium and high; on low the view ends at 250 m.
+  7. Look after the first notes: thin veins and a soft rim on the glowing dead, broken glass under dirt instead of a net of plates, dark water by day, one light inside the boss.
+
+## D-226 12-27 evening: hospital, hotels, futsal (user 22:13: "build the hospital in between yanney and the high school, and make it pretty good sized and detailed ... make the exteriors as realistic as possible and just make the interiors make sense
+and look good too, make the rooms varied and keep adding lore to all the new building you make")
+- **D-226 O the hotels in detail** (helper's calls inside his words):
+  1. Real places and outlines from the map; no photo could be opened from the cloud, so fronts are my design in the usual colours of such houses. Names in plain Oswald letters, no logos.
+  2. Crowne Plaza: two wings of 5 storeys (floors 2-4 open, floor 5 locked), two stairwells, roof, lobby with processing desks, bar and grill, kitchen, coffee shop, laundry, gym, water park with a slide you climb, conference centre with ballroom,
+     processing hall and 4,117 suitcases. Inside on several floors as well: Hampton, Fairfield, Candlewood, Tru + Home2, La Quinta, Comfort Inn, Quality Inn, AmericInn, Holiday Inn (covered pool court). Convention Center: one hall and a gallery, bridge to the Fairfield.
+     Only outside: Holiday Inn Express, Microtel, Country Inn, Days Inn, Clarion, two wings of the Holiday Inn.
+  3. Each hotel has its own people: Crowne = Processing Site 3 and its night manager; Hampton = the families; Fairfield = the clean shirts (Suits); Candlewood = the Compact, who lived there longest; Tru against Home2 = a war over the ice machine; Holiday Inn = raiders, the Deep End;
+     La Quinta = the vending fair; Comfort Inn = yellow bands waiting for the bus; AmericInn = hunters; Quality Inn = an inspector.
+  4. Quest "Late Checkout": Crowne desk -> Marisol's ledger (Crowne 403) -> Hampton 312 -> card -> Fairfield 407 (Bus 9 with 41 people is still at the hospital on 22nd Avenue) -> card -> floor 5, the Night Manager (small boss, 1,500 health) -> the bell.
+     Reward: 400 caps; he drops "Do Not Disturb", a quiet bat found nowhere else, and the brass bell.
+  5. All storeys share the same heights, so all hotels share one set of materials; only one storey is loaded and drawn.
+  6. Hotel lots sit on fixed ground heights (Crowne group -1.95, Holiday Inn -1.72, Fairfield and Convention Center -3.2): real slopes there are under 2 m.
+  7. NEW LORE, not confirmed by the user: bands green stay / white go / yellow hospital; 4,117 people; Ambrose Tilley, Marisol Quint, the Compact, the Deep End, the Smiths.
+- **D-226 R the hospital in detail** (helper's calls inside his words):
+  1. Kearney Regional Medical Center at its real place, whole real outline (OSM ways 261415372, 1056769912). To walk into: the middle and the emergency wing (99 rooms, bathrooms and corridors on two storeys, courtyard, roof with helipad); the other wings are closed.
+     No photos could be opened from the cloud: massing, entrances and drives follow the map data, materials are my design (buff stone, brown brick, white panels, glass). Plain letters, no logo.
+  2. Two stairs and a roof you reach by them; lifts are dead. The upper east wing is locked (Isolation Key Card, in the chapel's offering box).
+  3. Bed Nine, a small boss (1,500 health): four machines keep him alive. While they run he heals and hardly feels a hit; switching one off (E) calls patients. Unplugged he is a normal strong zombie. No body of his own yet: an existing one, taller and paler.
+     Drops "Second Opinion", a fire axe found nowhere else (105 damage, a little faster), and the Lot 7 batch sheet. New items: Trauma Kit (heals 80), Adrenaline Pen (25 s faster, takes 15 % less), Hospital Pudding, Incubator Tomato.
+  4. Notes are read on a sheet at the side (new), not as a toast: walk on, press E again or walk away to close it. The reader alone sees it; a flag it sets counts for the whole group.
+  5. NEW LORE, the user has not confirmed it: the government men gave people at "Processing Site 3" a shot called Lot 7 ("vitamins", blue wristbands). It makes the dead LISTEN; what gets them up is the hum from under the Archway at 3:12 (Evan's quest).
+     The hospital shut its doors to keep it in, not out. Dr. Marsh left "to find somebody who fixes escalators" (Evan). Other threads through the 25 places: Edie walks from Good Samaritan to her husband Walt in the plant room; Dee, driver of bus 9;
+     Kyle, the raider with four nineteenth birthdays. All people are made up. 90 notes, at least two in every place.
+- **D-226** (2026-12-27 22:13, user: "build the hospital in between yanney and the high school ... pretty good sized and detailed, build the crown plaza hotels and other hotels in that area and make some rooms lootable and be able to go inside multiple floors ...
+  exteriors as realistic as possible ... interiors make sense ... rooms varied and keep adding lore to all the new building you make, also fix futsal and make it as similar to rematch 3v3s as possible")
+  1. (U) Hospital = Kearney Regional Medical Center at its real spot (804 22nd Ave); hotels at their real spots round the Crowne Plaza, several floors walkable.
+  2. (U) Futsal: third person camera like Rematch, only during a match (REPLACES "keep first person" of the first futsal round); no goalkeepers (stays). He finds the ball laggy or sticky, the controls clunky, the players stiff.
+  3. Lore frame (mine): the government men ran "Processing Site 3" in the hotels in the first weeks; the sick went to the new hospital, which then shut its doors.
+
+- **D-226 S futsal like Rematch 3v3** (2026-12-27/28, user: "also fix futsal and make it as similar to rematch 3v3s as possible"; his answers: "Third person, like Rematch", "No keepers", broken: "Ball feels laggy or sticky, Controls feel
+  clunky, Players look stiff or robotic"). (U) = user. What Rematch does and what we do: outS/REMATCH.md. Replaces D-198 / D-206 / D-207 (bodies) / D-209 for futsal.
+  1. (U) Third person while you play, back in your own eyes when you leave. This REPLACES the locked "camera first-person" of D-198 / D-206. No goalkeepers stays.
+  2. Nothing but inputs comes from a guest: the futsal keys are flags of the movement intent (512, 2048 .. 32768), the host and the guest's own PC run the same rules on them. No more kick / move / stance requests.
+  3. The ball is never on a spring: feet touch it, it rolls. No dice in tackles, no random spread except at a sprint, first time or tired.
+  4. A kick goes to the dot in the middle of the picture, power and curve decide how. No help, no lock-on.
+  5. Keys as in Rematch: LMB shoot, RMB pass, F lob, Space push / dribble move / dash / dive, Ctrl stance, E tackle, C flick, Shift Shift extra effort, R or middle mouse call, V look at the ball, hold E to leave. Old futsal keys (V, Q, F, R) are gone.
+  6. 4 minutes, 4 goals ahead ends it, level = golden goal, else one last attack for the side with the ball.
+  7. Pitch 40 x 24 m (was 36 x 18). It stood ACROSS AVENUE A on the map (its longitude was never moved with D-206's text): now 27.3 m east, in the lot between Avenue A, the alley and E 21st St.
+  8. My calls: football kits in team colours with numbers for everybody on the pitch (people get their clothes back); bots in three grades (Lunch break, Street, Club) that go up when people win and down when they lose by 3; the crowd is a tape
+     from the court's loudspeaker; the gates are shut while people play, leaving puts you outside yours.
+
+## D-227 12-28 morning: railroad, overpasses, country club, college, parks, futsal moves (user 06:16: "fix all the known issues, then add the railroad tracks that go all the way across town that is parallel to railroad st., fix overpasses on 2nd avenue,
+30th avenue, ans M avenue, and make sure there are actual overpasses where they should be. redo the country club, as it's hard to access and looks bad now, add collins park near e 15th street, add central community college north of the high school where it
+would actually be, and move the futsal court downtown to west lincoln way park near 30th ave, and add other blank soccer fields there. also make the futsal arena look worn down and match the vibes and graphics. make all this look realistic and detailed")
+- **D-227** his answers (all (U), locked):
+  1. Railroad: wrecked freight trains to loot, climb and fight around. (Not chosen: a moving train, a handcar.)
+  2. Country club: "rich raiders with a boss", members only, golf clothes, good loot; new clubhouse with real rooms, proper entrance road, pool, patio. The 18 holes stay playable.
+  3. College: half and half - survivors hold one wing and need you to clear the other.
+  4. The old futsal lot downtown becomes a cracked parking lot with weeds, wrecks and some loot. The arena itself moves to West Lincolnway Park, looks worn, plays as before.
+  5. Tracks and parking lots come from OpenStreetMap (data/map/source/kearney_rail_parking.osm.json, tools/map_import/fetch_railways): three main tracks, sidings, spurs, real level crossings; 82 parking lots.
+- **D-227 G** West Lincolnway Park, arena, old lot (choices of mine inside his picks; all can be changed in tools/places/lincolnway_plan.py):
+  the arena stands between the car park and the picnic shelter, 105 m east of 30th Avenue, because two ball diamonds fill the ground right at the avenue; a sign at the drive, a banner and fairy lights lead there. Four blank soccer fields: two of 100 x 64 m, one 50 x 32, one 42 x 28.
+  Field two has a crop duster in it, field four the camp of a team that waits for the second half. The match, its walls, sizes and keys are untouched; only the lamps are brighter (the turf is darker). The landmark keeps its name futsal_court, so the place stays discovered.
+  No loose ball: the kickable things (D-153) have no ball yet, and he asked for one only if it exists. No safe zone at the arena, as before. Story: LOT 7 again (nine notes, data/lore/lincolnway.json).
+- **D-227 D The Bricks** (downtown; his answers (U), locked): walk into Cunningham's Journal, Thunderhead Brewing, the Museum of Nebraska Art, a donut shop, a coffee roaster, a radio station besides library, Yanda's, Kearney Combat, ABC Drug; pawn shop and barber stay shut
+  fronts. Bar raiders own downtown by night, scavengers by day (some trade). Kearney Combat: a fist-fight ladder for caps, bets, a champion's prize, saved per player. Mine (helper D):
+  1. Brick streets are the same streets: data/map/main_street.json names the OSM ways, main_street.gd lays them in build_cells; brick is a switch of street_surface, not a new shader.
+  2. 63 closed lots + 10 open houses are places of the D-224 kit, written by tools/places/bricks_plan.py from the National Register list (storeys, brick, cornices); a silent place per side of a block, each at its own height.
+  3. Street furniture, market and barricades are six silent places too (plan key "street": no ground of their own), heights from tools/places/bricks/bed.json.
+  4. Day / night: marker meta "when" (LairDirector) and "hours" of a person (ResidentNpc). No director of its own.
+  5. The challenger can't die in the ring: the last blow leaves him on 1 health and he has lost. Both sides of a fight together always pay less than was put in.
+  6. Daylight Donuts stands at 2120 Central (its real address is on 2nd Avenue); insides and the fronts of library, hall and garage are made up. Nobody real appears.
+  7. The closed shops the bars drew beside themselves (annexes) are gone where the new houses stand.
+- **D-227 J** the college (my choices inside pick 3, all (C)):
+  - The real outline (OSM way 1023709520): front wings at 44 degrees to the streets, the long wing square to the map. Where they meet there is a three-cornered glass-roofed yard, "the elbow": the wall of lockers, desks and plate runs through it.
+  - Materials as in the builder's own description of the real house (thin brick, charcoal concrete with a slate face, pale precast behind). No photo could be opened from the cloud; shapes of windows and roofs are mine.
+  - Held wing = a safe zone, 10 people, peaceful. Lost wing = 32 enemies, hazards with two switches (gas tap in the yard, main in the plant room), a boss.
+  - The boss is not another "switch the machines off": Old Flux, welding instructor, who welded the wing shut from the inside. Read his hood: down = hits barely count, he strikes an arc (do not look), lifts the hood to admire the seam = now.
+  - Afterwards: the gate rolls open, the lost wing becomes a safe zone, Deke, Marisol and Odell move in, the store sells more, a workbench in the welding shop is free to use.
+  - Uniques: The Final Grade (hammer, uses the fire axe's model) and Flux's Hood (helmet; also shields the eyes from the arc).
+- **D-227 T** (railway; my choices inside point 1): the three mains share one profile (smoothed ground of the middle track + 0.2 m = `RailLine.height`), spurs have their own and meet at the switches. The ground is graded in the height field,
+  not in finished cells. A rail is 8.5 cm high in the collider (17 cm to look at): low ramps, so feet, zombies and motorcycles get over it anywhere; crossings are flat. Ties and rails are real ones up to 105 / 250 m, beyond that the bed's shader
+  paints them: one draw per cell. Everything on 9 m each side of a main track (4.6 m of a spur) goes, buildings only when nearer than 2.15 m to a track centre. Abandoned tracks: a low overgrown bed with some rotten ties, only where nothing stands.
+  Six sites with 78 cars: coal drag (west of 30th Ave), car carriers with one boxcar in the canal, burned tank cars, the Fifth Avenue wreck (Lot 7, Suits), the yard (raiders "Section Gang", June Abbott's caboose), a grain train under Bunge's loadout.
+  Story: conductor June Abbott pulled the emergency brake at 3:12 on the train that was to bring Lot 7 to every county seat along the river. That is why only Kearney is not crossed out (reg_lot7).
+  Weeds on the ballast: thin, dusty, few (decay.json rail_weeds), after the first game pictures. The tracks pass under every overpass: their node "Rail" stays out of RoadRelay.onto_decks (V).
+  Bunge's three sheds over the spur are open below 5.3 m now, its two hopper cars and the Co-op's one are the railway's models.
+- **D-227 downtown** (user 06:28: "also have a separate agent start reworking downtown, buildings that aren't already downtown like the library, yandas, kearney combat, abc drug etc and brick roads make it unique and realistic"). His answers (U, locked):
+  6. To walk into besides his four: Cunningham's Journal, Thunderhead Brewing, Museum of Nebraska Art, donut shop, coffee roaster, radio station. (Not picked: pawn shop, barber: shut fronts.)
+  7. Downtown belongs to the bar raiders by night and to scavengers by day; the streets change with the time of day.
+  8. Kearney Combat: a fist-fight ladder for caps, betting on yourself, a unique reward for the champion.
+- **D-227 N** car parks and Collins Park (my calls, not the user's):
+  1. A car park is a street surface, not a landmark: built from the map in build_cells, so a re-import makes it again. Where OSM has no outline, the ground round its parking aisles is the lot. 110 lots, 42 hectares, 11,700 places.
+  2. Aisles inside a lot are no roads of their own any more: one surface, wheel tracks where the aisle runs. Lots nothing led to got a drive to the nearest road. One in seven is old concrete.
+  3. Cars stand between the lines; 13 % (big lots) to 24 % (small ones) of the places are spots, about half of them get a car, at most 22 spots a cell. Cars at houses without a drive get a worn gravel track.
+  4. Lots at landmarks that bring their own asphalt stay theirs; the ground of the other D-227 helpers is left out by rectangles in data/art/parking.json "others_ground".
+  5. Collins Park: the diamond and the block are at their real place, everything else is my own layout from the real list (playground, splash pad, shelter, restrooms, concession stand, half a basketball court). Story: the day Bus 9 stopped here (links to the hotels' Marisol, the hospital's Dee Hatch, the Suits).
+- **D-227 V** overpasses and bridges (my calls, not the user's):
+  1. An overpass has a designed road (data/map/viaducts.json), at least 7 m over the rail and 4.8 m over roads, ramps 5-6 %, crest rounds of 90-130 m (a motorcycle at 40 m/s stays on the road).
+  2. Ramps: walls with panels where houses or streets are near (2nd Ave both ends, 30th and M south, E 22nd west), grass banks where the elevation data shows them or the ground is open (30th and M north, Avenue H, Highway 10).
+  3. E 20th St dips 0.9 m under Avenue H: the real bridge has only about 4.2 m there, without the dip the ramp to E 19th St would have been over 7 %.
+  4. Foot ways that are drawn beside a viaduct in the map ARE its walkway now (30th Ave, Avenue M). The two I-80 ramps at Highway 10 are drawn as roads, else the overpass would end in the air.
+  5. Small canal bridges: the elevation data has them filled in. The canal is cut open under them along the water, the road keeps its height.
+  6. Under them: the Troll of 2nd Avenue (toll: one shopping cart), raiders' Weigh Station at Avenue M, track inspector Lorna Beck's garden at 30th. A box truck hangs over the rail at 2nd Avenue.
+- **D-227 B** Kearney Country Club (the user's pick: rich raiders with a boss; everything below are MY calls inside it, open to change):
+  1. The ground: steps instead of one plate (house and pool 28.6, car park 25.2, courts 21.05, the hill between as it is). The old plate made an 8 m cliff on the south side: that was why nobody got up there. The drive starts at the real bridge of 19th Avenue; the part of the OSM road that ran through the new house is replaced by our own.
+  2. The house: 48 x 28 m, two storeys and a cellar, 37 rooms, brick and clapboard, veranda with a balcony on top. Four ways in: front door, terrace doors, kitchen yard, cellar hatch behind the house.
+  3. The people: the real members left in good order on the first night (nothing criminal about the real club). The WAITING LIST moved in. Chairman Prescott Lyle Winthrop III is really Gary Lund, who ran a car wash and was no. 1 on the list for eleven years. All names made up.
+  4. The fight "The Hearing": interview / vote / sudden death, 2,600 HP, golf-ball machine on the gallery that can be unplugged for 45 s.
+  5. Guest pass: with it the members leave you alone on the ground floor and outside until somebody is hurt or seen where guests do not belong; forgotten 90 s after everybody has left.
+  6. Quest `sq_club` "Guest of a Member" from Harriet Pell (79) at the bridge south of the gate: ledger, chairman, guest book, back to her. 350 caps and her ball. Rewards of the boss: the driver "Handicap" (unique), key to The Dues.
+  7. The club is no longer a safe zone within its walls and drive (safe_zones.json "except"); the course still is, so golf goes on undisturbed.
+  8. Holes 1, 2, 9, 10, 11 and 18 are mown; the others have gone dry and high. Lies of the golf game are unchanged.
+
+- **D-227 F the known issues** (helper's calls):
+  1. A boss always gets a body: he wakes before the ordinary ones, and when all 32 lair bodies are awake the ordinary enemy farthest from everybody (over 25 m) goes back to sleep for him.
+  2. Disc golf: whose throw it is is worked out again in the moment of the throw, so somebody who went down or left holds nobody up.
+  3. Set down on a part of the map that is not loaded (respawn, travel): the ground is there at once, houses and plants come within the next frames. Before, the game stood still until all was there.
+  4. Futsal: a ball at another player's feet is drawn as the host has it, never as a free ball (it rolled away and jumped back). Nothing changed in rules, keys or feel.
+  5. Shaders are not made on threads of our own (see FAILED); the start screen counts percent instead of files.

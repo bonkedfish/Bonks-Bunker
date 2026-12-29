@@ -23,16 +23,18 @@ var _field: HeightField
 var _step := 4.0
 var _surface: Dictionary = {}  # Vector2i lattice -> water surface y
 var _bed: Dictionary = {}      # Vector2i lattice -> bed y
+var _area := Rect2()           # D-221 only water in this part of the map is carved (empty = all)
 var _roads: Dictionary = {}    # Vector2i (32 m) -> Array of [a, b, half]
 
 
-func _init(src: Dictionary, proj: MapProjection, field: HeightField, drivable_half_widths: Dictionary) -> void:
+func _init(src: Dictionary, proj: MapProjection, field: HeightField, drivable_half_widths: Dictionary, area := Rect2()) -> void:
+	_area = area
 	data = DataLoader.load_json(DATA_PATH)
 	_field = field
 	_step = float(data.get("lattice_m", 4.0))
 	for el: Dictionary in src.get("elements", []):
 		var kind := str(el.get("tags", {}).get("highway", ""))
-		if drivable_half_widths.has(kind):
+		if drivable_half_widths.has(kind) and not (field.works != null and (el.tags as Dictionary).has("bridge")):  # D-227 the water goes on under a bridge
 			var pts := _points(el.get("geometry", []), proj)
 			for i in range(pts.size() - 1):
 				_hash_road(pts[i], pts[i + 1], float(drivable_half_widths[kind]))
@@ -172,7 +174,7 @@ func _override(o: Dictionary) -> void:
 
 # fixed_surface: use this water level instead of the lowest shore point (NAN / INF = from the shore).
 func _carve_lake(poly: PackedVector2Array, fixed_surface := NAN) -> void:
-	if poly.size() < 4:
+	if poly.size() < 4 or not _in_area(poly):
 		return
 	bodies += 1
 	var shore := INF
@@ -186,6 +188,9 @@ func _carve_lake(poly: PackedVector2Array, fixed_surface := NAN) -> void:
 	for p in poly:
 		lo = lo.min(p)
 		hi = hi.max(p)
+	if _area.has_area():  # the Platte's outline runs on for kilometres past the map
+		lo = lo.max(_area.position)
+		hi = hi.min(_area.end)
 	for gz in range(floori(lo.y / _step), ceili(hi.y / _step) + 1):
 		for gx in range(floori(lo.x / _step), ceili(hi.x / _step) + 1):
 			var p := Vector2(gx * _step, gz * _step)
@@ -200,7 +205,7 @@ func _carve_lake(poly: PackedVector2Array, fixed_surface := NAN) -> void:
 
 func _carve_river(line: PackedVector2Array, kind: String, river_name: String) -> void:
 	var widths: Dictionary = data.waterway_widths_m
-	if line.size() < 2 or not widths.has(kind):
+	if line.size() < 2 or not widths.has(kind) or not _in_area(line):
 		return
 	bodies += 1
 	var half := float(widths[kind]) * 0.5
@@ -226,6 +231,15 @@ func _carve_river(line: PackedVector2Array, kind: String, river_name: String) ->
 				_store(Vector2i(gx, gz), surface, minf(surface - depth, _field.sample(p.x, p.y) - 0.1))
 
 
+func _in_area(line: PackedVector2Array) -> bool:
+	if not _area.has_area():
+		return true
+	var r := Rect2(line[0], Vector2.ZERO)
+	for p in line:
+		r = r.expand(p)
+	return r.grow(50.0).intersects(_area)
+
+
 # Where two bodies overlap keep the lower surface (water runs downhill) and the deeper bed.
 func _store(k: Vector2i, surface: float, bed: float) -> void:
 	if _surface.has(k):
@@ -246,6 +260,8 @@ func _hash_road(a: Vector2, b: Vector2, half: float) -> void:
 
 
 func _near_road(p: Vector2) -> bool:
+	if _field.works and _field.works.under(p):  # D-227 a designed bridge may be longer than its way on the map
+		return false
 	for e: Array in _roads.get(Vector2i(floori(p.x / 32.0), floori(p.y / 32.0)), []):
 		if p.distance_to(Geometry2D.get_closest_point_to_segment(p, e[0], e[1])) < float(e[2]):
 			return true

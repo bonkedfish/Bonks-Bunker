@@ -91,7 +91,8 @@ static func _trees(cell: Node3D) -> Array:
 		var r := float((shape.trunk as Array)[2]) if shape.has("trunk") else 0.03
 		var k := BARE if name.begins_with("tree_bare_") else int(EVERGREEN.any(func(b: String) -> bool: return name.begins_with(b + "_")))
 		var base: Transform3D = n.global_transform
-		var b := mm.buffer  # 12 floats of transform first, then colour
+		MeshPlaces.known(mm)  # D-227 (PlantCover asked for them when the cell came)
+		var b: PackedFloat32Array = mm.get_meta(MeshPlaces.META) if mm.has_meta(MeshPlaces.META) else mm.buffer  # 12 floats of transform first, then colour
 		var w := b.size() / maxi(mm.instance_count, 1)
 		for i in mm.instance_count:
 			var o := i * w

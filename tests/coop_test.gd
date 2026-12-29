@@ -455,7 +455,7 @@ func _step(n: int, arg: Variant) -> void:
 				if Time.get_ticks_msec() - t0 > 300 and Time.get_ticks_msec() > skip_until:  # 12-12: per 1/60 s
 					step = maxf(step, st_n)
 				series.append("%d %.2f %.4f %.2f %d %.4f" % [Time.get_ticks_usec(), rad_to_deg(l), get_process_delta_time(), st_n,
-					hb.bike._snap_t.size(), (hb.bike._snap_t[-1] if hb.bike._snap_t.size() > 0 else 0.0)])
+					int(hb.bike.replay.is_empty()), hb.bike.replay.newest()])
 				last = l
 				lean = maxf(lean, absf(l))
 				fork = maxf(fork, float(hb.bike._vis_fork))

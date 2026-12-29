@@ -63,6 +63,8 @@ func make_assets(clutter: VegetationBuilder) -> void:
 		var meshes: Array = []
 		for i in int(p.variants):
 			var m := DecayMesh.ivy(rng, p) if p.gen == "ivy" else (PlantCards.weeds(rng, rng.randf_range(float(p.length_m[0]), float(p.length_m[1])), float(p.height_m[1])) if p.gen == "weeds" else DecayMesh.litter(rng, p))
+			if id == "rail_weeds":  # D-227
+				m = PlantCards.rail_weeds(rng, rng.randf_range(float(p.length_m[0]), float(p.length_m[1])), float(p.height_m[1]))
 			if p.gen != "weeds":  # D-219 G weeds: pictures from the plant atlas, with their own material
 				m.surface_set_material(0, mat)
 			ResourceSaver.save(m, "%s/%s_%d.res" % [dir, id, i], ResourceSaver.FLAG_CHANGE_PATH)
@@ -177,7 +179,7 @@ func _pileups(bc: Node, rng: RandomNumberGenerator, r: Dictionary) -> int:
 			continue
 		for i in rng.randi_range(int(r.count[0]), int(r.count[1])):
 			var p := c + Vector2.from_angle(rng.randf() * TAU) * rng.randf_range(0.0, float(r.spread_m))
-			if bc._on_a_road(p) and bc._on_map_clear(p, 1.0) and bc._car(rng, p, rng.randf() * TAU, bc._car_kind(rng, str(r.cars))):
+			if bc._on_a_road(p) and bc._on_map_clear(p, 1.0) and bc._car(rng, p, rng.randf() * TAU, str(r.cars)):
 				n += 1
 	return n
 
@@ -198,7 +200,7 @@ func _lawn_cars(bc: Node, rng: RandomNumberGenerator, r: Dictionary) -> int:
 		var toward := ((front[0] as Vector2) - edge).normalized()
 		var p := edge + toward * 4.0 + toward.orthogonal() * rng.randf_range(-3.0, 3.0)
 		if bc._on_map_clear(p, 1.2) and bc._clear_of_roads(p, 2.6):
-			if bc._car(rng, p, bc._yaw_z(toward.orthogonal()) + rng.randf_range(-0.5, 0.5), bc._car_kind(rng, str(r.cars)), float(r.flat_sink_m)):
+			if bc._car(rng, p, bc._yaw_z(toward.orthogonal()) + rng.randf_range(-0.5, 0.5), str(r.cars), true):
 				n += 1
 	return n
 

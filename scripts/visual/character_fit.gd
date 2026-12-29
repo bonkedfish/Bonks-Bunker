@@ -103,6 +103,8 @@ class BodyMap:
 		return neck_y
 
 
+static var _read: Dictionary = {}  # D-227 "mesh id|surface" -> [WeakRef of the mesh, its arrays]
+static var _read_lock := Mutex.new()
 static var report := PackedStringArray()  # tests: what the last fits did
 
 
@@ -167,6 +169,25 @@ static func describe(bm: BodyMap) -> String:
 		bm.front(0.0, y), bm.back(0.0, y), bm.top_at(-0.1), bm.neck]
 
 
+# D-227 what a surface is made of. It has to come back from the graphics card, which stops the game until the card is idle (4-8 ms a buffer on an RTX 4060), and one
+# body's skin is asked for by the head map, the collar, the sleeves and the skin under the clothes: each is fetched once, the last READ_KEPT are kept.
+const READ_KEPT := 32
+static func _arrays(mesh: Mesh, surface: int) -> Array:
+	var key := "%d|%d" % [mesh.get_instance_id(), surface]
+	_read_lock.lock()
+	var had: Array = _read.get(key, [])
+	_read_lock.unlock()
+	if not had.is_empty() and (had[0] as WeakRef).get_ref() == mesh:
+		return (had[1] as Array).duplicate(true)   # (deep: the fits write into what they get)
+	var arr := mesh.surface_get_arrays(surface)
+	_read_lock.lock()
+	if _read.size() >= READ_KEPT:
+		_read.erase(_read.keys()[0])
+	_read[key] = [weakref(mesh), arr]
+	_read_lock.unlock()
+	return arr.duplicate(true)
+
+
 # Vertices of the body (bind space of `bind`) whose weight on any bind in `on` is > min_w. Returns PackedVector3Array.
 static func _verts(mi: MeshInstance3D, bind: int, on: Array, min_w: float, off: Array = []) -> PackedVector3Array:
 	var out := PackedVector3Array()
@@ -178,7 +199,7 @@ static func _verts(mi: MeshInstance3D, bind: int, on: Array, min_w: float, off: 
 	for b: int in off:
 		kind[b] = 2
 	for si in mi.mesh.get_surface_count():
-		var arr := mi.mesh.surface_get_arrays(si)
+		var arr := _arrays(mi.mesh, si)
 		var v: PackedVector3Array = arr[Mesh.ARRAY_VERTEX]
 		var bo: PackedInt32Array = arr[Mesh.ARRAY_BONES]
 		var we: PackedFloat32Array = arr[Mesh.ARRAY_WEIGHTS]
@@ -413,7 +434,7 @@ static func fit_hair(pm: MeshInstance3D, mesh: Mesh, made_for: Array, head: Head
 	var out := ArrayMesh.new()
 	var crown := -INF
 	for si in mesh.get_surface_count():
-		var arr := mesh.surface_get_arrays(si)
+		var arr := _arrays(mesh, si)
 		var v: PackedVector3Array = arr[Mesh.ARRAY_VERTEX]
 		for i in v.size():
 			var h := b * v[i]
@@ -472,7 +493,7 @@ static func drop_hem(mi: MeshInstance3D, drop: float, band: float) -> ArrayMesh:
 	const BINS := 24
 	var out := ArrayMesh.new()
 	for si in mi.mesh.get_surface_count():
-		var arr := mi.mesh.surface_get_arrays(si)
+		var arr := _arrays(mi.mesh, si)
 		var v: PackedVector3Array = arr[Mesh.ARRAY_VERTEX]
 		var low := {-1.0: INF, 1.0: INF}  # per leg (side of x = 0): lowest point, then the opening's centre
 		for p in v:
@@ -536,7 +557,7 @@ static func fit_collar(mi: MeshInstance3D, skel: Skeleton3D, bm: BodyMap, gap: f
 	var nb := bind_of(mi, skel, "neck_01")  # the rim leans on the neck by `follow` so it moves with the head
 	var out := ArrayMesh.new()
 	for si in mi.mesh.get_surface_count():
-		var arr := mi.mesh.surface_get_arrays(si)
+		var arr := _arrays(mi.mesh, si)
 		var v: PackedVector3Array = arr[Mesh.ARRAY_VERTEX]
 		var bo: PackedInt32Array = arr[Mesh.ARRAY_BONES]
 		var we: PackedFloat32Array = arr[Mesh.ARRAY_WEIGHTS]
@@ -679,7 +700,7 @@ static func follow_skin(mi: MeshInstance3D, body: MeshInstance3D, skel: Skeleton
 	var y0 := INF
 	var y1 := -INF
 	for bsi in body.mesh.get_surface_count():
-		var barr := body.mesh.surface_get_arrays(bsi)
+		var barr := _arrays(body.mesh, bsi)
 		var bv: PackedVector3Array = barr[Mesh.ARRAY_VERTEX]
 		var bbo: PackedInt32Array = barr[Mesh.ARRAY_BONES]
 		var bwe: PackedFloat32Array = barr[Mesh.ARRAY_WEIGHTS]
@@ -713,7 +734,7 @@ static func follow_skin(mi: MeshInstance3D, body: MeshInstance3D, skel: Skeleton
 	var moved := 0
 	var smoothed := 0
 	for si in mi.mesh.get_surface_count():
-		var arr := mi.mesh.surface_get_arrays(si)
+		var arr := _arrays(mi.mesh, si)
 		var v: PackedVector3Array = arr[Mesh.ARRAY_VERTEX]
 		var bo: PackedInt32Array = arr[Mesh.ARRAY_BONES]
 		var we: PackedFloat32Array = arr[Mesh.ARRAY_WEIGHTS]
@@ -837,7 +858,7 @@ static func fit_sleeve(mi: MeshInstance3D, body: MeshInstance3D, skel: Skeleton3
 	var out := ArrayMesh.new()
 	var arrs: Array = []
 	for si in mi.mesh.get_surface_count():
-		arrs.append(mi.mesh.surface_get_arrays(si))
+		arrs.append(_arrays(mi.mesh, si))
 	var mxs := _bind_rest(mi, skel)
 	var bxs := _bind_rest(body, skel)
 	var bind_map := {}  # body bind -> mi bind (same bone)
@@ -848,7 +869,7 @@ static func fit_sleeve(mi: MeshInstance3D, body: MeshInstance3D, skel: Skeleton3
 		bind_map[k] = bind_of(mi, skel, bn)
 	var barrs: Array = []
 	for bsi in body.mesh.get_surface_count():
-		barrs.append(body.mesh.surface_get_arrays(bsi))
+		barrs.append(_arrays(body.mesh, bsi))
 	for side: String in ["l", "r"]:
 		var ub := skel.find_bone("upperarm_" + side)
 		var lb := skel.find_bone("lowerarm_" + side)
@@ -1759,7 +1780,7 @@ static func body_ref(path: String) -> BodyRef:
 			bn = bskel.get_bone_name(bmi.skin.get_bind_bone(k))
 		names.append(bn)
 	for si in bmi.mesh.get_surface_count():
-		var arr := bmi.mesh.surface_get_arrays(si)
+		var arr := _arrays(bmi.mesh, si)
 		var v: PackedVector3Array = arr[Mesh.ARRAY_VERTEX]
 		var n: PackedVector3Array = arr[Mesh.ARRAY_NORMAL]
 		var bo: PackedInt32Array = arr[Mesh.ARRAY_BONES]

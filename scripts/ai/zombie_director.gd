@@ -26,6 +26,7 @@ const SCHEMA := {
 	"perception_hz": TYPE_FLOAT, "corpse_seconds": TYPE_FLOAT,
 	"home_landmark": TYPE_STRING, "types_note": TYPE_STRING, "types_by_distance": TYPE_ARRAY,
 	"night_note": TYPE_STRING, "night_cell_cap_mult": TYPE_FLOAT, "night_weight_mult": TYPE_DICTIONARY,
+	"cost_note": TYPE_STRING, "cost": TYPE_DICTIONARY,  # D-221: read by Zombie
 	"retired_note": TYPE_STRING, "retired_models": TYPE_DICTIONARY,  # session 12-11: read by Zombie.pick_model
 }
 const WORLD_MASK := 1
@@ -37,11 +38,16 @@ var _clock: Node
 var _pool: Array[Node] = []
 var _tuning: Dictionary
 var _spawn_timer := 0.0
+var _wanted: Array = []   # D-227 [enemy type, place]: its body was made last time, now it comes
 var _streamer: Node
 var _counts: Dictionary = {}  # host, per spawn tick: Vector2i cell -> active zombies in it
 var _home: Node3D  # the bunker landmark (types get harder farther from it)
 var _home_search_at := 0  # msec: next time to look for it (a tree search, so not every spawn tick)
 var _rng := RandomNumberGenerator.new()
+
+
+var background := false  # D-221 set before _ready by Main: the pool's nodes are made at once, their bodies later (PoolDresser)
+var _dresser := PoolDresser.new()
 
 
 func _ready() -> void:
@@ -52,23 +58,42 @@ func _ready() -> void:
 		set_physics_process(false)
 		return
 	_rng.randomize()
+	add_child(_dresser, false, INTERNAL_MODE_BACK)
 	for i in int(_tuning.pool_size):
 		var z := ZOMBIE_SCENE.instantiate()
 		z.name = "Zombie%d" % i
-		z.net_enemy = str(_tuning.enemy_id)  # before add_child: applied once in _ready, no model reload
-		add_child(z)
-		z.setup(def, float(_tuning.perception_hz), float(_tuning.corpse_seconds))
+		if background:
+			add_child(z)
+			_dresser.add(z, i, def, str(_tuning.enemy_id), float(_tuning.perception_hz), float(_tuning.corpse_seconds))
+		else:
+			z.net_enemy = str(_tuning.enemy_id)  # before add_child: applied once in _ready, no model reload
+			add_child(z)
+			z.setup(def, float(_tuning.perception_hz), float(_tuning.corpse_seconds))
 		z.health.died.connect(_on_zombie_died.bind(z))
 		_pool.append(z)
 	var ids := {}  # D-213: every body an enemy can wear, made ready off the main thread (the first one froze the game)
+	for m: String in _dresser.models():
+		ids[m] = true  # the pool's own first
 	for id: String in EnemyDB.all_ids():
 		var d := EnemyDB.get_enemy(id)
 		for i in (d.get("models", []) as Array).size():
 			ids[_pool[0].pick_model(d, i)] = true
 	CharacterAnimator.warm_clips(ids.keys(), true)
+	for row: Array in _tuning.get("types_by_distance", []):   # D-227 what they are dressed with, too (every peer: a guest's bodies change without a warning)
+		for type: String in row[1]:
+			var d := EnemyDB.get_enemy(type)
+			for i in (d.get("models", []) as Array).size():
+				LookFiles.prepare(_pool[0].pick_model(d, i), true)
+
+
+# D-221: has every body in the pool its looks (Main starts no session before)?
+func is_settled() -> bool:
+	return _dresser.is_settled()
 
 
 func _physics_process(delta: float) -> void:
+	if not _dresser.is_settled():
+		return
 	active_count = 0
 	for z in _pool:
 		if z.net_active:
@@ -96,21 +121,30 @@ func _physics_process(delta: float) -> void:
 		active += 1
 	if active >= _pool.size():
 		return
-	var point := _pick_spawn_point()
+	var point: Vector3 = _wanted[1] if not _wanted.is_empty() else _pick_spawn_point()
 	if point == Vector3.INF:
 		return
-	var type := _type_at(point)
+	var type: String = _wanted[0] if not _wanted.is_empty() else _type_at(point)
+	_wanted.clear()
 	var body: Node = null
 	for z in _pool:
 		if not z.net_active:
 			if z.net_enemy == type:
 				body = z
 				break
-			if body == null:
-				body = z
-	if body:
-		body.net_enemy = type
-		body.activate(point)
+			if body == null or (body.net_enemy != str(_tuning.enemy_id) and z.net_enemy == str(_tuning.enemy_id)):
+				body = z  # (one of the many ordinary ones changes, the few others stay what they are)
+	if body == null:
+		return
+	if body.net_enemy != type:  # D-227 its new body now, the spawn at the next turn: never both in one frame, and not before its files are read
+		var model: String = body.pick_model(EnemyDB.get_enemy(type), str(body.name).to_int())
+		LookFiles.prepare(model, true, true)
+		if LookFiles.is_ready(model) and CharacterAnimator.is_warm(model):
+			body.net_enemy = type
+			_spawn_timer = 0.1
+			_wanted = [type, point]
+		return
+	body.activate(point)
 
 
 # The enemy type for a spawn at `point`: by its distance from the bunker (D-100).
@@ -192,7 +226,7 @@ func _spawn_ok(point: Vector3, players: Array, space: PhysicsDirectSpaceState3D)
 		if dg.blocks_spawn(point):
 			return false
 	var safe := get_tree().get_first_node_in_group("safe_zones")
-	if safe and safe.contains(point):  # never near the courses (D-101)
+	if safe and safe.quiet(point):  # never near the courses (D-101), nor among the members (D-227)
 		return false
 	for p in players:
 		if p.health.is_dead():

@@ -33,7 +33,7 @@ func _ready() -> void:
 	_play.radius = 0.045
 	_play.color = Color(1.0, 0.85, 0.2)
 	add_child(_play)
-	multiplayer.peer_connected.connect(_on_peer_connected)
+	NetState.on_join(self, _on_peer_connected)  # D-221
 
 
 func dz() -> Node:

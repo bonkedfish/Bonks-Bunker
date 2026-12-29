@@ -95,7 +95,7 @@ static func _source(g: Dictionary) -> Array:
 	var key := JSON.stringify(g)
 	if _src.has(key):
 		return _src[key]
-	var ps := load(str(g.path)) as PackedScene
+	var ps := LookFiles.fetch(str(g.path)) as PackedScene
 	if ps == null:
 		push_warning("WearImport: missing %s" % g.path)
 		return []

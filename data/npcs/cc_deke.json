@@ -1,0 +1,15 @@
+{
+	"note": "D-227 night watch at the gate between the wings. Placed by data/quests/quest_sites.json.",
+	"display_name": "Deke",
+	"dialogue_tree": "cc_deke_talk",
+	"bark_prefix": "cc_deke_",
+	"model": "cc_deke",
+	"talk_range": 3.5,
+	"subtitle_range": 18.0,
+	"greet_range": 7.0,
+	"face_range": 7.0,
+	"turn_speed": 3.0,
+	"bark_cooldown": 6.0,
+	"idle_bark_min": 35.0,
+	"idle_bark_max": 80.0
+}

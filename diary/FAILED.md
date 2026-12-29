@@ -677,4 +677,177 @@ Approach — why it failed — what replaced it.
 - D-219 packing changes twice before sending lost the first pack: one zip = send it before the next one is made.
 - D-220 the cloud copy's own .gitignore (assets/** ignored) was shipped over the PC's real one: a push would have left out all new art. The
   cloud's extra ignores belong in .git/info/exclude. tools/release/push_preview.tscn shows what a push would send: run it before every release.
+- D-221 beta2.0 in co-op: the HOST'S PHYSICS STEP took 31 ms with 40 awake zombies (limit 16.7), so both players stuttered whatever the internet did. tests/net/net_split_probe.tscn
+  (two copies on one PC, injected lag) measures it: run it before every release that touches enemies or the network.
+- D-221 Direct3D 12 rounds every small buffer up to 64 KB: the same places take 4.5-5.2 GB there and 2.6-2.9 GB on Vulkan (card peak 7.8 against 4.9 GB). An 8 GB card was full.
+- D-221 a --headless export skips the shader baker without a word: a first start then compiles for minutes (129.7 s here).
+- D-221 a chain on the PC was left alone when the user paused: look at relay_roads.txt / solidify.txt before touching the cells again.
 
+- D-221 plant_cover.gd gave a freed node a type (var m: MultiMeshInstance3D = list[i]) before is_instance_valid: an error every frame for the rest of the session, written to
+  the log on disk 60 times a second. It was in beta2.0. Test first, then assign.
+- D-222 a bridge deck that only knows its own road puts kerbs and parapets into the road beside it (2nd Avenue is two one-way
+  streets 9.6 m apart, each 10 m wide) and across junctions (E 22nd St, N Railroad St, Hwy 30). `bridge_decks.gd` now asks `_joined()`
+  for every 4 m and side; twins share one height. Look at a repaired bridge WITH its neighbours, not at one deck.
+- D-222 `plant_react_test` fails 5 checks with `--headless`: MultiMesh.get_instance_transform() is identity there. Run it with a window.
+- D-222 TextMesh leaves letters out without a word (rye at 32 px: T, 5, 7; playfair: M, e, 6, 8, 9 at any size): a sign read "he Cabinet". Look at every sign; 64 px helped rye.
+- D-222 cloth drawn from both sides was lit from the wrong side: Godot's front faces wind clockwise, the shader turns the normal by FRONT_FACING, so du x dv must match the winding.
+- D-222 a stand's one lamp over the counter leaves its signs and front pitch black at night: a second, weaker light in front.
+- D-222 set_anchors_preset on a control made in code keeps its size 0 (window in the corner): set_anchors_and_offsets_preset.
+- D-222 a talk that ends by opening a window: the subtitle's delayed last line took the mouse back. ShopUI ends the conversation first.
+- D-222 the first --import of a fresh copy takes over 20 minutes on 2 cores and a killed one starts most of it again: run it once, in the background, without a short timeout.
+- D-221 NetState.on_join told a joining player about ~600 loot containers BEFORE quests, dropped items, bikes and tables (they register first): those came seconds late.
+  on_join(node, tell, true) = may wait. coop_test's "pre-join drop seen" catches it.
+- casino_coop_test failed 4 checks after D-220: the test host hangs 200 m up while cells load, then lands at 60 m/s (fall damage). Tests that teleport must zero the velocity.
+- D-221 Godot's shader baker instantiates every scene of the export at once: with 800 map cells "Element limit reached", crash after 18 minutes and 7 MB of errors.
+  Bake a small pack with only scenes/shader_warm.scn (tools/release/shader_bake.gd), add the files with an export plugin (addons/baked_shaders).
+- D-221 the exported game hung for ever at the start: ShaderWarm (renderer) and ResourceLoader.load_threaded_request(main.tscn) at the same time. One after the other.
+  OS.execute() waits for ever for a hung copy: tools/release/smoke.gd has a time limit. tools/maintenance/procs.tscn shows what a copy is doing.
+- D-221 a shader used for the first time costs 70-100 ms on the main thread EVERY session (loading its variants), also with a warm driver cache, and again when its
+  last material is freed. ShaderWarm keeps its materials in a static list. boot_probe --warm: a ride leg went from 25 frames over 100 ms to 0.
+- D-223 a remote bike's lean jumped 8.1 deg a tick (its own: 3.1): the view clock runs in physics ticks, frames come more often. On a 144 Hz screen the copy stood still for a frame or two, then
+  moved a whole tick. Sample at view_tick() + Engine.get_physics_interpolation_fraction(), go on a little when a packet is missing and work the guess off softly. In the old way a lost packet made it 10-30 deg.
+- D-223 measuring "as drawn" right after `await process_frame` reads the positions of the last physics tick, before anybody's _process: a node with process_priority 1000 sees what is drawn.
+- D-223 reset_bone_pose() also resets the scale: the head hidden in first person came back as two floating eyes. Reset position and rotation only.
+- D-223 far meshes made from the near one's code with coarse circles showed worn edges everywhere (big corners look convex): edge wear x 0.2 there; pieces under 10 / 50 cm are left out.
+- D-223 triangles nobody can see (backs of covers, inside the engine) were a third of a bike: rays from their middles find them.
+- D-223 engine synthesis: exhaust pulses through a pipe alone give 90 % of the energy under 120 Hz (mud on small speakers). What is heard is the change of the flow: a first-order high-pass at 400-600 Hz.
+- D-223 a function called _set() in a node script doesn't compile (Object has one); the script fails and everything that depends on it with it.
+- D-224 W tornado: a tube with noise on it reads as a hose, and dirt drawn as a bowl has a hard rim. Works: a cone hanging from a lowered ceiling, its outline eaten away by the same spinning noise that paints it, and ~200 soft cards that
+  face the camera (dirt at the foot, scraps along the edge, cloud where it meets the sky), all in one mesh and one draw. The skins are not sorted: draw the far wall only from inside, or it shows through as dark rungs.
+- D-224 W Godot's fog would hide the funnel after 600 m: fog_disabled and its own thinner haze; beyond the camera's reach it is drawn nearer and smaller by the same factor.
+- D-224 W snow as `mix(colour, white, 0.42)` everywhere is a veil, not snow: thin cover must be patches (noise against a threshold). A noise made from floor() showed as squares on roofs.
+- D-224 W effects that wear off need more doses a second than they lose: cold gave 0.014 a second and lost 0.017, so nobody ever got cold.
+- D-224 W a flat bright sky colour turns to paint with AgX: weather colours stay dark (0.1-0.3) and the clouds need their own light and shade.
+- D-224 places: letters of a TextMesh vanish at some sizes and in some fonts (playfair lost "Ne"): every letter is tested first, and all signs are in Oswald now.
+- D-224 places: doors 0.95-1.3 m wide look right but the navmesh (radius 0.5 m, cells 0.25 m) closes them: zombies inside never came out. 1.5 m is safe; single toilets and motel rooms stay narrow (nobody spawns there).
+- D-224 places: a two-storey wall as one row of holes: a window upstairs that overlaps a door downstairs filled the door with a collider. Walls are cut storey by storey now.
+- D-224 places: sign lamps outside lit the ceilings inside (no shadows): "out" lamps leave the inside's render layers out. Coloured ceiling tiles came from that.
+- D-224 places: script lettering for Walgreens and slab for Hy-Vee came too close to the real wordmarks (coordinator): block capitals only.
+- D-224 places: bodies made of egg shapes look like balloons: one long soft shape (PlaceMesh.loft) instead; bed covers as slabs have corners in the air: PlaceMesh.drape.
+- D-224 places: a test grid measured with roundi(x / 0.2) falls together at half steps; count cells from the start point.
+- D-225 software OpenGL (compatibility) draws cars black: it can't index a const vec3 array with a value from INSTANCE_CUSTOM. Judge car pictures with --rendering-driver vulkan (lavapipe, slower).
+- D-225 K.fix() (turn the triangles outward by volume) guesses wrong for open dishes: wheel covers were seen from behind. Orient open pieces by the side they show.
+- D-225 soft shadow per vertex: a thin strip lying on a big panel darkened whole door halves, because the panel's few points lie under it. Trim lying on paint casts none (cast=False).
+- D-225 panel gaps you can see through shimmer as black dashes from 8 m on: the gap has a rusty floor 12 mm down now.
+- D-225 rust from three straight projections of one texture ran along the car's own lines and looked like wood; all three are turned 35 degrees.
+- D-225 data/art/clutter.json has entries over several lines: a line-by-line edit left half of one behind. json.loads after every edit.
+- D-225 ArrayMesh.shadow_mesh with a simpler mesh in it: the depth prepass uses it as well, so the car goes black wherever the two differ. A second node with SHADOWS_ONLY does it.
+- D-224 C crater as a change of the cells' own height field: 4 m squares cannot carry ledges and a road, and every map build would undo it. Works: a landmark with its own ground and exact holes in the cells.
+- D-224 C the height fog of the plain filled the hole (52 % at 33 m down): Atmosphere.fog_sink lowers it near the crater.
+- D-224 C glowing cracks as a plain Voronoi net read as a giraffe, glow from the occlusion and wound masks as camouflage. Works: warped sheets of two sizes, lines that thin out and end, dirt over half of it; veins from noise contours.
+- D-224 C glow by a bright emissive colour on crystals made the boss a white blob: dark body, one light inside.
+- D-224 C NAN corners of a HeightMapShape3D break the walk map parser: NavFaces gives it triangles. Path queries across the crater need path_search_max_polygons = 0 in tests, the default gives short paths.
+- D-224 C boulder normals mixed 60 % with the flat face look low-poly; 12 % and one more subdivision do not.
+- D-224 H the houses looked boxy because every L or T shaped footprint was drawn as ONE oriented rectangle with one ridge (14 x 17 m under a 2 m roof). Splitting the footprint into wings and cutting the front
+  back beside a garage fixed it; more window trim would not have.
+- D-224 H saved cells: taking the old houses out of the shared collider works by building them once more and comparing triangle middles (2 cm). Bounding boxes would have taken water towers along.
+- D-224 H walk maps: Godot joins polygons only when both ends of an edge fall into the same 25 cm raster cells: corners closer than that make dead edges. Pieces are kept 30 cm apart (walk_tiles.gd APART) and every corner
+  on a neighbour's edge is added to that edge (nav_cut.gd). The old hollow houses had islands of walk map shut up in them: a way in that ended there led nowhere.
+- D-224 H a hall 1.15 m wide left no room for a 0.98 m archway, silently: _connect returned false and the hall was sealed. floor_plan.gd now checks that every room is joined.
+- D-224 H reflection probes with only an ambient colour need some dozen frames each until they work: until then rooms are lit by the sky from above (blue floors, brown ceilings). Pictures must wait.
+- D-224 H inner walls wound the wrong way are invisible, and you see the neighbour room's wall instead: it looks like a wrong texture, not like a hole.
+- D-224 H the walk map server takes a new cell in on a thread: a test that asks after 4 ticks gets the old one. Freed regions stay for a while too.
+- D-224 H a script error in a new helper made every house fall back to the plain old one without a word. rebuild_houses prints FAIL when none of the new kind was built.
+- D-226 R `git checkout -- assets` after an import resets the .import files, so the NEXT --import does all those pictures again (15 minutes for 68). For new class names alone the list in .godot/global_script_class_cache.cfg is enough: it is written in the
+  first minute of an import; one can stop it after that.
+- D-226 R visibility ranges count from the middle of a mesh: a house 140 m long as one mesh loses its inside while you stand in its far end. Parts ("chunks") of 20-50 m, each with its own dark panes.
+- D-226 R furniture placed by hand closes doors: the first walk test found 14 of 87 rooms shut by a bed, a trolley or a suitcase. Run places_test after every change of regional_rooms.py; a stair landing needs 1.8 m or the walk map ends there.
+- D-226 R notes put on counters by numbers hung 0.2-0.3 m in the air or sat inside the counter's solid (nobody can point at them there): regional_test -- --notes measures both.
+
+- D-224 H far shells: finding the old houses as one run of corners worked on fresh shells only. reskin_trees had cut single house triangles out of them (walls painted in leaf colours count as trees in tree_reskin.gd), so 8 of 12
+  shells on the PC were "not found". Now by place: alpha 0 and on a footprint. tree_reskin.gd leaves alpha 0 alone.
+- D-224 H checking the footprint alone against the streets is not enough: porches and steps of about 90 houses still reached onto a carriageway. The finished plan is tested now (build_cells.gd _porch_off_road).
+- D-224 H LiDAR buildings (D-196) are built in a houses-only run too, but were not taken out of the saved cell first: double walls and roofs. Whatever such a run builds must be in cell.old.
+- D-224 H Kenney's box, books and radio are toy orange beside worn rooms; the cloud lacks those models, so it only showed on the PC. house_inside_look "stand_ins" shows at least where missing models stand.
+- D-224 H a test that samples every 20th cell of 800 found no open house and said "0 of 0 ok". Sample from what is to be tested, and fail when nothing was tried.
+- D-226 S a spring that holds the ball in front of you feels sticky at any stiffness. Works: touches worked out for the next one, and a new touch at once when the ball would end up more than 24 cm from where you go.
+- D-226 S natural rolling friction moves a dribbled ball only 2 cm between touches (looks glued): a pushed ball slides first and loses 15 % at once (touch_slip).
+- D-226 S clips that walk off: this skeleton's hips stand along their own x, so "in_place" (x / z) took the height and left the travel. _nail_root reads the up axis from the rest pose.
+- D-226 S body_female_*.fbx carries a man's skeleton (hips at 1.01 m under a 1.55 m woman): bind such a skin anew to the outfit's skeleton. SurfaceTool.begin() forgets set_skin_weight_count(8): fill the arrays yourself.
+- D-226 S film strips in software rendering: `--fixed-fps 60` and RenderingServer.render_loop_enabled = false between pictures make them a hundred times faster and give the game its true time.
+- D-226 S a guest's forecast of a free ball that reaches ANOTHER man is wrong by a metre or two (he kicks it, the forecast lets it roll): near others the host's word is drawn (FutsalForecast.weigh).
+- D-226 S new class_name files are unknown until --import has scanned; a killed --import leaves the list half done.
+- D-226 O checking hotel rooms in OpenGL (compatibility) pictures: only 8 lamps per mesh, everything looks far too dark. Use Forward+ on software Vulkan with the rooms' probes.
+- D-226 O the first walk test found 90 of 288 chests out of reach: the desk chair in every guest room closed the aisle. Things against a guest room's passage need a free 0.6 m, and an enemy needs 1.3 m of clear width (navmesh radius 0.5, 0.25 m cells, houses stand at an angle to the grid):
+  what sleeps in a room gets a hole in the wall instead of a door. No carts in the 2.2 m corridors.
+- D-226 O GDScript: `(dict[k] as PackedVector3Array).append(p)` appends to a copy. Use a plain Array in dictionaries.
+- D-226 O one bounding terrain pad for a hotel and its car parks lifts or sinks the neighbour's house (pads are upright rects, the last one wins). Lots are pads of their own, laid first.
+- D-226 O notes on walls: a sheet looks to +z; given like a picture (back to the wall) it stood inside the wall. regional_test -- --notes finds that.
+- D-226 O a cloud copy without all imports built hotel scenes with parked cars that are solid but invisible (their meshes were saved as "nothing") and floors without their stone: build_places only prints "Can't load dependency". Build places where `--import` has run; look for "cars/" in the build's output.
+- D-227 G a full --import in a fresh worktree does 1,670 files again and three helpers' imports ran an hour. Importing only the new pictures in a tiny side project with the same res:// paths and copying .import + .godot/imported/* over takes seconds.
+- D-227 G a regex that replaced "futsal_court" in landmarks.json worked on the first run and ate two neighbours on the second, because the entry was one line by then. Run such a tool twice and compare the keys with the committed file.
+- D-227 G ground_grid sums: MapProjection uses 110,540 m per degree of latitude, not 110,950 (6 m off at the north edge).
+- D-227 G 6 mm wires across a cage turn into rows of dashes from 15 m on: at least 2 cm, or none.
+- D-227 G wild_flowers.gdshader takes its vertex colours as they are (linear): weeds in sRGB browns had white heads.
+- D-227 D dotted "screen door" patches in the brick: hash(cell + half_road) with half_road from COLOR.b: interpolated, it wobbles in the last digit and every pixel throws its own dice. Round what goes into a hash.
+- D-227 D windows of the upper storey as holes in the shell's wall closed the shop doors below (the solids of a wall are cut in columns): place_shell splits such a wall at the ceiling. Without holes the panes sat behind the shell's bricks: sills and heads round nothing.
+- D-227 D two pieces with one name ("barricade") in the places kit: the first module in PIECES wins, silently. A bed stood on Central Avenue. grep the name first.
+- D-227 D `git add -A <folder>` took 14 .uid files of the futsal along. Add files by name.
+- D-227 D betting on both fighters (3.0 / 1.5, 4.0 / 1.35, 6.0 / 1.2) paid or broke even; tests/bricks_test checks 1/a + 1/b > 1.
+- D-227 D a picture in software Vulkan costs 2-4 s a frame downtown: 5 frames a shot are enough, 14 were not affordable.
+- D-227 J OSM to map metres: MapProjection counts 110540 m to a degree of latitude, not 110950: at z -500 that is 2 m, and lots drawn between the lanes lay on them.
+- D-227 J a cloud copy that lacks a few imports: `--import` goes over all 1600 files again (an hour with eight helpers). A scratch project with only the missing files AND their .import files at the same paths makes the same names in .godot/imported in a minute; copy them over.
+- D-227 J refresh_classes runs a whole --import; stop it once .godot/global_script_class_cache.cfg is new (first minute).
+- D-227 J the builder's terrain pads and no_plant rects are map-axis boxes: one rect of a house at 44 degrees became twice as wide and lay over the neighbour. "tile" in the plan enters such a house in squares of 9 m.
+- D-227 N building cells with --headless: MultiMesh.set_instance_transform is lost there and ground_tris.gd fails 100,000 times on empty buffers. Cells need a window (cloud: xvfb-run + opengl3).
+- D-227 N a cloud copy without assets/models cannot build cells at all: stand-in glTF boxes with hand-made .import files that point to a .scn do (no --import run of 30 minutes needed).
+- D-227 N aisles drawn as roads on top of a lot read as gravel lanes through a car park (their crumbled edges): the pieces of service roads inside a lot are left out and the lot's own surface carries the wheel tracks.
+- D-227 N a parking outline with arms (U round a lawn): the rows ran across the arms because the smallest rectangle round it gives the direction. blocks() cuts it at its inner corners first.
+- D-227 N street trees never asked _clear_of_roads: they stood in the lots until _plant() asked ParkingLots.on().
+- D-227 V the bed of a road takes every road sample within 16 m: a service road at the foot of a ramp pulled the ramp down 10-30 cm, and a deck end inside a longer bridge pulled in the ground under it. ViaductPlan.fits() and "before" / "after" on joined decks keep them apart.
+- D-227 V a whole way with one deck on it counted as "a bridge crosses nothing": W 18th St laid its kerbs across 2nd Avenue (5-13 cm). Only the pieces on the deck may be left out (_split_at_decks).
+- D-227 V walk map on a deck: only triangles whose front looks up become floor. Half of the first deck had none, zombies would have used the walkways only.
+- D-227 V a canal under a skewed bridge interpolated straight across the road leaves a wall of earth in it; along the water it works.
+- D-227 V the road through a ramp filled with air has walk map inside it; solid layers every 1.4 m under the road stop that.
+- D-227 J headless Godot gives back identity for MultiMesh.get_instance_transform (and mostly empty buffers): a headless test cannot say where the plants of a cell stand. Look at a picture (tests/cells_look).
+- D-227 J preview_cells in a cloud copy ends without a cell and with exit code 0 when shrub_a / covered_car are missing: copy the stand-in models (assets/models, git-ignored) and their .godot/imported/standin_* files first.
+- D-227 J a piece that is made to stand free and gets "one" (wall side) must move half its depth forward: the bookcases' tops came out in the next room as wooden strips.
+- D-227 B place pieces: the option "up" lifts ANY piece (place_building). A veranda with "up": 3.6 as the height of its roof hung one storey too high, and a gate boom with "up": -58 as its angle lay 58 m under the road. Name such options differently ("high", "angle").
+- D-227 B LandmarkKit.block(a, b) with a frame turned by 180 degrees gives a negative size = a collider of 1 x 1 x 1 m. Turned pieces: PlaceMesh.solid(centre, size).
+- D-227 B outside pieces on a deck that reached under the house: the pool's fence cut the ballroom in two and the pool rules stood on the dance floor. Look for outside pieces inside the house's rects.
+- D-227 B `--import` in a cloud copy re-imports hundreds of old textures (detect_3d changes their .import files to other formats, 40+ min, never done in the time limit). Import only what is new: a throwaway project with these files and the same [rendering] settings, then copy .import and .godot/imported back (3 min). New people atlases need the .import settings of the old ones (mode 2, mipmaps, detect_3d 0).
+- D-227 B a stair of 35 degrees passes or fails the walk map depending on how the 0.25 m grid falls on it (places_test tries two positions for places with a cellar); the built cells are the truth: tests/club_ways.
+- D-227 B clothes: a clip rule "points" with width 0 divides by zero (rags at the edges); a trim smears round small collars (use "above" and "below"); gear loops with a medal and braces sink into jackets and loose shirts.
+- D-227 B one terrain pad over a slope of 8 m: a cliff. Several pads, each with its own height.
+
+- D-227 F shaders on threads of our own at the start (material.get_rid() on 4-6 Threads while the main thread draws; fine on software OpenGL in the cloud): access violation (exit -1073741819) after about 20 s on the RTX 4060, every time.
+  Taken out. The time was lost elsewhere: 8.4 of 22.7 s were three frames that waited for one pipeline behind hundreds of others. Read all shaders first, put things into the world on a layer nobody sees, draw them when the count of pipelines stands still.
+- D-227 F MultiMesh.get_instance_transform(), set_instance_transform() and .buffer on a MultiMesh from a file fetch the whole list back from the graphics card and stop the game until it is idle: 4.55 ms (up to 8.4) per group on the RTX 4060. Eight scripts did it for
+  every new cell (trash cans, lamps, corn, fires, plants under your feet, trees at the first shot). Invisible with --headless. RenderingDevice.buffer_get_data_async on RenderingServer.multimesh_get_buffer_rd_rid does the same without a wait (MeshPlaces). Mesh.surface_get_arrays() is the same trap.
+- D-227 F packed arrays inside an Array are shared: a cache has to hand out duplicate(true), the fits write into what they get.
+- D-227 F the walk map left houses out because corners were put on BOTH sides of a sharp tip: the polygon then had the same edge twice, Godot joins only two per edge and says "N edge errors". Navigation settings (merge_rasterizer_cell_scale) change nothing.
+- D-227 F crater_test "he is there ..." failed because the boss had beaten the test's stand-in to death during the wall test before it, and nobody wakes for the dead. Only the whole test shows it, parts alone pass. Heal stand-ins between parts.
+- D-227 F light cells made --headless had all their trees and trash cans at no place at all (single transforms are lost there, D-225): copy MultiMesh.buffer as a whole. make_light_files does them again once by itself (VERSION).
+- D-227 F a flat (singular) body transform: a ray that starts inside something solid hits with normal 0. The light switches of eight hotels were built with it.
+- D-227 F a script that dies in _ready leaves Godot running until its timeout and holds a slot: look at the log for "SCRIPT ERROR" first.
+- D-227 F scenes/main.tscn runs headless in the cloud with a 20 line stand-in for the Tube add-on (TubeClient, TubeContext) and their lines in .godot/global_script_class_cache.cfg. Never commit it.
+- D-227 D nobody on Central in the first PC pictures: two helpers gave the 7th field of a place's "spawns" different meanings; build_places broke off at the first of mine (SCRIPT ERROR, but the scene is saved) and left raiders, traders and music out. One form now: {"up", "y", "night", "when", "wake"}; bricks_test counts the people in the built scenes.
+- D-227 D white half-moons over arched windows: the reveal was 20 cm deep, the black behind the cloth 42 cm; from below one looked between them through the house into the sky.
+- D-227 D 20-30 materials a block, near, far and in every shadow cascade = 1,280-1,640 draws on Central. Plan key "far_mesh": one mesh with vertex colours stands in from 80-112 m on and throws the shadow close up (place_far.gd); small parts have no meshes of their own.
+- D-227 D stand_y: a landmark's height is read before the road bed is cut; things on a street need their own height in landmarks.json.
+- D-227 J bushes in a "plants_file" are called tree_bush_round / tree_juniper like the trees; "bush_round" only prints a script error in the bake and nothing is planted.
+- D-227 T rails, ties and ballast ran up onto the deck of 30th Avenue (first seen in game pictures): `RoadRelay.onto_decks` lifts every mesh of a finished cell that lies under a bridge's outline onto the deck, the finished tracks too. Whoever adds a node to a cell that passes UNDER bridges must put its name in `RoadRelay.KEEP`. The test only looked at colliders, which stayed below; now it compares every drawn vertex of the tracks with RailLine.height ("at their height").
+- D-227 T a full `--import` for four new pictures took everything with it (thousands of files for a second texture format): stopped after minutes. A mini project with only the pictures imports in seconds; its .ctex and .import files are copied over.
+- D-227 T sheds and strings of cars placed by reading coordinates off a picture stood on the main tracks: always ask `RailLine.nearest()` for a place, never guess it.
+- D-227 T beds of two tracks that meet at a switch ended with a 0.6 m step where the neighbour takes over: a bed must go on under its neighbour (1.5 cm lower) instead of stopping at the middle.
+- D-227 T inner walls of open cars wound like the outer ones are invisible from inside (back faces): look into every open model once.
+- D-227 T `crack_weeds` (wide cards for pavement cracks) look like cut-off bright green cards on ballast: rail_weeds (thin, dusty, fewer) instead.
+- D-227 G grass on painted ground: solid paint is body "Paving", so GrassField's rays never planted there, whatever the mask said (golf fairways have none either). Turf that should grow needs its own mask band.
+- D-227 G lines of 16 cm are thinner than a mask pixel (50 cm): rasterising pixel middles missed 98 % of them; trace the triangles' edges.
+- D-227 two helpers gave the seventh field of a spawn marker different meanings; both compiled, the builder stopped half way without failing. Look for SCRIPT ERROR in every build log.
+- D-227 D nobody on Central in the first PC pictures: two helpers gave the 7th field of a place's "spawns" different meanings; build_places broke off at the first of mine (SCRIPT ERROR, but the scene is saved) and left raiders, traders and music out. One form now: {"up", "y", "night", "when", "wake"}; bricks_test counts the people in the built scenes.
+- D-227 D white half-moons over arched windows: the reveal was 20 cm deep, the black behind the cloth 42 cm; from below one looked between them through the house into the sky.
+- D-227 D 20-30 materials a block, near, far and in every shadow cascade = 1,280-1,640 draws on Central. "lean" places: one mesh with vertex colours stands in from 80-112 m on and throws the shadow close up (place_far.gd); small parts have no meshes of their own.
+- D-227 D stand_y: a landmark's height is read before the road bed is cut; things on a street need their own height in landmarks.json.
+- D-227 V road_relay.gd onto_decks() lifts everything in a cell that lies under a deck onto it; the railway came along (rails climbing the piers). New holders in a cell that belong below go into its KEEP list.
+- D-227 V "another road at the same height" opens the parapet; the road that goes on where the bridge ends counted as one, so every bridge end had 4 m without a wall. viaduct_test walks along the edges now.
+- D-227 F every NavigationAgent3D asks for a new path when the walk map changes anywhere: with 48 zombies each map cell that came or went was a frame of 30-83 ms on the PC with nothing new in the tree. NavWalk.
+- D-227 F "the body costs 60 ms" was not the body (2-5 ms of sums) but load() of its baked look, occlusion tables, fabrics and hair by the first one of its kind; a scene kept in memory does not keep those. Only the PC shows it, the cloud has no such files.
+- D-227 D pressed-tin ceilings nobody saw: pieces inside stand on the floor (0.12), so y 3.86 lay above the plaster at 3.90. And lamps at 3.2 m burn white spots into a ceiling at 3.9: they hang now (rooms.py hang(), light at 2.67 m).
+- D-227 D rooms with furniture along the walls only look empty from the door: PC pictures of all ten showed it at once, the plan didn't.
+- D-227: five cell builders at once on the PC (16 GB): 9 + 8 + 7 + 4 + 2 GB wanted, everything swapped, each tile took three times as long, and a picture tour beside it made 37 ms frames that said nothing about the game. rebuild_many now starts by free memory.
+- D-227: place_tour `ground: true` measures from the first thing below, so a camera "1.7 m over the ground" under a bridge ended on its deck. Use a landmark's metres or real heights there.
+- D-227 F tests that set the player 40 m up and wait 4 s killed him once the ground of a new cell came at once: a dead player has no collider, health.reset() does not bring him back, he fell through the map ("the spitter is 264 m away", "0.0 m beside you").
+  damage_mult = 0 on the way down.
+- D-227 F flankers hardly ever flanked since D-221: "how many chase him" counted one tick, but zombies over 5 m away think only every 2nd or 4th. Counted over 8 ticks now.
+- D-227 F start: reading 174 shaders takes 14-18 s on the PC in every variant. Light through skin is NOT the cause (off: the same); one skin first takes only the single 5 s frame away. Not solved; left as it is.

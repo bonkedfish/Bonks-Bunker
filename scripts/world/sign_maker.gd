@@ -58,7 +58,7 @@ static func make(parent: Node, s: Dictionary, node_name: String, fallback_style 
 	l.text = text
 	l.font = f
 	l.font_size = size
-	l.pixel_size = PX
+	l.pixel_size = float(s.get("px", PX))  # D-227 "px": fine handwriting (painted signs only)
 	l.outline_size = int(st.get("outline", 0))
 	var oc: Array = st.get("outline_color", [0, 0, 0])
 	l.outline_modulate = Color(oc[0], oc[1], oc[2])

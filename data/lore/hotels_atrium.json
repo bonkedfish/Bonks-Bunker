@@ -1,0 +1,101 @@
+{
+	"note": "D-226 what can be read in the hotels. WRITTEN BY tools/places/hotel_plans.py from tools/places/hotels/atrium.py (PlaceNotes puts them there; format: notes.json).",
+	"notes": {
+		"holiday_inn_desk": {
+			"place": "holiday_inn",
+			"at": [
+				-6.05,
+				1.22,
+				-16.2
+			],
+			"yaw": 270,
+			"look": "paper",
+			"title": "Notice to all guests",
+			"text": "YOU ARE NOW ENTERING THE DEEP END.\n\nCheck-in: your boots.\nCheck-out: ha.\nTowels: 2 caps. Clean towels: do not be silly.\n\nNo running. We mean it. He does not like running."
+		},
+		"holiday_inn_bar": {
+			"place": "holiday_inn",
+			"at": [
+				24.8,
+				1.06,
+				-16.6
+			],
+			"yaw": 90,
+			"look": "paper",
+			"title": "Menu of the Deep End",
+			"text": "RAT (small)\nRAT (ambitious)\nWHAT THE POOL GAVE US\nVENDING (Row A, since the Crowne)\n\nThe cook was at the Brix once. The cook does not want to talk about it."
+		},
+		"holiday_inn_safe": {
+			"place": "holiday_inn",
+			"at": [
+				-16.8,
+				0.9,
+				-19.5
+			],
+			"yaw": 180,
+			"look": "clipboard",
+			"title": "Ledger, bad handwriting",
+			"text": "Toll on 2nd Avenue: 14 caps, a hubcap, a trombone.\nColin's man paid in chips. Told him we only take real money. He laughed so hard he left his hat.\nCopperhead wants a cut. Told him the Deep End cuts by itself."
+		},
+		"holiday_inn_r127": {
+			"place": "holiday_inn",
+			"at": [
+				-14.0,
+				0.88,
+				20.5
+			],
+			"yaw": 0,
+			"look": "paper",
+			"title": "Card game, running score",
+			"text": "Mags owes Pike a boot.\nPike owes Mags the other boot.\nThe Deep End owes nobody. We tried once. We found the dealer in the filter."
+		},
+		"holiday_inn_r210": {
+			"place": "holiday_inn",
+			"at": [
+				-4.1,
+				5.72,
+				-19.6
+			],
+			"yaw": 90,
+			"look": "wall",
+			"title": "Over the bed",
+			"text": "TOLL HOURS: always.\nIf it is a white truck, let it through. If it is a white truck and it stops, be somewhere else.\n\nPike did not listen. Pike has a clean shirt now. Pike does not know us."
+		},
+		"holiday_inn_r236": {
+			"place": "holiday_inn",
+			"at": [
+				25.1,
+				5.67,
+				19.8
+			],
+			"yaw": 270,
+			"look": "wall",
+			"title": "Scratched, small",
+			"text": "I came for the pool. I had a reservation.\nThey put me on towels.\n\nIf you are from the Crowne: tell Mr Tilley I will be late checking out."
+		},
+		"holiday_inn_rules": {
+			"place": "holiday_inn",
+			"at": [
+				8.4,
+				1.72,
+				-10.73
+			],
+			"yaw": 0,
+			"look": "wall",
+			"title": "Pool rules, amended",
+			"text": "NO RUNNING.\nNO DIVING.\nNO GLASS. (all glass now)\nLIFEGUARD ON DUTY. He came up out of the drain in year two. We were not using the drain. He looks after us.\n\nFeeding: sunset."
+		},
+		"holiday_inn_mags": {
+			"place": "holiday_inn",
+			"at": [
+				30.2,
+				1.22,
+				5.1
+			],
+			"yaw": 0,
+			"look": "paper",
+			"title": "Bar tab, Mags",
+			"text": "Things I have seen from this stool:\n1. The Crowne with every light on, at 3:12, no power in the county.\n2. A bus going south with a goat painted on it, full of kids singing.\n3. The same bus, empty, every night since, same time, no sound.\n\nNumber 3 is why I drink. Number 2 is why I stop at four."
+		}
+	}
+}

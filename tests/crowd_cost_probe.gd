@@ -28,7 +28,7 @@ func _physics_process(delta: float) -> void:
 				"think":
 					var t0 := Time.get_ticks_usec()
 					var was := _paths
-					z._host_step(delta)
+					z._run_step(delta)
 					var t1 := Time.get_ticks_usec()
 					z.nav.get_next_path_position()
 					var t2 := Time.get_ticks_usec()
@@ -39,7 +39,7 @@ func _physics_process(delta: float) -> void:
 				"show":
 					z._update_visuals(delta)
 				"think, no body":
-					z._host_step(delta)
+					z._run_step(delta)
 				"shift", "shift, no body":
 					z.global_position += Vector3(0.01, 0, 0) * (1 if _own_n % 2 else -1)
 				"slide":
@@ -160,14 +160,14 @@ func _parts(label: String) -> void:
 				"move_and_slide":
 					z.move_and_slide()
 				"_host_step":
-					z._host_step(1.0 / 60.0)
+					z._run_step(1.0 / 60.0)
 				"_perceive":
 					z._perceive()
 				"brain.tick":
 					z.brain.tick(1.0 / 60.0, z._sees_target, 9.0, false, z.nav.is_navigation_finished())
 				"_scare.host_step":
 					if z._scare:
-						z._scare.host_step(z, 1.0 / 60.0, z._sees_target, 9.0)
+						z._scare.run_step(z, 1.0 / 60.0, z._sees_target, 9.0)
 				"chase_point":
 					if z._scare and is_instance_valid(z._target):
 						z._scare.chase_point(z, z._target, 9.0)

@@ -2,7 +2,8 @@
 # Job: tests/_look/tour_in.json {"out": folder-less file prefix, "hour": 13, "shots": [{"name", "cam": [x, y, z], "look": [x, y, z],
 #   "landmark"? (cam / look in its local metres), "house"? (kind in the cell index "house_examples": cam / look from its front),
 #   "find"? (node name start, with "tries": [[cell x, z]], "walk"? steps, "blast"? m: plants, cam / look from the plant),
-#   "spot"? (a LookBench spot), "ground"? (cam / look y above the ground), "hour"?, "fov"?, "tier"? (stays on), "wait"? s}]}
+#   "spot"? (a LookBench spot), "ground"? (cam / look y above the ground), "hour"?, "fov"?, "tier"? (stays on), "wait"? s,
+#   "weather"? (state id, stays on; "lie"? 0..1 snow / ash on the ground, "tornado"? [x, z] where the funnel starts)}]}
 # Pictures tests/_look/<out>_<name>.png, one PERF line each in <out>.txt. Depends on: tests/look_bench.gd.
 extends Node
 
@@ -29,6 +30,8 @@ func _ready() -> void:
 			Graphics.choice = str(s.tier)
 			Graphics._apply()
 		b.cam.fov = float(s.get("fov", 75.0))
+		if s.has("weather"):
+			await _weather(s)
 		if s.has("spot"):
 			var v: Array = await b.spot(str(s.spot))
 			await b.shot(str(s.name), v[0], v[1], float(s.get("wait", 2.5)))
@@ -69,6 +72,24 @@ func _ready() -> void:
 		await b.perf(str(s.name))
 	_textures(out)
 	b.finish(out + ".txt") if b.has_method("finish") else null
+
+
+# D-224 the weather at once, without the warning and the blend.
+func _weather(s: Dictionary) -> void:
+	var w := get_tree().get_first_node_in_group("weather")
+	w.request_mode(str(s.weather))
+	await get_tree().create_timer(0.3).timeout
+	w.levels = WeatherRules.levels(str(s.weather), w._t)
+	w.dust = WeatherRules.dust_level(str(s.weather), w._t)
+	w.air = w._air_to.duplicate()
+	w.wet = Vector2.ONE * minf(w.levels.x * 2.0, 1.0)
+	w.acid_ground = w.air[0]
+	w.fallen_snow = float(s.get("lie", 0.0)) if str(s.weather) == "snow" else 0.0
+	w.fallen_ash = float(s.get("lie", 0.0)) if str(s.weather) == "ash" else 0.0
+	if s.has("tornado"):  # stands about here when the picture is taken
+		var speed := float(HazardRules.tuning().tornado.speed_mps)
+		w._tornado_go(PackedFloat32Array([float(s.tornado[0]) - speed * 38.0, float(s.tornado[1]), 0.0, 0.0]), 30.0)
+	await get_tree().create_timer(4.0).timeout
 
 
 # Written after every shot, so a crash shows where it stopped.

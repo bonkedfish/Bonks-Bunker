@@ -1,19 +1,19 @@
 # PauseMenu — Esc in game (D-068): Resume, Settings (the shared SettingsMenu on top), Controls (keybind list),
 # Respawn at Bunker (D-091: back to your spawn if you're stuck; asks the host, closes the menu),
 # Save & Quit (host / singleplayer saves the world first, then everyone in this game goes back to the start screen)
-# and Quit to Desktop (saves first when you're the host); the host also gets "Weather: ..." (cycles Auto / Clear / Fog
-# / Rain / Storm, D-099) and "Season: ..." (cycles Summer / Autumn / Winter, D-161). Singleplayer freezes the game while it's open; in co-op the
+# and Quit to Desktop (saves first when you're the host); the host also gets "Weather: ..." (a list: Auto or one
+# weather to hold, D-099, D-224) and "Season: ..." (cycles Summer / Autumn / Winter, D-161). Singleplayer freezes the game while it's open; in co-op the
 # world keeps running. Leaves Esc to any other open window (inventory, loot, map, quest book, dialogue choice).
 # Builds its controls in code; added under $UI by Main. Group "pause_menu". Depends on: Net autoload,
 # SaveDirector (group "save_director"), SettingsMenu (group "settings_menu"), ControlsList.
 extends Control
 
 const ControlsList := preload("res://scripts/ui/controls_list.gd")
-const OTHER_UIS := ["inventory_ui", "loot_ui", "crafting_ui", "world_map_ui", "quest_book", "settings_menu"]
+const OTHER_UIS := ["inventory_ui", "loot_ui", "crafting_ui", "world_map_ui", "quest_book", "settings_menu", "shop_ui"]
 
 var _controls: Control
 var _note: Label
-var _weather: Button
+var _weather: OptionButton
 var _season: Button
 
 
@@ -53,9 +53,10 @@ func _ready() -> void:
 		b.custom_minimum_size = Vector2(0, 34)
 		b.pressed.connect(spec[1])
 		box.add_child(b)
-	_weather = Button.new()  # host only: cycles Auto / Clear / Fog / Rain / Storm (D-099)
+	_weather = OptionButton.new()  # host only: Auto or one weather to hold (D-099; D-224 a list, there are ten now)
 	_weather.custom_minimum_size = Vector2(0, 34)
-	_weather.pressed.connect(_cycle_weather)
+	_weather.alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_weather.item_selected.connect(_pick_weather)
 	box.add_child(_weather)
 	_season = Button.new()  # host only: cycles Summer / Autumn / Winter (D-161)
 	_season.custom_minimum_size = Vector2(0, 34)
@@ -131,24 +132,25 @@ func close() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 
-const WEATHER_MODES := ["auto", "clear", "fog", "rain", "storm", "dust"]  # D-162 dust storm
-
-
 func _show_weather() -> void:
 	var w := get_tree().get_first_node_in_group("weather")
 	_weather.visible = w != null and multiplayer.is_server()
-	if w:
-		_weather.text = "Weather: %s" % ("Auto (%s)" % str(w.state).capitalize() if w.mode == "auto" else str(w.mode).capitalize())
-
-
-# Host: next weather mode (Auto lets the schedule run again).
-func _cycle_weather() -> void:
-	var w := get_tree().get_first_node_in_group("weather")
 	if w == null:
 		return
-	var i := WEATHER_MODES.find(str(w.mode))
-	w.request_mode(WEATHER_MODES[(i + 1) % WEATHER_MODES.size()])
-	_show_weather()
+	var t := WeatherRules.tuning()
+	_weather.clear()
+	_weather.add_item("Weather: Auto (%s)" % WeatherRules.title(str(w.state), t))
+	for s: String in WeatherRules.STATES:
+		_weather.add_item("Weather: " + WeatherRules.title(s, t))
+	_weather.select(0 if w.mode == "auto" else WeatherRules.STATES.find(str(w.mode)) + 1)
+
+
+# Host: hold this weather, or 0 = Auto (the schedule runs again).
+func _pick_weather(i: int) -> void:
+	var w := get_tree().get_first_node_in_group("weather")
+	if w:
+		w.request_mode("auto" if i == 0 else str(WeatherRules.STATES[i - 1]))
+		_show_weather()
 
 
 func _show_season() -> void:

@@ -1,5 +1,5 @@
 # StoryMesh — D-150 generated props for the abandoned-story scenes (offline only), vertex-coloured, base at y = 0,
-# front = +Z: a car door (swung open: the panel runs from its hinge at the origin back along -Z), suitcase, duffel
+# front = +Z: suitcase, duffel
 # bag, pile of clothes, sandbag wall, picnic blanket, picnic basket, plates + bottles, small tent (sagging), fire
 # ring of stones with charred logs, sleeping bag, a sheet of paper (the note). Numbers: data/art/stories.json "props".
 # Depends on: InteriorMesh (_box), YardMesh (_ball).
@@ -13,10 +13,6 @@ static func build(gen: String, rng: RandomNumberGenerator, p: Dictionary) -> Arr
 	var col := _pick(rng, p.colors) * rng.randf_range(0.8, 1.05)
 	var I := Transform3D()
 	match gen:
-		"car_door":
-			InteriorMesh._box(st, I, Vector3(0, 0.75, -0.55), Vector3(0.04, 0.32, 0.55), col)
-			InteriorMesh._box(st, I, Vector3(0, 1.2, -0.55), Vector3(0.015, 0.14, 0.5), Color(0.08, 0.1, 0.12))  # window frame
-			InteriorMesh._box(st, I, Vector3(0.05, 0.78, -0.55), Vector3(0.01, 0.25, 0.48), Color(0.18, 0.16, 0.14))  # inner panel
 		"suitcase":
 			InteriorMesh._box(st, Transform3D(Basis(Vector3.BACK, PI * 0.5), Vector3(0, 0.11, 0)), Vector3.ZERO, Vector3(0.3, 0.1, 0.22), col)
 			InteriorMesh._box(st, I, Vector3(0, 0.22, 0), Vector3(0.08, 0.02, 0.015), Color(0.1, 0.1, 0.1))

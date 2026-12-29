@@ -5,7 +5,8 @@
 # Camera3D (view distance); D-135 also the soft-shadow filter and the volumetric fog volume size; D-171 the lamp
 # (positional) shadow atlas and filter; D-172 SMAA and the cascade splits. setting() hands
 # other nodes a tier value (Atmosphere reads light_shafts and shadows from it).
-# Depends on: GraphicsRules, data/tuning/graphics.json.
+# D-221 F: SmoothGuard (child: lower resolution while the card is too slow), FeatureWarm (first frames).
+# Depends on: GraphicsRules, SmoothGuard, FeatureWarm, data/tuning/graphics.json.
 extends Node
 
 signal tier_changed(tier: String)
@@ -15,6 +16,8 @@ const SETTINGS_PATH := "user://settings.cfg"
 var choice := "auto"  # what the player picked
 var tier := "medium"  # what's applied
 var adapter_name := ""
+var warm: ShaderWarm  # D-221 F the pipelines being built behind a black screen at the start
+var guard: SmoothGuard  # D-221 F lowers the internal resolution while the card is too slow
 
 var _tiers: Dictionary = {}
 
@@ -31,6 +34,15 @@ func _ready() -> void:
 		choice = str(cfg.get_value("graphics", "tier", "auto"))
 	get_tree().node_added.connect(_on_node_added)
 	_apply()
+	if ShaderWarm.wanted():
+		warm = ShaderWarm.new()
+		warm.name = "ShaderWarm"
+		add_child(warm)
+	else:
+		FeatureWarm.add_to(self, _tiers[tier], get_tree().root)
+	guard = SmoothGuard.new()
+	guard.name = "SmoothGuard"
+	add_child(guard)
 
 
 # "auto", "low", "medium" or "high". Saved for next launch.
@@ -48,6 +60,15 @@ func get_view_distance() -> float:
 	return float(_tiers.get(tier, {}).get("view_distance", 500.0))
 
 
+func warming() -> bool:
+	return is_instance_valid(warm)
+
+
+# All values of the applied tier.
+func values() -> Dictionary:
+	return _tiers.get(tier, {})
+
+
 # A value of the applied tier (D-135), or `default` if the tier doesn't have it.
 func setting(key: String, default: Variant = null) -> Variant:
 	return _tiers.get(tier, {}).get(key, default)
@@ -61,10 +82,9 @@ func auto_tier() -> String:
 func _apply() -> void:
 	tier = auto_tier() if choice == "auto" else choice
 	var t: Dictionary = _tiers[tier]
+	TextureCap.install(int(t.get("texture_max", 0)))  # D-221 smaller textures on medium / low
 	var vp := get_tree().root
-	var scale := float(t.render_scale)
-	vp.scaling_3d_mode = Viewport.SCALING_3D_MODE_FSR if scale < 1.0 else Viewport.SCALING_3D_MODE_BILINEAR
-	vp.scaling_3d_scale = scale
+	apply_scale(1.0)
 	vp.msaa_3d = {0: Viewport.MSAA_DISABLED, 2: Viewport.MSAA_2X, 4: Viewport.MSAA_4X}.get(int(t.msaa), Viewport.MSAA_DISABLED)
 	vp.screen_space_aa = Viewport.SCREEN_SPACE_AA_FXAA if t.fxaa else Viewport.SCREEN_SPACE_AA_DISABLED
 	if bool(t.get("smaa", false)):  # D-172 sharper edge AA than FXAA (wires, fences, roof lines), no temporal blur
@@ -100,8 +120,17 @@ func _apply() -> void:
 	tier_changed.emit(tier)
 
 
+# D-221 F: the tier's internal resolution x `by` (SmoothGuard).
+func apply_scale(by: float) -> void:
+	var t: Dictionary = _tiers[tier]
+	var vp := get_tree().root
+	var scale := maxf(float(t.render_scale) * by, 0.5)
+	vp.scaling_3d_mode = Viewport.SCALING_3D_MODE_FSR if scale < 1.0 else Viewport.SCALING_3D_MODE_BILINEAR
+	vp.scaling_3d_scale = scale
+
+
 func _on_node_added(n: Node) -> void:
-	if _tiers.is_empty():
+	if not (n is VisualInstance3D or n is Camera3D or n is WorldEnvironment) or _tiers.is_empty():  # called for every node of every map cell
 		return
 	var t: Dictionary = _tiers[tier]
 	if n is GeometryInstance3D and bool(t.get("smooth_lod", false)) and (n as GeometryInstance3D).visibility_range_end > 0.0:

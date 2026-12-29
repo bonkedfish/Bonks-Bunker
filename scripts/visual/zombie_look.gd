@@ -93,6 +93,13 @@ static func vary(meshes: Array[MeshInstance3D], style_seed: int, tint := []) -> 
 			mi.set_instance_shader_parameter("dust", dust)
 
 
+# D-224 C: how strongly it glows through the skin (0 = not at all). Set again for every activation, as the bodies are shared.
+static func glow(meshes: Array[MeshInstance3D], power: float) -> void:
+	for mi in meshes:
+		if is_instance_valid(mi):
+			mi.set_instance_shader_parameter("glow", power)
+
+
 # D-214 which hair / hat / hands this one has (bits, see zombie_skin.gdshaderinc). A hat goes over the hair; at most
 # one hand is gone. Rolled last, so the other rolls stay what they were for a seed.
 static func _parts(rng: RandomNumberGenerator, meshes: Array[MeshInstance3D]) -> int:
@@ -132,7 +139,7 @@ static func _material(src: BaseMaterial3D) -> ShaderMaterial:
 	var person := file.get_basename().trim_suffix("_albedo")
 	if (t.people as Dictionary).has(person):
 		m.set_shader_parameter("albedo_tex", src.albedo_texture)
-		m.set_shader_parameter("mask_tex", load(src.albedo_texture.resource_path.get_base_dir().path_join(person + "_mask.png")))
+		m.set_shader_parameter("mask_tex", LookFiles.fetch(src.albedo_texture.resource_path.get_base_dir().path_join(person + "_mask.png")))
 		m.set_shader_parameter("dusty", true)
 		_people[m] = t.people[person]
 	elif not baked.is_empty() and ResourceLoader.exists(LOOK_DIR + str(baked.look) + "_albedo.png"):
@@ -150,16 +157,31 @@ static func _material(src: BaseMaterial3D) -> ShaderMaterial:
 	if baked.has("rotten") and ResourceLoader.exists(LOOK_DIR + str(baked.rotten) + "_albedo.png"):
 		var r := m.duplicate() as ShaderMaterial
 		_wear(r, str(baked.rotten))
-		r.set_shader_parameter("normal_tex", load(LOOK_DIR + str(baked.rotten) + "_normal.png"))
+		r.set_shader_parameter("normal_tex", LookFiles.fetch(LOOK_DIR + str(baked.rotten) + "_normal.png"))
 		r.set_shader_parameter("gaunt", float(t.rotten.gaunt_m))
 		_fresh_to_rotten[m] = r
 		_rotten_to_fresh[r] = m
 	return m
 
 
+# What _material(src) will read (LookFiles).
+static func files(src: BaseMaterial3D) -> Array:
+	var file := src.albedo_texture.resource_path.get_file() if src.albedo_texture else ""
+	var baked: Dictionary = data().baked.get(file, {})
+	var person := file.get_basename().trim_suffix("_albedo")
+	var out := []
+	if (data().people as Dictionary).has(person):
+		out.append(src.albedo_texture.resource_path.get_base_dir().path_join(person + "_mask.png"))
+	elif not baked.is_empty():
+		out.append_array([LOOK_DIR + str(baked.look) + "_albedo.png", LOOK_DIR + str(baked.look) + "_mask.png"])
+	if baked.has("rotten"):
+		out.append_array([LOOK_DIR + str(baked.rotten) + "_albedo.png", LOOK_DIR + str(baked.rotten) + "_mask.png", LOOK_DIR + str(baked.rotten) + "_normal.png"])
+	return out
+
+
 static func _wear(m: ShaderMaterial, look: String) -> void:
-	m.set_shader_parameter("albedo_tex", load(LOOK_DIR + look + "_albedo.png"))
-	m.set_shader_parameter("mask_tex", load(LOOK_DIR + look + "_mask.png"))
+	m.set_shader_parameter("albedo_tex", LookFiles.fetch(LOOK_DIR + look + "_albedo.png"))
+	m.set_shader_parameter("mask_tex", LookFiles.fetch(LOOK_DIR + look + "_mask.png"))
 	m.set_shader_parameter("dusty", true)
 
 

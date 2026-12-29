@@ -1,0 +1,15 @@
+{
+	"note": "Professor Ambrose Quill (D-222): oddities and one rare find a day, by Cope Stadium at the university. Tenured; nobody is left to stop him. Placed by VendorDirector.",
+	"display_name": "Professor Quill",
+	"dialogue_tree": "ven_quill_talk",
+	"bark_prefix": "ven_quill_",
+	"model": "ven_quill",
+	"talk_range": 3.5,
+	"subtitle_range": 18.0,
+	"greet_range": 10.0,
+	"face_range": 8.0,
+	"turn_speed": 3.0,
+	"bark_cooldown": 6.0,
+	"idle_bark_min": 28.0,
+	"idle_bark_max": 60.0
+}

@@ -8,6 +8,9 @@
 		0.32
 	],
 	"not_floor": {
+		"kenwood": [
+			"plastic_red"
+		],
 		"casino": [
 			"Node",
 			"Object_3",
@@ -25,9 +28,6 @@
 			"glass_dark_out",
 			"cloth_out",
 			"Object_4"
-		],
-		"country_club": [
-			"linen"
 		],
 		"gillies": [
 			"glass_dark_out",
@@ -71,11 +71,6 @@
 		"bonk_house": [
 			"Driveway",
 			"FrontWalk"
-		],
-		"country_club": [
-			"court_out",
-			"court_in",
-			"utility"
 		],
 		"dropzone": [
 			"turf",

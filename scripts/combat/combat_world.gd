@@ -17,7 +17,7 @@
 # Depends on: PierceRay, RailFx, CombatRules, NetClock (group "net_clock"), TracerPool (group "tracers"), HUD (group "hud"),
 #             GunFx (group "gun_fx"), BulletHoles (D-141), AnimalDirector (group "animals", D-152 scare),
 #             PhysPropDirector (group "phys_props", D-153 host_shot),
-#             ZombieDirector (group "zombie_director", for attack noise), Sfx (shot / melee-hit sounds, D-077), BloodFx.
+#             NetState (D-221: effects go only to the PCs near them), ZombieDirector (group "zombie_director", for attack noise), Sfx (shot / melee-hit sounds, D-077), BloodFx.
 extends Node3D
 
 const WORLD_MASK := 1   # static level geometry
@@ -68,7 +68,7 @@ func host_fire(shooter: Node, weapon: Dictionary, origin: Vector3, dir: Vector3,
 		for target in targets:
 			if target == shooter or target.health.is_dead() or (not hits_teammates and target.team == shooter.team):
 				continue
-			var cap: Vector4 = target.hit_capsule_at(tick)
+			var cap: Vector4 = _capsule(target, shooter, tick)
 			var d := CombatRules.ray_vs_capsule(origin, d_dir, best_dist,
 				Vector3(cap.x, cap.y, cap.z), target.hit_radius, cap.w)
 			if d >= 0.0 and d < best_dist:
@@ -92,11 +92,11 @@ func host_fire(shooter: Node, weapon: Dictionary, origin: Vector3, dir: Vector3,
 	for t: Node in dmg_by:
 		killed = _damage(t, shooter, dmg_by[t]) or killed
 	if pellets == 1:
-		_fx_shot.rpc(origin, ends[0], shooter.peer_id, "%s_fire" % weapon.get("id", "gun"))
+		NetState.near_rpc(self, &"_fx_shot", [origin, ends[0], shooter.peer_id, "%s_fire" % weapon.get("id", "gun")], origin, 0.0, shooter.peer_id)
 	else:
-		_fx_pellets.rpc(origin, ends, shooter.peer_id, "%s_fire" % weapon.get("id", "gun"))
+		NetState.near_rpc(self, &"_fx_pellets", [origin, ends, shooter.peer_id, "%s_fire" % weapon.get("id", "gun")], origin, 0.0, shooter.peer_id)
 	if ping != Vector3.INF:
-		_fx_melee_hit.rpc(ping, "armor_ping")
+		NetState.near_rpc(self, &"_fx_melee_hit", [ping, "armor_ping"], ping)
 	return killed
 
 
@@ -111,7 +111,7 @@ func host_pierce(shooter: Node, weapon: Dictionary, origin: Vector3, dir: Vector
 	for target in get_tree().get_nodes_in_group("hittable"):
 		if target == shooter or target.health.is_dead():
 			continue
-		var cap: Vector4 = target.hit_capsule_at(tick)
+		var cap: Vector4 = _capsule(target, shooter, tick)
 		var d := CombatRules.ray_vs_capsule(origin, dir, ray.dist, Vector3(cap.x, cap.y, cap.z), target.hit_radius + float(p.get("width_m", 0.0)), cap.w)
 		if d < 0.0 or d >= ray.dist:
 			continue
@@ -150,7 +150,7 @@ func host_melee(shooter: Node, weapon: Dictionary, origin: Vector3, dir: Vector3
 	for target in get_tree().get_nodes_in_group("hittable"):
 		if target == shooter or target.health.is_dead() or (not hits_teammates and target.team == shooter.team):
 			continue
-		var cap: Vector4 = target.hit_capsule_at(tick)
+		var cap: Vector4 = _capsule(target, shooter, tick)
 		var base := Vector3(cap.x, cap.y, cap.z)
 		if not CombatRules.melee_hits_capsule(origin, dir, float(weapon.range), float(weapon.arc_degrees),
 				base, target.hit_radius, cap.w):
@@ -163,8 +163,13 @@ func host_melee(shooter: Node, weapon: Dictionary, origin: Vector3, dir: Vector3
 			hit_any = true
 			hit_at = base + Vector3.UP * cap.w * 0.6
 	if hit_any:
-		_fx_melee_hit.rpc(hit_at, "%s_hit" % weapon.get("id", "melee"))
+		NetState.near_rpc(self, &"_fx_melee_hit", [hit_at, "%s_hit" % weapon.get("id", "melee")], hit_at)
 	return killed
+
+
+# Where `shooter` saw this target at `tick` (D-221: an enemy its own PC runs stands elsewhere on the host).
+func _capsule(target: Node, shooter: Node, tick: float) -> Vector4:
+	return target.hit_capsule_for(shooter, tick) if target.has_method("hit_capsule_for") else target.hit_capsule_at(tick)
 
 
 func _damage(target: Node, shooter: Node, base_damage: float) -> bool:
@@ -405,7 +410,7 @@ func _throw_hits(th: Dictionary, from: Vector3, to: Vector3) -> void:
 	for target in get_tree().get_nodes_in_group("hittable"):
 		if target == shooter or target.health.is_dead() or (th.hit as Dictionary).has(target):
 			continue
-		var cap: Vector4 = target.hit_capsule_at(float(_clock.tick))
+		var cap: Vector4 = _capsule(target, shooter, float(_clock.tick))
 		if CombatRules.ray_vs_capsule(from, dir, length, Vector3(cap.x, cap.y, cap.z), target.hit_radius + 0.12, cap.w) >= 0.0:
 			th.hit[target] = true
 			_damage(target, shooter, float(th.w.damage))

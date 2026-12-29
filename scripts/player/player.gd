@@ -1,11 +1,13 @@
 # Player — one co-op player body.
 #   Host:          simulates every player from their intents on the fixed physics tick (authoritative),
 #                  runs their weapons (WeaponHolder.host_step) and records their hit capsule history.
-#   Owning client: sends intents (move, look, buttons, view tick) each tick, predicts its own movement,
-#                  and applies the host's correction using the acknowledged intent sequence number.
-#   Other clients: interpolate this player NetClock.INTERP_DELAY behind the newest host snapshot.
-# Snapshots travel through the child MultiplayerSynchronizer ("Sync") as net_* properties,
-# plus Health:current and Weapons:net_* (on change).
+#   Owning client: makes an intent (move, look, buttons) each tick, predicts its own movement, and works off the host's
+#                  correction using the acknowledged intent number, a little per tick (D-221: small errors stay, only big ones jump).
+#   Other clients: show this player at NetClock.view_tick().
+# D-221 (data/net/sync.json): intents go out as one small packet every second tick that repeats the last six, so a lost packet
+# costs nothing; the host keeps a few ticks in hand (_lead) and plays one per tick, so a friend's body walks evenly on his screen.
+# What moves (net_position, net_yaw ...) travels in NetState's packets (PlayerWire -> on_state); the child synchronizer ("Sync")
+# only sends what changes now and then (Health:current, Weapons:net_* ...).
 # Hittable interface: health, team, hit_radius, hit_capsule_at(tick).
 # Also: carries an InventoryHolder (overweight slows movement, D-021) and, for the local player, finds the
 # loot container under the crosshair (10x/sec) and opens it on E. Hunger/thirst live in "Needs" (low = no
@@ -20,19 +22,20 @@
 # Gear (D-087): keys 1 / 2 / 3 pick gun1 / gun2 / melee (WeaponHolder reads them from the equipped gear; empty =
 # fists); right mouse zooms with guns that have a zoom (scopes); equipped armor sets health.resist and wears when it
 # blocks damage.
+# Tornado (D-224): Tornado.active.push_on(self) is the wind on this body, asked by the host and by the owner's prediction alike.
 # Unstick (D-091): the host puts a player who has been falling for fall_rescue_seconds back where they last stood
 # (only a hole in the map is that deep), and the pause menu's "Respawn at bunker" (request_respawn_bunker) puts the
 # owner back at their spawn.
 # Fall damage (D-220): the host hurts whoever lands faster than a 5 m drop gives (MovementRules.fall_damage).
 # Camera bob (D-208): HeadBob moves the local camera a little per step while on foot.
-# Futsal (D-206): in a FutsalMatch, sprinting needs stamina (FutsalMatch.sprint_ok) and SportMoves adds the dodge (V,
-# FLAG_DODGE) and the slide tackle (crouch while sprinting) to the body's movement, predicted like walking.
+# Futsal (D-226): in a FutsalMatch every intent goes to FutsalMatch.drive(), which moves this body by the futsal rules (host and owner alike); the futsal keys
+# travel as intent flags (SportInput.futsal_flags) and FutsalFigure shows the body, third person for its owner too.
 # Ladders (D-219): E on a Ladder sets _want_ladder, sent with every intent as FLAG_LADDER; LadderClimb moves the body on the host and in the owner's
 # prediction, hands and feet are LadderPose's (net_climbing tells the others). No shooting while climbing.
 # Depends on: LadderClimb, Ladder, LadderPose, MovementRules, CombatRules, CarryRules, DataLoader, NetClock, Health, WeaponHolder, LifeState,
 #             InventoryHolder, Viewmodel, CharacterAnimator (Body: other players see an animated survivor model,
 #             D-045), data/tuning/player_movement.json, combat.json, inventory.json, data/art/character_models.json,
-#             NameTag, NameRules, CharacterCreator (group "name_prompt"), AppearanceRules, BikeRider, SportMoves, FutsalMatch.
+#             NameTag, NameRules, CharacterCreator (group "name_prompt"), AppearanceRules, BikeRider, FutsalMatch.
 extends CharacterBody3D
 
 const NameTag := preload("res://scripts/player/name_tag.gd")
@@ -44,9 +47,8 @@ const FLAG_JUMP := 1
 const FLAG_SPRINT := 2
 const FLAG_CROUCH := 4
 const FLAG_INTERACT := 64             # held: revive a downed teammate in range
-const FLAG_DODGE := 512               # D-206 futsal dodge (V) held, see SportMoves
 const FLAG_LADDER := 1024             # D-219 wants to be on the ladder (level, see LadderClimb)
-const ALL_FLAGS := 2047               # movement + WeaponHolder FIRE/RELOAD/SLOT2/SLOT3/AIM + INTERACT + DODGE + LADDER
+const ALL_FLAGS := 65535              # movement + WeaponHolder FIRE/RELOAD/SLOT2/SLOT3/AIM + INTERACT + LADDER + the futsal keys (512, 2048 .. 32768: SportInput.FUTSAL_KEYS)
 const DOWNED_EYE_HEIGHT := 0.45
 const INTERACT_MASK := 9              # world + interactables (layer 4); containers are on both
 const LOOK_INTERVAL := 0.1
@@ -54,16 +56,12 @@ const WATER_MASK := 32
 const SNAP_WALKING := 0.1   # m: how far down the ground may drop within a tick and the feet stay on it
 const SNAP_RIDING := 0.35   # D-214 wheels stay down over solid curbs and their ramps at 15-20 m/s
 const PITCH_LIMIT := 1.5              # radians, ~86 degrees
-const INTERP_DELAY := NetClock.INTERP_DELAY
-const SNAP_BUFFER := 16               # remote snapshot ring size
 const HISTORY_SIZE := 128             # client prediction history ring (ticks)
-const INTENT_QUEUE_SIZE := 8          # host-side buffered intents per player
+const INTENT_QUEUE_SIZE := 32         # host-side buffered intents per player
 const MAX_INTENTS_PER_TICK := 2       # host cap so a client can't move faster than real time
-const CORRECTION_EPSILON := 0.05      # metres of prediction error ignored
 
 static var tuning: Dictionary = {}
 var _push := Vector3.ZERO  # D-140 shove left to apply (m/s), fades out
-var sport_moves := SportMoves.new()  # D-206 futsal dodge / slide tackle (body movement)
 var _bob := HeadBob.new()  # D-208 local camera bob
 var climb := LadderClimb.new()  # D-219
 var _want_ladder := false       # local player
@@ -72,7 +70,7 @@ var _climb_shown := false
 var _ladder_pose: LadderPose = null
 var _ladder_grabs := 0
 
-# Replicated host -> clients by $Sync.
+# Host -> clients: on change by $Sync, the ones that move by NetState (PlayerWire).
 var net_position := Vector3.ZERO
 var net_yaw := 0.0
 var net_pitch := 0.0
@@ -146,13 +144,24 @@ var _q_count := 0
 var _last_queued_seq := 0
 var _last_processed_seq := 0
 
-# Remote clients: ring buffer of snapshots, _s_newest = index of latest.
-var _s_time := PackedFloat64Array()
-var _s_pos := PackedVector3Array()
-var _s_yaw := PackedFloat32Array()
-var _s_pitch := PackedFloat32Array()
-var _s_newest := 0
-var _s_count := 0
+# D-221 host: intents kept in hand against jitter.
+var _lead := 3
+var _playing := false
+var _waited := 0
+var _spare := 99          # fewest left over lately
+var _spare_ticks := 0
+# D-221 owner: the error still to work off, how much was worked off so far, and the last intents, packed.
+var _error := Vector3.ZERO
+var _shift := Vector3.ZERO
+var _net: Dictionary
+var _sent_moves := PackedVector2Array()
+var _sent_flags := PackedInt32Array()
+var _sent_yaw := PackedFloat32Array()
+var _sent_pitch := PackedFloat32Array()
+var _sent_gear := PackedInt32Array()
+var _wire := StreamPeerBuffer.new()
+
+var _snapshots := SnapshotBuffer.new()  # other clients
 
 @onready var head: Node3D = $Head
 @onready var camera: Camera3D = $Head/Camera3D
@@ -181,6 +190,9 @@ const SELF_BODY_LEAN_DEG := 34.0  # D-211 the chest leans back this far looking 
 const RIDE_STANCE_DEG := -75.0  # D-211 on the longboard the body stands side-on (left foot forward)
 var _busy := false  # D-202: in an activity (busy_activity), re-checked every 250 ms
 var _busy_at := -1000
+var _shown_ring := false  # D-227 my fists are up in the ring (FightRing)
+var _house_line := ""  # D-221 what the house here says about weapons ("" = nothing), same check
+var _shown_away := false
 var riding: bool:  # on the Meepo (D-057)
 	get:
 		return meepo.net_riding
@@ -210,6 +222,9 @@ func _ready() -> void:
 	body.visible = not is_local
 	viewmodel.visible = is_local
 	if is_local:
+		var eye := EyeSmoother.new()  # D-221 F
+		eye.name = "EyeSmoother"
+		add_child(eye)
 		_dress_body()  # D-211 your own body, seen when you look down; D-213 and its arms on the gun
 	else:
 		_dress_body()
@@ -235,10 +250,13 @@ func _ready() -> void:
 	_q_view.resize(INTENT_QUEUE_SIZE)
 	_q_seq.resize(INTENT_QUEUE_SIZE)
 	_q_gear.resize(INTENT_QUEUE_SIZE)
-	_s_time.resize(SNAP_BUFFER)
-	_s_pos.resize(SNAP_BUFFER)
-	_s_yaw.resize(SNAP_BUFFER)
-	_s_pitch.resize(SNAP_BUFFER)
+	_net = NetClock.load_tuning()
+	_lead = int(_net.intents.lead_min) + 1
+	_sent_moves.resize(INTENT_QUEUE_SIZE)
+	_sent_flags.resize(INTENT_QUEUE_SIZE)
+	_sent_yaw.resize(INTENT_QUEUE_SIZE)
+	_sent_pitch.resize(INTENT_QUEUE_SIZE)
+	_sent_gear.resize(INTENT_QUEUE_SIZE)
 
 	_set_crouched(false)
 	if multiplayer.is_server():
@@ -252,7 +270,6 @@ func _ready() -> void:
 		_give_starting_items(combat_tuning)
 	else:
 		global_position = net_position
-		sync.synchronized.connect(_on_snapshot)
 
 
 # Host -> the owning peer, every time they load in (D-096): open the character creator with this character's
@@ -352,11 +369,12 @@ func _physics_process(delta: float) -> void:
 		_seq += 1
 		if bike.mounted:
 			yaw = bike.look_yaw()
-		_send_intent.rpc_id(1, _seq, move, flags, yaw, pitch, _clock.view_tick(), bike.want_gear)
+		move = _send_intent(move, flags)
 		if not dead:
 			_simulate(move, flags, yaw, pitch, bike.want_gear)
 			_after_ladder()
-		_history[_seq % HISTORY_SIZE] = global_position
+		_work_off_error()
+		_history[_seq % HISTORY_SIZE] = global_position - _shift
 		bike.record(_seq)
 		weapons.client_step(_dry_flags(flags), selected_slot, delta, dead)
 	else:
@@ -365,6 +383,15 @@ func _physics_process(delta: float) -> void:
 		if meepo.net_riding != _shown_riding:  # D-205: hop on - fists; off - the gun comes back
 			_shown_riding = meepo.net_riding
 			show_held_weapon()
+		if FightRing.fists(peer_id) != _shown_ring:  # D-227
+			_shown_ring = not _shown_ring
+			show_held_weapon()
+		if (_house_line != "") != _shown_away:  # D-221 in at the door: weapons away; out: the one in hand comes back
+			_shown_away = not _shown_away
+			show_held_weapon()
+			var hud := get_tree().get_first_node_in_group("hud")
+			if _shown_away and hud:
+				hud.show_toast(_house_line, 3.0)
 		_update_look(delta)
 		_update_aim(delta)
 		weapons.local_feel_step(delta)
@@ -386,8 +413,9 @@ func _physics_process(delta: float) -> void:
 			_body_swings = weapons.net_swings
 			body.gun_action("swing")
 		weapons.charge_look(delta, body)  # D-219
-		_ride_stance(delta)
-		body.update(delta, false, life.net_state != LifeState.ALIVE, health.current, weapons.net_armed, crouched)
+		if FutsalMatch.of(self) == null:  # D-226 there FutsalFigure shows him
+			_ride_stance(delta)
+			body.update(delta, false, life.net_state != LifeState.ALIVE, health.current, weapons.net_armed, crouched)
 	_update_life_visuals()
 
 
@@ -396,6 +424,8 @@ func _physics_process(delta: float) -> void:
 # (and the body's shadow). Hidden while another camera has the screen (golf view, replays, cutscenes). On the bike
 # BikeRider drives it (its third-person camera shows the whole body).
 func _update_self_body(delta: float) -> void:
+	if sport.mode == "futsal":  # D-226 FutsalFigure
+		return
 	if bike.mounted:
 		body.hide_head = false
 		body.hide_arms = false
@@ -601,7 +631,7 @@ func _update_look(delta: float) -> void:
 	looked_course_box = null
 	looked_sport_spot = null
 	looked_ladder = null
-	if climb.active():
+	if climb.active() or sport.mode == "futsal":  # D-226 E tackles there
 		return
 	if health.is_dead() or bike.mounted:  # no use prompts from the saddle (E shifts gears there)
 		return
@@ -755,6 +785,10 @@ func _simulate(move: Vector2, flags: int, look_yaw: float, look_pitch: float, ge
 	floor_snap_length = SNAP_RIDING if bike.mounted or meepo.net_riding else SNAP_WALKING
 	if bike.mounted:
 		bike.simulate(move, flags, gear)
+		if Tornado.active != null:  # D-224
+			var gale := Tornado.active.push_on(self)
+			if gale != Vector3.ZERO:
+				move_and_collide(Vector3(gale.x, 0.0, gale.z) * 0.55 * get_physics_process_delta_time())
 		return
 	var dt := get_physics_process_delta_time()
 	climb.cool(flags, dt)
@@ -771,21 +805,31 @@ func _simulate(move: Vector2, flags: int, look_yaw: float, look_pitch: float, ge
 		move_and_slide()
 		return
 	var want_crouch := (flags & FLAG_CROUCH) != 0 and not meepo.net_riding
+	var futsal := FutsalMatch.of(self)  # D-226
+	if futsal != null:
+		if crouched:
+			_set_crouched(false)
+		futsal.drive(self, move, flags, _push, dt)
+		if _push != Vector3.ZERO:
+			_push = _push.move_toward(Vector3.ZERO, float(ZombieGait.tuning().attack.push_decay) * dt)
+		return
 	if want_crouch != crouched and (want_crouch or _has_headroom()):
 		_set_crouched(want_crouch)
 	var carried := inventory.weight
 	var wading := water == MovementRules.Water.WADE
 	var was_on_floor := is_on_floor()
 	var wish := MovementRules.wish_direction(move, yaw)
-	var futsal := FutsalMatch.plays(self)  # D-206: stamina gates sprint, SportMoves adds dodge / slide
 	velocity = MovementRules.step_velocity(
 		velocity, wish,
-		(flags & FLAG_SPRINT) != 0 and not wading and CarryRules.can_sprint(carried, _carry) and needs.can_sprint() \
-			and (not futsal or FutsalMatch.sprint_ok(self)), crouched,
+		(flags & FLAG_SPRINT) != 0 and not wading and CarryRules.can_sprint(carried, _carry) and needs.can_sprint(), crouched,
 		(flags & FLAG_JUMP) != 0, was_on_floor, _gravity, meepo.movement(tuning) if meepo.net_riding else tuning, dt,
-		CarryRules.speed_multiplier(carried, _carry) * (float(tuning.wade_speed_mult) if wading else 1.0) * effects.speed_mult()
-			* sport_moves.slow)
-	var shove := _push + sport_moves.step(futsal, flags, wish, velocity, yaw, dt)  # D-140 shoved by a zombie: moves us this frame without building up speed
+		CarryRules.speed_multiplier(carried, _carry) * (float(tuning.wade_speed_mult) if wading else 1.0) * effects.speed_mult())
+	var shove := _push  # D-140 shoved by a zombie: moves us this frame without building up speed
+	if Tornado.active != null:  # D-224 the wind has him: pushed like a shove, lifted for real (he comes down as anybody who falls)
+		var gale := Tornado.active.push_on(self)
+		shove += Vector3(gale.x, 0.0, gale.z)
+		if gale.y > 0.0:
+			velocity.y = move_toward(velocity.y, gale.y, 45.0 * dt)
 	velocity += shove
 	var fall := velocity.y
 	move_and_slide()
@@ -846,7 +890,7 @@ func _read_local_move() -> Vector2:
 
 func _read_local_flags() -> int:
 	var flags := 0
-	var busy := busy_activity()  # D-202: in a game - no weapon keys, no shooting / reloading / aiming
+	var busy := weapons_away()  # D-202: in a game - no weapon keys, no shooting / reloading / aiming
 	if Input.mouse_mode == Input.MOUSE_MODE_CAPTURED and not cutscene:
 		if busy:
 			pass
@@ -856,6 +900,8 @@ func _read_local_flags() -> int:
 			_select_slot(1)
 		elif Input.is_action_just_pressed("weapon_3"):
 			_select_slot(2)
+		if sport.mode == "futsal":  # D-226 its own keys, nothing else
+			return sport.futsal_flags() | WeaponHolder.slot_flags(selected_slot)
 		if Input.is_action_just_pressed("jump") or (bike.mounted and Input.is_action_pressed("jump")):  # bike: lean back
 			flags |= FLAG_JUMP
 		if Input.is_action_pressed("sprint"):
@@ -870,8 +916,6 @@ func _read_local_flags() -> int:
 			flags |= WeaponHolder.FLAG_AIM  # aiming down sights tightens the spread on the host (D-122)
 		if Input.is_action_pressed("interact"):
 			flags |= FLAG_INTERACT
-		if sport.mode == "futsal" and Input.is_action_pressed("futsal_dodge"):
-			flags |= FLAG_DODGE
 	if _want_ladder and not bike.mounted:
 		flags |= FLAG_LADDER
 	flags |= WeaponHolder.slot_flags(selected_slot)
@@ -898,12 +942,23 @@ func busy_activity() -> bool:
 			if a.has_player(int(peer_id)):
 				_busy = true
 				break
+		var safe := get_tree().get_first_node_in_group("safe_zones") as SafeZones  # D-221 the casino's house rules
+		_house_line = safe.weapons_line(global_position, 0.6 if _house_line != "" else 0.0) if safe and not FightRing.fists(peer_id) else ""  # D-227 in the ring: bare fists
 	return _busy
+
+
+# D-221 in a game, or in a place that wants no weapons (SafeZones "weapons_away"). Every peer works it out for every player.
+func weapons_away() -> bool:
+	return busy_activity() or _house_line != ""
+
+
+func house_rules() -> bool:
+	return _house_line != ""
 
 
 # The first-person view shows the weapon in the selected slot (D-087).
 func show_held_weapon() -> void:
-	var w: Dictionary = weapons.weapon_in_slot(selected_slot)
+	var w: Dictionary = {} if _house_line != "" else weapons.weapon_in_slot(selected_slot)
 	viewmodel.show_weapon(str(w.get("mesh", "")), str(w.get("kind", "")) == "gun", str(w.get("id", "")))
 
 
@@ -912,7 +967,7 @@ func show_held_weapon() -> void:
 func _update_aim(delta: float) -> void:
 	var w: Dictionary = weapons.weapon_in_slot(selected_slot)
 	var zoom := GunFeelRules.ads_zoom(w) if str(w.get("kind", "")) == "gun" else 1.0
-	var aiming := zoom > 1.0 and not bike.mounted and not climb.active() and not busy_activity() and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED \
+	var aiming := zoom > 1.0 and not bike.mounted and not climb.active() and not weapons_away() and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED \
 		and Input.is_action_pressed("aim") and not health.is_dead()
 	viewmodel.set_aim(aiming)
 	_recoil_hold -= delta
@@ -975,47 +1030,99 @@ func _on_armor_blocked(blocked: float) -> void:
 	inventory.host_set_gears(changes)
 
 
-func _on_snapshot() -> void:
+# D-221 client: a state packet of host tick `tick` has just set net_position, net_yaw ... (PlayerWire).
+func on_state(tick: int) -> void:
+	bike.on_state(tick)
 	if is_local:
 		_reconcile()
 		bike.reconcile(net_ack_seq, _seq)
 	else:
-		_s_newest = (_s_newest + 1) % SNAP_BUFFER
-		_s_count = mini(_s_count + 1, SNAP_BUFFER)
-		_s_time[_s_newest] = Time.get_ticks_msec() / 1000.0
-		_s_pos[_s_newest] = net_position
-		_s_yaw[_s_newest] = net_yaw
-		_s_pitch[_s_newest] = net_pitch
+		_snapshots.push(tick, net_position, net_yaw, net_pitch)
 		if net_crouched != crouched:
 			_set_crouched(net_crouched)
 
 
-# Compare where the host put us after intent N with where we predicted we'd be after intent N,
-# then shift the present (and the remaining history) by the difference.
+# Compare where the host put us after intent N with where we predicted we'd be after intent N.
 func _reconcile() -> void:
 	if climb.active() and not net_climbing and net_ack_seq > _climb_seq + 30:  # D-219 the host doesn't have us on it
 		climb.drop()
 		_want_ladder = false
 	if net_ack_seq <= 0 or _seq - net_ack_seq >= HISTORY_SIZE:
 		return
-	var error := net_position - _history[net_ack_seq % HISTORY_SIZE]
-	if error.length() <= CORRECTION_EPSILON:
+	var own: Dictionary = _net.own
+	_error = net_position - (_history[net_ack_seq % HISTORY_SIZE] + _shift)
+	var off := _error.length()
+	if off <= float(own.ignore_bike_m if bike.mounted else own.ignore_m):
+		_error = Vector3.ZERO
+	elif off > float(own.snap_bike_m if bike.mounted else own.snap_m):  # put somewhere else: a teleport, a respawn
+		global_position += _error
+		_shift += _error
+		_error = Vector3.ZERO
+
+
+# D-221: a share of the error each tick, instead of all of it with every packet (rubber band).
+func _work_off_error() -> void:
+	if _error == Vector3.ZERO:
 		return
-	global_position += error
-	for i in HISTORY_SIZE:
-		_history[i] += error
+	var part := _error * float(_net.own.share)
+	global_position += part
+	_shift += part
+	_error -= part
+	if _error.length_squared() < 0.0001:
+		_error = Vector3.ZERO
+
+
+# D-221 owner: keeps this tick's intent and sends the last few together. Returns the move as the host will read it.
+func _send_intent(move: Vector2, flags: int) -> Vector2:
+	var i := _seq % INTENT_QUEUE_SIZE
+	move = Vector2(NetPack.unit8(move.x), NetPack.unit8(move.y))
+	_sent_moves[i] = move
+	_sent_flags[i] = flags
+	_sent_yaw[i] = yaw
+	_sent_pitch[i] = pitch
+	_sent_gear[i] = bike.want_gear
+	if _seq % int(_net.intents.every_ticks) != 0:
+		return move
+	var n := mini(int(_net.intents.bundle), _seq)
+	_wire.clear()
+	_wire.put_u32(_seq)
+	NetPack.put_tick(_wire, _clock.view_tick())
+	_wire.put_u8(n)
+	for k in range(n - 1, -1, -1):
+		var j := (_seq - k) % INTENT_QUEUE_SIZE
+		NetPack.put_unit8(_wire, _sent_moves[j].x)
+		NetPack.put_unit8(_wire, _sent_moves[j].y)
+		_wire.put_u16(_sent_flags[j])
+		NetPack.put_angle16(_wire, _sent_yaw[j])
+		NetPack.put_angle16(_wire, _sent_pitch[j])
+		_wire.put_u8(clampi(_sent_gear[j], 0, 9))
+	_intents.rpc_id(1, _wire.data_array)
+	return move
 
 
 # --- host ----------------------------------------------------------------------
 
-@rpc("any_peer", "call_remote", "unreliable_ordered")
-func _send_intent(seq: int, move: Vector2, flags: int, look_yaw: float, look_pitch: float, view_tick: float,
-		gear: int) -> void:
+@rpc("any_peer", "call_remote", "unreliable")
+func _intents(data: PackedByteArray) -> void:
 	# Never trust the client: only its own body, only newer intents, sane values.
-	if not multiplayer.is_server() or multiplayer.get_remote_sender_id() != peer_id:
+	if not multiplayer.is_server() or multiplayer.get_remote_sender_id() != peer_id or data.size() < 9:
 		return
-	if seq <= _last_queued_seq or not move.is_finite() or not is_finite(look_yaw) \
-			or not is_finite(look_pitch) or not is_finite(view_tick):
+	_wire.data_array = data
+	_wire.seek(0)
+	var newest := _wire.get_u32()
+	var view := NetPack.get_tick(_wire)
+	var n := _wire.get_u8()
+	if n > INTENT_QUEUE_SIZE or data.size() != 9 + n * 9:
+		return
+	if _clock.state:
+		_clock.state.heard(peer_id, minf(view, float(_clock.tick)))
+	for k in range(n - 1, -1, -1):
+		var move := Vector2(NetPack.get_unit8(_wire), NetPack.get_unit8(_wire))
+		_queue_intent(newest - k, move, _wire.get_u16(), NetPack.get_angle16(_wire), NetPack.get_angle16(_wire), view - k, _wire.get_u8())
+
+
+func _queue_intent(seq: int, move: Vector2, flags: int, look_yaw: float, look_pitch: float, view_tick: float, gear: int) -> void:
+	if seq <= _last_queued_seq:
 		return
 	_last_queued_seq = seq
 	if bike.mounted:  # throttle and lean are separate axes on a bike
@@ -1027,7 +1134,7 @@ func _send_intent(seq: int, move: Vector2, flags: int, look_yaw: float, look_pit
 		flags &= WeaponHolder.FLAG_SLOT2 | WeaponHolder.FLAG_SLOT3
 	_q_move[_q_next] = move
 	_q_flags[_q_next] = flags & ALL_FLAGS
-	_q_yaw[_q_next] = wrapf(look_yaw, -PI, PI)
+	_q_yaw[_q_next] = look_yaw
 	_q_pitch[_q_next] = look_pitch
 	_q_view[_q_next] = view_tick
 	_q_seq[_q_next] = seq
@@ -1036,8 +1143,43 @@ func _send_intent(seq: int, move: Vector2, flags: int, look_yaw: float, look_pit
 	_q_count = mini(_q_count + 1, INTENT_QUEUE_SIZE)
 
 
+# D-221 host: how many intents to play this tick. One, so the body moves evenly; none while a few are being put by after running dry; two while too
+# many wait. Running dry raises what is kept in hand, plenty left over for five seconds lowers it. (Before: whatever had arrived, up to two - the
+# friend stood still in half the ticks.)
+func _intents_due() -> int:
+	var lead: Dictionary = _net.intents
+	if _q_count == 0:
+		if _playing:
+			_lead = mini(_lead + 1, int(lead.lead_max))
+			_spare = 99
+			_spare_ticks = 0
+		_playing = false
+		_waited = 0
+		return 0
+	if not _playing:
+		_waited += 1
+		if _q_count < _lead and _waited < _lead:
+			return 0
+		_playing = true
+	_spare = mini(_spare, _q_count - 1)
+	_spare_ticks += 1
+	if _spare_ticks >= 300:
+		if _spare >= 2 and _lead > int(lead.lead_min):
+			_lead -= 1
+		_spare = 99
+		_spare_ticks = 0
+	return MAX_INTENTS_PER_TICK if _q_count > _lead + 3 else 1
+
+
+var _streamer: Node
+
+
 func _process_queued_intents(delta: float) -> void:
-	var n := mini(_q_count, MAX_INTENTS_PER_TICK)
+	if _streamer == null:
+		_streamer = get_tree().get_first_node_in_group("world_streamer")
+	if _streamer and _streamer.has_method("has_ground") and not _streamer.has_ground(global_position):  # D-221 the host reads a far player's ground in the background: until it is there he stays put
+		return
+	var n := mini(_q_count, _intents_due())
 	for i in n:
 		var idx := (_q_next - _q_count + INTENT_QUEUE_SIZE) % INTENT_QUEUE_SIZE
 		var dead := health.is_dead()
@@ -1052,22 +1194,24 @@ func _process_queued_intents(delta: float) -> void:
 
 # --- remote view -----------------------------------------------------------------
 
+# The host tick this PC shows other players at.
+func view_time() -> float:
+	return _clock.view_tick()
+
+
 func _interpolate_remote() -> void:
-	if _s_count == 0:
+	if _snapshots.is_empty():
 		return
-	var render_time := Time.get_ticks_msec() / 1000.0 - INTERP_DELAY
-	var newer := _s_newest
-	for i in range(1, _s_count):
-		var older := (_s_newest - i + SNAP_BUFFER) % SNAP_BUFFER
-		if _s_time[older] <= render_time:
-			var span := _s_time[newer] - _s_time[older]
-			var t := 1.0 if span <= 0.0 else clampf((render_time - _s_time[older]) / span, 0.0, 1.0)
-			_apply_view(_s_pos[older].lerp(_s_pos[newer], t),
-				lerp_angle(_s_yaw[older], _s_yaw[newer], t),
-				lerpf(_s_pitch[older], _s_pitch[newer], t))
-			return
-		newer = older
-	_apply_view(_s_pos[newer], _s_yaw[newer], _s_pitch[newer])
+	var s := _snapshots.sample(_clock.view_tick(), float(_net.clock.extrapolate_s) * Engine.physics_ticks_per_second)
+	_apply_view(Vector3(s.x, s.y, s.z), s.w, _snapshots.pitch)
+
+
+# D-223 a rider on a motorcycle: his place at this very frame, not at the last physics tick (BikeRider, every frame).
+func show_remote_between() -> void:
+	if _snapshots.is_empty():
+		return
+	var s := _snapshots.sample(_clock.view_tick() + Engine.get_physics_interpolation_fraction(), float(_net.clock.extrapolate_s) * Engine.physics_ticks_per_second)
+	global_position = Vector3(s.x, s.y, s.z)
 
 
 func _apply_view(pos: Vector3, view_yaw: float, view_pitch: float) -> void:

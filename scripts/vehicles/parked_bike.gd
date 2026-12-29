@@ -1,8 +1,8 @@
 # ParkedBike — a motorcycle standing in the world that nobody is riding (D-083), made by BikeDirector on every peer
 # as child "B_<bike id>". An E use spot (group "sport_spots": metas target / index / display_name; the HUD shows
 # "E <display_name>"): E asks the host to ride it (BikeDirector.host_mount). A crashed bike lies on its side until
-# someone picks it up. Solid to walk into (world + interactables layer). Mesh from BikeMesh (shared per bike + scheme).
-# Depends on: BikeMesh, BikeRules, BikeDirector (parent).
+# someone picks it up. Solid to walk into (world + interactables layer). D-223: the look is BikeModel's: on its kickstand with the bars turned (or lying), its
+# wear from the bike's id. Depends on: BikeModel, BikeRules, BikeDirector (parent).
 class_name ParkedBike
 extends StaticBody3D
 
@@ -18,26 +18,18 @@ func setup(id: String, model: String, scheme: int, fuel: float, tipped: bool, vi
 	collision_layer = LAYER
 	collision_mask = 0
 	var b := BikeRules.bike(model)
-	var pivot := Node3D.new()
-	add_child(pivot)
-	if tipped:  # lying on its left side
-		pivot.rotation.z = deg_to_rad(78.0)
-		pivot.position.y = 0.12
-	var mi := MeshInstance3D.new()
-	mi.mesh = BikeMesh.body(model, scheme)
-	mi.visibility_range_end = view_m
-	pivot.add_child(mi)
-	for a: Vector3 in BikeMesh.axles(model):
-		var w := MeshInstance3D.new()
-		w.mesh = BikeMesh.wheel(model)
-		w.position = a
-		w.visibility_range_end = view_m
-		pivot.add_child(w)
+	var look := BikeModel.new()
+	add_child(look)
+	look.setup(model, scheme, id, view_m)
+	look.park(tipped)
 	var shape := CollisionShape3D.new()
 	var box := BoxShape3D.new()
 	var sh: Dictionary = b.shape
-	box.size = Vector3(0.45, 0.4, float(sh.wheelbase) + float(sh.wheel_r) * 2.0) if tipped \
-		else Vector3(0.45, float(sh.seat_h), float(sh.wheelbase) + float(sh.wheel_r) * 2.0)
+	var wide := float(sh.half_w) * 2.0
+	var long := float(sh.wheelbase) + float(sh.wheel_r) * 2.0
+	box.size = Vector3(float(sh.seat_h), wide, long) if tipped else Vector3(wide, float(sh.seat_h), long)
+	if tipped:  # it lies to its left
+		shape.position.x = -float(sh.seat_h) * 0.4
 	shape.shape = box
 	shape.position.y = box.size.y * 0.5
 	add_child(shape)

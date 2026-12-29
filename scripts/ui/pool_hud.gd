@@ -1,6 +1,6 @@
 # PoolHud — the seated pool player's overlay (D-084), added to the HUD by PoolTable: whose shot it is (and your
 # group once groups are set), the table's last message, the power bar while it's your shot, and the ball-in-hand hint.
-# Bottom centre, built in code; texts only change when they do. Presentation only. Depends on: nothing.
+# Bottom centre, built in code; texts only change when they do. Presentation only. Depends on: CaptionBox.
 class_name PoolHud
 extends Control
 
@@ -40,6 +40,7 @@ func show_state(my_turn: bool, msg: String, group: String, charge: float, placin
 		_last = key
 		_title.text = title
 		_msg.text = msg
+		_msg.visible = msg != ""
 	_bar_back.visible = my_turn and not placing
 	_bar.visible = _bar_back.visible
 	_bar.size.x = W * clampf(charge, 0.0, 1.0)
@@ -55,6 +56,11 @@ func _label(font_size: int, pos: Vector2) -> Label:
 	l.position = pos
 	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(l)
+	l.anchor_left = 0.5
+	l.anchor_right = 0.5
+	l.offset_left = 0.0
+	l.offset_right = 0.0
+	CaptionBox.fit(l, 0, false, Vector2i(10, 1))  # D-221
 	return l
 
 

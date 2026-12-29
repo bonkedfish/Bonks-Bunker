@@ -121,7 +121,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func open() -> void:
-	for group in ["inventory_ui", "loot_ui", "crafting_ui", "world_map_ui"]:
+	for group in ["inventory_ui", "loot_ui", "crafting_ui", "world_map_ui", "shop_ui"]:
 		var other := get_tree().get_first_node_in_group(group)
 		if other and other.visible:
 			other.close()

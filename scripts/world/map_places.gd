@@ -1,7 +1,7 @@
 # MapPlaces — D-208 the named places on the map (data/map/places.json): each one's world position (from its landmark
-# in data/map/landmarks.json, its POI in data/map/pois.json, or its own lat / lon, through MapProjection), name,
+# in data/map/landmarks.json, its POI in data/map/pois.json, a vendor's stand (D-222, data/vendors/vendors.json), or its own lat / lon, through MapProjection), name,
 # size, discovery radius and whether it's always shown. Pure lookups, cached after the first call.
-# Depends on: DataLoader, MapProjection, data/map/import_config.json, landmarks.json, pois.json.
+# Depends on: DataLoader, MapProjection, data/map/import_config.json, landmarks.json, pois.json, VendorDB, VendorDirector.
 class_name MapPlaces
 extends RefCounted
 
@@ -32,6 +32,11 @@ static func list() -> Array:
 			src = lms.get(str(p.landmark), {})
 		elif p.has("poi"):
 			src = pois.get(str(p.poi), {})
+		elif p.has("vendor"):  # D-222 where his stand is
+			var v := VendorDB.get_vendor(str(p.vendor))
+			var at := VendorDirector.place_of(v, lms.get(str(v.landmark), {}), cfg, 0.0).origin
+			var ll := proj.to_lat_lon(at.x, at.z)
+			src = {"lat": ll.x, "lon": ll.y}
 		if not src.has("lat"):
 			push_warning("MapPlaces: no position for '%s'" % id)
 			continue

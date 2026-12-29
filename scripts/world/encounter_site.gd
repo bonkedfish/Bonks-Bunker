@@ -2,7 +2,7 @@
 # definition in data/encounters/encounters.json plus the site's seed, so no per-node replication is needed: the host
 # only broadcasts (slot, encounter id, position, yaw, seed) and everyone builds the identical scene.
 # Builds, in the site's own frame (x east, y up, z south before the site's yaw):
-#   props   {box [cx,cy,cz,sx,sy,sz]} | {cyl [x,y,z,r,h]} | {car [x,y,z], body, paint, burned?} | {sign, at, style?, mount?} (SignMaker)
+#   props   {box [cx,cy,cz,sx,sy,sz]} | {cyl [x,y,z,r,h]} | {car [x,y,z], body, mat, state? (doors, hood ...), burned?} | {sign, at, style?, mount?} (SignMaker)
 #           | {mesh "res://....glb", at, yaw, roll, glow 0..1, solid?} | {fire [x,y,z]} | {kit "<PropKits kind>", at [x,y,z], yaw} , each with mat (a colour name from
 #           COLORS or [r,g,b]), yaw?, collide?, emit?
 #   npc     {id, at [x,y,z], yaw}                         a scenes/resident_npc.tscn named "Npc" (talkable)
@@ -10,7 +10,7 @@
 #   uses    [{label, at [x,y,z], size?}]                  E-spots (group "sport_spots") routed to the director
 #   pool    {at [x,y,z], yaw}                             a real playable pool table (D-084)
 # Enemies are not built here: the host springs them through EncounterDirector, which adds lair_spawns markers.
-# Depends on: SignMaker, CarMesh, scenes/resident_npc.tscn, scenes/loot_container.tscn, EncounterDirector (the use target).
+# Depends on: SignMaker, CarFleet, scenes/resident_npc.tscn, scenes/loot_container.tscn, EncounterDirector (the use target).
 class_name EncounterSite
 extends Node3D
 
@@ -34,7 +34,8 @@ var def: Dictionary = {}
 var _mats: Dictionary = {}
 var _npc: Dictionary = {}  # the person still to come
 var _model := ""
-var _files: AheadLoader
+var _cars: Array = []  # [look, place] still to be drawn
+var _car_files: AheadLoader
 static var _last_npc_ms := 0
 
 
@@ -47,14 +48,19 @@ func build(a_slot: int, id: String, definition: Dictionary, site_seed: int, dire
 	rng.seed = site_seed
 	for p: Dictionary in def.get("props", []):
 		_prop(p, rng)
+	if not _cars.is_empty():
+		var paths := PackedStringArray()
+		for c: Array in _cars:
+			paths.append_array(CarFleet.files(c[0].key))
+		_car_files = AheadLoader.new(paths)
 	var npc: Dictionary = def.get("npc", {})
 	if not npc.is_empty():
 		_npc = npc
 		_model = str(DataLoader.load_json("res://data/npcs/%s.json" % str(npc.id)).get("model", ""))
-		_files = AheadLoader.new(CharacterAnimator.files_of(_model))
+		LookFiles.prepare(_model, false, true)
 		CharacterAnimator.warm_clips([_model], false)  # D-217 quest people (Colin) aren't in the list prepared at the start
 		CharacterAnimator.warm_next(_model)
-	set_process(not _npc.is_empty())
+	set_process(not _npc.is_empty() or not _cars.is_empty())
 	var i := 0
 	for l: Dictionary in def.get("loot", []):
 		var c := LOOT_SCENE.instantiate()
@@ -83,7 +89,13 @@ func build(a_slot: int, id: String, definition: Dictionary, site_seed: int, dire
 
 # D-216 the person comes once its files are in memory and its clips fitted: the site opens 70 m or more away, and reading them on the spot froze the game (109 ms).
 func _process(_delta: float) -> void:
-	if not _npc.is_empty() and not (_files.is_ready() and CharacterAnimator.is_warm(_model)):
+	if not _cars.is_empty():
+		if _car_files.is_ready():
+			var c: Array = _cars.pop_back()
+			for m in CarFleet.nodes(c[0], c[1], str(_cars.size())):
+				add_child(m)
+		return
+	if not _npc.is_empty() and not (LookFiles.is_ready(_model) and CharacterAnimator.is_warm(_model)):
 		return
 	if not _npc.is_empty() and Time.get_ticks_msec() - _last_npc_ms < 250:  # D-217 one person at a time, four came at once
 		return
@@ -162,18 +174,23 @@ func _prop(p: Dictionary, rng: RandomNumberGenerator) -> void:
 		var b2: Array = p.box
 		_collider(Vector3(b2[0], b2[1], b2[2]), Vector3(b2[3], b2[4], b2[5]), deg_to_rad(float(p.get("yaw", 0.0))), 1.0)
 		return
-	if p.has("car"):
-		var mi := MeshInstance3D.new()
-		var paint := _color(p.get("mat", "blue"))
-		mi.mesh = CarMesh.build(rng, str(p.get("body", "sedan")), paint, bool(p.get("burned", false)), 0.5)
-		var mat := StandardMaterial3D.new()
-		mat.vertex_color_use_as_albedo = true
-		mat.roughness = 0.8
-		mi.material_override = mat
-		mi.position = _v3(p.car)
-		mi.rotation.y = deg_to_rad(float(p.get("yaw", 0.0)))
-		add_child(mi)
-		_collider(mi.position, Vector3(2.0, 1.5, 4.6), mi.rotation.y, 0.75)
+	if p.has("car"):  # D-225: one of the abandoned cars; same roll on every peer, drawn when its files are read
+		var d := CarFleet.data()
+		var kinds: Array = d.encounter_bodies.get(str(p.get("body", "sedan")), [str(p.get("body", "sedan"))])
+		var state := "burned" if bool(p.get("burned", false)) else str(p.get("state", "closed"))
+		kinds = kinds.filter(func(b: String) -> bool: return CarFleet.has(b + "." + state))
+		if kinds.is_empty():
+			return
+		var look := CarFleet.dress(str(kinds[rng.randi() % kinds.size()]), state, rng, [0.3, 0.7])
+		var paints: Array = d.encounter_paints.get(str(p.get("mat", "")), [])
+		if not paints.is_empty():
+			look.paint = int(paints[rng.randi() % paints.size()])
+		var xf := Transform3D(Basis(Vector3.UP, deg_to_rad(float(p.get("yaw", 0.0)))), _v3(p.car))
+		_cars.append([look, xf])
+		var body := StaticBody3D.new()
+		for c in CarFleet.colliders(look.key, xf, ""):
+			body.add_child(c)
+		add_child(body)
 		return
 	if p.has("mesh"):  # D-219 {mesh: a .glb, at, yaw, roll, solid: [x, y, z] a box standing on "at"}
 		var scene := load(str(p.mesh)) as PackedScene if ResourceLoader.exists(str(p.mesh)) else null

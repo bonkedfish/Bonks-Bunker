@@ -1,0 +1,280 @@
+{
+ "note": "D-227 the Kearney Country Club: the members who hold it (kcc_), their chairman (winthrop_), Harriet Pell at the bridge (harriet_). Fictional people.",
+ "barks": {
+  "kcc_aggro": [
+   "Sir! SIR! This is a private club!",
+   "Is that DENIM?",
+   "You are not on the list!",
+   "Guests use the service entrance! Feet first!",
+   "Fore!",
+   "That is a two-stroke penalty and a broken knee!",
+   "Who let that in? Who is on the gate?",
+   "Your application is DENIED!"
+  ],
+  "kcc_death": [
+   "Tell them... I replaced... my divot...",
+   "My locker... is paid... through June...",
+   "Put it... on my tab...",
+   "I was... next on the list..."
+  ],
+  "kcc_private": [
+   "Guests do not go in there. You are no longer a guest.",
+   "Members only means MEMBERS ONLY!",
+   "That door is not for you, sweetheart. Pass revoked!"
+  ],
+  "kcc_hurt": [
+   "Your pass is revoked! Fore!",
+   "He struck a member! On the PREMISES!",
+   "Dress code violation! That is blood!"
+  ],
+  "winthrop_aggro": [
+   "You were not announced."
+  ],
+  "winthrop_open": [
+   "Sit down. This is an interview. Why do you feel you deserve to be among us?",
+   "Eleven years I waited for this room. You will wait outside. Or underneath."
+  ],
+  "winthrop_vote": [
+   "I move that we put it to a vote! All in favour, raise a club!",
+   "Committee! The motion is on the floor. So is the applicant, shortly!"
+  ],
+  "winthrop_counted": [
+   "That... that was a quorum!",
+   "Recount! I demand a recount!"
+  ],
+  "winthrop_again": [
+   "Second ballot! The chair recognises the chair!",
+   "The motion is carried over! Members, vote again!"
+  ],
+  "winthrop_plug": [
+   "Who touched the ball machine? That machine is a MEMBER!",
+   "Somebody plug that in! Caddie!"
+  ],
+  "winthrop_sudden": [
+   "Sudden death, then! Caddie! The big one!",
+   "No more manners! NO MORE MANNERS!"
+  ],
+  "winthrop_enrage": [
+   "It is WINTHROP! THE THIRD! Say it!"
+  ],
+  "winthrop_death": [
+   "Lund... Gary Lund... I ran... the car wash...",
+   "Is my name... still on... the wall..."
+  ],
+  "harriet_idle": [
+   "Seventy-nine years old and sitting on a guard rail. Harold would have a fit.",
+   "Listen to that. They are mowing at the wrong height again.",
+   "There were elms on that drive before there was a drive.",
+   "A club is not a building, you know. It is who you save a chair for."
+  ],
+  "harriet_greet": [
+   "You there. Come here where I can see your shoes.",
+   "Not up there, dear. Not dressed like that. Talk to me first."
+  ],
+  "harriet_busy": [
+   "One at a time, please. We are not at the buffet."
+  ]
+ },
+ "trees": {
+  "harriet_talk": {
+   "start": "start",
+   "starts": [
+    {
+     "requires": "sq_club_done",
+     "node": "after"
+    },
+    {
+     "requires": [
+      "sq_club_signed",
+      "sq_club_start"
+     ],
+     "node": "signed"
+    },
+    {
+     "requires": [
+      "boss_kcc_chairman_dead",
+      "sq_club_start"
+     ],
+     "node": "dead"
+    },
+    {
+     "requires": [
+      "sq_club_ledger",
+      "sq_club_start"
+     ],
+     "node": "ledger"
+    },
+    {
+     "requires": "sq_club_start",
+     "node": "remind"
+    },
+    {
+     "requires": "boss_kcc_chairman_dead",
+     "node": "early"
+    }
+   ],
+   "nodes": {
+    "start": {
+     "speaker": "Harriet Pell",
+     "text": "Harriet Pell. Member since 1968, and as far as I can work out, the last one with her dues paid. I would invite you up for lunch, but there is a man at my gate who says I am not on the list.",
+     "choices": [
+      {
+       "text": "Who are they?",
+       "next": "who"
+      },
+      {
+       "text": "What happened to the real members?",
+       "next": "real"
+      },
+      {
+       "text": "Not my problem.",
+       "next": "bye"
+      }
+     ]
+    },
+    "real": {
+     "speaker": "Harriet Pell",
+     "text": "Went home, dear. The first night. We finished our coffee, the staff got the good car, and everybody shook hands on the steps. Very orderly. I only came back for Harold's putter.",
+     "choices": [
+      {
+       "text": "And who is up there now?",
+       "next": "who"
+      }
+     ]
+    },
+    "who": {
+     "speaker": "Harriet Pell",
+     "text": "The waiting list. We had one, eleven years long, and I am sorry to say we were rather rude about it. They came up the drive the week after, all of them, and they had read the rule book. They are stricter than we ever were. They shot a man for a collar.",
+     "choices": [
+      {
+       "text": "And the one in charge?",
+       "next": "boss"
+      }
+     ]
+    },
+    "boss": {
+     "speaker": "Harriet Pell",
+     "text": "Prescott Lyle Winthrop the Third. There were never two before him. I knew every name on that list and his was not one of them. It will be in the ledger, up in the records room. I want to know who is sitting in Harold's chair. And then I want him out of it.",
+     "choices": [
+      {
+       "text": "I will get him out of it.",
+       "next": "yes"
+      },
+      {
+       "text": "What is in it for me?",
+       "next": "pay"
+      },
+      {
+       "text": "Let me think about it.",
+       "next": "bye"
+      }
+     ]
+    },
+    "pay": {
+     "speaker": "Harriet Pell",
+     "text": "Three hundred and fifty caps, sewn into this coat. And the only honest hole in one ever made on the fourth. It was mine. I kept the ball.",
+     "choices": [
+      {
+       "text": "Deal.",
+       "next": "yes"
+      },
+      {
+       "text": "Let me think about it.",
+       "next": "bye"
+      }
+     ]
+    },
+    "yes": {
+     "speaker": "Harriet Pell",
+     "text": "Good. Take this. Guest of a member, my signature, still valid. They cannot help themselves, they will honour it. Stay on the ground floor, hit nobody, and do not let them see you go upstairs. If you would rather not use the front door at all, there is a cellar hatch behind the kitchen. It is how the wine came in during the dry years.",
+     "flags": [
+      "sq_club_start",
+      "sq_club_pass"
+     ],
+     "give": {
+      "guest_pass": 1
+     },
+     "choices": [
+      {
+       "text": "Read the ledger, deal with the chairman.",
+       "next": "bye"
+      }
+     ]
+    },
+    "remind": {
+     "speaker": "Harriet Pell",
+     "text": "The ledger is upstairs in the records room, west end. The pass is good for the ground floor, the bar and the terrace, until somebody misbehaves. If that happens, leave the grounds for a minute or two. They have short memories. It is the sherry.",
+     "choices": [
+      {
+       "text": "On my way.",
+       "next": "bye"
+      }
+     ]
+    },
+    "ledger": {
+     "speaker": "Harriet Pell",
+     "text": "Lund? GARY Lund? From the car wash? ...He did my Buick every Saturday for nine years, and he always asked, and I always said \"any day now\". Oh, dear. That is partly my doing. He still has to go.",
+     "choices": [
+      {
+       "text": "I will see to it.",
+       "next": "bye"
+      }
+     ]
+    },
+    "early": {
+     "speaker": "Harriet Pell",
+     "text": "I heard the shouting stop. He is gone, then, the man with the invented name. I would have paid for that. I still will, if you do one more thing: my name belongs in the guest book in the foyer. Sign me back in. Member number one, by default.",
+     "flags": [
+      "sq_club_start",
+      "sq_club_pass"
+     ],
+     "give": {
+      "guest_pass": 1
+     },
+     "choices": [
+      {
+       "text": "I will sign you in.",
+       "next": "bye"
+      }
+     ]
+    },
+    "dead": {
+     "speaker": "Harriet Pell",
+     "text": "So the chair is empty. Good. One more thing, and it is vanity: the guest book in the foyer. Write me in. I would like the last line in it to be a real one.",
+     "choices": [
+      {
+       "text": "I will sign you in.",
+       "next": "bye"
+      }
+     ]
+    },
+    "signed": {
+     "speaker": "Harriet Pell",
+     "text": "Did you use a pen? They will have had a pen. ...Thank you. Here. Three hundred and fifty, count it, I would. And the ball. One hundred and sixty-two yards, a five iron, and a goose watched. When somebody up there turns you away, you say you are the guest of a member.",
+     "flag": "sq_club_done",
+     "choices": [
+      {
+       "text": "It was an honour, Mrs. Pell.",
+       "next": "bye"
+      }
+     ]
+    },
+    "after": {
+     "speaker": "Harriet Pell",
+     "text": "I might go up one of these days. Open the windows. Put chairs out. You would have to wipe your feet, and that is the whole of the rules.",
+     "choices": [
+      {
+       "text": "I would come.",
+       "next": "bye"
+      }
+     ]
+    },
+    "bye": {
+     "speaker": "Harriet Pell",
+     "text": "Mind the third step on the terrace.",
+     "end": true
+    }
+   }
+  }
+ }
+}

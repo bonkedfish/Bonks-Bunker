@@ -93,8 +93,9 @@ func _ready() -> void:
 			_decor(lm, room, cfg, rng)
 	add_child(props)
 	_switches(lm, cfg)
-	if not multiplayer.is_server():
-		_ask_state.rpc_id(1)
+	NetState.on_join(self, func(peer: int) -> void:  # D-221 (landmarks are built before there is a host to ask; an empty array would arrive as no argument)
+		if not room_on.is_empty():
+			_set_rooms.rpc_id(peer, room_on))
 	var m := InteriorMesh.build(items, rng, cfg)
 	if m:
 		var mat := StandardMaterial3D.new()
@@ -498,15 +499,20 @@ func _switches(lm: Node3D, cfg: Dictionary) -> void:
 			_rockers.append(null)
 			_rock_t.append(0.0)
 			continue
-		var c := lm.global_transform * Vector3(room.get_center().x, room.position.y + float(sw.height_m), room.get_center().z)
 		var best: Dictionary = {}
 		var best_d := INF
-		for k in 4:
-			var d := lm.global_basis * Vector3.FORWARD.rotated(Vector3.UP, k * PI * 0.5)
-			var hit := space.intersect_ray(PhysicsRayQueryParameters3D.create(c, c + d * room.size.length(), 1))
-			if not hit.is_empty() and c.distance_to(hit.position) < best_d:
-				best_d = c.distance_to(hit.position)
-				best = hit
+		for off: Vector2 in [Vector2.ZERO, Vector2(0.25, 0.25), Vector2(-0.25, -0.25), Vector2(0.25, -0.25), Vector2(-0.25, 0.25)]:
+			var c := lm.global_transform * Vector3(room.get_center().x + room.size.x * off.x, room.position.y + float(sw.height_m), room.get_center().z + room.size.z * off.y)
+			for k in 4:
+				var d := lm.global_basis * Vector3.FORWARD.rotated(Vector3.UP, k * PI * 0.5)
+				var hit := space.intersect_ray(PhysicsRayQueryParameters3D.create(c, c + d * room.size.length(), 1))
+				if hit.is_empty() or absf((hit.normal as Vector3).dot(d)) < 0.5:   # (no normal: this place is inside something solid. D-227: a hotel's lift shaft)
+					continue
+				if c.distance_to(hit.position) < best_d:
+					best_d = c.distance_to(hit.position)
+					best = hit
+			if not best.is_empty():
+				break
 		if best.is_empty():
 			_rockers.append(null)
 			_rock_t.append(0.0)
@@ -554,12 +560,6 @@ func request_use(index: int) -> void:
 		return
 	room_on[index] = 0 if room_on[index] == 1 else 1
 	_set_rooms.rpc(room_on)
-
-
-@rpc("any_peer", "call_remote", "reliable")
-func _ask_state() -> void:
-	if multiplayer.is_server():
-		_set_rooms.rpc_id(multiplayer.get_remote_sender_id(), room_on)
 
 
 @rpc("authority", "call_local", "reliable")

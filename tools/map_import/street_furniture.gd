@@ -132,6 +132,8 @@ func _corners(bc: Node, rng: RandomNumberGenerator, r: Dictionary) -> int:
 		var face := str(r.get("face", "traffic"))
 		var yaw: float = bc._yaw_z(-toward) if face == "traffic" else (bc._yaw_z(right) if face == "curb" else bc._yaw_z(-right))
 		if r.get("on_road", false):
+			if float(r.get("side_m", 1.0)) > 0.0 and (bc._on_carriageway(p, -0.45) or bc._on_carriageway(p + right * 0.9, -0.45)):
+				continue  # D-221 a kerb ramp in the middle of the street it meets: a 17 cm ledge for wheels
 			if bc._plant(str(r.prop), rng, p, yaw, true, float(r.lift_m)):
 				n += 1
 		elif not bc._on_carriageway(p, 0.3) and bc._plant(str(r.prop), rng, p, yaw + _yaw_jitter(rng), true, float(r.get("lift_m", -0.05))):
@@ -200,7 +202,7 @@ func lines(bc: Node) -> int:
 		var pa: Vector3 = a[1]
 		var pb: Vector3 = b[1]
 		var length := Vector2(pa.x, pa.z).distance_to(Vector2(pb.x, pb.z))
-		if length < 4.0 or length > float(l.max_span_m):
+		if length < 4.0 or length > float(l.max_span_m) or (bc._plan and bc._plan.crosses(Vector2(pa.x, pa.z), Vector2(pb.x, pb.z))):  # D-227 no wire through a bridge
 			continue
 		var custom := Color(float(l.sag) * length / 10.0, 0.0, 0.0, 0.0)
 		var end := pb

@@ -59,7 +59,7 @@ func _ready() -> void:
 	pos = PoolRules.rack(1, _t)
 	state = _blank_state()
 	_apply_pos(pos)
-	multiplayer.peer_connected.connect(_on_peer_connected)
+	NetState.on_join(self, _on_peer_connected)  # D-221
 	multiplayer.peer_disconnected.connect(_on_peer_disconnected)
 
 
@@ -204,6 +204,8 @@ func _host_finish_shot() -> void:
 
 func _process(delta: float) -> void:
 	_playback(delta)
+	if multiplayer.multiplayer_peer == null or multiplayer.multiplayer_peer.get_connection_status() != MultiplayerPeer.CONNECTION_CONNECTED:
+		return  # the host just left (D-221)
 	if multiplayer.is_server():
 		if _rerack_left >= 0.0:
 			_rerack_left -= delta

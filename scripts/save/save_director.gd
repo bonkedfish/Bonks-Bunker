@@ -9,7 +9,7 @@
 #   * Saves: every autosave_seconds, F5 (quicksave), when the window closes, and a leaving player's
 #     character is captured before their body is removed. Everyone sees a short "Game saved" note.
 # Depends on: SaveFormat, SaveStore, PlayerIdentity, DataLoader, CombatRules, SurvivalRules, players (group "players"),
-# DiscGolfDirector (group "disc_golf": course records, D-082), BikeDirector (group "bike_director": parked motorcycles, D-083), QuestDirector (group "quests": quest flags, incl. killed bosses), loot containers (group "loot_containers"), world drops (group "world_drops"), Bonk (group "bonk"), HUD (group "hud").
+# MovedPlaces (D-227), DiscGolfDirector (group "disc_golf": course records, D-082), BikeDirector (group "bike_director": parked motorcycles, D-083), QuestDirector (group "quests": quest flags, incl. killed bosses), loot containers (group "loot_containers"), world drops (group "world_drops"), Bonk (group "bonk"), HUD (group "hud").
 extends Node
 
 const TUNING_PATH := "res://data/tuning/save.json"
@@ -17,7 +17,11 @@ const TUNING_SCHEMA := {"autosave_seconds": TYPE_FLOAT, "toast_seconds": TYPE_FL
 # World key -> the group of the director that owns it (each has host_save_state / host_load_state).
 const SUB_DIRECTORS := {"encounters": "encounters", "oddities": "oddities", "collectibles": "collectibles",
 	"rare_events": "rare_events", "day_night": "daynight", "horde_doors": "horde_motion",  # D-155 slammed doors
-	"season": "season", "discoveries": "discoveries"}  # D-161 the world's season; D-208 places found on the map
+	"season": "season", "discoveries": "discoveries",  # D-161 the world's season; D-208 places found on the map
+	"weather": "weather",  # D-224 how old the world is, when the last dangerous storm was
+	"vendors": "vendor_director",  # D-222 what is left on their tables today
+	"place_doors": "place_door_keeper",
+	"fight_ladder": "fight_ladder"}  # D-227 who has won how much in Kearney Combat; D-224 doors of the restaurants, motels ... that stand open or are unlocked
 
 var world: Dictionary = {}  # host: the world being played (the save file's contents)
 var world_slug := ""
@@ -60,6 +64,10 @@ func host_start() -> void:
 	_started = true
 	_key_by_peer.clear()
 	_autosave_left = _autosave_seconds
+	MovedPlaces.apply(world, func(id: String) -> Variant:  # D-227
+		var lm := get_tree().get_first_node_in_group("landmark_loader")
+		var node := lm.get_node_or_null(id) as Node3D if lm else null
+		return node.global_transform if node else null)
 	for c in get_tree().get_nodes_in_group("loot_containers"):
 		if world.containers.has(c.container_id):
 			c.host_load_state(SaveFormat.clean_items(world.containers[c.container_id]))

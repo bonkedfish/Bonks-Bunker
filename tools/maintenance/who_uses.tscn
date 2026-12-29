@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://tools/maintenance/who_uses.gd" id="1_hitch"]
+
+[node name="WhoUses" type="Node"]
+script = ExtResource("1_hitch")

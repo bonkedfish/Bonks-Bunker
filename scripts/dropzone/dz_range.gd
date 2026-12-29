@@ -35,7 +35,7 @@ func _ready() -> void:
 	add_child(_play)
 	_trails = BallTrails.new()
 	add_child(_trails)
-	multiplayer.peer_connected.connect(_on_peer_connected)
+	NetState.on_join(self, _on_peer_connected)  # D-221
 
 
 func dz() -> Node:

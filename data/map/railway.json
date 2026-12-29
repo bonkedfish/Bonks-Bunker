@@ -1,0 +1,54 @@
+{
+	"note": "D-227 the railway across town (tools/map_import/rail_line.gd, rail_builder.gd). source: the tracks from OpenStreetMap. top_m: rail top over the smoothed ground. All lengths in metres.",
+	"source": "res://data/map/source/kearney_rail_parking.osm.json",
+	"skip_ways": [237127905],
+	"moves": [{ "note": "the loading spur runs under the canopy and the loadout of the Bunge elevator (measured by LiDAR, D-219): points of these ways inside box [x0, z0, x1, z1] go to x", "ways": [237127903, 237127912], "box": [3410.0, -2162.0, 3424.0, -2020.0], "x": 3420.9 }],
+	"bed": {
+		"note": "profile_*: running median (dips and humps of roads go) and Gauss over the heights along a track. under_m: the earth under the rail top. shoulder_m: flat ballast beside the track centre, toe_m: where its slope ends, toe_drop_m: how far below the rail top. far_main_m / far_side_m: from here on the natural ground is back.",
+		"top_m": 0.2,
+		"profile_median_m": 84.0,
+		"profile_sigma_m": 48.0,
+		"side_median_m": 30.0,
+		"side_sigma_m": 14.0,
+		"old_sigma_m": 8.0,
+		"line_sigma_m": 5.0,
+		"max_grade": 0.01,
+		"under_m": 0.78,
+		"near_m": 4.2,
+		"far_main_m": 12.0,
+		"far_side_m": 8.5,
+		"tie_drop_m": 0.172,
+		"shoulder_m": 1.85,
+		"toe_m": 3.5,
+		"toe_drop_m": 1.0
+	},
+	"clear": {
+		"note": "nothing stands nearer to a track centre than this (trees, bushes, poles, fences, cars). building_m: a generated building nearer than this goes.",
+		"main_m": 9.0,
+		"side_m": 4.6,
+		"old_m": 2.2,
+		"building_m": 1.8
+	},
+	"crossing": {
+		"note": "road_drop_m: the ground under the road, below the rail top (the road strip lies 6-10 cm over it). ramp_m: over this length the road goes back to its own height.",
+		"road_drop_m": 0.1,
+		"ramp_m": 12.0
+	},
+	"fences": [
+		{ "note": "chain link beside the main line: side +1 = north, off = metres from the middle track", "x0": 1508.0, "x1": 1592.0, "side": 1, "off": 15.5 },
+		{ "x0": 1870.0, "x1": 2070.0, "side": 1, "off": 14.0 },
+		{ "x0": 2730.0, "x1": 3060.0, "side": -1, "off": 13.5 },
+		{ "x0": 380.0, "x1": 760.0, "side": -1, "off": 13.0 }
+	],
+	"bridges": [
+		{
+			"note": "the Tailrace canal and the Links trail go through under the tracks: a through plate girder bridge",
+			"id": "tailrace",
+			"x0": -99.0,
+			"x1": -73.0,
+			"dig": [-96.0, -1186.0, -76.0, -1146.0],
+			"dig_y": -0.55,
+			"dig_blend_m": 3.9
+		}
+	]
+}

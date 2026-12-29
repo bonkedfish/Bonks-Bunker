@@ -28,8 +28,10 @@ var start := [0.0, 0.0]     # phases to set off from standing: the left / the ri
 
 
 # legs: FootPlant.Legs of this skeleton; to_node: skeleton space -> character node space.
-static func of(a: Animation, skel: Skeleton3D, legs: Array, to_node: Transform3D, skel_path: String) -> StrideClip:
-	var key := "%d:%.4f" % [a.get_instance_id(), to_node.basis.get_scale().y]
+# way: D-226 rad the clip walks against where it faces (a side-step, a backpedal): its feet are measured along that.
+static func of(a: Animation, skel: Skeleton3D, legs: Array, to_node: Transform3D, skel_path: String, way := 0.0) -> StrideClip:
+	var key := "%d:%.4f:%.2f" % [a.get_instance_id(), to_node.basis.get_scale().y, way]
+	to_node = Transform3D(Basis(Vector3.UP, -way), Vector3.ZERO) * to_node
 	if not _cache.has(key):
 		var s := StrideClip.new()
 		var t0 := Time.get_ticks_usec()

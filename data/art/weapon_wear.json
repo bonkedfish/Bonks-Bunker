@@ -3,6 +3,7 @@
 	"default": {"scratches": 0.45, "grime": 0.4},
 	"weapons": {
 		"pistol_9mm": {"scratches": 0.6, "grime": 0.45, "tape": [[-0.02, 0.03]], "tape_color": [0.11, 0.11, 0.1]},
+		"revolver_halflife": {"scratches": 0.35, "grime": 0.25, "part": [-0.12, -0.03], "part_color": [0.16, 0.62, 0.24], "tape": [[0.0, 0.04]], "tape_color": [0.62, 0.52, 0.1]},
 		"revolver_44": {"scratches": 0.7, "grime": 0.35, "tape": [[0.0, 0.04]], "tape_color": [0.35, 0.28, 0.18]},
 		"smg_9mm": {"scratches": 0.5, "grime": 0.5, "tape": [[-0.2, -0.15]], "tape_color": [0.14, 0.16, 0.12], "part": [0.06, 0.3], "part_color": [0.36, 0.33, 0.24]},
 		"shotgun_pump": {"scratches": 0.55, "grime": 0.55, "tape": [[0.32, 0.38], [-0.62, -0.58]], "tape_color": [0.2, 0.2, 0.19], "part": [-0.42, -0.24], "part_color": [0.3, 0.2, 0.12]},
@@ -11,7 +12,12 @@
 		"railgun_dorn": {"scratches": 0.25, "grime": 0.3},
 		"rifle_sniper": {"scratches": 0.35, "grime": 0.3, "tape": [[-0.5, -0.42]], "tape_color": [0.32, 0.34, 0.24]},
 		"bat_baseball": {"scratches": 0.7, "grime": 0.6, "tape": [[0.0, 0.14]], "tape_color": [0.12, 0.12, 0.12]},
+		"iron_seven": {"scratches": 0.7, "grime": 0.45},
+		"driver_handicap": {"scratches": 0.4, "grime": 0.3},
+		"bat_dnd": {"scratches": 0.4, "grime": 0.3, "tape": [[0.0, 0.18]], "tape_color": [0.62, 0.10, 0.08]},
 		"knife_combat": {"scratches": 0.8, "grime": 0.4},
+		"hammer_final_grade": {"scratches": 0.9, "grime": 0.85, "tape": [[0.02, 0.16]], "tape_color": [0.85, 0.62, 0.08]},
+		"axe_second_opinion": {"scratches": 0.5, "grime": 0.3, "tape": [[0.02, 0.16]], "tape_color": [0.78, 0.78, 0.72]},
 		"axe_fire": {"scratches": 0.7, "grime": 0.7, "tape": [[0.02, 0.1]], "tape_color": [0.6, 0.12, 0.08]}
 	}
 }

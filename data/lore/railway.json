@@ -1,0 +1,137 @@
+{
+	"note": "D-227 written by tools/rail/build_trains.tscn from data/landmarks/railway_trains.json (words and places are changed there). Read by PlaceNote.",
+	"notes": {
+		"rail_burn": {
+			"at": [
+				18.4,
+				-0.551,
+				6.4
+			],
+			"look": "paper",
+			"place": "rail_burn",
+			"text": "FIRE REPORT (nobody asked for one)\n\n01:10 The dead come up out of the west side by the hundred. They follow the rails. It is flat, it is straight, and nobody honks.\n01:25 Vote: eleven for, one against. (The one against owns a house on Railroad Street.)\n01:31 Opened the valve on car four.\n01:32 Regretted standing next to car four.\n\nThey stopped. So did the street. You could read a newspaper in Gibbon by it.",
+			"title": "Singed page",
+			"yaw": 25.0
+		},
+		"rail_crewcar": {
+			"at": [
+				51.19,
+				2.007,
+				-0.512
+			],
+			"look": "paper",
+			"place": "rail_yard",
+			"text": "Rules for whoever finds this car:\n\n- Stove draws if you kick it on the left.\n- Lower bunk is Buck's. He says his wrist is better. He is lying.\n- The gang outside is harmless before ten in the morning.\n- At 3:12 the rails sing. Do not put your ear on them. I did. It is not a train. It is one long note and it comes from the southeast, under that arch.\n\nThe man on the Bunge elevator and I talk with lamps. He says the frequency is \"impolite\". If you are going up, take him batteries.\n- J. Abbott",
+			"title": "Crew car: standing orders",
+			"yaw": -163.4
+		},
+		"rail_dispatch": {
+			"at": [
+				123.293,
+				2.833,
+				-13.708
+			],
+			"look": "clipboard",
+			"place": "rail_coal",
+			"text": "TO: crew, coal drag, mile 191\nFROM: dispatcher\n\n1. Hold at Kearney. Something ahead at Fifth Avenue.\n2. Still holding. I know. I can hear you sighing from here.\n3. The something is another train and it is lying down.\n4. Nobody is relieving you. Nobody is relieving me either.\n5. If you see men in clean white shirts on the right of way, you did not see a train and you have never met June Abbott.\n6. Lock the cab. Go home along the canal, not through town.\n7. It has been a pleasure being ignored by you both.",
+			"title": "Train orders, coal drag",
+			"yaw": -84.2
+		},
+		"rail_event": {
+			"at": [
+				146.286,
+				2.869,
+				-15.744
+			],
+			"look": "terminal",
+			"place": "rail_wreck",
+			"text": "03:11:20  47 mph, throttle 6, eastbound\n03:11:44  HORN: long, long, short, long\n03:12:00  every light in the cab dims. Nobody has touched anything.\n03:12:04  EMERGENCY BRAKE - applied from the conductor's side\n03:12:05  engineer, on tape: \"June? JUNE. What did you DO\"\n03:12:09  conductor, on tape: \"I read the waybill, Buck.\"\n03:12:31  0 mph, engines\n03:12:38  0 mph, everything else, all over the place",
+			"title": "Event recorder, last minute",
+			"yaw": -84.3
+		},
+		"rail_grain": {
+			"at": [
+				3.151,
+				3.065,
+				-110.027
+			],
+			"look": "clipboard",
+			"place": "rail_grain",
+			"text": "TO LOAD: 6 cars corn, for \"Processing Site 3, kitchen\"\nLOADED: 6 cars corn\nWEIGHT OFF SCALE: 0.00\n\nThe man on the roof of the elevator would like it noted that he unscrewed the gates at night and let all of it out on the ground, that the crows send their regards, and that \"Site 3\" does not have a kitchen. He asked. It has a very long table.\n\nBalance of the account: birds, 600 tons.",
+			"title": "Loading ticket, spur 3",
+			"yaw": 168.4
+		},
+		"rail_june": {
+			"at": [
+				-31.563,
+				0.264,
+				9.687
+			],
+			"look": "paper",
+			"place": "rail_wreck",
+			"text": "They put a car on my train with no number and told me not to open it. So I opened it.\n\nThere is a list in there of every town on the river. There is a tick next to ours. I grew up in the next one.\n\nBuck jumped clear and broke his wrist and has not spoken to me since, apart from bringing soup. I cut the rear half off by hand so the ambulances could use Fifth. That is thirty cars' worth of hand.\n\nIf I am not here I am in the crew car in the yard. Knock like a train: long, long, short, long.",
+			"title": "June Abbott, conductor",
+			"yaw": -2.0
+		},
+		"rail_knocker": {
+			"at": [
+				23.714,
+				-0.511,
+				1.44
+			],
+			"look": "clipboard",
+			"place": "rail_yard",
+			"text": "PVGX 57093 - bad door. Fixed.\nPVGX 462117 - bad wheel. Fixed.\nBFOX 810017 - bad smell. Did not open.\nNo number, white, came in with a guard on it - \"Do not inspect.\" So I inspected.\n\nBrakes: perfect. Bearings: perfect. Load: humming, very quietly.\n\nTold June. June went very quiet and asked me how one would stop a train, hypothetically, if one were a conductor.",
+			"title": "Car knocker's book",
+			"yaw": -163.5
+		},
+		"rail_lookout": {
+			"at": [
+				34.548,
+				5.796,
+				2.754
+			],
+			"look": "paper",
+			"place": "rail_canal",
+			"text": "You can see a long way from a car carrier.\n\nWest: a coal train that never moved again.\nEast: Fifth Avenue, and all that lying across it.\nSouth: Yanney tower, somebody up there with a lamp.\nEvery night, far off to the east, one red light on the elevator. It blinks in words. Last night it blinked: YOUR SPELLING IS IMPROVING.",
+			"title": "Left on the roof",
+			"yaw": 115.7
+		},
+		"rail_manifest": {
+			"at": [
+				72.225,
+				1.592,
+				-10.369
+			],
+			"look": "wall",
+			"place": "rail_wreck",
+			"text": "CONTENTS: \"vitamins\"\nSHIPPER: the Office\nROUTE: Kearney - Gibbon - Shelton - Wood River - Grand Island - Central City - Columbus - Fremont - Omaha\nSTOP AT EVERY COUNTY SEAT. LEAVE TWELVE CRATES. SMILE.\n\nThe whole route is struck out in red. Beside it, in a very tidy hand:\n\"Delayed at Kearney. Will not be resumed. Locate the conductor.\"",
+			"title": "Waybill, car 4",
+			"yaw": -158.0
+		},
+		"rail_racks": {
+			"at": [
+				57.641,
+				2.574,
+				1.477
+			],
+			"look": "wall",
+			"place": "rail_canal",
+			"text": "INVENTORY, CAR CARRIERS (3)\n\nArrived with: 45 new cars, keys in the visor, 6 miles on the clock.\nTaken by the gang from the bars: 45 new cars.\nBrought back by the gang from the bars: 45 new cars. \"No fuel in 'em.\"\nTaken again, with fuel.\n\nThey now all ride motorcycles. Nobody here will say what happened to the 45 cars. There were ditches involved.",
+			"title": "Taped inside the boxcar",
+			"yaw": -174.3
+		},
+		"rail_rules": {
+			"at": [
+				104.347,
+				2.498,
+				-49.269
+			],
+			"look": "wall",
+			"place": "rail_yard",
+			"text": "1. This is OUR yard. We counted it: 9 tracks.\n2. Toll for walking on a tie: one cap. There are 41,000 ties. We are going to be so rich.\n3. Nobody touches the crew car. The lady in it has a flare gun and a point.\n4. No more \"all aboard\". It stopped being funny.\n5. Copperhead owes us a train. We will take it in motorcycles.",
+			"title": "SECTION GANG: rules",
+			"yaw": 16.6
+		}
+	}
+}

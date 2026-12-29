@@ -27,7 +27,7 @@ func _ready() -> void:
 	tuning = DataLoader.load_json(PATH)
 	hour = float(tuning.get("start_hour", 8.0))
 	_sync_in = float(tuning.get("sync_seconds", 10.0))
-	multiplayer.peer_connected.connect(_on_peer_connected)
+	NetState.on_join(self, _on_peer_connected)  # D-221
 
 
 func _process(delta: float) -> void:

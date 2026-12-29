@@ -1,7 +1,7 @@
 # PlantCover - D-219 what grows at a spot of ground: NOTHING, LAWN (the 3D grass), TALL (tall / dead grass, flowers, reeds),
 # SOY, CORN or BUSH. PlantReactor asks it for sounds, flying bits and breaking corn. Read from the loaded cells: each plant
 # MultiMesh (node name = kind) near the camera is painted once into its cell's 1 m grid, a few hundred plants a frame; the
-# lawn comes from GrassField's mask. Depends on: WorldStreamer (near_loaded, grid), GrassField.mask_at.
+# lawn comes from GrassField's mask. Depends on: WorldStreamer (near_loaded, grid), GrassField.mask_at, MeshPlaces.
 class_name PlantCover
 extends RefCounted
 
@@ -18,6 +18,10 @@ var grass: Node
 
 var _grids := {}          # Vector2i cell -> PackedByteArray, 1 m squares
 var _waiting: Array = []  # [cell, MultiMeshInstance3D, kind]
+var _rest := 0            # D-221 F frames until the waiting list is looked through again (thousands of plant groups near fields)
+var _trees: Array = []    # D-227 trees' MultiMeshes, asked for ahead (MeshPlaces): TreeHits needs them all at the first shot
+var _todo: Array = []     # [cell, holder] whose plant groups are not listed yet
+static var _kind_of := {} # name without its numbers -> kind
 var _at := -1             # the one being painted, and how far
 var _done := 0
 var _size := 256
@@ -29,13 +33,24 @@ func add_cell(c: Vector2i) -> void:
 		return
 	_size = int(streamer.grid.cell_size)
 	for holder in cell.get_children():
-		for n in holder.get_children():
-			var mmi := n as MultiMeshInstance3D
-			if mmi == null or mmi.multimesh == null:
-				continue
-			var kind := kind_of(str(mmi.name))
-			if kind != NOTHING:
-				_waiting.append([c, mmi, kind])
+		if holder.get_child_count() > 0:
+			_todo.append([c, holder])
+
+
+# D-221 F one holder of a new cell a frame.
+func _note_holder(c: Vector2i, holder: Node) -> void:
+	for n in holder.get_children():
+		var mmi := n as MultiMeshInstance3D
+		if mmi == null or mmi.multimesh == null:
+			continue
+		var stem := str(mmi.name).rstrip("0123456789-_") + "_"
+		if not _kind_of.has(stem):
+			_kind_of[stem] = kind_of(stem)
+		if stem.begins_with("tree_"):
+			_trees.append(mmi)
+		if _kind_of[stem] != NOTHING:
+			_waiting.append([c, mmi, _kind_of[stem]])
+	_rest = 0
 
 
 # The plant a cell's MultiMesh node holds ("corn_0_12_-3" -> CORN). The far strips and mid copies don't count.
@@ -51,6 +66,9 @@ static func kind_of(node_name: String) -> int:
 func drop_cell(c: Vector2i) -> void:
 	_grids.erase(c)
 	_at = -1
+	for i in range(_todo.size() - 1, -1, -1):
+		if _todo[i][0] == c:
+			_todo.remove_at(i)
 	for i in range(_waiting.size() - 1, -1, -1):
 		if _waiting[i][0] == c:
 			_waiting.remove_at(i)
@@ -70,14 +88,30 @@ func kind_at(x: float, z: float) -> int:
 
 # Paints a little of the nearest waiting MultiMesh.
 func step(eye: Vector3) -> void:
+	for i in mini(4, _trees.size()):
+		if not is_instance_valid(_trees[-1]) or MeshPlaces.known((_trees[-1] as MultiMeshInstance3D).multimesh):
+			_trees.pop_back()
+		else:
+			break
+	if not _todo.is_empty():
+		var t: Array = _todo.pop_front()
+		if is_instance_valid(t[1]):
+			_note_holder(t[0], t[1])
+		return
 	if _waiting.is_empty():
 		return
 	if _at < 0:
+		_rest -= 1
+		if _rest > 0:
+			return
 		var best := INF
-		for i in _waiting.size():
-			var m: MultiMeshInstance3D = _waiting[i][1]
-			if not is_instance_valid(m):
+		for i in range(_waiting.size() - 1, -1, -1):
+			if not is_instance_valid(_waiting[i][1]):  # its cell is gone. Ask before giving it a type: assigning a freed node is an error, every frame (D-221)
+				_waiting.remove_at(i)
+				if _at >= 0:
+					_at -= 1
 				continue
+			var m: MultiMeshInstance3D = _waiting[i][1]
 			var d := m.global_position.distance_squared_to(eye)
 			if d < best:
 				best = d
@@ -85,6 +119,7 @@ func step(eye: Vector3) -> void:
 		_done = 0
 		if best > NEAR_M * NEAR_M:
 			_at = -1
+			_rest = 30
 			return
 	var w: Array = _waiting[_at]
 	if not is_instance_valid(w[1]):
@@ -93,6 +128,8 @@ func step(eye: Vector3) -> void:
 		return
 	var mmi: MultiMeshInstance3D = w[1]
 	var c: Vector2i = w[0]
+	if not MeshPlaces.known(mmi.multimesh):
+		return
 	if not _grids.has(c):
 		var g := PackedByteArray()
 		g.resize(_size * _size)
@@ -104,7 +141,7 @@ func step(eye: Vector3) -> void:
 	var base := mmi.global_transform
 	var last := mini(_done + (PER_FRAME / 4 if row else PER_FRAME), mmi.multimesh.instance_count)
 	for i in range(_done, last):
-		var xf := base * mmi.multimesh.get_instance_transform(i)
+		var xf := base * MeshPlaces.at(mmi.multimesh, i)
 		for k in ((ROW_M + 1) if row else 1):
 			var p := xf * Vector3(0.0, 0.0, k)
 			for side in (3 if row else 1):

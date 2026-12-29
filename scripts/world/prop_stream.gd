@@ -7,6 +7,7 @@
 class_name PropStream
 extends Node3D
 
+const AHEAD_S := 4.0
 const PROP_LOD := preload("res://scripts/world/prop_lod.gd")
 
 @export var props: Array = []  # [path, Transform3D local to this node, shadows, visible_m]
@@ -15,6 +16,7 @@ var _box := AABB()
 var _live: Array[Node3D] = []
 var _next := 0            # next prop to add while loading in
 var _wanted := false
+var _cam_was := Vector3.INF
 var _check_in := 0.0
 var _scenes: Dictionary = {}  # path -> PackedScene, held only while built
 var _cfg: Dictionary = {}
@@ -41,8 +43,13 @@ func _process(delta: float) -> void:
 		var cam := get_viewport().get_camera_3d()
 		var d := INF
 		if cam:
-			var lp := global_transform.affine_inverse() * cam.global_position
-			d = lp.distance_to(lp.clamp(_box.position, _box.end))
+			var at := cam.global_position
+			d = _to_box(at)
+			if _cam_was != Vector3.INF:  # D-221 on a motorcycle: where the camera will be in a few seconds counts too
+				var v := (at - _cam_was) / float(_cfg.get("check_s", 0.5))
+				if v.length() > 9.0 and v.length() < 90.0:
+					d = minf(d, minf(_to_box(at + v * AHEAD_S * 0.5), _to_box(at + v * AHEAD_S)))
+			_cam_was = at
 		if not _wanted and d < float(_cfg.get("load_m", 45.0)):
 			_wanted = true
 			_next = 0
@@ -55,6 +62,11 @@ func _process(delta: float) -> void:
 			_unload()
 	if _wanted and _next < props.size():
 		_add_some(int(_cfg.get("per_frame", 6)))
+
+
+func _to_box(at: Vector3) -> float:
+	var lp := global_transform.affine_inverse() * at
+	return lp.distance_to(lp.clamp(_box.position, _box.end))
 
 
 func _add_some(n: int) -> void:

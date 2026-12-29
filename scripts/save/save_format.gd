@@ -18,6 +18,9 @@
 #   bikes: { taken: [cell bike id], parked: { bike id: {model, scheme, fuel, pos [x, y, z], yaw, tipped} } } (optional, D-083:
 #          motorcycles players moved, and which cells' own bikes are gone)
 #   horde_doors: { slammed: [door id] } (optional, D-155: house doors a horde slammed open; missing = none)
+#   vendors: { day, stock: { vendor id: { items: {item_id: count}, gear: [instances] } } } (optional, D-222; missing = fresh goods)
+#   place_doors: { door id: 1 open | 2 unlocked but shut } (optional, D-224; missing = as built)
+#   moved: [id] (optional, D-227; places of data/map/moved_places.json whose old visitors were already brought along)
 #   (D-156: bottle caps are the bottle_cap item in each player's items; missing = 0)
 # Zombies are not saved (they respawn). Bump VERSION and add a step to migrate() when the shape changes.
 # Depends on: ItemDB (to drop items that no longer exist).

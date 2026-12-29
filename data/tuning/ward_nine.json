@@ -1,0 +1,22 @@
+{
+	"note": "D-226: the fight with Bed Nine on the sealed floor of Kearney Regional (scripts/ai/bosses/ward_nine_fight.gd). Places in the frame of the place 'regional' (x east, z south, metres). His health, speed, look and drops: data/enemies/enemies.json bed_nine. *_by_running: value with 0, 1, 2, 3, 4 machines running; *_by_players: with 1..6 players in the ward.",
+	"room": [21.0, 3.0, 17.0, 43.0, 7.0, 52.0],
+	"floor_y": 3.6,
+	"reach_m": 3.6,
+	"noise_m": 40.0,
+	"reset_s": 25.0,
+	"machines": [
+		{"name": "ventilator", "at": [22.4, 3.6, 30.9], "yaw": -90},
+		{"name": "blood pump", "at": [30.2, 3.6, 43.3], "yaw": 0},
+		{"name": "nutrition feed", "at": [37.0, 3.6, 43.3], "yaw": 0},
+		{"name": "warmer", "at": [35.4, 3.6, 20.7], "yaw": 180}
+	],
+	"lines": ["Unplugged", "One machine left", "Two machines left", "Three machines left", "On life support"],
+	"damage_by_running": [1.15, 0.75, 0.55, 0.38, 0.25],
+	"heal_by_running": [0.0, 0.006, 0.012, 0.018, 0.025],
+	"toughness_by_players": [1.0, 0.74, 0.6, 0.51, 0.45, 0.41],
+	"patients": ["zombie_shambler", "zombie_shambler", "zombie_runner"],
+	"patients_by_players": [2, 2, 3, 4, 4, 5],
+	"most_alive": 7,
+	"beds": [[24.4, 22.5], [24.4, 25.3], [24.4, 37.0], [24.4, 39.8], [39.6, 21.4], [39.6, 26.4], [39.6, 37.2], [39.6, 42.2]]
+}

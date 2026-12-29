@@ -20,7 +20,7 @@
 		"ammo_shells": "shells_box", "helmet_*": "helmet", "chest_*": "vest", "legs_*": "pants",
 		"mod_red_dot": "red_dot", "mod_scope_4x": "scope", "mod_suppressor": "suppressor", "mod_compensator": "compensator",
 		"mod_ext_mag": "mag_ext", "mod_quick_mag": "mag_quick",
-		"bandage": "bandage", "painkillers": "pill_bottle",
+		"bandage": "bandage", "painkillers": "pill_bottle", "iodine_tablets": "pill_bottle", "trinitite_shard": "scrap", "yield_heart": "jar",
 		"canned_beans": "can", "water_bottle": "water_bottle", "evans_jerky": "jerky", "pork_rinds": "chips_bag",
 		"gas_station_hot_dog": "hotdog", "corn_dog": "corndog",
 		"scrap_metal": "scrap", "caustic_bile": "jar", "bottle_cap": "cap_pile", "casino_chip": "chips", "fake_map": "paper",
@@ -32,7 +32,7 @@
 		"wrench": "wrench", "car_battery": "battery", "cinder_block": "cinder", "strange_key": "key",
 		"flight_log": "book", "last_donut": "donut", "cap_37": "cap_pile", "parking_tickets": "ticket", "seed_corn": "sack",
 		"cart_wheel": "wheel", "gregs_thing": "lunchbox", "collection_manifest": "book", "elevator_logbook": "book",
-		"eagle_keycard": "keycard", "meekachus_lighter": "lighter", "chem_lab_kit": "case",
+		"eagle_keycard": "keycard", "key_armoury": "key", "key_pharmacy": "key", "key_isolation": "keycard", "key_site3": "keycard", "key_crowne": "keycard", "brass_bell": "trophy", "lot_sheet": "paper", "diploma": "paper", "trauma_kit": "case", "adrenaline_pen": "pill_bottle", "pudding_cup": "cup", "ward_tomato": "can", "key_projection": "key", "runza_cold": "hotdog", "movie_popcorn": "cup", "meekachus_lighter": "lighter", "chem_lab_kit": "case",
 		"gas_can": "gas_can", "meepo": "scooter", "disc_*": "disc",
 		"kush_joint": "joint", "magic_mushrooms": "mushroom", "acid_tab": "tab", "molly": "baggie", "black_tar": "baggie",
 		"beer_*": "can", "beer_warm_tallboy": "tallboy", "seltzer_*": "tallboy", "shot_*": "shot", "drink_*": "cup",
@@ -44,13 +44,13 @@
 		"seltzer_black_cherry": [0.4, 0.05, 0.2], "seltzer_lime": [0.5, 0.85, 0.3], "seltzer_mango": [0.95, 0.6, 0.15],
 		"shot_whiskey": [0.6, 0.35, 0.1], "shot_vodka": [0.85, 0.9, 0.95], "shot_tequila": [0.9, 0.8, 0.4], "shot_cinnamon": [0.8, 0.2, 0.1],
 		"drink_jungle_juice": [0.8, 0.2, 0.4], "drink_long_island": [0.55, 0.3, 0.12], "moonshine_jar": [0.85, 0.85, 0.8],
-		"caustic_bile": [0.4, 0.75, 0.15], "pork_rinds": [0.85, 0.6, 0.2], "water_bottle": [0.45, 0.7, 0.95],
+		"caustic_bile": [0.4, 0.75, 0.15], "trinitite_shard": [0.2, 0.6, 0.3], "yield_heart": [0.55, 0.95, 0.2], "iodine_tablets": [0.75, 0.45, 0.1], "pork_rinds": [0.85, 0.6, 0.2], "water_bottle": [0.45, 0.7, 0.95],
 		"acid_tab": [0.95, 0.85, 0.2], "molly": [0.95, 0.95, 0.95], "black_tar": [0.2, 0.12, 0.08],
-		"helmet_hockey": [0.85, 0.85, 0.85], "helmet_moto": [0.15, 0.15, 0.18], "helmet_riot": [0.2, 0.22, 0.25],
+		"helmet_hockey": [0.85, 0.85, 0.85], "helmet_moto": [0.15, 0.15, 0.18], "helmet_riot": [0.2, 0.22, 0.25], "helmet_flux": [0.13, 0.12, 0.11],
 		"chest_leather": [0.4, 0.25, 0.12], "chest_padded": [0.35, 0.38, 0.28], "chest_kevlar": [0.2, 0.22, 0.2],
 		"legs_jeans": [0.2, 0.3, 0.5], "legs_moto": [0.12, 0.12, 0.14], "legs_riot": [0.18, 0.2, 0.22],
 		"ammo_9mm": [0.35, 0.4, 0.3], "ammo_44": [0.4, 0.3, 0.2], "ammo_308": [0.3, 0.35, 0.25], "ammo_556": [0.25, 0.3, 0.2],
 		"disc_driver": [0.9, 0.2, 0.2], "disc_mid": [0.2, 0.5, 0.9], "disc_putter": [0.95, 0.85, 0.2], "disc_*": [0.3, 0.7, 0.4],
-		"eagle_keycard": [0.1, 0.3, 0.7], "seed_corn": [0.85, 0.7, 0.3]
+		"eagle_keycard": [0.1, 0.3, 0.7], "key_isolation": [0.7, 0.62, 0.12], "key_site3": [0.88, 0.88, 0.84], "key_crowne": [0.12, 0.13, 0.2], "trauma_kit": [0.62, 0.1, 0.08], "adrenaline_pen": [0.75, 0.6, 0.1], "pudding_cup": [0.36, 0.2, 0.12], "ward_tomato": [0.72, 0.14, 0.08], "seed_corn": [0.85, 0.7, 0.3]
 	}
 }

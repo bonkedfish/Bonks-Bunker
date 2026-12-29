@@ -1,0 +1,46 @@
+{
+	"note": "D-221 co-op traffic and smoothing (NetClock, NetState, EnemyNet, Player). Times in seconds, distances in metres.",
+	"snapshot_hz": 20.0,
+	"far_every": 2.0,
+	"far_m": 80.0,
+	"relevance_m": 250.0,
+	"relevance_out_m": 285.0,
+	"fx_m": 300.0,
+	"idle_resend_s": 1.0,
+	"enter_per_snapshot": 6.0,
+	"packet_bytes": 1050.0,
+	"clock": {
+		"delay_min_s": 0.1,
+		"delay_max_s": 0.25,
+		"extrapolate_s": 0.12,
+		"snap_s": 0.4,
+		"slew": 0.1
+	},
+	"runner": {
+		"note": "which PC runs an enemy: the one of the nearest player; another one takes over when it is closer than ratio x the distance and margin_m nearer; closer calls are shared out evenly, from a difference of share_gap bodies",
+		"check_s": 0.25,
+		"ratio": 0.8,
+		"margin_m": 6.0,
+		"share_gap": 3.0,
+		"hold_s": 2.0,
+		"silent_s": 1.2,
+		"rest_s": 5.0,
+		"max_strikes": 5.0,
+		"speed_slack": 1.6,
+		"swipe_slack_m": 1.6
+	},
+	"own": {
+		"note": "the owner's body against the host's: errors under ignore_m stay, more is worked off by share per tick, over snap_m at once",
+		"ignore_m": 0.06,
+		"ignore_bike_m": 0.35,
+		"share": 0.1,
+		"snap_m": 2.5,
+		"snap_bike_m": 9.0
+	},
+	"intents": {
+		"every_ticks": 2.0,
+		"bundle": 6.0,
+		"lead_min": 2.0,
+		"lead_max": 8.0
+	}
+}

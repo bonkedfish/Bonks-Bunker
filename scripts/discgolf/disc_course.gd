@@ -65,7 +65,7 @@ func _ready() -> void:
 		_add_camp(course.camp)
 	var streamer := get_tree().get_first_node_in_group("world_streamer")
 	if streamer and streamer.has_signal("cell_loaded"):
-		streamer.cell_loaded.connect(func(_c: Vector2i) -> void: _snap.call_deferred())
+		streamer.cell_loaded.connect(func(c: Vector2i) -> void: _snap.call_deferred(streamer.grid.rect_of(c)))  # D-221 F only what stands there
 	_snap.call_deferred()
 
 
@@ -105,13 +105,15 @@ func _map(xz: Array) -> Vector3:
 
 
 # Drops every piece not yet on the ground onto it (cells load around players, so far pieces wait).
-func _snap() -> void:
+func _snap(only := Rect2()) -> void:
 	if not is_inside_tree() or _unsnapped.is_empty():
 		return
 	var space := get_world_3d().direct_space_state
 	for i in range(_unsnapped.size() - 1, -1, -1):
 		var n := _unsnapped[i]
 		var p := n.global_position
+		if only.has_area() and not only.grow(1.0).has_point(Vector2(p.x, p.z)):
+			continue
 		var q := PhysicsRayQueryParameters3D.create(Vector3(p.x, global_position.y + 80.0, p.z), Vector3(p.x, global_position.y - 80.0, p.z), GROUND_MASK, _rids)
 		var hit := space.intersect_ray(q)
 		if not hit.is_empty():

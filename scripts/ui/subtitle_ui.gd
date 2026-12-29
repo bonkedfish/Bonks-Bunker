@@ -1,12 +1,13 @@
 # SubtitleUI — NPC barks and conversation lines as Fallout-style captions (D-034, style D-036):
-# speaker name on top, line underneath, centred low on screen, white text with a dark outline, no box. Roboto Condensed
+# speaker name on top, line underneath, centred low on screen, white text with a dark outline on a soft dark box as
+# big as the text (D-221, CaptionBox). Roboto Condensed
 # Bold, Fallout 4's subtitle font (D-211). Captions slide up above whatever prompt or panel is under them: nodes in
 # group "bottom_prompts" give prompt_rects() -> Array[Rect2] (screen space, only what shows now).
 # One speaker at a time: a player's reply shows first, then the NPC's answer.
 # Everyone within the speaking NPC's subtitle_range (sent with each line) sees them (the talker always does). Only the talker gets the
 # reply options; while choosing, the mouse is free and Esc leaves the conversation.
 # Builds its controls in code. Group "subtitles". Depends on: DialogueDirector (group "dialogue"),
-# local Player (group "local_player").
+# local Player (group "local_player"), CaptionBox.
 extends Control
 
 const MIN_SHOW := 3.0
@@ -27,7 +28,10 @@ const MAX_WIDTH := 760.0
 
 var choosing := false
 
-var _root: VBoxContainer
+var _root: PanelContainer  # the box; its rows are in _rows
+var _rows: VBoxContainer
+var _free_at := 0.0        # next look at the prompts below (10 a second is plenty)
+var _goal := 0.0
 var _font := FontVariation.new()
 var _name: Label
 var _label: Label
@@ -48,30 +52,32 @@ func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_font.base_font = FONT
 	_font.variation_opentype = {"wght": 700}
-	_root = VBoxContainer.new()
+	_root = PanelContainer.new()
+	_root.add_theme_stylebox_override("panel", CaptionBox.style(Vector2i(14, 6)))
 	_root.anchor_left = 0.5
 	_root.anchor_right = 0.5
 	_root.anchor_top = 1.0
 	_root.anchor_bottom = 1.0
-	_root.offset_left = -MAX_WIDTH * 0.5
-	_root.offset_right = MAX_WIDTH * 0.5
+	_root.grow_horizontal = Control.GROW_DIRECTION_BOTH  # as wide as the text
 	_root.offset_top = -REST_BOTTOM
 	_root.offset_bottom = -REST_BOTTOM
 	_root.grow_vertical = Control.GROW_DIRECTION_BEGIN
-	_root.alignment = BoxContainer.ALIGNMENT_END
 	_root.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_root.add_theme_constant_override("separation", 2)
 	add_child(_root)
+	_rows = VBoxContainer.new()
+	_rows.alignment = BoxContainer.ALIGNMENT_END
+	_rows.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_rows.add_theme_constant_override("separation", 2)
+	_root.add_child(_rows)
 	_name = _caption_label()
-	_root.add_child(_name)
+	_rows.add_child(_name)
 	_label = _caption_label()
 	_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_label.custom_minimum_size = Vector2(MAX_WIDTH, 0)
-	_root.add_child(_label)
+	_rows.add_child(_label)
 	_choices = VBoxContainer.new()
 	_choices.alignment = BoxContainer.ALIGNMENT_CENTER
 	_choices.add_theme_constant_override("separation", 0)
-	_root.add_child(_choices)
+	_rows.add_child(_choices)
 	_root.hide()
 
 
@@ -127,7 +133,11 @@ func _show_bonk_line(speaker: String, text: String, choices: PackedStringArray, 
 
 func _show_caption(speaker: String, text: String) -> void:
 	_name.text = speaker
+	_name.visible = speaker != ""
 	_label.text = text
+	# D-221 the line is as wide as it needs, up to MAX_WIDTH, then it wraps: the box follows
+	_label.custom_minimum_size.x = minf(ceilf(_font.get_multiline_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, TEXT_SIZE).x) + 2.0, MAX_WIDTH)
+	_free_at = 0.0
 	if not _root.visible:
 		_root.show()
 		_set_bottom(_free_bottom())
@@ -221,7 +231,13 @@ func _process(delta: float) -> void:
 	elif _root.visible and not choosing and not _pending and _now() >= _hide_at:
 		_root.hide()
 	if _root.visible:
-		_set_bottom(move_toward(size.y + _root.offset_bottom, _free_bottom(), SLIDE_PX_S * delta))
+		var now := _now()
+		if now >= _free_at:
+			_free_at = now + 0.1
+			_goal = _free_bottom()
+		var bottom := size.y + _root.offset_bottom
+		if absf(bottom - _goal) > 0.5 or absf(_root.offset_bottom - _root.offset_top - _root.get_combined_minimum_size().y) > 0.5:
+			_set_bottom(move_toward(bottom, _goal, SLIDE_PX_S * delta))
 
 
 func _near(at: Vector3, heard_m: float) -> bool:

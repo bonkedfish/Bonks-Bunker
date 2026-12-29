@@ -105,6 +105,11 @@ func _read_lamps() -> void:
 		changed = changed or not _seen.has(id)
 	if not changed:
 		return
+	var here := true
+	for m: MultiMeshInstance3D in alive.values():
+		here = MeshPlaces.known(m.multimesh) and here  # (asks for all of them)
+	if not here:  # D-227 on their way: next look
+		return
 	_seen = {}
 	lamps.clear()
 	kinds.clear()
@@ -116,7 +121,7 @@ func _read_lamps() -> void:
 		var box := mm.mesh.get_aabb()
 		var local := box.position + box.size * hd
 		for j in mm.instance_count:
-			var xf := mi.global_transform * mm.get_instance_transform(j)
+			var xf := mi.global_transform * MeshPlaces.at(mm, j)
 			var p := xf * local
 			var h := hash(Vector3i((xf.origin * 2.0).round()))
 			var r := float(h % 1000) / 1000.0

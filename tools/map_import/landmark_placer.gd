@@ -97,7 +97,7 @@ func add_ground(box: AABB, more: Array = []) -> void:
 				continue
 			var cell := ps.instantiate()
 			for n in cell.get_children():
-				if not str(n.name) in ["Terrain", "Paving", "Buildings"] and not str(n.name) in more:
+				if not str(n.name) in ["Terrain", "Paving", "Bridges", "Buildings"] and not str(n.name) in more:
 					n.free()
 			_host.add_child(cell)
 			_cells[Vector2i(x, z)] = cell

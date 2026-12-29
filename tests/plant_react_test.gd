@@ -36,8 +36,8 @@ func _ready() -> void:
 	# one walker, along +z through the corn
 	var w := _body(Vector3(38.1, 0, 31), "players")
 	await _frames(35)
-	for i in 100:
-		w.position.z += 0.1
+	while w.position.z < 41.0:  # by the clock: 10 cm a frame was 18 m/s on a 180 Hz screen
+		w.position.z += 3.0 * get_process_delta_time()
 		await _frames(1)
 	var c := _texel(r, 38.1, 36.0)
 	check(c.g > 0.7 and absf(c.r - 0.5) < 0.25, "the trail lies the way he went (%.2f %.2f)" % [c.r, c.g])

@@ -58,6 +58,8 @@ func weather(state: String, instant := false) -> void:
 	if instant:
 		var st: Dictionary = WeatherRules.tuning().states[state]
 		w.levels = Vector3(float(st.rain), float(st.storm), float(st.fog))
+		w.air = WeatherRules.air_levels(state, w._t)  # D-224
+		w._look = w.air.duplicate()
 
 
 func hour(h: float) -> void:

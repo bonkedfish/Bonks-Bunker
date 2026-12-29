@@ -1,0 +1,16 @@
+{
+	"note": "Harriet Pell (D-227): 79, the last paid-up member of the Kearney Country Club, by the bridge below its gate. Quest sq_club. Site club_harriet in data/quests/quest_sites.json.",
+	"display_name": "Harriet Pell",
+	"dialogue_tree": "harriet_talk",
+	"bark_prefix": "harriet_",
+	"model": "kcc_harriet",
+	"talk_range": 3.2,
+	"subtitle_range": 16.0,
+	"greet_range": 11.0,
+	"face_range": 8.0,
+	"turn_speed": 2.6,
+	"bark_cooldown": 8.0,
+	"idle_bark_min": 30.0,
+	"idle_bark_max": 70.0,
+	"smoke": false
+}

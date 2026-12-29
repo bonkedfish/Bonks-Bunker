@@ -1,0 +1,132 @@
+{
+	"note": "D-222 vendors (VendorDB, TradeRules, VendorDirector). rules: sell_rate = share of an item's price a vendor pays; buy_rate = what he asks for it (1 = the item's value in bottle caps); restock_hour = game hour of the daily fresh stock; reach_m = how far away you may stand; bare_m = no grass this near a stand; rarity_price / cond_floor = how much a rolled weapon or armor piece is worth; never = items nobody buys or sells besides the quest category (caps, chips, and things the world hands out for free as often as you like). vendors: id -> name, npc (data/npcs), sign (shop window title), goods [{item, min, max, chance?}] or [{pick: [ids], count, chance?, rarity?: [tiers]}] = what may be on the table each day; stand (world/vendors/<stand>.scn), landmark + at [x, z] + yaw (degrees, front = -z) = where. John Pork has no place here: DiscCourse builds his tents.",
+	"rules": {
+		"buy_rate": 1.0,
+		"sell_rate": 0.25,
+		"restock_hour": 6.0,
+		"reach_m": 6.0,
+		"bare_m": 3.4,
+		"cond_floor": 0.5,
+		"rarity_price": {"worn": 0.7, "standard": 1.0, "pristine": 1.6, "legendary": 3.0, "unique": 1.0},
+		"never": ["bottle_cap", "casino_chip", "meepo", "disc_driver", "disc_mid", "disc_putter", "railgun_dorn", "axe_second_opinion", "bat_dnd", "driver_handicap", "strange_key", "lottery_ticket", "hammer_final_grade", "helmet_flux", "diploma"]
+	},
+	"vendors": {
+		"john_pork": {
+			"name": "John Pork",
+			"npc": "john_pork",
+			"sign": "Disc-Side Concessions",
+			"goods": [
+				{"item": "water_bottle", "min": 6, "max": 12}, {"item": "gas_station_hot_dog", "min": 4, "max": 8}, {"item": "pork_rinds", "min": 4, "max": 8},
+				{"item": "corn_dog", "min": 2, "max": 6}, {"item": "canned_beans", "min": 1, "max": 3, "chance": 0.5},
+				{"item": "beer_platte_light", "min": 4, "max": 8}, {"item": "beer_sandhills_lager", "min": 3, "max": 6}, {"item": "beer_crane_ipa", "min": 1, "max": 4, "chance": 0.7},
+				{"item": "beer_buffalo_stout", "min": 1, "max": 3, "chance": 0.6}, {"pick": ["seltzer_black_cherry", "seltzer_lime", "seltzer_mango"], "count": 5},
+				{"pick": ["shot_whiskey", "shot_vodka", "shot_tequila", "shot_cinnamon"], "count": 4}, {"item": "moonshine_jar", "min": 1, "max": 1, "chance": 0.4},
+				{"item": "kush_joint", "min": 1, "max": 3, "chance": 0.7}
+			]
+		},
+		"tess": {
+			"name": "Tess Brannigan",
+			"npc": "cc_tess",
+			"sign": "College Store",
+			"goods": [
+				{"item": "bandage", "min": 4, "max": 8}, {"item": "painkillers", "min": 3, "max": 6}, {"item": "iodine_tablets", "min": 2, "max": 4}, {"item": "adrenaline_pen", "min": 1, "max": 1, "chance": 0.4}, {"item": "trauma_kit", "min": 1, "max": 1, "chance": 0.4},
+				{"pick": ["mod_red_dot", "mod_scope_4x", "mod_suppressor", "mod_compensator", "mod_ext_mag", "mod_quick_mag"], "count": 2}, {"item": "scrap_metal", "min": 4, "max": 8}, {"item": "duct_tape", "min": 2, "max": 4}
+			]
+		},
+		"tess_full": {
+			"name": "Tess Brannigan",
+			"npc": "cc_tess",
+			"sign": "College Store, Both Wings",
+			"goods": [
+				{"item": "bandage", "min": 4, "max": 8}, {"item": "painkillers", "min": 3, "max": 6}, {"item": "iodine_tablets", "min": 2, "max": 4}, {"item": "adrenaline_pen", "min": 1, "max": 3}, {"item": "trauma_kit", "min": 1, "max": 3},
+				{"pick": ["mod_red_dot", "mod_scope_4x", "mod_suppressor", "mod_compensator", "mod_ext_mag", "mod_quick_mag"], "count": 5}, {"item": "scrap_metal", "min": 10, "max": 20}, {"item": "duct_tape", "min": 2, "max": 4}, {"item": "ammo_shells", "min": 10, "max": 24}, {"item": "ammo_556", "min": 20, "max": 40}, {"item": "wrench", "min": 1, "max": 2},
+				{"pick": ["shotgun_pump", "rifle_hunting", "smg_9mm"], "count": 1, "rarity": ["standard", "pristine"]}, {"pick": ["chest_leather", "helmet_moto", "legs_moto"], "count": 1, "rarity": ["standard", "pristine"]}
+			]
+		},
+		"roz": {
+			"name": "Roz Kettler",
+			"npc": "ven_roz",
+			"sign": "Kettler's Lead Exchange",
+			"stand": "guns",
+			"landmark": "merryman", "at": [-38, -14], "yaw": 0,
+			"goods": [
+				{"item": "ammo_9mm", "min": 40, "max": 90}, {"item": "ammo_44", "min": 12, "max": 30}, {"item": "ammo_shells", "min": 12, "max": 30},
+				{"item": "ammo_556", "min": 20, "max": 40, "chance": 0.6},
+				{"pick": ["pistol_9mm", "revolver_44", "shotgun_pump", "smg_9mm"], "count": 3, "rarity": ["worn", "standard", "pristine"]},
+				{"item": "knife_combat", "min": 1, "max": 1, "chance": 0.7},
+				{"pick": ["mod_red_dot", "mod_suppressor", "mod_compensator", "mod_ext_mag", "mod_quick_mag"], "count": 2}
+			]
+		},
+		"mai": {
+			"name": "Mai Lindgren",
+			"npc": "ven_mai",
+			"sign": "Hot Beans & Bandages",
+			"stand": "clinic",
+			"landmark": "kenwood", "at": [-22.8, -63], "yaw": 90,
+			"goods": [
+				{"item": "bandage", "min": 5, "max": 10}, {"item": "painkillers", "min": 2, "max": 5}, {"item": "iodine_tablets", "min": 2, "max": 4}, {"item": "water_bottle", "min": 6, "max": 12},
+				{"item": "canned_beans", "min": 5, "max": 10}, {"item": "evans_jerky", "min": 1, "max": 3, "chance": 0.6}, {"item": "corn_dog", "min": 2, "max": 4, "chance": 0.5},
+				{"item": "toilet_paper", "min": 1, "max": 3, "chance": 0.7}, {"item": "caustic_bile", "min": 1, "max": 2, "chance": 0.3}
+			]
+		},
+		"lamar": {
+			"name": "Lamar Whitlock",
+			"npc": "ven_lamar",
+			"sign": "Whitlock & Nobody, Tailors",
+			"stand": "tailor",
+			"landmark": "kearney_high", "at": [12.5, -34], "yaw": 180,
+			"goods": [
+				{"pick": ["chest_leather", "chest_padded", "chest_kevlar"], "count": 2, "rarity": ["worn", "standard", "pristine"]},
+				{"pick": ["legs_jeans", "legs_moto", "legs_riot"], "count": 2, "rarity": ["worn", "standard", "pristine"]},
+				{"pick": ["helmet_hockey", "helmet_moto", "helmet_riot"], "count": 2, "rarity": ["worn", "standard", "pristine"]},
+				{"item": "duct_tape", "min": 2, "max": 5}, {"item": "bandage", "min": 1, "max": 3}
+			]
+		},
+		"jo": {
+			"name": "Jo Vance",
+			"npc": "ven_jo",
+			"sign": "Vance Used Everything",
+			"stand": "parts_yard",
+			"landmark": "big_apple", "at": [44, -14], "yaw": 0,
+			"goods": [
+				{"item": "gas_can", "min": 2, "max": 4}, {"item": "scrap_metal", "min": 6, "max": 14}, {"item": "duct_tape", "min": 2, "max": 5}, {"item": "wrench", "min": 1, "max": 3},
+				{"item": "car_battery", "min": 1, "max": 2}, {"item": "cinder_block", "min": 1, "max": 2, "chance": 0.5},
+				{"pick": ["helmet_moto", "legs_moto"], "count": 1, "rarity": ["worn", "standard", "pristine"]}, {"item": "axe_fire", "min": 1, "max": 1, "chance": 0.3}
+			]
+		},
+		"quill": {
+			"name": "Professor Quill",
+			"npc": "ven_quill",
+			"sign": "The Cabinet of Reasonable Prices",
+			"stand": "oddities",
+			"landmark": "cope_stadium", "at": [44, -88], "yaw": 0,
+			"goods": [
+				{"pick": ["pistol_9mm", "revolver_44", "smg_9mm", "shotgun_pump", "rifle_hunting", "knife_combat", "axe_fire", "bat_baseball"], "count": 1, "rarity": ["legendary"]},
+				{"pick": ["helmet_hockey", "chest_leather", "chest_padded", "legs_moto", "helmet_moto"], "count": 1, "rarity": ["pristine", "legendary"]},
+				{"pick": ["col_garden_gnome", "col_rubber_duck", "col_vhs", "col_flip_phone", "col_trophy", "col_model_car", "col_license_plate", "col_mannequin_head", "col_lunchbox", "col_bowling_pin", "col_plunger"], "count": 4},
+				{"pick": ["magic_mushrooms", "acid_tab", "moonshine_jar"], "count": 1},
+				{"item": "fake_map", "min": 1, "max": 1, "chance": 0.4}, {"item": "deputy_star", "min": 1, "max": 1, "chance": 0.4}, {"item": "mod_scope_4x", "min": 1, "max": 1, "chance": 0.35}
+			]
+		},
+		"dutch": {
+			"name": "Dutch Haberman",
+			"npc": "ven_dutch",
+			"sign": "Dutch's Bait, Bullets & Regret",
+			"stand": "hunter",
+			"landmark": "bunge_elevator", "at": [45, -62], "yaw": 0,
+			"goods": [
+				{"item": "ammo_308", "min": 10, "max": 24}, {"item": "ammo_556", "min": 20, "max": 50}, {"item": "ammo_shells", "min": 12, "max": 30},
+				{"item": "rifle_hunting", "min": 1, "max": 1, "rarity": ["worn", "standard", "pristine"]},
+				{"pick": ["rifle_ar", "rifle_sniper", "shotgun_pump"], "count": 1, "rarity": ["worn", "standard", "pristine"]},
+				{"item": "mod_scope_4x", "min": 1, "max": 1, "chance": 0.7}, {"item": "chest_padded", "min": 1, "max": 1, "chance": 0.6, "rarity": ["worn", "standard", "pristine"]},
+				{"item": "knife_combat", "min": 1, "max": 1, "chance": 0.5}, {"item": "evans_jerky", "min": 1, "max": 4}, {"item": "beer_warm_tallboy", "min": 1, "max": 4, "chance": 0.7}
+			]
+		},
+		"petra": {"name": "Petra Lund", "npc": "bk_petra", "sign": "The Day Market",
+			"goods": [
+				{"item": "canned_beans", "min": 3, "max": 7}, {"item": "water_bottle", "min": 3, "max": 8}, {"item": "duct_tape", "min": 1, "max": 3}, {"item": "scrap_metal", "min": 3, "max": 8},
+				{"item": "ammo_9mm", "min": 10, "max": 30, "chance": 0.7}, {"item": "ammo_shells", "min": 4, "max": 12, "chance": 0.6}, {"item": "coffee_real", "min": 1, "max": 2, "chance": 0.5}, {"item": "bandage", "min": 1, "max": 4}
+			]
+		}
+	}
+}

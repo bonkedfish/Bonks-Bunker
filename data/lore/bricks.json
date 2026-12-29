@@ -1,0 +1,372 @@
+{
+	"note": "D-227 notes of The Bricks, format of notes.json; written by tools/places/bricks/rooms.py - change the words there",
+	"notes": {
+		"bricks_yanda_till": {
+			"place": "yandas",
+			"at": [
+				-4.6,
+				1.18,
+				0.2
+			],
+			"yaw": 10,
+			"look": "paper",
+			"title": "taped to the register",
+			"text": "INSTRUMENTS OUT ON RENT\n\n1 trombone - boy, 4th grade. Owes two weeks.\n1 drum kit - Fairfield Hotel, for \"morale\"\n4 trumpets - the men in clean shirts. They said it was for a signal. They did not say for whom.\n1 cello - returned. With a hole in it. A round one.\n\nNobody rents the tuba. The tuba is the only thing in this shop that has never let me down."
+		},
+		"bricks_yanda_programme": {
+			"place": "yandas",
+			"at": [
+				-3.0,
+				0.16,
+				5.3
+			],
+			"yaw": 20,
+			"look": "paper",
+			"title": "Spring Recital - programme",
+			"text": "3:00 Welcome\n3:05 Prairie Waltz (beginners, please clap)\n3:12 -\n\nThe rest has been crossed out in pencil, hard enough to go through the paper. On the back, a child's hand:\n\n\"Miss Adele kept playing so we would not hear it. She said if we could count the beats we would be all right. I counted to four hundred. Then the grown-ups all stood up at the same time.\"",
+			"flag": "sq_overdue_yandas"
+		},
+		"bricks_yanda_bench": {
+			"place": "yandas",
+			"at": [
+				-5.6,
+				1.04,
+				14.35
+			],
+			"yaw": 0,
+			"look": "tape",
+			"title": "tape, marked HUM",
+			"text": "[hiss]\n\"...so I put a guitar string next to the wall and it moves. By itself. Every night at 3:12, twelve minutes past three, low E, a bit flat. I have fixed pianos for thirty years and I am telling you there is nothing in Kearney that plays that note. I tuned a string against it and the dead across the street turned their heads.\n\nI have cut the string.\"\n[a chair]\n\"I have cut all of them.\""
+		},
+		"bricks_abc_fountain": {
+			"place": "abc_drug",
+			"at": [
+				-4.5,
+				1.12,
+				-7.6
+			],
+			"yaw": -80,
+			"look": "paper",
+			"title": "order pad, soda fountain",
+			"text": "Table 1: two Green Rivers, one straw\nTable 1: another straw\nTable 1: they are holding hands, no charge\n\nStool 4: Bromide. Third today. Says the hum gives him a headache at 3:12 exactly. Told him that is the ice machine.\n\nThe ice machine has been off since October."
+		},
+		"bricks_abc_ledger": {
+			"place": "abc_drug",
+			"at": [
+				-1.4,
+				1.04,
+				7.15
+			],
+			"yaw": 0,
+			"look": "clipboard",
+			"title": "prescription ledger, last page",
+			"text": "Filled for: the Compact at the Candlewood. Cough syrup, 40. Paid in light bulbs.\nFilled for: \"Dr. M., Regional\". Everything that keeps people asleep. Paid in advance. She cried.\nNOT filled for: two men with clean shirts and one pen between them. They wanted Lot 7 kept cold. I said we keep ICE CREAM cold.\n\nThey came back with a bigger pen. If you find this, the box is under the drawer marked HORSE."
+		},
+		"bricks_abc_scale": {
+			"place": "abc_drug",
+			"at": [1.5, 0.12, -13.65],
+			"yaw": 160,
+			"look": "paper",
+			"title": "a fortune card from the scale",
+			"text": "YOUR WEIGHT: less than last year\nYOUR FATE: A tall stranger will take something from you. It will be the last chair.\n\nLUCKY NUMBER: 312"
+		},
+		"bricks_kc_rules": {
+			"place": "kearney_combat",
+			"at": [
+				5.0,
+				1.18,
+				6.5
+			],
+			"yaw": 0,
+			"look": "clipboard",
+			"title": "the book, last page",
+			"text": "THE LADDER\n1 New Guy ....... pays 2 for 1\n2 Corn Dog ...... 2 for 1\n3 Pastor Pain ... 5 for 2\n4 The Twins' Mother ... 3 for 1\n5 Big Row ....... 4 for 1\n6 THE ACCOUNTANT  6 for 1. Nobody has collected.\n\nFists. Guns go in the basket. You go down, you are down, somebody will drag you to the bench. We do not bury anybody here: it is a gym."
+		},
+		"bricks_kc_accountant": {
+			"place": "kearney_combat",
+			"at": [
+				5.4,
+				0.865,
+				13.1
+			],
+			"yaw": 180,
+			"look": "paper",
+			"title": "from the drawer of the office",
+			"text": "Dear Sir or Madam,\n\nI kept the books for all four bars, both sides of Central. Then the Copperhead asked me to write down a number that was not so. I said no. He sent a man. Then he sent two.\n\nIt turns out I am very good at this. I had never been asked.\n\nI hold the belt until somebody takes it. I have written down everyone who tried. The columns add up.\n\n- L. Peck, C.P.A."
+		},
+		"bricks_kc_flyer": {
+			"place": "kearney_combat",
+			"at": [
+				-7.2,
+				1.2,
+				-4.0
+			],
+			"yaw": 90,
+			"look": "wall",
+			"title": "pencil on the wall by the bags",
+			"text": "HIT THE BAG, NOT THE WALL\n\nunder it: sorry\nunder it: sorry\nunder it: the wall started it"
+		},
+		"bricks_lib_desk": {
+			"place": "library",
+			"at": [
+				-1.6,
+				1.18,
+				-3.5
+			],
+			"yaw": 0,
+			"look": "paper",
+			"title": "date due slip",
+			"text": "KEARNEY PUBLIC LIBRARY\n\nOVERDUE, THIRD NOTICE\n\n1. SOD & STATIC, a prairie radio reader - Mr. Hollis, the radio station\n2. THE HUM (sheet music, one copy only) - Miss Adele, Yanda's\n3. FIFTY WAYS WITH CORN - the cook, Cunningham's Journal\n\nI do not care what is walking about out there. They were due on the 14th.\n\n- Odile Farr, Circulation",
+			"flag": "sq_overdue_start"
+		},
+		"bricks_lib_return": {
+			"place": "library",
+			"at": [
+				1.2,
+				1.18,
+				-3.5
+			],
+			"yaw": 0,
+			"look": "clipboard",
+			"title": "RETURNS",
+			"text": "Three books go into the slot. Three stamps come down by themselves; it must be a spring.\n\nSOD & STATIC - returned\nTHE HUM - returned\nFIFTY WAYS WITH CORN - returned\n\nUnder the counter a drawer pops open. In it, a paper bag with your name on it, or anybody's:\n\n\"For the first person to bring anything back. - O. F., Circulation\"",
+			"requires": [
+				"sq_overdue_book1",
+				"sq_overdue_yandas",
+				"sq_overdue_book3"
+			],
+			"before": "A brass slot, RETURNS. Under it a list: three titles, three empty boxes for a stamp.",
+			"flag": "sq_overdue_done"
+		},
+		"bricks_lib_kids": {
+			"place": "library",
+			"at": [
+				-20.4,
+				0.16,
+				-10.6
+			],
+			"yaw": 30,
+			"look": "paper",
+			"title": "a story in crayon",
+			"text": "THE FROG WHO WAS NOT AFRAID\n\nOne day all the people lay down.\nThe frog did not lie down. He is a chair.\nThen the people got up but they were not at home in there any more.\nThe frog said: I am still a chair.\nAnd we all sat on him and he was very brave.\n\nTHE END. By Tess, 6"
+		},
+		"bricks_lib_vault": {
+			"place": "library",
+			"at": [
+				0.4,
+				4.42,
+				12.6
+			],
+			"yaw": 0,
+			"look": "clipboard",
+			"title": "Local history: request for removal",
+			"text": "ITEM: County well logs 1888-1914, two boxes\nREQUESTED BY: the Department\nREASON: \"tidying\"\n\nI let them have the boxes. I had filled them with hymnals.\n\nThe real logs are on the shelf behind this table. Every well driller between here and the Archway wrote the same line in the same year: \"at 212 feet the drill sang and we stopped.\"\n\nO. F."
+		},
+		"bricks_lib_up": {
+			"place": "library",
+			"at": [
+				11.4,
+				4.42,
+				-7.8
+			],
+			"yaw": 0,
+			"look": "paper",
+			"title": "reading room rules, amended",
+			"text": "SILENCE.\n\nThey hunt by ear. We have had silence in this room since 1904 and I will not be the one to lose it.\n\nIf you must cough, cough into the ENCYCLOPAEDIA (volume H)."
+		},
+		"bricks_coffee_board": {
+			"place": "coffee",
+			"at": [
+				1.4,
+				1.2,
+				-1.5
+			],
+			"yaw": 0,
+			"look": "paper",
+			"title": "tip jar note",
+			"text": "EVERY MORNING ONE POT. REAL.\n\nRules of the pot: nobody fights before eight. Nobody asks what side of Central you sleep on. If you came from Brix you may sit next to somebody from Copperhead's and you may both be quiet.\n\nAt dusk I lock up, and then God help you.\n\n- Bernadette"
+		},
+		"bricks_coffee_roast": {
+			"place": "coffee",
+			"at": [
+				4.4,
+				1.04,
+				6.3
+			],
+			"yaw": 0,
+			"look": "clipboard",
+			"title": "roast log",
+			"text": "LOT / WEIGHT / COLOUR\n41: 9 lb, medium. For the library. Odile pays in quiet.\n42: 9 lb, dark. For the gym. The Accountant pays exactly.\n43: 4 lb. That is the last sack from before.\n44: chicory, acorn, one shoelace (joke) (mostly)\n\nThe drum hums when I stop it. It should not hum when I stop it."
+		},
+		"bricks_donut_order": {
+			"place": "donuts",
+			"at": [
+				1.4,
+				1.17,
+				-4.7
+			],
+			"yaw": 0,
+			"look": "paper",
+			"title": "standing orders",
+			"text": "POLICE, 2 dozen, every day, no questions\nCOUNTY, 1 dozen, questions\nCRANE WATCHERS, 4 dozen, March only, they tip in feathers\nTHE MEN IN THE VAN, 1 plain. ONE. Between three of them. They cut it with a ruler.\n\nIf the van comes back, tell them we are out of plain. We have never been out of plain."
+		},
+		"bricks_donut_night": {
+			"place": "donuts",
+			"at": [
+				0.3,
+				1.04,
+				2.3
+			],
+			"yaw": 90,
+			"look": "clipboard",
+			"title": "night baker's sheet",
+			"text": "3:00 fryer on\n3:12 fryer off by itself. Again. All the rings in the oil turn the same way for a minute, like fish.\n3:14 fryer on\n4:00 open\n4:05 nobody\n4:30 nobody\n5:00 there they are. They are not in a line. They have ALWAYS been in a line."
+		},
+		"bricks_radio_log": {
+			"place": "radio",
+			"at": [
+				3.4,
+				1.02,
+				0.75
+			],
+			"yaw": 180,
+			"look": "clipboard",
+			"title": "station log, Mr. Hollis",
+			"text": "07:00 Names of the living. 214 today.\n07:00 Names of the living. 209.\n07:00 Names of the living. 209. Read one of them twice, she has a lovely name.\n\nThey rang from the Archway and offered to \"lend us a tone\". Twelve minutes past three, every day, for one minute, \"for calibration\". I put it on air ONE time. One. I looked out of the window at Central Avenue and everybody who was lying down stood up.\n\n07:00 Names."
+		},
+		"bricks_radio_book": {
+			"place": "radio",
+			"at": [
+				-4.0,
+				1.04,
+				1.1
+			],
+			"yaw": 0,
+			"look": "paper",
+			"title": "SOD & STATIC (library copy)",
+			"text": "Stamped: KEARNEY PUBLIC LIBRARY. Due the 14th.\n\nOn the last page Mr. Hollis has written the frequencies of nineteen stations and crossed out eighteen.\n\nInside the cover, a slip: \"Odile - I know, I know. - H.\"\n\nYou take the book along.",
+			"flag": "sq_overdue_book1"
+		},
+		"bricks_radio_tape": {
+			"place": "radio",
+			"at": [
+				5.6,
+				1.33,
+				-1.8
+			],
+			"yaw": 90,
+			"look": "tape",
+			"title": "air check, last night",
+			"text": "[music, far too slow]\n\"...this is the Voice of the Platte. The bars on Central are shooting at each other again, so if you are on foot use the alleys, and if you are in the alleys use the roofs, and if you are on the roofs, that is my antenna, please.\"\n[a door]\n\"I am on the air. ...I am ON the AIR, gentlemen. I do not care what your card says.\"\n[the needle lifts]"
+		},
+		"bricks_beer_tab": {
+			"place": "thunderhead",
+			"at": [
+				0.4,
+				1.2,
+				-1.7
+			],
+			"yaw": 0,
+			"look": "paper",
+			"title": "the tab",
+			"text": "RIGGS - 14\nTALL ANNIE - 9\nTALL ANNIE'S HORSE - 3 (it is a bicycle) (it drinks)\nTHE NEW ONE - 0, does not drink, watch him\nTHE ACCOUNTANT - PAID. Always paid. Creepy.\n\nCopperhead says we brew for BOTH sides until the last keg and then we discuss who gets the kettles. I have hidden a kettle."
+		},
+		"bricks_beer_brew": {
+			"place": "thunderhead",
+			"at": [
+				-9.4,
+				1.5,
+				6.0
+			],
+			"yaw": 90,
+			"look": "wall",
+			"title": "brewer's sheet, taped to a pipe",
+			"text": "Batch 88, PLATTE MUD PORTER\n\nWater from the old well under the block, because the mains run brown. Clear as a bell. Cold. Sweet.\n\nThe yeast likes it so much it moves before I put it in.\n\nDo not drink the test glass. Do not drink the test glass. The test glass is empty. Who."
+		},
+		"bricks_cunn_special": {
+			"place": "cunningham",
+			"at": [
+				3.0,
+				1.2,
+				-1.5
+			],
+			"yaw": 0,
+			"look": "paper",
+			"title": "the last daily special",
+			"text": "SOUP OF THE DAY: yes\nPIE OF THE DAY: was\n\nTonight at nine: reading. Tonight at ten: arguing about the reading. Tonight at eleven: singing.\nTonight at twelve past three: everybody who is still here goes home AT ONCE and does not look at the window."
+		},
+		"bricks_cunn_corn": {
+			"place": "cunningham",
+			"at": [
+				3.0,
+				1.0,
+				6.6
+			],
+			"yaw": 90,
+			"look": "paper",
+			"title": "FIFTY WAYS WITH CORN (library copy)",
+			"text": "Stamped: KEARNEY PUBLIC LIBRARY. Due the 14th.\n\nThe cook has tried forty-six and marked each with a cross, a star, or a small drawing of a man lying down.\n\nNumber 47, Corn Surprise, is underlined twice: \"when it is all over\".\n\nYou take the book along.",
+			"flag": "sq_overdue_book3"
+		},
+		"bricks_cunn_wall": {
+			"place": "cunningham",
+			"at": [
+				-5.0,
+				0.92,
+				-4.8
+			],
+			"yaw": 20,
+			"look": "paper",
+			"title": "the Journal, last edition",
+			"text": "HOTELS FULL, SAYS HOTEL\n4,000 guests \"checked in by themselves\"\n\nNEW HOSPITAL OPENS DOORS, SHUTS DOORS\n\nMAYOR: DO NOT PANIC\n(picture: the mayor, blurred, leaving)\n\nCLASSIFIED: Lost, one cat, grey, answers to Sergeant. Roof of the 2100 block. He likes sardines and dislikes the government."
+		},
+		"bricks_mona_desk": {
+			"place": "mona",
+			"at": [
+				1.2,
+				1.18,
+				-10.9
+			],
+			"yaw": 0,
+			"look": "paper",
+			"title": "visitors' book",
+			"text": "\"Lovely.\"\n\"My kid could do that.\"\n\"I AM the kid. I could not.\"\n\"Too many cranes.\"\n\"Not enough cranes.\"\n\"We represent the Department. We would like all of the wells.\" (three signatures, the same hand)\n\"PLEASE do not feed the Accountant.\""
+		},
+		"bricks_mona_label": {
+			"place": "mona",
+			"at": [
+				12.9,
+				1.31,
+				-7.9
+			],
+			"yaw": 90,
+			"look": "none",
+			"title": "label under an empty hook",
+			"text": "Unknown artist\nTHE WELL DRILLER, about 1892\nOil on wagon canvas\n\nA man stands beside a hole and holds his hat over his ears. The colours were mixed with water from the well. In certain light the hole appears to be painted deeper than the canvas.\n\n(On loan. The form does not say to whom.)"
+		},
+		"bricks_mona_crate": {
+			"place": "mona",
+			"at": [
+				9.4,
+				1.04,
+				8.95
+			],
+			"yaw": 0,
+			"look": "clipboard",
+			"title": "packing list, second sheet",
+			"text": "TO: ARCHWAY, LOWER LEVEL\n\n1 The Well Driller\n2 Sod House with Nobody\n3 Study for a Hum (four panels)\n4 All photographs of holes\n\nNOTE FROM CONSERVATOR: I have packed what they asked for. I have packed it in the wrong crates, in the wrong order, with the wrong labels, and I have eaten the key.\n\nThe Driller is not in this building. The Driller is where a man goes to have his ears looked after."
+		},
+		"bricks_mona_soldier": {
+			"place": "mona",
+			"at": [
+				9.2,
+				0.9,
+				-32.05
+			],
+			"yaw": 180,
+			"look": "wall",
+			"title": "scratched into the memorial",
+			"text": "HE STANDS UP ALL THE TIME\nAND NOBODY SHOOTS HIM\n\nunder it: give it a week"
+		}
+	}
+}

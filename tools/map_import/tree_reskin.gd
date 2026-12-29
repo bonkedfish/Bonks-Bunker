@@ -66,7 +66,7 @@ static func clean_shell(mesh: Mesh) -> ArrayMesh:
 	if a[Mesh.ARRAY_INDEX] != null or col.is_empty():
 		return null
 	for t in range(0, col.size(), 3):
-		if not _is_tree(col[t]):
+		if col[t].a < 0.1 or not _is_tree(col[t]):   # alpha 0 = a building (D-218), some are painted like leaves
 			keep.append_array([t, t + 1, t + 2])
 	if keep.size() == col.size():
 		return null

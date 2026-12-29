@@ -77,7 +77,7 @@ func _ready() -> void:
 	var streamer := get_tree().get_first_node_in_group("world_streamer")
 	if streamer and streamer.has_signal("cell_loaded"):
 		streamer.cell_loaded.connect(_on_cell_loaded.bind(streamer))
-	multiplayer.peer_connected.connect(_on_peer_connected)
+	NetState.on_join(self, _on_peer_connected)  # D-221
 	var hud := get_node_or_null("../UI/HUD")
 	if hud:
 		hud.add_child.call_deferred(DiscGolfHud.new())
@@ -214,6 +214,8 @@ func request_throw(disc_id: String, power: float, yaw: float, pitch: float, tilt
 	var c := course_node()
 	if e.done or e.left or e.out or c == null or p.life.net_state != LifeState.ALIVE:
 		return
+	if _host_next_turn():  # judged by what is so now, not by the last look (up to CHECK_SECONDS old): the thrower may have gone down since (D-227)
+		_host_sync()
 	if p.peer_id != turn or not _in_flight.is_empty():  # one thrower at a time (D-076)
 		_say_turn.rpc_id(p.peer_id, turn)
 		return
@@ -764,7 +766,7 @@ func _gather_trees(c: DiscCourse) -> void:
 			var shape: Dictionary = mm.mesh.get_meta("tree_shape", {}) if mm.mesh else {}
 			var reach := DiscFlightRules.canopy_reach(shape) if not shape.is_empty() else 0.42
 			for i in mm.instance_count:
-				var xf: Transform3D = mmi.global_transform * mm.get_instance_transform(i)
+				var xf: Transform3D = mmi.global_transform * MeshPlaces.at(mm, i)
 				if not area.has_point(_flat(xf.origin)):
 					continue
 				var h := xf.basis.y.length()

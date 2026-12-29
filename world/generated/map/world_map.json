@@ -57,6 +57,13 @@
 		},
 		{
 			"below": false,
+			"name": "The Crater",
+			"size": "major",
+			"x": 5696.0,
+			"z": 832.0
+		},
+		{
+			"below": false,
 			"name": "Great Platte River Road Archway",
 			"size": "major",
 			"x": 5510.3,
@@ -7078,6 +7085,12 @@
 			1585.5,
 			-181.1,
 			1.591
+		],
+		[
+			"19th Ave",
+			-159.1,
+			-2365.0,
+			-1.953
 		]
 	],
 	"texture": "res://world/generated/map/world_map.res"

@@ -1,4 +1,4 @@
-# BuildFutsalCourt — landmark builder for the downtown futsal cage (D-198; run this scene directly, no internet).
+# BuildFutsalCourt — landmark builder for the futsal arena in West Lincolnway Park (D-198, D-227; run this scene directly, no internet).
 # Reads data/landmarks/futsal_court.json (+ the court size in data/sports/futsal.json), writes
 # world/landmarks/futsal_court.scn (placed by data/map/landmarks.json "futsal_court"). Re-run after editing either,
 # then re-run build_cells for the terrain pad. Log: tests/_look/futsal_court_build.txt.
@@ -11,7 +11,7 @@ const Court := preload("res://tools/landmarks/futsal_court.gd")
 
 func _ready() -> void:
 	var d := DataLoader.load_json(DATA_PATH)
-	var k := LandmarkKit.new("FutsalCourt", d.materials)
+	var k := LandmarkKit.new("FutsalCourt", d.get("materials", {}))
 	Court.build(k, d)
 	var msg := k.save(str(d.out_path))
 	print(msg)

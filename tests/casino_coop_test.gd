@@ -77,10 +77,14 @@ func _host_run() -> void:
 	await get_tree().create_timer(4.0).timeout
 	await _ask(peer, 0, null)
 	# Over to the casino (cells load around the host first).
-	me.global_position = SPOT + Vector3(0, 200, -10)
-	await get_tree().create_timer(6.0).timeout
+	var hang := Time.get_ticks_msec()
+	while Time.get_ticks_msec() - hang < 6000:  # held up there: landing at 60 m/s would kill him (D-220)
+		_teleport(me, SPOT + Vector3(0, 200, -10))
+		await get_tree().physics_frame
 	var cage: Node3D = _table("ChipCage")
 	var he: Node3D = _table("HoldemTable")
+	if cage:
+		_teleport(me, cage.to_global(cage._seat_points()[0]) + Vector3(0, 0.4, 0))
 	_check(cage != null and he != null, "casino tables found")
 	if cage == null or he == null:
 		await _finish()
@@ -131,12 +135,22 @@ func _host_run() -> void:
 	he.request_use(0)
 	await _ask(peer, 5, he.get_path())
 	await get_tree().create_timer(2.0).timeout
-	_check(me.weapons.net_mesh != "" and client.weapons.net_mesh != "", "weapons back after standing ('%s' / '%s')" % [me.weapons.net_mesh, client.weapons.net_mesh])
+	_check(me.weapons.net_mesh == "" and client.weapons.net_mesh == "" and me.weapons_away() and not me.busy_activity(),
+		"D-221 house rules: standing in the casino, weapons still away ('%s' / '%s')" % [me.weapons.net_mesh, client.weapons.net_mesh])
+	var hall: Node = he
+	while hall.name != &"casino" and hall.get_parent() != null:
+		hall = hall.get_parent()
+	_teleport(me, (hall as Node3D).to_global(Vector3(-2, 0.6, -27)))
+	_teleport(client, (hall as Node3D).to_global(Vector3(2, 0.6, -27)))
+	await get_tree().create_timer(2.0).timeout
+	_check(me.weapons.net_mesh != "" and client.weapons.net_mesh != "", "weapons back outside the door ('%s' / '%s')" % [me.weapons.net_mesh, client.weapons.net_mesh])
 	await _finish()
 
 
 func _teleport(body: Node3D, pos: Vector3) -> void:
 	body.global_position = pos
+	body.velocity = Vector3.ZERO  # it waits for the casino high up: no landing at 60 m/s (fall damage, D-220)
+	body.set("_fall_time", 0.0)
 
 
 func _ask(peer: int, n: int, arg: Variant) -> void:

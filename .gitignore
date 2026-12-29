@@ -32,3 +32,6 @@
 /assets/nature_src/
 __pycache__/
 /dummy_note.txt
+/world/generated/cells_light/
+# D-224: the insides of the generated houses, made with the cells
+/world/generated/house_rooms/

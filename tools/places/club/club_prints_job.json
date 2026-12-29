@@ -1,0 +1,141 @@
+{
+ "size": [
+  768,
+  960
+ ],
+ "out": "/home/claude/swarm/outB227/shots/port",
+ "shots": [
+  {
+   "name": "portrait_chairman",
+   "who": [
+    "kcc_chairman"
+   ],
+   "hour": 12.5,
+   "yaw": -18,
+   "anim": "idle",
+   "t": 0.1,
+   "room": true,
+   "cam": [
+    0,
+    1.808,
+    1.75
+   ],
+   "look": [
+    0,
+    1.678,
+    0
+   ],
+   "fov": 27
+  },
+  {
+   "name": "portrait_member_m",
+   "who": [
+    "kcc_member_m"
+   ],
+   "hour": 12.5,
+   "yaw": 18,
+   "anim": "idle",
+   "t": 0.1,
+   "room": true,
+   "cam": [
+    0,
+    1.729,
+    1.75
+   ],
+   "look": [
+    0,
+    1.599,
+    0
+   ],
+   "fov": 27
+  },
+  {
+   "name": "portrait_member_f",
+   "who": [
+    "kcc_member_f"
+   ],
+   "hour": 12.5,
+   "yaw": -18,
+   "anim": "idle",
+   "t": 0.1,
+   "room": true,
+   "cam": [
+    0,
+    1.639,
+    1.75
+   ],
+   "look": [
+    0,
+    1.509,
+    0
+   ],
+   "fov": 27
+  },
+  {
+   "name": "portrait_member_m2",
+   "who": [
+    "kcc_member_m2"
+   ],
+   "hour": 12.5,
+   "yaw": 18,
+   "anim": "idle",
+   "t": 0.1,
+   "room": true,
+   "cam": [
+    0,
+    1.825,
+    1.75
+   ],
+   "look": [
+    0,
+    1.695,
+    0
+   ],
+   "fov": 27
+  },
+  {
+   "name": "portrait_enforcer",
+   "who": [
+    "kcc_enforcer"
+   ],
+   "hour": 12.5,
+   "yaw": -18,
+   "anim": "idle",
+   "t": 0.1,
+   "room": true,
+   "cam": [
+    0,
+    1.89,
+    1.75
+   ],
+   "look": [
+    0,
+    1.76,
+    0
+   ],
+   "fov": 27
+  },
+  {
+   "name": "portrait_harriet",
+   "who": [
+    "kcc_harriet"
+   ],
+   "hour": 12.5,
+   "yaw": 18,
+   "anim": "idle",
+   "t": 0.1,
+   "room": true,
+   "cam": [
+    0,
+    1.41,
+    1.75
+   ],
+   "look": [
+    0,
+    1.28,
+    0
+   ],
+   "fov": 27
+  }
+ ]
+}

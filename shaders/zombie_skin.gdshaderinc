@@ -19,13 +19,23 @@ uniform float skin_spec = 0.35;
 uniform float cloth_spec = 0.15;
 uniform float normal_depth = 1.0;
 uniform float ao_direct = 0.35;   // how much the baked occlusion also dims direct light
+uniform vec3 glow_color : source_color = vec3(0.42, 1.0, 0.16);
 uniform vec3 dust_color : source_color = vec3(0.60, 0.53, 0.43);
 
 instance uniform vec3 skin_tint = vec3(1.0);
 instance uniform vec3 cloth_tint = vec3(1.0);
 instance uniform vec3 blood = vec3(0.4, 0.5, 0.5);  // fed threshold, wound threshold, wetness
 instance uniform float dust = 0.5;
+instance uniform float glow = 0.0;  // D-224 C irradiated: thin veins under the skin and a soft rim glow and slowly beat, the rest stays dark (enemies.json "glow")
 instance uniform int parts = 15;  // D-214 bit per slot: 0 hair, 1 hat, 2 right hand, 3 left hand
+
+float glow_noise(vec2 p) {
+	vec2 i = floor(p);
+	vec2 f = fract(p);
+	f = f * f * (3.0 - 2.0 * f);
+	vec4 h = fract(sin(vec4(dot(i, vec2(127.1, 311.7)), dot(i + vec2(1.0, 0.0), vec2(127.1, 311.7)), dot(i + vec2(0.0, 1.0), vec2(127.1, 311.7)), dot(i + 1.0, vec2(127.1, 311.7)))) * 43758.5);
+	return mix(mix(h.x, h.y, f.x), mix(h.z, h.w, f.x), f.y);
+}
 
 void vertex() {
 	VERTEX -= NORMAL * gaunt;
@@ -72,6 +82,19 @@ void fragment() {
 #endif
 	NORMAL_MAP = texture(normal_tex, UV).rgb;
 	NORMAL_MAP_DEPTH = normal_depth * (1.0 - 0.4 * d);
+	if (glow > 0.0) {  // D-224 C
+		vec2 vp = UV * 17.0 + vec2(glow_noise(UV * 9.0), glow_noise(UV * 9.0 + 31.0)) * 1.6;
+		float vn = glow_noise(vp) * 0.68 + glow_noise(vp * 2.3 + 11.0) * 0.32;
+		float off = abs(vn - 0.5);
+		float w = 0.018 + fwidth(vn) * 0.8;
+		float there = smoothstep(0.42, 0.62, glow_noise(UV * 7.0 + 5.0));             // they surface here and there
+		float vein = smoothstep(w, 0.0, off) * min(0.022 / w, 1.0) * there;
+		float deep = smoothstep(0.15, 0.0, off) * there;                              // light under the skin round them
+		float sore = smoothstep(0.35, 0.80, m.a);
+		float beat = 0.75 + 0.25 * sin(TIME * 2.4 + UV.y * 9.0);
+		float rim = pow(1.0 - clamp(dot(NORMAL, VIEW), 0.0, 1.0), 1.7);
+		EMISSION = glow_color * glow * beat * ((vein * 0.75 + deep * 0.045 + sore * 0.12) * mix(0.10, 1.0, skin) + rim * 0.032);
+	}
 #ifdef ZOMBIE_CUT
 	ALPHA = t.a;
 	ALPHA_SCISSOR_THRESHOLD = 0.25;

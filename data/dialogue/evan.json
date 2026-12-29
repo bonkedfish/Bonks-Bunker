@@ -111,6 +111,11 @@
 					"speaker": "Evan",
 					"text": "What else, what else? Talk fast, the hum starts at 3:12.",
 					"choices": [
+						{
+							"text": "What glows out there, north of here?",
+							"next": "glow",
+							"requires": ["mq_met_evan", "!sq_yield_start"]
+						},
 						{"text": "Is anybody else listening to that static?", "next": "dorn_rumor", "requires": ["mq_met_evan", "!dorn_rumor"]},
 						{
 							"text": "Come with me, Evan.",
@@ -520,6 +525,31 @@
 						},
 						{
 							"text": "Fair.",
+							"next": "menu"
+						}
+					]
+				},
+				"glow": {
+					"speaker": "Evan",
+					"text": "Oh, THAT. That's where they dropped it. In a bean field! You can see it from the gift shop. The Suits set up a little camp on the edge, all clipboards and clean shirts. Then one Tuesday the clipboards stopped coming back up.",
+					"choices": [
+						{
+							"text": "What's down there?",
+							"next": "glow_2"
+						},
+						{
+							"text": "Not my field.",
+							"next": "menu"
+						}
+					]
+				},
+				"glow_2": {
+					"speaker": "Evan",
+					"text": "The farmer. He wouldn't leave. They told him, he said the beans weren't in. I hear him some nights. Calling the hands. Take iodine. And if he offers you anything he grew, say no thank you and RUN.",
+					"flag": "sq_yield_start",
+					"choices": [
+						{
+							"text": "I'll have a look.",
 							"next": "menu"
 						}
 					]

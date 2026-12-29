@@ -5,6 +5,9 @@
 class_name HeightField
 extends RefCounted
 
+var grade: RefCounted = null  # D-221 levels the ground under and beside the roads (tools/map_import/road_grade.gd)
+var rails: RefCounted = null  # D-227 lowers it for the railway's bed and lifts roads to the rails (tools/map_import/rail_line.gd)
+var works: RefCounted = null  # D-227 banks and cuts of the overpasses (tools/map_import/viaduct_plan.gd), under the roads' bed
 var width := 0
 var height := 0
 var datum := 0.0
@@ -57,7 +60,11 @@ func sample(x: float, z: float) -> float:
 			h = pad[1]
 		elif d < blend:
 			h = lerpf(pad[1], h, smoothstep(0.0, blend, d))
-	return h
+	if works:
+		h = works.height(x, z, h)
+	if grade:
+		h = grade.height(x, z, h)
+	return rails.ground(x, z, h) if rails else h
 
 
 func add_pad(rect: Rect2, pad_height: float, blend: float) -> void:

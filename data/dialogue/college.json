@@ -1,0 +1,1519 @@
+{
+	"barks": {
+		"cc_dean_idle": [
+			"Seventy-one enrolled, sixty-nine present. Two are asleep. That is above the state average.",
+			"The board has not met since the bombs. It is the best year this college ever had.",
+			"If you see a form lying about, please fill it in. It gives people something to finish.",
+			"We are fully accredited. I checked. There is nobody left to say otherwise."
+		],
+		"cc_dean_greet": [
+			"Good morning. Or whatever it is. Are you here to enroll or to bleed?",
+			"Wipe your feet. This is an institution.",
+			"A visitor. Sign in, please. Yes, really."
+		],
+		"cc_dean_busy": [
+			"One at a time. There is a line, even if you cannot see it.",
+			"I am in a meeting. You are looking at it."
+		],
+		"cc_tess_idle": [
+			"Everything on the shelf is legal. Mostly because there's no law.",
+			"If it rattles, tighten it. If it still rattles, sell it.",
+			"He taught me to weld with my eyes shut. Not on purpose.",
+			"Two-for-one on bandages that touched the floor."
+		],
+		"cc_tess_greet": [
+			"College Store. No student discount. We're all students.",
+			"Hey. Hands off the glass. There's no glass. Hands off anyway."
+		],
+		"cc_tess_busy": [
+			"Hold on, hot metal.",
+			"Wait your turn or grab a broom."
+		],
+		"cc_odell_idle": [
+			"Wash your hands. Now do it again, like you mean it.",
+			"In nursing school we say: treat the patient, not the monitor. Out here the monitor was right.",
+			"Someone took my good stethoscope. This is my okay stethoscope."
+		],
+		"cc_odell_greet": [
+			"Sit. Where does it hurt? No, where does it hurt first.",
+			"You're upright. That puts you ahead of my last class."
+		],
+		"cc_odell_busy": [
+			"I've got two hands and they're both in somebody.",
+			"Triage says you wait."
+		],
+		"cc_voss_idle": [
+			"Who can tell me what a comma is for? Anyone? Marisol, put your hand down.",
+			"Chapter nine is cancelled. Chapter nine was about supply chains.",
+			"Eyes on the board. The noise is only the building.",
+			"History does not repeat itself. It mumbles, and we write it down wrong."
+		],
+		"cc_voss_greet": [
+			"You are late. Take a seat. There is always a seat.",
+			"A new face. Do we have a textbook for a new face?"
+		],
+		"cc_voss_busy": [
+			"Raise your hand.",
+			"I will take questions at the end. There is no end."
+		],
+		"cc_benji_idle": [
+			"This is KCCC, Distance Learning. If you can hear this, you're closer than you think.",
+			"Quarter past three, same as every night: hum from the east, bell from the south.",
+			"Testing. One, two. There used to be a three."
+		],
+		"cc_benji_greet": [
+			"Whoa, a live studio audience.",
+			"Don't step on the cable. That cable IS the radio."
+		],
+		"cc_benji_busy": [
+			"On air! ...Off air. What?",
+			"Shh. I've got a trucker in Lexington. Or a coyote."
+		],
+		"cc_quist_idle": [
+			"Shhh.",
+			"That book was due on the fourteenth of October. I remember the borrower. I remember his face.",
+			"We do not fold corners here. We have lost enough."
+		],
+		"cc_quist_greet": [
+			"Library card, please. ...We'll make you one.",
+			"Whisper. They like loud people."
+		],
+		"cc_quist_busy": [
+			"Quiet, please. One conversation per library."
+		],
+		"cc_teel_idle": [
+			"Tomatoes do not care who won. I find that restful.",
+			"Compost is just homework that went well.",
+			"That hen is called Tenure. You cannot get rid of her."
+		],
+		"cc_teel_greet": [
+			"Mind the beans! They have been through more than you.",
+			"Ah, hands. I can use hands."
+		],
+		"cc_teel_busy": [
+			"Not now, I am having words with a potato."
+		],
+		"cc_deke_idle": [
+			"Nothing came through tonight. Nothing tried real hard, though.",
+			"They knock at 3:12. Every night. You could set a watch by it, if watches worked.",
+			"That seam? One pass, no filler. He did it from the far side."
+		],
+		"cc_deke_greet": [
+			"That's far enough. Oh. You've got a pulse. Carry on.",
+			"Wing's closed. Come back never."
+		],
+		"cc_deke_busy": [
+			"Can't talk. Watching a wall."
+		],
+		"cc_marisol_idle": [
+			"Is a mitochondrion still the powerhouse if there's no power?",
+			"Nobody ever cancelled the exam. So there's an exam.",
+			"Flash card! What's the third sign of shock? ...That one. That one you're doing."
+		],
+		"cc_marisol_greet": [
+			"Quick, name a bone. Any bone.",
+			"Are you the examiner? You don't look like the examiner."
+		],
+		"cc_marisol_busy": [
+			"I've got four hundred cards left. Then we can talk."
+		],
+		"cc_loretta_idle": [
+			"Soup of the day is yes.",
+			"Bowls go back in the bin. Bowls do not grow on trees. Nothing does, ask Teel.",
+			"If the corn is blue, leave the blue."
+		],
+		"cc_loretta_greet": [
+			"Sit down before you fall down, baby.",
+			"You eat meat? Good. Don't ask which."
+		],
+		"cc_loretta_busy": [
+			"I am stirring. Do you want lumps? Then wait."
+		],
+		"flux_aggro": [
+			"SAFETY GLASSES. EVERYBODY.",
+			"Late again. Get in the booth.",
+			"Class. Watch closely. Watch the arc."
+		],
+		"flux_strike": [
+			"Strike it like a match...",
+			"Watch the puddle!",
+			"Eyes on the arc!"
+		],
+		"flux_look": [
+			"Hm. Porosity.",
+			"Good penetration. No undercut.",
+			"Look at that bead. Look at it."
+		],
+		"flux_stalled": [
+			"Who touched my machine?",
+			"WHO killed my ground?"
+		],
+		"flux_class": [
+			"Class is in session!",
+			"Second shift! Up!"
+		],
+		"flux_enrage": [
+			"This seam HOLDS. Nobody goes through!",
+			"I'll run it hot, then!"
+		],
+		"flux_death": [
+			"Pass... Everybody... passes..."
+		]
+	},
+	"trees": {
+		"cc_dean_talk": {
+			"start": "hello",
+			"starts": [
+				{
+					"requires": [
+						"sq_college_passed"
+					],
+					"node": "after"
+				},
+				{
+					"requires": [
+						"boss_old_flux_dead",
+						"sq_college_gas",
+						"sq_college_power"
+					],
+					"node": "grade"
+				},
+				{
+					"requires": [
+						"boss_old_flux_dead"
+					],
+					"node": "half"
+				},
+				{
+					"requires": [
+						"sq_college_enrolled"
+					],
+					"node": "wait"
+				}
+			],
+			"nodes": {
+				"hello": {
+					"speaker": "Dean Oland",
+					"text": "Welcome to Central Community College, Kearney Center. Classes meet at eight, soup is at noon, and tuition is payable in scrap metal. Are you a returning student?",
+					"choices": [
+						{
+							"text": "What is this place?",
+							"next": "place"
+						},
+						{
+							"text": "What's behind the wall?",
+							"next": "wall"
+						},
+						{
+							"text": "Goodbye.",
+							"next": "bye"
+						}
+					],
+					"flags": [
+						"sq_college_start"
+					]
+				},
+				"place": {
+					"speaker": "Dean Oland",
+					"text": "A school. Seventy-one people came in out of the first storm and nobody had anywhere else to go, so on the Monday I took attendance. It calmed them. It calmed me. We have not missed a Monday since.",
+					"choices": [
+						{
+							"text": "What's behind the wall?",
+							"next": "wall"
+						},
+						{
+							"text": "Goodbye.",
+							"next": "bye"
+						}
+					]
+				},
+				"wall": {
+					"speaker": "Dean Oland",
+					"text": "Half of my college. Science, nursing, diesel, welding. In the first week the government sent us a bus: twenty-two people with blue wristbands, for our nursing students to practise on. At 3:12 in the morning they all sat up. Mr. Fluckiger, welding, thirty-one years with us, got everybody out through this door. Then he welded it shut. From the other side.",
+					"choices": [
+						{
+							"text": "And he's still in there.",
+							"next": "flux"
+						}
+					]
+				},
+				"flux": {
+					"speaker": "Dean Oland",
+					"text": "He is still teaching. One hears it. I want my wing back: beds, benches, light. Shut off the gas in the yard, throw the main in the plant room, and then somebody has to tell Mr. Fluckiger that class is over. Will you?",
+					"choices": [
+						{
+							"text": "Sign me up.",
+							"next": "enroll"
+						},
+						{
+							"text": "What do I get?",
+							"next": "pay"
+						},
+						{
+							"text": "Not today.",
+							"next": "bye"
+						}
+					]
+				},
+				"pay": {
+					"speaker": "Dean Oland",
+					"text": "Caps, a certificate, and the key to nothing in particular. Also his tools, if he lets go of them. You would be surprised how many people do it for the certificate.",
+					"choices": [
+						{
+							"text": "Sign me up.",
+							"next": "enroll"
+						},
+						{
+							"text": "Not today.",
+							"next": "bye"
+						}
+					]
+				},
+				"enroll": {
+					"speaker": "Dean Oland",
+					"text": "Then you are enrolled. Go in through the yard behind the building, the way the deliveries came. Mind the puddles until the main is off. And if he lifts his hood to look at his work, that is the moment. He always did stop to admire it.",
+					"end": true,
+					"flags": [
+						"sq_college_start",
+						"sq_college_enrolled"
+					]
+				},
+				"wait": {
+					"speaker": "Dean Oland",
+					"text": "You are down as Absent, Excused. The yard is behind the long wing. Gas first, then the main switch, then Mr. Fluckiger.",
+					"choices": [
+						{
+							"text": "Remind me how to beat him.",
+							"next": "tip"
+						},
+						{
+							"text": "On my way.",
+							"next": "bye"
+						}
+					]
+				},
+				"tip": {
+					"speaker": "Dean Oland",
+					"text": "Do not look at the arc. When the hood is down you are throwing peas at a boiler. When it goes up, be quick. And that diesel set in his corner: he hates it when it stalls. He used to throw chalk.",
+					"choices": [
+						{
+							"text": "On my way.",
+							"next": "bye"
+						}
+					]
+				},
+				"half": {
+					"speaker": "Dean Oland",
+					"text": "It has gone quiet in there. I did not think I would mind. Shut the gas and the main as well, please, and then come back. We do this properly.",
+					"choices": [
+						{
+							"text": "On my way.",
+							"next": "bye"
+						}
+					]
+				},
+				"grade": {
+					"speaker": "Dean Oland",
+					"text": "I heard the last bell. Tess heard it too, she is pretending to stock shelves. Did he say anything?",
+					"choices": [
+						{
+							"text": "\"Everybody passes.\"",
+							"next": "pass"
+						},
+						{
+							"text": "He said the seam would hold.",
+							"next": "pass2"
+						}
+					]
+				},
+				"pass": {
+					"speaker": "Dean Oland",
+					"text": "...He never passed everybody. Not once in thirty-one years. Well. Sign here, and here. Deke! Open the gate. We have a second wing.",
+					"end": true,
+					"flags": [
+						"sq_college_passed"
+					]
+				},
+				"pass2": {
+					"speaker": "Dean Oland",
+					"text": "It did. It held for years, and seventy-one people slept behind it. Sign here, and here. Deke! Open the gate. We have a second wing.",
+					"end": true,
+					"flags": [
+						"sq_college_passed"
+					]
+				},
+				"after": {
+					"speaker": "Dean Oland",
+					"text": "Eighty-three enrolled. We had to make a second list. There is a workbench in the welding shop, use it as you like; alumni pay nothing. Alumni are also asked to donate. It is a tradition.",
+					"choices": [
+						{
+							"text": "How is the school?",
+							"next": "how"
+						},
+						{
+							"text": "Goodbye.",
+							"next": "bye"
+						}
+					]
+				},
+				"how": {
+					"speaker": "Dean Oland",
+					"text": "Mr. Voss has asked for a chalk budget. I gave him a chalk. We are practically a university.",
+					"choices": [
+						{
+							"text": "Goodbye.",
+							"next": "bye"
+						}
+					]
+				},
+				"bye": {
+					"speaker": "Dean Oland",
+					"text": "Office hours are whenever I am in my office. I am always in my office.",
+					"end": true
+				}
+			}
+		},
+		"cc_tess_talk": {
+			"start": "hi",
+			"starts": [
+				{
+					"requires": [
+						"sq_college_passed"
+					],
+					"node": "hi2"
+				}
+			],
+			"nodes": {
+				"hi": {
+					"speaker": "Tess",
+					"text": "College Store. Sights, suppressors, magazines, pills. Made on that bench or found under it.",
+					"choices": [
+						{
+							"text": "Let's trade.",
+							"next": "trade"
+						},
+						{
+							"text": "You make these yourself?",
+							"next": "make"
+						},
+						{
+							"text": "You knew the man behind the wall?",
+							"next": "flux"
+						},
+						{
+							"text": "Got more than this?",
+							"next": "more"
+						},
+						{
+							"text": "See you.",
+							"next": "bye"
+						}
+					]
+				},
+				"trade": {
+					"speaker": "Tess",
+					"text": "No refunds, no returns, no crying.",
+					"end": true,
+					"shop": "tess"
+				},
+				"make": {
+					"speaker": "Tess",
+					"text": "Two semesters of welding and a lot of time. A silencer's just an oil filter with ambition.",
+					"choices": [
+						{
+							"text": "Let's trade.",
+							"next": "trade"
+						},
+						{
+							"text": "See you.",
+							"next": "bye"
+						}
+					]
+				},
+				"flux": {
+					"speaker": "Tess",
+					"text": "Old Flux? He flunked me twice. Then he found out I had nowhere to sleep and gave me the key to booth five. ...He failed me because my beads were ugly. They were ugly.",
+					"choices": [
+						{
+							"text": "Let's trade.",
+							"next": "trade"
+						},
+						{
+							"text": "See you.",
+							"next": "bye"
+						}
+					]
+				},
+				"more": {
+					"speaker": "Tess",
+					"text": "The good steel's on the other side of the gate, with everything else good. Talk to the dean.",
+					"choices": [
+						{
+							"text": "Let's trade.",
+							"next": "trade"
+						},
+						{
+							"text": "See you.",
+							"next": "bye"
+						}
+					]
+				},
+				"hi2": {
+					"speaker": "Tess",
+					"text": "Full shelves. FULL. I've got his racks, his rod, his drill press. I hung his gloves up. You want something?",
+					"choices": [
+						{
+							"text": "Let's trade.",
+							"next": "trade2"
+						},
+						{
+							"text": "How are you holding up?",
+							"next": "ok"
+						},
+						{
+							"text": "See you.",
+							"next": "bye"
+						}
+					]
+				},
+				"trade2": {
+					"speaker": "Tess",
+					"text": "New stock. The good stuff's from the crib.",
+					"end": true,
+					"shop": "tess_full"
+				},
+				"ok": {
+					"speaker": "Tess",
+					"text": "I found my last test piece in his desk. He'd changed the grade. It says B plus. The man never gave a B plus in his LIFE.",
+					"choices": [
+						{
+							"text": "Let's trade.",
+							"next": "trade2"
+						},
+						{
+							"text": "See you.",
+							"next": "bye"
+						}
+					]
+				},
+				"bye": {
+					"speaker": "Tess",
+					"text": "Point it away from the students.",
+					"end": true
+				}
+			}
+		},
+		"cc_odell_talk": {
+			"start": "start",
+			"nodes": {
+				"start": {
+					"speaker": "Odell",
+					"text": "Odell Pruitt, nursing. The clinic is open, the drugs are at the store, the advice is free and you won't take it.",
+					"choices": [
+						{
+							"text": "What happened in the nursing lab?",
+							"next": "q0"
+						},
+						{
+							"text": "Which ones were the dummies?",
+							"next": "q1"
+						},
+						{
+							"text": "Do you know the hospital in town?",
+							"next": "q2"
+						},
+						{
+							"text": "Goodbye.",
+							"next": "bye"
+						}
+					]
+				},
+				"menu": {
+					"speaker": "Odell",
+					"text": "What else?",
+					"choices": [
+						{
+							"text": "What happened in the nursing lab?",
+							"next": "q0"
+						},
+						{
+							"text": "Which ones were the dummies?",
+							"next": "q1"
+						},
+						{
+							"text": "Do you know the hospital in town?",
+							"next": "q2"
+						},
+						{
+							"text": "Goodbye.",
+							"next": "bye"
+						}
+					]
+				},
+				"bye": {
+					"speaker": "Odell",
+					"text": "Keep it clean, keep it dry, keep it out of their mouths.",
+					"end": true
+				},
+				"q0": {
+					"speaker": "Odell",
+					"text": "They told me: clinical practice, stable, sedated. Twenty-two of them, blue bands, lot number on every one. LOT 7. My students took their pulses for an hour. Every student wrote down the same pulse. I thought they were copying.",
+					"choices": [
+						{
+							"text": "Something else.",
+							"next": "menu"
+						},
+						{
+							"text": "Goodbye.",
+							"next": "bye"
+						}
+					]
+				},
+				"q1": {
+					"speaker": "Odell",
+					"text": "That's the thing. We had eight practice dummies. After 3:12 we counted nine lying still. I never went back to find out which one was polite.",
+					"choices": [
+						{
+							"text": "Something else.",
+							"next": "menu"
+						},
+						{
+							"text": "Goodbye.",
+							"next": "bye"
+						}
+					]
+				},
+				"q2": {
+					"speaker": "Odell",
+					"text": "Regional? I trained half that floor. They locked their doors two weeks after we welded ours. A doctor there wrote it all down. Good handwriting for a doctor. That's how you know it was serious.",
+					"choices": [
+						{
+							"text": "Something else.",
+							"next": "menu"
+						},
+						{
+							"text": "Goodbye.",
+							"next": "bye"
+						}
+					]
+				}
+			}
+		},
+		"cc_voss_talk": {
+			"start": "start",
+			"nodes": {
+				"start": {
+					"speaker": "Mr. Voss",
+					"text": "Room 111, general studies. Today: the paragraph. Tomorrow: the paragraph again, because nobody read it.",
+					"choices": [
+						{
+							"text": "Why keep teaching?",
+							"next": "q0"
+						},
+						{
+							"text": "What's the subject?",
+							"next": "q1"
+						},
+						{
+							"text": "Any homework for me?",
+							"next": "q2"
+						},
+						{
+							"text": "Goodbye.",
+							"next": "bye"
+						}
+					]
+				},
+				"menu": {
+					"speaker": "Mr. Voss",
+					"text": "Yes? The one with the gun.",
+					"choices": [
+						{
+							"text": "Why keep teaching?",
+							"next": "q0"
+						},
+						{
+							"text": "What's the subject?",
+							"next": "q1"
+						},
+						{
+							"text": "Any homework for me?",
+							"next": "q2"
+						},
+						{
+							"text": "Goodbye.",
+							"next": "bye"
+						}
+					]
+				},
+				"bye": {
+					"speaker": "Mr. Voss",
+					"text": "Leave the door as you found it. Closed.",
+					"end": true
+				},
+				"q0": {
+					"speaker": "Mr. Voss",
+					"text": "Because on the second day a girl asked me if there was homework. I said yes. You should have seen the room. Sixteen people with something due.",
+					"choices": [
+						{
+							"text": "Something else.",
+							"next": "menu"
+						},
+						{
+							"text": "Goodbye.",
+							"next": "bye"
+						}
+					]
+				},
+				"q1": {
+					"speaker": "Mr. Voss",
+					"text": "Whatever is left. This week, writing. A man who can write a clear note lives longer. 'DO NOT OPEN' has saved more people than penicillin.",
+					"choices": [
+						{
+							"text": "Something else.",
+							"next": "menu"
+						},
+						{
+							"text": "Goodbye.",
+							"next": "bye"
+						}
+					]
+				},
+				"q2": {
+					"speaker": "Mr. Voss",
+					"text": "Yes. One page. What did you do today, and would you do it again? Due never. I still want it.",
+					"choices": [
+						{
+							"text": "Something else.",
+							"next": "menu"
+						},
+						{
+							"text": "Goodbye.",
+							"next": "bye"
+						}
+					]
+				}
+			}
+		},
+		"cc_benji_talk": {
+			"start": "start",
+			"nodes": {
+				"start": {
+					"speaker": "Benji",
+					"text": "You're listening to Distance Learning! Well, you're looking at it. We used to beam algebra to Broken Bow. Now I beam whatever.",
+					"choices": [
+						{
+							"text": "What do you hear out there?",
+							"next": "q0"
+						},
+						{
+							"text": "Hunter Conner's school?",
+							"next": "q1"
+						},
+						{
+							"text": "And at 3:12?",
+							"next": "q2"
+						},
+						{
+							"text": "Goodbye.",
+							"next": "bye"
+						}
+					]
+				},
+				"menu": {
+					"speaker": "Benji",
+					"text": "Any requests? We have one record.",
+					"choices": [
+						{
+							"text": "What do you hear out there?",
+							"next": "q0"
+						},
+						{
+							"text": "Hunter Conner's school?",
+							"next": "q1"
+						},
+						{
+							"text": "And at 3:12?",
+							"next": "q2"
+						},
+						{
+							"text": "Goodbye.",
+							"next": "bye"
+						}
+					]
+				},
+				"bye": {
+					"speaker": "Benji",
+					"text": "This is KCCC, signing nothing off.",
+					"end": true
+				},
+				"q0": {
+					"speaker": "Benji",
+					"text": "Mostly static and one guy selling discs. But every night, south of here, the high school: a bell. Class bell. Then a voice says detention. Then nobody says anything. I log it. I don't like logging it.",
+					"choices": [
+						{
+							"text": "Something else.",
+							"next": "menu"
+						},
+						{
+							"text": "Goodbye.",
+							"next": "bye"
+						}
+					]
+				},
+				"q1": {
+					"speaker": "Benji",
+					"text": "Next door. He used to call in. 'Send me your hall passes.' We don't answer. The dean mailed him a withdrawal form for all eight of our kids he's got a list on. He sent it back graded.",
+					"choices": [
+						{
+							"text": "Something else.",
+							"next": "menu"
+						},
+						{
+							"text": "Goodbye.",
+							"next": "bye"
+						}
+					]
+				},
+				"q2": {
+					"speaker": "Benji",
+					"text": "The hum. East, by the river, under the Archway. The bus people got up to it, Regional's people got up to it. My needle gets up to it. There's a man out on the elevator with an antenna the size of my life, Dorn. He says it's a carrier wave. He says it like it's a birthday.",
+					"choices": [
+						{
+							"text": "Something else.",
+							"next": "menu"
+						},
+						{
+							"text": "Goodbye.",
+							"next": "bye"
+						}
+					]
+				}
+			}
+		},
+		"cc_quist_talk": {
+			"start": "start",
+			"starts": [
+				{
+					"requires": [
+						"boss_old_flux_dead",
+						"!sq_college_book"
+					],
+					"node": "book"
+				}
+			],
+			"nodes": {
+				"start": {
+					"speaker": "Ms. Quist",
+					"text": "Welcome to the library. Nineteen thousand volumes, all present but one. Lower your voice.",
+					"choices": [
+						{
+							"text": "Which one is missing?",
+							"next": "q0"
+						},
+						{
+							"text": "Does anybody read?",
+							"next": "q1"
+						},
+						{
+							"text": "Any advice?",
+							"next": "q2"
+						},
+						{
+							"text": "Goodbye.",
+							"next": "bye"
+						}
+					]
+				},
+				"menu": {
+					"speaker": "Ms. Quist",
+					"text": "You may whisper another question.",
+					"choices": [
+						{
+							"text": "Which one is missing?",
+							"next": "q0"
+						},
+						{
+							"text": "Does anybody read?",
+							"next": "q1"
+						},
+						{
+							"text": "Any advice?",
+							"next": "q2"
+						},
+						{
+							"text": "Goodbye.",
+							"next": "bye"
+						}
+					]
+				},
+				"bye": {
+					"speaker": "Ms. Quist",
+					"text": "Return things. It is the whole of civilisation.",
+					"end": true
+				},
+				"q0": {
+					"speaker": "Ms. Quist",
+					"text": "'Principles of Welding Metallurgy', third edition. Mr. Fluckiger has it. It is five years overdue. I have it at four hundred and eleven dollars. I would settle for the book.",
+					"choices": [
+						{
+							"text": "Something else.",
+							"next": "menu"
+						},
+						{
+							"text": "Goodbye.",
+							"next": "bye"
+						}
+					]
+				},
+				"q1": {
+					"speaker": "Ms. Quist",
+					"text": "Everyone. You would be amazed what people will read once nothing is on. The most borrowed book is about knots. The second most borrowed is about Paris.",
+					"choices": [
+						{
+							"text": "Something else.",
+							"next": "menu"
+						},
+						{
+							"text": "Goodbye.",
+							"next": "bye"
+						}
+					]
+				},
+				"q2": {
+					"speaker": "Ms. Quist",
+					"text": "Alphabetical order. When they came in crying that first night I gave them each a cart of books to sort. By morning they were calm and so was Fiction, A to F.",
+					"choices": [
+						{
+							"text": "Something else.",
+							"next": "menu"
+						},
+						{
+							"text": "Goodbye.",
+							"next": "bye"
+						}
+					]
+				},
+				"book": {
+					"speaker": "Ms. Quist",
+					"text": "Is that... He kept it in his locker? With a slip in it, at the page on cracks. Nobody ever marks the page. The fine is waived. Take this. It is the fines box. I was never really going to spend it.",
+					"end": true,
+					"flag": "sq_college_book",
+					"give": {
+						"bottle_cap": 41
+					}
+				}
+			}
+		},
+		"cc_teel_talk": {
+			"start": "start",
+			"nodes": {
+				"start": {
+					"speaker": "Teel",
+					"text": "Biology, retired, unretired. That is corn, that is beans, that is Tenure. She pecks.",
+					"choices": [
+						{
+							"text": "How do you feed seventy people?",
+							"next": "q0"
+						},
+						{
+							"text": "Seen anything odd in the fields?",
+							"next": "q1"
+						},
+						{
+							"text": "Why the hens in lockers?",
+							"next": "q2"
+						},
+						{
+							"text": "Goodbye.",
+							"next": "bye"
+						}
+					]
+				},
+				"menu": {
+					"speaker": "Teel",
+					"text": "Ask, ask. Hold this while you ask.",
+					"choices": [
+						{
+							"text": "How do you feed seventy people?",
+							"next": "q0"
+						},
+						{
+							"text": "Seen anything odd in the fields?",
+							"next": "q1"
+						},
+						{
+							"text": "Why the hens in lockers?",
+							"next": "q2"
+						},
+						{
+							"text": "Goodbye.",
+							"next": "bye"
+						}
+					]
+				},
+				"bye": {
+					"speaker": "Teel",
+					"text": "Mind the squash on your way out.",
+					"end": true
+				},
+				"q0": {
+					"speaker": "Teel",
+					"text": "Badly, then less badly. The glass was the hard part. That greenhouse is eleven classroom windows and a bus shelter.",
+					"choices": [
+						{
+							"text": "Something else.",
+							"next": "menu"
+						},
+						{
+							"text": "Goodbye.",
+							"next": "bye"
+						}
+					]
+				},
+				"q1": {
+					"speaker": "Teel",
+					"text": "West of here the corn stands up again after you cut it. I do not cut it any more. There is a hole in the ground north of the Archway and what grows round it waves. Plants do not wave. I have a doctorate, I would have been told.",
+					"choices": [
+						{
+							"text": "Something else.",
+							"next": "menu"
+						},
+						{
+							"text": "Goodbye.",
+							"next": "bye"
+						}
+					]
+				},
+				"q2": {
+					"speaker": "Teel",
+					"text": "Combination locks. Raccoons cannot do combinations. We have one that is working on it.",
+					"choices": [
+						{
+							"text": "Something else.",
+							"next": "menu"
+						},
+						{
+							"text": "Goodbye.",
+							"next": "bye"
+						}
+					]
+				}
+			}
+		},
+		"cc_deke_talk": {
+			"start": "start",
+			"nodes": {
+				"start": {
+					"speaker": "Deke",
+					"text": "Gate's shut. That's my whole job: it's a gate and it's shut.",
+					"choices": [
+						{
+							"text": "Who built this?",
+							"next": "q0"
+						},
+						{
+							"text": "What's on the other side?",
+							"next": "q1"
+						},
+						{
+							"text": "How do I get in?",
+							"next": "q2"
+						},
+						{
+							"text": "Goodbye.",
+							"next": "bye"
+						}
+					]
+				},
+				"menu": {
+					"speaker": "Deke",
+					"text": "Yeah?",
+					"choices": [
+						{
+							"text": "Who built this?",
+							"next": "q0"
+						},
+						{
+							"text": "What's on the other side?",
+							"next": "q1"
+						},
+						{
+							"text": "How do I get in?",
+							"next": "q2"
+						},
+						{
+							"text": "Goodbye.",
+							"next": "bye"
+						}
+					]
+				},
+				"bye": {
+					"speaker": "Deke",
+					"text": "I'll be here. It's a gate.",
+					"end": true
+				},
+				"q0": {
+					"speaker": "Deke",
+					"text": "Old Flux ran the last seam from his side. We stacked everything else on this one. Lockers, desks, the trophy case. There's a kid's science project in there somewhere holding up about a ton.",
+					"choices": [
+						{
+							"text": "Something else.",
+							"next": "menu"
+						},
+						{
+							"text": "Goodbye.",
+							"next": "bye"
+						}
+					]
+				},
+				"q1": {
+					"speaker": "Deke",
+					"text": "People in aprons who don't take breaks. And him. You see blue light under the gate, look at your shoes. Trust me. I saw spots till Thursday.",
+					"choices": [
+						{
+							"text": "Something else.",
+							"next": "menu"
+						},
+						{
+							"text": "Goodbye.",
+							"next": "bye"
+						}
+					]
+				},
+				"q2": {
+					"speaker": "Deke",
+					"text": "Not through here. The yard, round the back, where the trucks went. Talk to the dean first, she likes a signature.",
+					"choices": [
+						{
+							"text": "Something else.",
+							"next": "menu"
+						},
+						{
+							"text": "Goodbye.",
+							"next": "bye"
+						}
+					]
+				}
+			}
+		},
+		"cc_marisol_talk": {
+			"start": "start",
+			"nodes": {
+				"start": {
+					"speaker": "Marisol",
+					"text": "Nursing, second year, for the fifth year. My final is on Tuesday. It's been on Tuesday for a while.",
+					"choices": [
+						{
+							"text": "Nobody's coming to examine you.",
+							"next": "q0"
+						},
+						{
+							"text": "What do you know about Lot 7?",
+							"next": "q1"
+						},
+						{
+							"text": "What will you do when you pass?",
+							"next": "q2"
+						},
+						{
+							"text": "Goodbye.",
+							"next": "bye"
+						}
+					]
+				},
+				"menu": {
+					"speaker": "Marisol",
+					"text": "Ask me something. Ask me ANYTHING. Not that.",
+					"choices": [
+						{
+							"text": "Nobody's coming to examine you.",
+							"next": "q0"
+						},
+						{
+							"text": "What do you know about Lot 7?",
+							"next": "q1"
+						},
+						{
+							"text": "What will you do when you pass?",
+							"next": "q2"
+						},
+						{
+							"text": "Goodbye.",
+							"next": "bye"
+						}
+					]
+				},
+				"bye": {
+					"speaker": "Marisol",
+					"text": "If it's Tuesday, tell me.",
+					"end": true
+				},
+				"q0": {
+					"speaker": "Marisol",
+					"text": "That's what people say who didn't study.",
+					"choices": [
+						{
+							"text": "Something else.",
+							"next": "menu"
+						},
+						{
+							"text": "Goodbye.",
+							"next": "bye"
+						}
+					]
+				},
+				"q1": {
+					"speaker": "Marisol",
+					"text": "It was printed on their bands. My group had bed four. Blood pressure: none. Temperature: room. Mood: pleasant. I wrote 'pleasant'. They took off marks.",
+					"choices": [
+						{
+							"text": "Something else.",
+							"next": "menu"
+						},
+						{
+							"text": "Goodbye.",
+							"next": "bye"
+						}
+					]
+				},
+				"q2": {
+					"speaker": "Marisol",
+					"text": "Put it on the wall. Then go in there and take the second pulse. You're supposed to take it twice.",
+					"choices": [
+						{
+							"text": "Something else.",
+							"next": "menu"
+						},
+						{
+							"text": "Goodbye.",
+							"next": "bye"
+						}
+					]
+				}
+			}
+		},
+		"cc_loretta_talk": {
+			"start": "start",
+			"nodes": {
+				"start": {
+					"speaker": "Loretta",
+					"text": "Commons kitchen. Forty years I cooked for people who complained. Nobody complains now. I miss it something awful.",
+					"choices": [
+						{
+							"text": "Can I get something to eat?",
+							"next": "q0"
+						},
+						{
+							"text": "What's in the soup?",
+							"next": "q1"
+						},
+						{
+							"text": "How's everybody doing?",
+							"next": "q2"
+						},
+						{
+							"text": "Goodbye.",
+							"next": "bye"
+						}
+					]
+				},
+				"menu": {
+					"speaker": "Loretta",
+					"text": "Eat first, then talk.",
+					"choices": [
+						{
+							"text": "Can I get something to eat?",
+							"next": "q0"
+						},
+						{
+							"text": "What's in the soup?",
+							"next": "q1"
+						},
+						{
+							"text": "How's everybody doing?",
+							"next": "q2"
+						},
+						{
+							"text": "Goodbye.",
+							"next": "bye"
+						}
+					]
+				},
+				"bye": {
+					"speaker": "Loretta",
+					"text": "Bowl in the bin, baby.",
+					"end": true
+				},
+				"q0": {
+					"speaker": "Loretta",
+					"text": "You can have what's there and what's there is hot. Here. Don't run with it.",
+					"choices": [
+						{
+							"text": "Thanks. Something else.",
+							"next": "menu"
+						},
+						{
+							"text": "Goodbye.",
+							"next": "bye"
+						}
+					],
+					"give": {
+						"canned_beans": 1,
+						"water_bottle": 1
+					}
+				},
+				"q1": {
+					"speaker": "Loretta",
+					"text": "Corn, beans, patience. On Fridays there's a rumour of pheasant.",
+					"choices": [
+						{
+							"text": "Something else.",
+							"next": "menu"
+						},
+						{
+							"text": "Goodbye.",
+							"next": "bye"
+						}
+					]
+				},
+				"q2": {
+					"speaker": "Loretta",
+					"text": "They eat together. That's the trick. You put one long table and nobody can sit alone at it. I seen men come in here with nothing in their eyes and by the second bowl they're arguing about salt.",
+					"choices": [
+						{
+							"text": "Something else.",
+							"next": "menu"
+						},
+						{
+							"text": "Goodbye.",
+							"next": "bye"
+						}
+					]
+				}
+			}
+		},
+		"cc_deke_shop_talk": {
+			"start": "start",
+			"nodes": {
+				"start": {
+					"speaker": "Deke",
+					"text": "Got my own shop. I keep saying it. My own shop. There's still blue light in here sometimes and it's just me.",
+					"choices": [
+						{
+							"text": "What are you making?",
+							"next": "q0"
+						},
+						{
+							"text": "Where's the wall?",
+							"next": "q1"
+						},
+						{
+							"text": "Goodbye.",
+							"next": "bye"
+						}
+					]
+				},
+				"menu": {
+					"speaker": "Deke",
+					"text": "Bench is free, that one there.",
+					"choices": [
+						{
+							"text": "What are you making?",
+							"next": "q0"
+						},
+						{
+							"text": "Where's the wall?",
+							"next": "q1"
+						},
+						{
+							"text": "Goodbye.",
+							"next": "bye"
+						}
+					]
+				},
+				"bye": {
+					"speaker": "Deke",
+					"text": "Mind the crane. The bird one and the other one.",
+					"end": true
+				},
+				"q0": {
+					"speaker": "Deke",
+					"text": "Beds. Everybody wants beds. After that I'm finishing the class project. It's a sandhill crane, one wing short. His hand's in it, you can tell which half.",
+					"choices": [
+						{
+							"text": "Something else.",
+							"next": "menu"
+						},
+						{
+							"text": "Goodbye.",
+							"next": "bye"
+						}
+					]
+				},
+				"q1": {
+					"speaker": "Deke",
+					"text": "I left the gate up, open. Dean asked. She says a door you can open is a different thing from no door.",
+					"choices": [
+						{
+							"text": "Something else.",
+							"next": "menu"
+						},
+						{
+							"text": "Goodbye.",
+							"next": "bye"
+						}
+					]
+				}
+			}
+		},
+		"cc_marisol_ward_talk": {
+			"start": "start",
+			"nodes": {
+				"start": {
+					"speaker": "Marisol",
+					"text": "I took the second pulse. All of them. Nine dummies, all plastic, I checked TWICE.",
+					"choices": [
+						{
+							"text": "Who examined you?",
+							"next": "q0"
+						},
+						{
+							"text": "Is it safe in here now?",
+							"next": "q1"
+						},
+						{
+							"text": "Goodbye.",
+							"next": "bye"
+						}
+					]
+				},
+				"menu": {
+					"speaker": "Marisol",
+					"text": "Hold out your arm. No, the other one.",
+					"choices": [
+						{
+							"text": "Who examined you?",
+							"next": "q0"
+						},
+						{
+							"text": "Is it safe in here now?",
+							"next": "q1"
+						},
+						{
+							"text": "Goodbye.",
+							"next": "bye"
+						}
+					]
+				},
+				"bye": {
+					"speaker": "Marisol",
+					"text": "It's Tuesday, by the way. I passed.",
+					"end": true
+				},
+				"q0": {
+					"speaker": "Marisol",
+					"text": "Odell. He asked one question: would you go back in. I said I'm standing in it.",
+					"choices": [
+						{
+							"text": "Something else.",
+							"next": "menu"
+						},
+						{
+							"text": "Goodbye.",
+							"next": "bye"
+						}
+					]
+				},
+				"q1": {
+					"speaker": "Marisol",
+					"text": "It's a hospital smell instead of the other smell. I'm calling that safe.",
+					"choices": [
+						{
+							"text": "Something else.",
+							"next": "menu"
+						},
+						{
+							"text": "Goodbye.",
+							"next": "bye"
+						}
+					]
+				}
+			}
+		},
+		"cc_odell_ward_talk": {
+			"start": "start",
+			"nodes": {
+				"start": {
+					"speaker": "Odell",
+					"text": "My lab. Twelve beds, two of them already spoken for. People heard we have beds. People hear that very fast.",
+					"choices": [
+						{
+							"text": "What about the twenty-two?",
+							"next": "q0"
+						},
+						{
+							"text": "What do you need?",
+							"next": "q1"
+						},
+						{
+							"text": "Goodbye.",
+							"next": "bye"
+						}
+					]
+				},
+				"menu": {
+					"speaker": "Odell",
+					"text": "What is it?",
+					"choices": [
+						{
+							"text": "What about the twenty-two?",
+							"next": "q0"
+						},
+						{
+							"text": "What do you need?",
+							"next": "q1"
+						},
+						{
+							"text": "Goodbye.",
+							"next": "bye"
+						}
+					]
+				},
+				"bye": {
+					"speaker": "Odell",
+					"text": "Wash your hands on the way out as well.",
+					"end": true
+				},
+				"q0": {
+					"speaker": "Odell",
+					"text": "Out by the west lawn, a row, with names where I had names. The bands had numbers. I looked up as many as I could. The form says 'consent given'. The form was printed.",
+					"choices": [
+						{
+							"text": "Something else.",
+							"next": "menu"
+						},
+						{
+							"text": "Goodbye.",
+							"next": "bye"
+						}
+					]
+				},
+				"q1": {
+					"speaker": "Odell",
+					"text": "Trauma kits, iodine, and somebody who will hold a hand without saying anything clever.",
+					"choices": [
+						{
+							"text": "Something else.",
+							"next": "menu"
+						},
+						{
+							"text": "Goodbye.",
+							"next": "bye"
+						}
+					]
+				}
+			}
+		}
+	}
+}

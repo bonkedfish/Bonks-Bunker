@@ -5,10 +5,10 @@ class_name GraphicsRules
 extends RefCounted
 
 const DATA_PATH := "res://data/tuning/graphics.json"
-const FILE_SCHEMA := {"note": TYPE_STRING, "tiers": TYPE_DICTIONARY, "auto": TYPE_DICTIONARY, "budgets": TYPE_DICTIONARY, "perf_log": TYPE_DICTIONARY}
+const FILE_SCHEMA := {"note": TYPE_STRING, "tiers": TYPE_DICTIONARY, "auto": TYPE_DICTIONARY, "budgets": TYPE_DICTIONARY, "perf_log": TYPE_DICTIONARY, "smooth_guard": TYPE_DICTIONARY}
 const TIER_SCHEMA := {
 	"render_scale": TYPE_FLOAT, "shadows": TYPE_BOOL, "shadow_distance": TYPE_FLOAT, "shadow_atlas": TYPE_FLOAT,
-	"msaa": TYPE_FLOAT, "fxaa": TYPE_BOOL, "ssao": TYPE_BOOL, "view_distance": TYPE_FLOAT, "max_fps": TYPE_FLOAT,
+	"msaa": TYPE_FLOAT, "fxaa": TYPE_BOOL, "ssao": TYPE_BOOL, "view_distance": TYPE_FLOAT, "max_fps": TYPE_FLOAT, "texture_max": TYPE_FLOAT,
 	"shadow_splits": TYPE_FLOAT, "soft_shadows": TYPE_STRING, "light_shafts": TYPE_STRING,  # D-135
 	"volumetric_size": TYPE_FLOAT, "volumetric_depth": TYPE_FLOAT,
 	"wet_puddles": TYPE_BOOL, "foliage_flutter": TYPE_BOOL,  # D-136 / D-137

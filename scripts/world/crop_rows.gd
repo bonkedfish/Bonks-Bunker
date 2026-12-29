@@ -7,6 +7,8 @@
 class_name CropRows
 extends Node3D
 
+const BUDGET_US := 1000
+var _busy := false  # D-221 F
 var made := 0        # blocks done (tests)
 var near_m := 22.0
 
@@ -60,7 +62,7 @@ func _process(delta: float) -> void:
 		for c: Vector2i in _streamer.near_loaded:
 			_on_cell(c)
 	_look_in -= delta
-	if _look_in > 0.0 or _blocks.is_empty():
+	if _look_in > 0.0 or _blocks.is_empty() or _busy:
 		return
 	_look_in = 0.1
 	var cam := get_viewport().get_camera_3d()
@@ -90,19 +92,42 @@ func _on_cell(c: Vector2i) -> void:
 				_blocks.append(n)
 
 
+# D-221 F: a full field is thousands of strips: a millisecond's worth a frame (it was one frame of 30-70 ms on every ride).
 # The strips of one block, sorted into squares, each a MultiMesh of real stalks.
 func _plant(b: MultiMeshInstance3D) -> void:
+	_busy = true
+	await _plant_slowly(b)
+	_busy = false
+
+
+func _plant_slowly(b: MultiMeshInstance3D) -> void:
+	var t0 := Time.get_ticks_usec()
 	var size := float(_t.chunk_m)
 	var squares := {}
 	var mm := b.multimesh
+	while not MeshPlaces.known(mm):  # D-227
+		await get_tree().process_frame
+		if not is_instance_valid(b):
+			return
+	t0 = Time.get_ticks_usec()
 	for i in mm.instance_count:
-		var xf := mm.get_instance_transform(i)
+		if i % 32 == 31 and Time.get_ticks_usec() - t0 > BUDGET_US:
+			await get_tree().process_frame
+			if not is_instance_valid(b):
+				return
+			t0 = Time.get_ticks_usec()
+		var xf := MeshPlaces.at(mm, i)
 		var mid := xf * Vector3(0, 0, 4)
 		var key := Vector2i(floori(mid.x / size), floori(mid.z / size))
 		if not squares.has(key):
 			squares[key] = []
 		squares[key].append(xf)
 	for key: Vector2i in squares:
+		if Time.get_ticks_usec() - t0 > BUDGET_US:
+			await get_tree().process_frame
+			if not is_instance_valid(b):
+				return
+			t0 = Time.get_ticks_usec()
 		var xfs: Array = squares[key]
 		var at := Vector3((key.x + 0.5) * size, (xfs[0] as Transform3D).origin.y, (key.y + 0.5) * size)
 		var m := MultiMesh.new()

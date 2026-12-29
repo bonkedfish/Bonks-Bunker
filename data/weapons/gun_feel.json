@@ -23,8 +23,8 @@
 			"land_m": 0.17, "land_pitch_deg": 12.0, "land_roll_deg": 4.0, "crouch_m": 0.25, "crouch_pitch_deg": 14.0,
 			"crouch_roll_deg": -10.0, "ads_scale": 0.3},
 		"aim": {"arc_m": [0.012, -0.014, 0.008], "arc_deg": [1.2, 0.0, -3.0], "settle_mps": 0.14, "settle_roll_dps": 14.0},
-		"class_of": {"pistol_9mm": "pistol", "revolver_44": "pistol", "smg_9mm": "long", "rifle_ar": "long", "shotgun_pump": "heavy",
-			"rifle_hunting": "heavy", "rifle_sniper": "heavy", "railgun_dorn": "heavy", "bat_baseball": "melee", "axe_fire": "heavy_melee", "knife_combat": "blade",
+		"class_of": {"pistol_9mm": "pistol", "revolver_44": "pistol", "revolver_halflife": "pistol", "smg_9mm": "long", "rifle_ar": "long", "shotgun_pump": "heavy",
+			"rifle_hunting": "heavy", "rifle_sniper": "heavy", "railgun_dorn": "heavy", "bat_baseball": "melee", "bat_dnd": "melee", "iron_seven": "melee", "driver_handicap": "heavy_melee", "axe_fire": "heavy_melee", "axe_second_opinion": "heavy_melee", "knife_combat": "blade", "hammer_final_grade": "heavy_melee",
 			"fists": "fists"},
 		"classes": {
 			"pistol": {"sway": 0.85, "step": 0.9, "breath": 1.0, "freq": 1.25},
@@ -49,6 +49,11 @@
 	},
 	"fp_melee": {
 		"bat_baseball": {"grip_m": [0.22, -0.24, -0.44], "rot_deg": [43.0, -7.0, 0.0], "jolt_mps": [0.0, 0.1, 0.9], "jolt_dps": [90.0, -60.0, 40.0]},
+		"iron_seven": {"grip_m": [0.22, -0.24, -0.44], "rot_deg": [41.0, -7.0, 0.0], "jolt_mps": [0.0, 0.1, 0.9], "jolt_dps": [90.0, -60.0, 40.0]},
+		"driver_handicap": {"grip_m": [0.22, -0.24, -0.46], "rot_deg": [39.0, -7.0, 0.0], "jolt_mps": [0.0, 0.1, 1.1], "jolt_dps": [110.0, -60.0, 45.0]},
+		"bat_dnd": {"grip_m": [0.22, -0.24, -0.44], "rot_deg": [43.0, -7.0, 0.0], "jolt_mps": [0.0, 0.1, 0.9], "jolt_dps": [90.0, -60.0, 40.0]},
+		"hammer_final_grade": {"grip_m": [0.22, -0.26, -0.44], "rot_deg": [41.0, -4.0, 8.0], "jolt_mps": [0.0, 0.2, 1.1], "jolt_dps": [130.0, -30.0, 40.0]},
+		"axe_second_opinion": {"grip_m": [0.22, -0.26, -0.44], "rot_deg": [41.0, -4.0, 8.0], "jolt_mps": [0.0, 0.2, 1.1], "jolt_dps": [130.0, -30.0, 40.0]},
 		"axe_fire": {"grip_m": [0.22, -0.26, -0.44], "rot_deg": [41.0, -4.0, 8.0], "jolt_mps": [0.0, 0.2, 1.1], "jolt_dps": [130.0, -30.0, 40.0]},
 		"knife_combat": {"grip_m": [0.17, -0.19, -0.4], "rot_deg": [40.0, 20.0, -8.0], "jolt_mps": [0.0, 0.05, 0.7], "jolt_dps": [50.0, -40.0, 20.0]},
 		"fists": {"right": [[0.15, -0.2, -0.4], [30.0, 18.0, -52.0]], "left": [[-0.13, -0.18, -0.46], [30.0, -16.0, 52.0]],

@@ -1,4 +1,4 @@
-# BikeLook - D-204 how a rider sits on each bike: on Cope Stadium's field the local player is put on all five bikes
+# BikeLook - D-204 how a rider sits on each bike: on Cope Stadium's field the local player is put on all bikes
 # in turn (stopped, then leaned in a turn) and shot from the side and from behind-left; logs the pose error (hands to
 # grips, feet to pegs), the hip height against the seat top and whether the legs go through the bike.
 # Shots tests/_look/bike_look_<model>_side.png / _rear.png / _lean.png. Results: tests/_look/bike_look_result.txt.

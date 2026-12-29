@@ -16,8 +16,8 @@ func _ready() -> void:
 	await b.start("zz decay", "decay")
 	var db := DecayBuilder.new()
 	b.check(db.error == "", "data/art/decay.json validates (%s)" % db.error)
-	b.check(DecayMesh.rust_amount(db.data.rust, "car_rusty_truck") == 0.6 and DecayMesh.rust_amount(db.data.rust, "trashbag") < 0.0,
-		"rust matches cars and metal props by id, not bags")
+	b.check(DecayMesh.rust_amount(db.data.rust, "hydrant") == 0.45 and DecayMesh.rust_amount(db.data.rust, "trashbag") < 0.0,
+		"rust matches metal props by id, not bags")
 	var rng := RandomNumberGenerator.new()
 	var ivy := DecayMesh.ivy(rng, db.data.props.ivy_patch)
 	var lit := DecayMesh.litter(rng, db.data.props.litter_paper)
@@ -34,18 +34,12 @@ func _ready() -> void:
 			if not mmi is MultiMeshInstance3D:
 				continue
 			var nm := str(mmi.name)
-			for kind: String in ["ivy_patch", "vine_stub", "litter_paper", "litter_heap", "car_crashed"]:
+			for kind: String in ["ivy_patch", "vine_stub", "litter_paper", "litter_heap"]:
 				if nm.begins_with(kind) and not found.has(kind) and (mmi as MultiMeshInstance3D).multimesh.instance_count > 0:
 					found[kind] = (mmi as Node3D).global_transform * (mmi as MultiMeshInstance3D).multimesh.get_instance_transform(0)
-			if nm.begins_with("car_") and not found.has("rust"):
-				var mesh: Mesh = (mmi as MultiMeshInstance3D).multimesh.mesh
-				var cols: Variant = mesh.surface_get_arrays(0)[Mesh.ARRAY_COLOR]
-				if cols != null:
-					found["rust"] = true
 	for kind: String in ["ivy_patch", "vine_stub", "litter_paper", "litter_heap"]:
 		b.check(found.has(kind), "%s placed near home" % kind)
-	b.check(found.has("rust"), "car meshes carry baked rust colours")
-	for kind: String in ["ivy_patch", "vine_stub", "litter_heap", "litter_paper", "car_crashed"]:
+	for kind: String in ["ivy_patch", "vine_stub", "litter_heap", "litter_paper"]:
 		if found.has(kind):
 			var xf: Transform3D = found[kind]
 			var face := xf.basis.z.normalized() if kind.begins_with("ivy") or kind.begins_with("vine") else Vector3(0.6, 0, 0.8)

@@ -1,0 +1,23 @@
+{
+	"note": "D-227 the hearing: the chairman of the Kearney Country Club in the ballroom (scripts/ai/bosses/club_hearing.gd). Places in the clubhouse's frame (x east, z south, metres). Lists go by the number of players in the room, the last one counts for more. toughness = share of every hit that reaches him.",
+	"enemy": "kcc_chairman",
+	"room": [10.0, -0.5, -24.0, 24.0, 7.0, -6.0],
+	"floor_y": 0.12,
+	"start_s": 1.5,
+	"reset_s": 25.0,
+	"vote_below": 0.66,
+	"sudden_below": 0.33,
+	"toughness": [1.0, 0.66, 0.5, 0.4, 0.33, 0.28],
+	"chair": [18.4, 0.62, -21.35],
+	"chair_yaw": 180.0,
+	"walk_speed": 5.2,
+	"machine": [11.6, 3.6, -16.4],
+	"muzzle": [12.9, 4.6, -16.4],
+	"reach_m": 3.4,
+	"unplug_s": 45.0,
+	"volley": {"every_s": {"INTERVIEW": 7.5, "VOTE": 6.0, "SUDDEN": 4.6}, "warn": 1.7, "lead": 0.35, "n_by_players": [5, 7, 8, 10, 11, 12], "radius": 1.45, "damage": 22.0, "push": 3.5, "top_y": 1.6},
+	"vote": {"in_chair_mult": 0.06, "max_s": 75.0, "exposed": 1.5, "exposed_s": 6.0, "voters_by_players": [3, 4, 4, 5, 6, 6], "voters": ["kcc_member", "kcc_enforcer", "kcc_member"]},
+	"sudden": {"caddies_by_players": [2, 2, 3, 3, 4, 4], "caddie": "kcc_caddie"},
+	"doors": [[12.6, -8.2], [11.3, -9.6], [21.4, -8.2], [11.3, -15.8], [17.0, -8.2], [11.3, -14.2]],
+	"lines": {"INTERVIEW": "The Interview", "VOTE": "The Vote", "SUDDEN": "Sudden Death"}
+}

@@ -33,6 +33,17 @@ func reset() -> void:
 	_cooldown = 0.0
 
 
+# D-221: go on with a body another PC ran until now.
+func resume(new_state: int, cooldown_left: float) -> void:
+	reset()
+	state = new_state as State
+	_cooldown = cooldown_left
+
+
+func cooldown() -> float:
+	return _cooldown
+
+
 func tick(delta: float, sees_target: bool, target_distance: float, heard_noise: bool, arrived: bool) -> void:
 	attack_landed = false
 	_cooldown = maxf(_cooldown - delta, 0.0)

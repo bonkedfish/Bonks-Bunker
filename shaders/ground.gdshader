@@ -67,6 +67,7 @@ uniform float olive = 0.8;           // D-219 under the 3D grass: the dry photo 
 uniform vec3 green_tint : source_color = vec3(0.85, 1.0, 0.72);
 global uniform float wetness;
 global uniform float puddles;
+global uniform float acid;  // D-224 puddles of acid rain
 global uniform float wet_quality;
 
 varying float v_up;
@@ -187,6 +188,7 @@ void fragment() {
 			rough = mix(rough, 0.04, pud);
 			nrm = mix(nrm, vec3(0.5, 0.5, 1.0), pud);
 			nrm.xy += rain_rings(UV, TIME, length(VERTEX), wet_quality).xy * 0.3 * pud;  // D-142
+			alb = mix(alb, vec3(0.15, 0.18, 0.02), pud * acid * 0.8);  // D-224
 		}
 	}
 	// D-161 seasons: autumn browns the grass; snow lies on flat ground (thin and patchy at low amounts); freeze turns
@@ -201,7 +203,7 @@ void fragment() {
 		nrm = mix(nrm, vec3(0.5, 0.5, 1.0), ice);
 	}
 	if (snow > 0.0) {
-		float sc = season_snow_cover(v_up, fbm(UV / 6.0 + 17.0));
+		float sc = season_snow_cover(v_up, fbm(UV / 6.0 + 17.0) * 0.5 + fbm(UV * 0.9 + 3.0) * 0.32 + fbm(UV * 5.3) * 0.18);
 		alb = mix(alb, snow_color * (0.92 + fbm(UV * 0.9) * 0.1), sc);
 		rough = mix(rough, 0.75, sc);
 		nrm = mix(nrm, vec3(0.5, 0.5, 1.0), sc * 0.8);

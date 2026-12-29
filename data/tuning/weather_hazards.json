@@ -1,0 +1,42 @@
+{
+	"note": "D-224 W: what the dangerous weathers do (rules: scripts/rules/hazard_rules.gd, tornado_rules.gd; host: scripts/world/weather_hazards.gd). Everything here only counts OUTSIDE: something solid within weather.json lightning.roof_check_m straight above you (not a tree) = safe. cover = how much of it each worn armor piece keeps off (item id -> share; pieces add up, at most cover_max). Effects (radiation, chilled, acid_burns) are in data/effects/effects.json.",
+	"tick_s": 1.0,
+	"cover_max": 0.7,
+	"acid": {
+		"note": "hp_per_s: health a second at full acid rain (never the armor's blocking, it wears instead); gear_per_s: condition lost a second by every worn armor piece, weapon_per_s: by the gun or bat in hand, handed out every gear_every_s (one packet, not sixty); zombie_share_per_s: share of a zombie's full health, but it never takes one below zombie_floor; puddles: for fade_s after the rain the green puddles on paved ground go on burning (hp_per_s at full strength).",
+		"hp_per_s": 0.9, "gear_per_s": 0.0007, "weapon_per_s": 0.0003, "gear_every_s": 10.0,
+		"zombie_share_per_s": 0.008, "zombie_floor": 0.35,
+		"puddles": {"hp_per_s": 1.6, "fade_s": 210.0},
+		"cover": {"helmet_hockey": 0.08, "helmet_moto": 0.16, "helmet_flux": 0.2, "helmet_riot": 0.16, "chest_leather": 0.26, "chest_padded": 0.16, "chest_kevlar": 0.2, "legs_jeans": 0.08, "legs_moto": 0.16, "legs_riot": 0.18}
+	},
+	"rad": {
+		"note": "doses_per_s: doses of the effect 'radiation' a second outside in the storm (1 = you glow a little, 2 = it hurts, 3 = you throw up; it wears off by itself, one in 100 s, or with iodine). zombies: outside in it they get this much faster and take this share of damage, and glow (nearest glow_max within glow_m).",
+		"doses_per_s": 0.03,
+		"cover": {"helmet_hockey": 0.02, "helmet_moto": 0.08, "helmet_flux": 0.16, "helmet_riot": 0.1, "chest_leather": 0.05, "chest_padded": 0.08, "chest_kevlar": 0.22, "legs_jeans": 0.02, "legs_moto": 0.05, "legs_riot": 0.1},
+		"zombies": {"speed": 1.25, "damage_taken": 0.65, "glow_m": 60.0, "glow_max": 14.0}
+	},
+	"cold": {
+		"note": "snow: doses_per_s of 'chilled' outside; under a roof or within fire_m of a fire it goes away warm_per_s doses a second.",
+		"doses_per_s": 0.045, "warm_per_s": 0.06, "fire_m": 5.0,
+		"cover": {"helmet_hockey": 0.06, "helmet_moto": 0.14, "helmet_flux": 0.14, "helmet_riot": 0.1, "chest_leather": 0.25, "chest_padded": 0.4, "chest_kevlar": 0.12, "legs_jeans": 0.12, "legs_moto": 0.2, "legs_riot": 0.12}
+	},
+	"tornado": {
+		"note": "One funnel, the same on every PC: the host draws a plan (TornadoRules.plan) and sends it. It starts lead_m away, goes speed_mps along a wobbling line that passes near_m from a player who is outdoors, and lifts after length_m. bunker_m: how far the line stays from the bunker (new_world_bunker_m while the world is younger than new_world_min minutes). Wind for somebody not sheltered, by distance from the middle: nothing beyond reach_m, pull_mps in toward it and spin_mps round it at the edge of the core, lift_mps up inside core_m (less the higher he is, none at lift_top_m: he falls hard but not dead). hurt_core / hurt_reach: flying debris, health a second in the core and at debris_m. Shelter = a roof and walls: at least walls_needed of 8 rays at chest height hit something within wall_m. kill_zombies_m: dead inside this. sirens: map metres of the town's sirens (you hear the nearest one).",
+		"speed_mps": 12.0, "lead_m": 1150.0, "length_m": 3300.0, "near_m": [45.0, 260.0], "wobble_m": 55.0,
+		"bunker_m": 110.0, "new_world_bunker_m": 450.0, "new_world_min": 60.0,
+		"grow_s": 16.0, "fade_s": 22.0,
+		"core_m": 13.0, "reach_m": 120.0, "pull_mps": 6.5, "spin_mps": 7.0, "lift_mps": 8.0, "lift_top_m": 8.0,
+		"debris_m": 38.0, "hurt_core": 16.0, "hurt_reach": 2.0,
+		"kill_zombies_m": 13.0, "prop_impulse": 3.0, "prop_m": 60.0,
+		"walls_needed": 6, "wall_m": 14.0,
+		"sirens": [[-420.0, -160.0], [560.0, -420.0], [1880.0, -1530.0], [1360.0, -330.0], [420.0, -2050.0], [-900.0, -1250.0], [2900.0, -700.0]]
+	},
+	"say": {
+		"note": "HUD lines: warn = the warning time, start, end (nobody hears about quiet weather ending). first = once per storm, when it first gets hold of you outside.",
+		"acid": {"warn": "The sky has gone the colour of old mustard. You will want a roof.", "start": "Acid rain. Your coat was not rated for this.", "end": "The acid has moved on. The puddles have not.", "first": "The rain is burning you and eating your gear. Any roof will do."},
+		"radiation": {"warn": "The clouds are humming. Get indoors before they start to glow.", "start": "Nuclear storm. Today's soup is the weather.", "end": "The glow is gone. You may have kept some of it.", "first": "Your fillings taste of batteries. Get under a roof - and mind the dead, they like it."},
+		"tornado": {"warn": "Sirens. Kearney still tests them, but not on this day of the week.", "start": "Tornado on the ground. Basement, bunker, anything with walls.", "end": "The tornado has gone back up. It took what it wanted.", "first": "The wind has hold of you. Get inside four walls!"},
+		"ash": {"start": "Ash is falling. Something, somewhere, has finished burning."},
+		"snow": {"start": "Snow. The forecast was cancelled years ago. The weather was not.", "first": "You are getting cold. A roof, a fire or a thicker coat."}
+	}
+}

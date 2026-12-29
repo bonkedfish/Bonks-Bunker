@@ -11,6 +11,8 @@ extends Node3D
 
 static var _people: Dictionary = {}
 
+const FAR_M := 70.0
+var _far_in := 0.0  # D-221 F
 var peers: Array = []          # synced: peer id per seat (0 = empty)
 var _t_casino: Dictionary = {}
 var _hud: CasinoHud = null
@@ -37,7 +39,7 @@ func _ready() -> void:
 	for i in pts.size():
 		CasinoKit.spot(self, pts[i], i, _seat_label(i))
 	_build()
-	multiplayer.peer_connected.connect(_on_peer_connected)
+	NetState.on_join(self, _on_peer_connected)  # D-221
 	multiplayer.peer_disconnected.connect(_on_peer_disconnected)
 
 
@@ -202,6 +204,11 @@ func _process(delta: float) -> void:
 	var me := CasinoKit.local_player(get_tree())
 	if me == null:
 		return
+	if not _was_seated and me.global_position.distance_squared_to(global_position) > FAR_M * FAR_M:  # D-221 F twice a second is enough from out there
+		_far_in -= delta
+		if _far_in > 0.0:
+			return
+		_far_in = 0.5
 	crowd.tick(me.global_position, delta)
 	var seat := my_seat()
 	seats.tick(delta, me, seat)

@@ -1,7 +1,7 @@
 # CasinoOutside - D-216 the front and the lot: a stepped prairie-deco tower with GOLDEN LOPER in lit letters under a neon sun with the herd running over
 # it, a canopy with a bulb ceiling and chasing edges, a red carpet, poster cases, planters of prairie grass; the lot with stripes, the regulars' cars
-# in a row, bicycles, oil-drum fires, a smokers' corner, and the tall road sign with its reader board. Cars: the game's own models when they are
-# there (assets/models/vehicles, data/art/clutter.json "fit"), else drawn stand-ins. Depends on: CasinoRoomMesh, SignMaker, casino.gd prop().
+# in a row, bicycles, oil-drum fires, a smokers' corner, and the tall road sign with its reader board. The cars are
+# CarFleet's (D-225; reskin_placed_cars.tscn puts them in). Depends on: CasinoRoomMesh, SignMaker, casino.gd prop().
 extends RefCounted
 
 const Shell := preload("res://tools/landmarks/casino/shell.gd")
@@ -195,7 +195,7 @@ static func _lot(r: CasinoRoomMesh, k: LandmarkKit, d: Dictionary, props: PropSt
 		r.bulbs(hang, 0.05, 0.0, Color(1.0, 0.66, 0.28), "bulbs_out")
 	Shell.pool(r, 0.0, 0.036, F - 4.2, 6.5, Color(1.0, 0.40, 0.12, 0.07), "glow_out")
 	for c: Array in d.parked:
-		_car(r, k, c, rng)
+		car(k, c)
 	# Bicycles against the wing wall, chained to a rail
 	r.tube(PackedVector3Array([Vector3(9.0, 0.0, F - 0.9), Vector3(9.0, 0.75, F - 0.9), Vector3(12.2, 0.75, F - 0.9), Vector3(12.2, 0.0, F - 0.9)]), 0.025, "steel_out", 6)
 	for i in 3:
@@ -227,105 +227,15 @@ static func _lot(r: CasinoRoomMesh, k: LandmarkKit, d: Dictionary, props: PropSt
 	Small.floor_bits(r, 0.0, 0.03, -25.5, 3.0, 10, rng)
 
 
-# [kind, x, z, yaw, colour index]
-static func _car(r: CasinoRoomMesh, k: LandmarkKit, c: Array, rng: RandomNumberGenerator) -> void:
-	var props: Dictionary = DataLoader.load_json("res://data/art/clutter.json")
-	var def: Dictionary = props.props.get(str(c[0]), {})
-	var L := float(def.get("fit", {}).get("length_m", 4.8))
+# [car, x, z, yaw, paint, second paint, mode, wear, seed]: one of the game's abandoned cars (D-225, CarFleet) with its boxes.
+static func car(k: LandmarkKit, c: Array) -> void:
 	var xf := Transform3D(Basis(Vector3.UP, deg_to_rad(float(c[3]))), Vector3(c[1], 0.02, c[2]))
-	k.box(xf.origin + Vector3.UP * 0.72, Vector3(1.85, 1.45, L), "", deg_to_rad(float(c[3])))
-	var path := str(props.models_dir) + "/" + str(def.get("gltf", ""))
-	if ResourceLoader.exists(path):
-		var n := (load(path) as PackedScene).instantiate() as Node3D
-		var box := AABB()
-		var first := true
-		for m: MeshInstance3D in n.find_children("*", "MeshInstance3D", true, false):
-			var t := Transform3D.IDENTITY
-			var u: Node = m
-			while u != n.get_parent() and u is Node3D:
-				t = (u as Node3D).transform * t
-				u = u.get_parent()
-			var a := t * m.get_aabb()
-			box = a if first else box.merge(a)
-			first = false
-			m.visibility_range_end = 180.0
-		var long_x := box.size.x > box.size.z
-		var sc := L / maxf(box.size.x, box.size.z)
-		var turn := (PI * 0.5 if long_x else 0.0) + (PI if bool(def.fit.get("flip", false)) else 0.0)
-		var b := Basis(Vector3.UP, turn).scaled(Vector3.ONE * sc)
-		var ct := box.get_center()
-		var fit := Transform3D(b, -(b * Vector3(ct.x, box.position.y, ct.z)))
-		n.name = "Parked_%d" % int(absf(float(c[1])) * 10.0 + absf(float(c[2])))
-		n.transform = xf * fit * n.transform
+	for b: CollisionShape3D in CarFleet.colliders(str(c[0]), xf, ""):
+		k.box(b.position, (b.shape as BoxShape3D).size, "", deg_to_rad(float(c[3])))
+		b.free()
+	for n in CarFleet.nodes(CarFleet.fixed(c.slice(4), str(c[0])), xf, "%d" % int(absf(float(c[1])) * 10.0 + absf(float(c[2])))):
+		n.name = "Parked_" + str(n.name)
 		k.root.add_child(n)
-		return
-	_drawn_car(r, xf, L, int(c[4]), rng)
-
-
-static func _drawn_car(r: CasinoRoomMesh, xf: Transform3D, L: float, ci: int, rng: RandomNumberGenerator) -> void:
-	r.frame = xf
-	var paint: Color = [Color(0.55, 0.13, 0.08), Color(0.20, 0.36, 0.40), Color(0.62, 0.52, 0.32), Color(0.24, 0.28, 0.18)][ci % 4]
-	var h := L * 0.5
-	var lower := PackedVector2Array([Vector2(-h, 0.42), Vector2(-h + 0.05, 0.80), Vector2(-h * 0.42, 0.93), Vector2(h * 0.55, 0.95), Vector2(h - 0.04, 0.88), Vector2(h, 0.45), Vector2(h * 0.8, 0.26), Vector2(-h * 0.8, 0.26)])
-	var cabin := PackedVector2Array([Vector2(-h * 0.40, 0.92), Vector2(-h * 0.14, 1.40), Vector2(h * 0.28, 1.43), Vector2(h * 0.56, 0.94)])
-	_extrude(r, lower, 0.88, 0.82, "rust_out", paint)
-	_extrude(r, cabin, 0.78, 0.62, "glass_dark_out", Color.WHITE)
-	r.col = paint
-	r.box(Vector3(-0.62, 1.40, -h * 0.15), Vector3(0.62, 1.45, h * 0.30), "rust_out")
-	for sx: float in [-1.0, 1.0]:
-		for z: float in [-h * 0.62, h * 0.60]:
-			var keep := r.frame
-			var flat_tyre := rng.randf() < 0.3
-			r.frame = keep * Transform3D(Basis(Vector3.FORWARD, PI * 0.5 * sx), Vector3(sx * 0.70, 0.27 if flat_tyre else 0.32, z))
-			r.col = Color.WHITE
-			r.lathe(Vector3.ZERO, PackedVector2Array([Vector2(0.32, 0.0), Vector2(0.33, 0.04), Vector2(0.33, 0.17), Vector2(0.30, 0.20), Vector2(0.20, 0.20)]), 16, "rubber_out")
-			r.lathe(Vector3.ZERO, PackedVector2Array([Vector2(0.20, 0.19), Vector2(0.17, 0.16), Vector2(0.06, 0.18), Vector2(0.001, 0.21)]), 12, "steel_out")
-			r.frame = keep
-		r.col = Color(1.0, 0.92, 0.75)
-		r.box(Vector3(sx * 0.62 - 0.12, 0.62, -h - 0.02), Vector3(sx * 0.62 + 0.12, 0.76, -h + 0.06), "steel_out")
-		r.col = Color(0.5, 0.03, 0.02)
-		r.box(Vector3(sx * 0.66 - 0.12, 0.62, h - 0.06), Vector3(sx * 0.66 + 0.12, 0.76, h + 0.01), "paint_out")
-	r.col = Color.WHITE
-	for z: float in [-h - 0.06, h - 0.02]:
-		r.box(Vector3(-0.86, 0.38, z), Vector3(0.86, 0.50, z + 0.09), "steel_out")
-	r.col = Color(0.36, 0.25, 0.15)   # what's on the roof
-	r.tbox(Vector3(0.05, 1.55, h * 0.06), Vector3(0.7, 0.2, 0.9), "cloth_out", 0.15)
-	r.col = Color.WHITE
-	r.frame = Transform3D.IDENTITY
-
-
-# A side outline (z, y) pushed out to +-w0 at its foot and +-w1 at its top.
-static func _extrude(r: CasinoRoomMesh, pts: PackedVector2Array, w0: float, w1: float, mat: String, c: Color) -> void:
-	r.col = c
-	var y0 := 9.0
-	var y1 := -9.0
-	for p in pts:
-		y0 = minf(y0, p.y)
-		y1 = maxf(y1, p.y)
-	var W := func(p: Vector2) -> float: return lerpf(w0, w1, (p.y - y0) / (y1 - y0))
-	var tri := Geometry2D.triangulate_polygon(pts)
-	var s := r.st(mat)
-	for sx: float in [-1.0, 1.0]:
-		for t in tri.size() / 3:
-			var q: Array[Vector3] = []
-			for j in 3:
-				var p := pts[tri[t * 3 + j]]
-				q.append(Vector3(sx * W.call(p), p.y, p.x))
-			if (q[1] - q[0]).cross(q[2] - q[0]).x * sx > 0.0:
-				q = [q[0], q[2], q[1]]
-			for v in q:
-				r.vert(s, v, Vector3(sx, 0.25, 0), Vector2(v.z, -v.y))
-	for i in pts.size():
-		var a := pts[i]
-		var b := pts[(i + 1) % pts.size()]
-		var q := [Vector3(-W.call(a), a.y, a.x), Vector3(W.call(a), a.y, a.x), Vector3(W.call(b), b.y, b.x), Vector3(-W.call(b), b.y, b.x)]
-		var n := (q[1] - q[0] as Vector3).cross(q[3] - q[0])
-		var mid := Vector3(0, (a.y + b.y) * 0.5 - (y0 + y1) * 0.5, (a.x + b.x) * 0.5)
-		if n.dot(mid) >= 0.0:
-			r.quad(q[0], q[1], q[2], q[3], mat)
-		else:
-			r.quad(q[1], q[0], q[3], q[2], mat)
-	r.col = Color.WHITE
 
 
 static func _pylon(r: CasinoRoomMesh, k: LandmarkKit, d: Dictionary) -> void:

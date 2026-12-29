@@ -1,25 +1,41 @@
 {
-	"note": "Written by tools/audio/build_bike_sounds.py (D-083): the rpm each engine loop in assets/audio/bike_engine/<engine>_<band>.ogg was made at. BikeSound plays each loop at pitch rpm / this rpm and crossfades the three bands.",
+	"note": "Written by tools/audio/build_bike_sounds.py (D-083, D-223): the rpm each engine loop in assets/audio/bike_engine/<engine>_<band>_<on|off>.ogg was made at. BikeSound plays each loop at pitch rpm / this rpm, crossfades the bands by revs and on / off by the throttle.",
 	"engines": {
 		"single": {
-			"low": 1800.0,
-			"mid": 5200.0,
-			"high": 9500.0
+			"idle": 1500.0,
+			"low": 3300.0,
+			"mid": 6600.0,
+			"high": 10350.0
 		},
 		"twin": {
-			"low": 1800.0,
-			"mid": 5200.0,
-			"high": 9500.0
+			"idle": 1100.0,
+			"low": 2700.0,
+			"mid": 5400.0,
+			"high": 8450.0
 		},
 		"inline4": {
-			"low": 1800.0,
-			"mid": 5200.0,
-			"high": 9500.0
+			"idle": 1500.0,
+			"low": 4350.0,
+			"mid": 8700.0,
+			"high": 13650.0
 		},
 		"vtwin": {
-			"low": 1800.0,
-			"mid": 5200.0,
-			"high": 9500.0
+			"idle": 900.0,
+			"low": 1950.0,
+			"mid": 3900.0,
+			"high": 6100.0
+		},
+		"bigtwin": {
+			"idle": 850.0,
+			"low": 1750.0,
+			"mid": 3500.0,
+			"high": 5450.0
+		},
+		"boxer": {
+			"idle": 950.0,
+			"low": 2150.0,
+			"mid": 4300.0,
+			"high": 6750.0
 		}
 	}
 }

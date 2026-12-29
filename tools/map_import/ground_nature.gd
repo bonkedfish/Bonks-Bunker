@@ -116,6 +116,10 @@ func _fields(bc: Node, c: Vector2i, rng: RandomNumberGenerator) -> int:
 func _square(bc: Node, area: Rect2, rng: RandomNumberGenerator) -> int:
 	var f: Dictionary = data.fields
 	var centre := area.get_center()
+	for q: Array in bc._roughs:  # D-227 nobody ploughs a golf course
+		var g: Array = q[0].rect
+		if Rect2(g[0], g[1], float(g[2]) - float(g[0]), float(g[3]) - float(g[1])).has_point((centre - (q[1] as Vector2)).rotated(float(q[2]))):
+			return 0
 	var crop := _pick_crop(centre)
 	var ns := BuildingLooks.rand01(centre, 161) < 0.5  # rows run north-south (else east-west)
 	var m := float(f.edge_margin_m)

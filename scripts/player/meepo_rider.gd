@@ -74,6 +74,8 @@ func _ask_toggle() -> void:
 
 
 func _host_toggle() -> void:
+	if FutsalMatch.of(player) != null:  # D-226
+		return
 	if player.bike.mounted:  # on a motorcycle (D-083): B starts its engine instead
 		return
 	if net_riding:

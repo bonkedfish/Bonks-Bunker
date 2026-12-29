@@ -253,7 +253,7 @@ func _spawn_on_wire(k: String, n: int, eye: Vector3) -> void:
 		if lines == null or lines.global_position.distance_to(eye) > reach * 3.0:
 			continue
 		var mm := lines.multimesh
-		if mm.instance_count == 0:
+		if mm.instance_count == 0 or not MeshPlaces.known(mm):
 			continue
 		var found := false
 		var a := Vector3.ZERO
@@ -261,8 +261,8 @@ func _spawn_on_wire(k: String, n: int, eye: Vector3) -> void:
 		var cd := Color()
 		for tries in 8:  # a few random spans of this cell: one near enough, not fallen
 			var j := _rng.randi_range(0, mm.instance_count - 1)
-			cd = mm.get_instance_custom_data(j)
-			var xf := lines.global_transform * mm.get_instance_transform(j)
+			cd = MeshPlaces.custom(mm, j)
+			var xf := lines.global_transform * MeshPlaces.at(mm, j)
 			var wire_z := (float(_rng.randi_range(0, 2)) - 1.0) * 0.7
 			a = xf * Vector3(0.0, 0.0, wire_z)
 			b = xf * Vector3(1.0, 0.0, wire_z)

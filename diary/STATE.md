@@ -1582,3 +1582,158 @@ a release, then gh release view) went to main as 02768d7.
   Before the next one: tools/release/push_preview.tscn, notes in data/release/notes/<version>.md (release.gd now puts them on the page itself).
   Known: yanney_erc floors sink up to 8 cm (solid ones cost headroom in 2 places); coop_test's bike lean check missed once in 4 runs.
 
+## D-221 smooth co-op, start-up, roads and bridges (2026-12-27)
+  RUNNERS: scripts EnemyNet / EnemyNetRules, data/net/sync.json: each zombie is run by the nearest player's PC, the host checks. LIGHT CELLS: the host loads only collision round far friends.
+  DRIVER: Vulkan by default (project.godot + user://render_driver.cfg, Settings), D3D12 as the way back (`BonksBunker.exe --rendering-driver d3d12`): 2.2-2.6 GB video memory instead of 4.5-5.2.
+  CRASH NOTES: user://session_notes (Settings "Open crash notes..."). The friend's crash was never seen here: the cause is a guess (8 GB card full).
+  SHADERS: a shader costs 70-100 ms the first time it is needed, every session. tools/shaders/collect_shaders.tscn (10 min) writes scenes/warm/*.scn, one per shader (164);
+    ShaderWarm loads and KEEPS them behind "Preparing graphics" (15 s at every start of the exported game). Run the collector again after new materials / landmarks / models. The exporters
+    bake those files (tools/release/shader_bake.gd, addons/baked_shaders). Check: tests/warm_probe.tscn ("unknown shaders" must be 0), boot_probe --warm.
+  START ORDER: shaders first, then the files (boot.gd). At the same time they deadlock.
+  MEASURED on the PC (RTX 4060, medium), beta2.0 -> now: host step with 40 zombies 30.8 -> 8.5 ms, frame 45 -> 12 ms; other players' uneven steps 38.7 -> 3.1 %; video memory 4.5-5.2 -> 2.4-2.7 GB;
+    bike ride through town, frames over 100 ms per leg 20/8/7/25/1/1 -> 2/1/6/0/0/0; road crashes 49 -> 17 (all real walls or barricades), I-80 12 -> 0; edges over 15 cm on I-80 145 -> 0.
+  OPEN: the first arrival at the club builds a dozen people, 100-260 ms each (visual/late_body -> CharacterFit hair / clothes): prepare the fits in a thread or bake them.
+    The friend's crash is not proven fixed. Four real buildings stand in the road (10th Ave x 710 z -2190, W 24th St x 826 z -1910). No motorway ramps on the map. Zombies walk under bridges, not over.
+  ROADS: tools/map_import/relay_roads.tscn (then it solidifies by itself), `--redo` from the kept originals, `--redo --cells=21_5,21_6` only those. Needs world/generated/cells_before_roads: KEEP IT.
+    Then landmark_floors, make_light_files. Look: data/art/streets.json (no rebuild, refresh_street_materials.tscn). Check: tests/road_probe.tscn --tag=x.
+  AFTER A CELL BUILD NOW: ..., reskin_trees, relay_roads, landmark_floors, make_light_files, build_world_map.
+
+
+## D-222 vendors (2026-12-27, made in the cloud, not yet run in the whole game)
+  DATA: data/vendors/vendors.json (goods, prices, places), data/npcs/ven_*.json, data/dialogue/vendors.json. A node "shop": "<vendor>" in a dialogue opens the window.
+  CODE: scripts/vendors (director = stock + trade + save "vendors", stand, looks), scripts/rules/trade_rules.gd, scripts/ui/shop_ui.gd.
+  STANDS: tools/vendors/build_vendor_stands.tscn -> world/vendors/<kind>.scn + _solid.scn (also John Pork's). Edit tools/vendors/stand_<kind>.gd, run, done; no cell work.
+  TESTS: vendor_test (1,427 checks), vendor_net_test.sh (host + guest), vendor_ground_test (needs map cells: 2 of 6 places checked in the cloud), vendor_look / shop_look (pictures).
+
+
+## D-223 motorcycles (2026-12-27, made in the cloud, not yet run in the whole game)
+  SEVEN BIKES: new models, wear per bike, weight / brakes / grip, sounds, riders that sit, shift, brake, put a foot down, get on and off, first person with hands and clocks. See ARCHITECTURE "Motorcycles".
+  CHANGE A BIKE: numbers in data/vehicles/bikes.json (no build). Shape: tools/vehicles/bike_list.py, then `python3.13 tools/vehicles/build_bikes.py <dir> <id>` (Blender's bpy) and
+    `godot --headless --path . res://tools/vehicles/bake_bikes.tscn -- --from=<dir>`; badges and clocks: build_bike_art.py. Sounds: tools/audio/build_bike_sounds.py.
+  ON THE PC NEXT: --import, bike_test, bike_look, coop_test, road_probe, hitch_test, then collect_shaders (two new shaders) before a release. Both players need the same version (net_state has 16 numbers).
+  TESTS (cloud, all 0 failures): bike_rules_test, bike_replay_test, bike_ledge_test, net/net_bike_test, bike_yard_look.
+
+
+## D-224 W weather (2026-12-27, made in the cloud, not yet run in the whole game)
+  NEW: acid storm, radiation storm, tornado, ash fall, snow; pause menu "Weather" is a list. Numbers: data/tuning/weather.json, weather_hazards.json; colours: data/art/atmosphere.json air_looks. No map rebuild.
+  ON THE PC NEXT: --import, storm_hazard_test, weather_test, storm_look, coop_test, then collect_shaders (2 new shaders, 1 new particle shader) before a release. Both players need the same version.
+## D-224 the places (2026-12-27, made in the cloud, map cells not baked yet)
+  25 PLACES to walk into and loot: McDonald's (2), Runza, Taco Bell, Wendy's, Arby's, Qdoba, Pizza Ranch, Perkins, Red Lobster, Carlos O'Kelly's; Conoco, Phillips 66, Casey's; Motel 6, Super 8,
+    New Victorian Inn; Hy-Vee, Menards, Target, Walgreens; Good Samaritan Hospital, police station, The World Theatre, Cinema 8. See ARCHITECTURE "build_places".
+  CHANGE A PLACE: its json in data/landmarks/places (motels: tools/places/motel_plans.py), then build_places `-- --only=<id>`, places_test `-- --only=<id>`; moved or resized: place_on_map.py and its cells again.
+  ON THE PC NEXT: see outP4/REPORT.md (import, `rebuild_landmarks -- --only=places`, then the passes that follow every cell bake).
+  TESTS (cloud): places_test 0 failures (walk to every room, chest and enemy; navmesh path for every enemy). Not run: the whole game, co-op, real GPU times.
+## D-225 cars (2026-12-27, made in the cloud, not yet run in the whole game)
+  21 BODIES, 96 MESHES: assets/cars. Change colours, how often, states, wear, how many stay: data/vehicles/car_fleet.json, then reskin_cars (word "again" in tests/_look/reskin_cars_in.txt).
+  CHANGE A BODY: numbers in tools/vehicles/cars/car_list_*.py, `python3 tools/vehicles/cars/build_cars.py <dir> <body>` (Blender's bpy + shapely), `godot --headless --path . res://tools/vehicles/bake_cars.tscn -- --from=<dir>`.
+  ON THE PC: --import, reskin_cars.tscn, reskin_placed_cars.tscn, make_light_files, car_fleet_test, then collect_shaders (two new shaders) before a release. Old cells are kept in world/generated/cells_before_cars.
+  AFTER A CELL BUILD: build_cells plants the new cars itself; nothing extra to run.
+  OLD FILES, unused now, delete only after reskin_cars AND reskin_placed_cars ran: assets/models/vehicles, assets/vehicles, world/generated/clutter/car_*, world/generated/cells/shared/car_* and story_car_door_*.
+
+
+## D-224 C bomb crater (2026-12-27, made in the cloud, not yet run in the whole game)
+  NEW: The Crater north-north-east of the Archway, boss The Yield, glowing dead, quest sq_yield, revolver Half-Life, map mark. Change it: data/landmarks/bomb_crater.json, then build_bomb_crater.tscn (20 s); if its outline
+    changed: `build_bomb_crater.tscn -- --rects` prints the ground_holes for landmarks.json, then carve_crater.tscn -- --redo.
+  ON THE PC NEXT: --import, build_bomb_crater, then a cell build (does the hole itself) or carve_crater.tscn on finished cells, make_light_files, build_world_map, crater_test -- --cells=res://world/generated/cells, collect_shaders before a release.
+  OPEN: GPU time from the rim never measured; motorcycles on the haul road, grass masks and more than two players not tried.
+
+## D-224 H houses (2026-12-27, made in the cloud on 31 test cells; 12 cells seen on the PC, not yet the whole map)
+  Every generated house, garage and shed is planned from its real footprint (11 kinds by age and size) and built in wings; about 1 in 5.5 can be entered (68 in 31 test cells): rooms, furniture, loot, daylight, notes.
+  ON THE PC: tools/map_import/rebuild_houses.tscn with a window (after relay_roads / solidify / rebuild_landmarks), then build_grass_masks, make_light_files. Exact list: outH/REPORT.md. Undo: cells_before_rebuild/.
+  CHANGE THEM: data/art/house_types.json (kinds, years, share of open ones), data/art/house_rooms.json (furniture, stories, light), then "again" in tests/_look/rebuild_houses_in.txt and rebuild_houses once more.
+  TESTS (cloud): houses_test 0 failures. OPEN: about 2 in 100 rooms are not joined to the walk map (zombies don't go there, players do). Two-storey houses without room for stairs have no way up. Real GPU times, co-op.
+
+## D-226 O the hotels (2026-12-28, made in the cloud; built and photographed once on the PC; quest, boss and co-op not yet played)
+  WHAT: 26 places round the Crowne Plaza (11 to go into on several floors or as halls, 144 open rooms, 288 chests, 164 enemies, 83 notes), quest "Late Checkout", the Night Manager.
+  CHANGE: tools/places/hotels/*.py -> python3 tools/places/hotel_plans.py -> build_places -- --only=ids -> hotels_test; moved houses or lots: place_on_map.py + rebuild_landmarks -- --only="new: hotels".
+  ON THE PC: outO/REPORT.md. TESTS (cloud): hotels_test, regional_test -- --notes, place_door_test 0 failures.
+  OPEN: nobody has played it; GPU time and the loading of storeys on the stairs never measured on a real machine; the Night Manager wears the casino pit boss's body; 32 enemy bodies are shared by all lairs.
+
+## D-226 R Kearney Regional hospital and the notes (2026-12-27, made in the cloud; built and photographed once on the PC; quest, boss and co-op not yet played)
+  WHERE: map (-760, 40), between Yanney Park and the school. PLAN: tools/places/regional_{plan,rooms,outside}.py -> regional.json -> build_places -- --only=regional (7 s) -> places_test -- --only=regional.
+  WORDS: data/lore/notes.json (90 notes in 26 places), no build needed. Check: regional_test (-- --notes).
+  FIGHT: data/tuning/ward_nine.json. ON THE PC NEXT: see outR/REPORT.md.
+  OPEN: nobody has played it; GPU time inside never measured; Bed Nine has no body of his own; Evan does not know the Lot 7 sheet yet.
+  TESTS (cloud): houses_test 0 failures (--cells=40). Far shells: one of the PC's tried. OPEN: about 2 in 100 rooms are not joined to the walk map (zombies don't go there, players do). Two-storey houses without room for stairs have no way up. Real GPU times, co-op.
+  TESTS (cloud): houses_test 0 failures. OPEN: about 2 in 100 rooms are not joined to the walk map (zombies don't go there, players do). Two-storey houses without room for stairs have no way up. Real GPU times, co-op.
+
+## D-226 S futsal (2026-12-28, made in the cloud, not yet run in the whole game)
+  Futsal like Rematch 3v3: third person, touched ball, push / dribble moves / flick / fake / volley / header / dash / dive / slide, extra effort, kits, bots that press the same buttons, a guest sees his own touches at once. Court 40 x 24 m, off Avenue A.
+  CHANGE THE FEEL: data/sports/futsal_feel.json (each number says what it does), no rebuild. Court size: futsal.json, then build_futsal_court.tscn.
+  ON THE PC NEXT: --import, build_futsal_court, rebuild_landmarks -- "--only=new: futsal", the passes that follow every cell bake, futsal_look (window), collect_shaders (futsal_net changed). Both players need the same version.
+  OPEN: never played by hand; two real PCs; GPU time; the sounds were only looked at as spectrograms.
+
+## 2026-12-28 night: everything of D-224, D-225 and D-226 is in base and ON THE PC (the "not yet on the PC" lines above are history)
+  RAN ON THE PC: rebuild_houses (800 cells, 760 houses to enter), reskin_cars (4,203 -> 2,080 cars, 530 loose doors and 453 lids out), clear_roads (no tree or bush on any carriageway), carve_crater, places / hospital / hotels / futsal cells baked, light files, world map.
+  ORDER AFTER A CELL BUILD NOW: rebuild_landmarks -> share_cell_meshes -> reskin_plants -> reskin_trees -> clear_roads -> landmark_floors -> build_grass_masks -> build_world_map -> make_light_files. build_cells makes the new houses, cars and level roads itself;
+    a fresh cell must NOT go through relay_roads, rebuild_houses or reskin_cars again (they skip it by its mark).
+  VENDORS: 25 m safe zone round every stand (safe_zones.json "vendors": true), vendor_safe_test.
+  TOOLS: tests/road_things (what stands on roads), tests/place_tour with "weather", ship.sh packs in parts.
+  OPEN: 4 far shells of the crater cells keep their old far houses; 7 of 100 rooms on the PC are not joined to the walk map; crater_test waits in vain for the boss on the PC although he is there in the game; parked cars stand on grass where lots have no asphalt.
+
+## D-227 J Central Community College (2026-12-28, made in the cloud; built and photographed once on the PC; quest, boss and co-op not yet played)
+  WHERE: map (-1590, -428) held wing and (-1570, -498) lost wing, north of the high school, east of 30th Avenue. PLAN: tools/places/college_{plan,outside,held,lost}.py -> college.json -> build_places -- --only=college,college_shops -> places_test -- --only=college,college_shops.
+  QUEST: sq_college "Continuing Education" (Dean Oland, in her office). BOSS: Old Flux in the welding shop. WORDS: data/lore/college.json, data/dialogue/college.json: no build needed.
+  ON THE PC: outJ227/REPORT.md. TESTS: college_test, places_test, regional_test -- --notes.
+
+## 2026-12-28 late night - last round of D-224 / D-225 / D-226 (all on the PC)
+- share_cell_meshes yields now: 800 cells in 6 min, no crash. collect_shaders also reads landmarks/places and their floors, and writes tests/_look/shaders_progress.txt
+  (where it is, if it dies). It died once inside a chain without a trace; alone it took 18 min.
+- Final tests without failure: coop, save, hotels, regional, place_door, vendor_safe, storm_hazard, futsal, futsal_look, frame, landmark_walk, light_cells, export_safety.
+  Known: houses_test: zombies reach 1,066 of 1,150 rooms (93 %, wanted 97 %) and 4 cells "not as before" (rebuilt for the hospital / hotels after the backup: expected).
+  futsal_net_test: soft limit of 60 corrections in 40 s, runs gave 64 / under 60 / under 60. disc_golf_test "throw out of turn": the director may put the turn right within the test's 0.2 s.
+- hitch_test 17 slow frames, worst 75 ms, in the editor; with `--warm` (as the exported game starts) about 8 single ones, worst 68 ms, no pipeline built on the way. tests/hitch_spot.tscn
+  names what comes into the picture at a place.
+- bake_char_ao knows the futsal kits (--ids=kit); the tables lie on the PC only (assets/characters/ao is not in git). The words in tests/_look/bake_char_ao.txt beat the arguments.
+- Inside costs (RTX 4060, high): hospital 2.8-3.4 ms GPU, 1,030-1,950 draws; Crowne Plaza 3.3-3.9 ms, 1,680-2,440 draws; 2.5-2.6 GB video memory.
+- BUILD: export_local READY at C:/Users/Fishb/BonksAlpha/dev-2026-12-28 (pck 4,158 MB, smoke test and model check OK, 174 shaders warmed in 18 s on the first start). NOT released; beta2.1 waits for his word.
+
+## D-227 D The Bricks (2026-12-28, cloud, not yet played on the PC)
+Downtown between the tracks and 25th Street: brick streets, 63 closed lots, 10 open houses, street furniture, day market (Petra trades 6:30-19:30), night raiders, roof route over 2104-2120 Central, fist-fight ladder in Kearney Combat, side quest "Overdue".
+Change it in: tools/places/bricks/{lots,rooms,street}.py -> tools/places/bricks_plan.py -> place_on_map.py -> build_places; data/map/main_street.json (streets); data/tuning/fight_ladder.json. Tests: bricks_test, places_test, regional_test -- --notes, bricks_ground.
+## D-227 N car parks and Collins Park (2026-12-28, made in the cloud, map cells not baked on the PC, not yet run in the whole game)
+  CHANGE LOTS: data/art/parking.json or the map -> python3 tools/map_import/parking/find_lots.py (needs shapely 2.1) -> rebuild the cells it names (rebuild_landmarks "new: lots ..."). Look of the asphalt: streets.json "lot" + refresh_street_materials, no rebuild.
+  CHANGE THE PARK: tools/places/parks/collins_park.py -> build_places -- --only=collins_park -> places_test -- --only=collins_park -> regional_test -- --notes; moved things that are solid: rebuild "new: collins park".
+  FINISHED CELLS that are not built again: reskin_cars -- --pads lays the gravel under cars that stand on grass. Check: lots_test (all cells).
+  OPEN: nobody has played it; GPU time never measured; lots at T, V, B, J, G, D places are theirs.
+
+
+## D-227 T railway (2026-12-28, made in the cloud; first cells built on the PC, pictures looked at, not yet played)
+Tracks across the whole map from OpenStreetMap (`tools/map_import/rail_line.gd` heights, `rail_builder.gd` what lies in a cell, `data/map/railway.json` numbers), 22 level crossings, six wreck sites with 78 cars (`tools/rail/`, `data/landmarks/railway_trains.json`,
+`world/landmarks/rail_*.scn`, notes `data/lore/railway.json`), raiders "Section Gang" in the yard. Tracks pass under the overpasses (V: `RailLine.height` + 7 m).
+Tests: rail_line_test, rail_trains_test (headless), rail_cells_test (needs a window). Open: co-op play in the yard, frame time on the real card at the yard and the Fifth Avenue wreck.
+## D-227 B Kearney Country Club, anew (2026-12-28, made in the cloud; two of its cells were built and walked there, not yet played, not yet on the PC)
+  CHANGE THE HOUSE: tools/places/club/*.py -> python3 tools/places/club/club_plan.py -> python3 tools/places/place_on_map.py -> build_places -- --only=kcc_clubhouse,kcc_cart_barn,kcc_pool_house,kcc_halfway,kcc_greenkeeper -> club_test, places_test -- --only=..., regional_test -- --notes.
+  Ground, drives, trees or something solid outside moved: rebuild_landmarks -- "--only=new: country club" and the usual passes.
+  CHANGE THE GRASS: tools/places/club/club_turf.py (KEPT = mown holes), rebuild the same cells. CHANGE WORDS: club_words.py, no build. CHANGE THE FIGHT: data/tuning/club_hearing.json; the pass: club_manners.json.
+  OPEN: nobody has fought him; GPU time never measured; guests' PCs run the members near them, polite() is asked there too.
+
+## D-227 F the known issues (2026-12-28, made in the cloud; the PC logs came in while it was made)
+  WALK MAPS: every room of the test cells can be reached (570 of 570, was 559; edge errors 188 -> 4 in five cells). ON THE PC: mend_walk_maps, make_light_files, then houses_test and nav_edges_test. New cells come out right by themselves.
+  STUTTER: MeshPlaces (see FAILED), news of new cells one listener at a time, only the ground is waited for after a teleport (cloud: 9 ms instead of 146), loose props and landmark looks in slices. Look at ride_cost when something stutters.
+  START: three stages, no threads. FAR SHELLS of the crater: rebuild_houses -- --rows=13_14 --cols=36_37. OLD CARS: who_uses, then clean_up.
+  FUTSAL: corrections over half a metre 37-62 -> 9-18 in 40 s.
+  OPEN: bodies of a new kind (raiders, club people) still cost 60-250 ms the first time (CharacterFit: sums in GDScript); a cell is still made in one go (5-8 ms).
+
+## D-227 V overpasses and bridges (2026-12-28, made in the cloud, cells not baked on the PC, nobody has driven over them)
+  CHANGE A BRIDGE: data/map/viaducts.json (its note explains the fields) -> tests/bridge_table.tscn -> rebuild its block ("new: viaduct / bridge / highway 10 ...") -> tests/viaduct_test.tscn. Camps: data/landmarks/viaduct_camps.json -> build_viaduct_camps.tscn before the cells.
+  OPEN: GPU time and look on the PC, zombies chasing over a deck, co-op.
+  BODIES: files first (LookFiles), then the body, then the enemy wakes: three different frames. Zombies follow paths by NavWalk.
+  OPEN: a cell is still made in one go (5-20 ms on the PC); reading 174 shaders takes 14 s of every start, warm_start_probe says which.
+
+## D-227 BUILD (2026-12-28 afternoon, on the PC)
+- All eight parts are joined (branch integrate in the cloud copy) and built into the map on the PC: 402 cells, then all passes (share_cell_meshes, reskin_plants, reskin_trees, clear_roads, landmark_floors, reskin_cars --pads,
+  mend_walk_maps, build_grass_masks, build_world_map, make_light_files). Order and times: about 100 minutes of cells, 55 minutes of passes.
+- New tool tools/map_import/rebuild_many.tscn: `-- --only=new:_lots,new:_railway [--not=...] [--at-once=3] [--left]`, every cell once, several builders at the same time. **The PC has 16 GB**: a builder of dense blocks (downtown,
+  railway) grows to 9 GB, so a new one starts only with 6.5 GB free. Five at once made the PC swap: tiles took 600-800 s instead of 200-300 s. tools/maintenance/stop_builders.tscn ends the manager (--all the builders too, --look only looks).
+- Looked at in the game (place_tour, 68 views): 2.7-4.9 ms GPU, frame 5.5-7 ms, 120-2,700 draws (worst: the country club's long corridor), video memory 2.5-3.6 GB.
+- Flat roofs were one plain colour; shaders/season_vc.gdshader now has old felt on what looks up of the "roof" material (sheets, seams, puddle stains, repairs).
+- Tests on the PC after the build, 0 failures: parse_check, places, place_door, bricks, college, club, lincolnway, vendor, regional, nav_edges, light_cells, futsal_net, disc_golf, golf, save, coop (158 s), hotels, zombie_fight, zombie_types, scare, export_safety, body_cost.
+  Known: viaduct_test 2 of 32 (4 m of edge without a parapet at Cottonmill Avenue and at Tower Hill Road), lots_test 1 (one point of a lot at -1349, -1833 without paving), houses_test: 97 % of the rooms can be reached by zombies (1,077 of 1,150),
+  landmark_walk 2 places (bunge_elevator, clarion: one spot each). Too long for their limits, not finished: rail_cells_test (all cells, over 10 min), landmark_looks_test, crater_test in a window (runs headless).
+- ride_cost (motorcycle loop, 19,194 frames): middle frame 8.0 ms, 99 % under 15.5 ms (was 16.2), 36 frames over 20 ms (was 89). Still there: single frames of 90 ms near (110, -33) and one of 377 ms (Zombies physics) at (567, -425).
+- Speed measurements are only good with nothing else open: with another game running the same views took twice as long.
+- The build: C:/Users/Fishb/BonksAlpha/dev-2026-12-28 (pck 4.36 GB, 176 shaders warmed, 24 s to the menu on the first start, smoke test fine). NOT released, not pushed.
+- hitch_test stood still for 8 s at the lake once (0.5 s a frame, while the PC was in use); ridden again alone with ride_cost --route: 2 of 8,265 frames over 20 ms.
+- Nobody has PLAYED any of D-227 yet: club boss and guest pass, college boss and quest, Section Gang, fight ladder with real fighters, driving over the bridges, all of it with two players.
+- 2026-12-28 18:03 the user asked for the release: beta2.1 (contains D-221..D-227), notes in data/release/notes/beta2.1.md.

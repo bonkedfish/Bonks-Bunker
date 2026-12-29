@@ -1,0 +1,185 @@
+{
+	"note": "D-226 what can be read in the hotels. WRITTEN BY tools/places/hotel_plans.py from tools/places/hotels/roadside.py (PlaceNotes puts them there; format: notes.json).",
+	"notes": {
+		"la_quinta_desk": {
+			"place": "la_quinta",
+			"at": [
+				-6.05,
+				1.22,
+				-4.1
+			],
+			"yaw": 270,
+			"look": "paper",
+			"title": "Exhibitors' overflow, Plains States Vending Expo",
+			"text": "Room 104: Lou, Snack-O-Matic. Snores.\nRoom 105: moved because of 104.\nRoom 106: the prototype. It has its own room. It asked.\n\nNB: guest in 106 has not been outside since Friday. Guest in 106 is a machine."
+		},
+		"la_quinta_lunch": {
+			"place": "la_quinta",
+			"at": [
+				16.4,
+				1.06,
+				-4.6
+			],
+			"yaw": 90,
+			"look": "paper",
+			"title": "Napkin with a flow chart",
+			"text": "HUNGRY -> insert coin -> nothing falls -> hit side -> TWO fall -> say thank you -> it hums\n\nIt hums the 3:12 tune."
+		},
+		"la_quinta_r104": {
+			"place": "la_quinta",
+			"at": [
+				-14.6,
+				0.64,
+				-7.5
+			],
+			"yaw": 180,
+			"look": "paper",
+			"title": "Room 106, on the machine",
+			"text": "Prototype 9. Takes caps, chips, buttons, teeth (do NOT).\nGives: what you need, not what you press.\n\nGave Lou a bus ticket. White. He was so pleased. Do not press anything."
+		},
+		"comfort_inn_desk": {
+			"place": "comfort_inn",
+			"at": [
+				-6.05,
+				1.22,
+				-4.1
+			],
+			"yaw": 270,
+			"look": "paper",
+			"title": "Yellow desk, transport list",
+			"text": "All yellow bands wait HERE for the bus to 22nd Avenue.\nBus every forty minutes.\nBus every two hours.\nBus tomorrow.\nPlease be comfortable.\n\nPencil, underneath: rang the hospital from the payphone. A nurse answered. She whispered: do not send any more. Then she said: send blankets."
+		},
+		"comfort_inn_ward": {
+			"place": "comfort_inn",
+			"at": [
+				14.7,
+				0.62,
+				-5.65
+			],
+			"yaw": 180,
+			"look": "paper",
+			"title": "Cot 4",
+			"text": "Temperature 39.2 and a yellow band and a view of the car park.\n\nThe man in cot 3 is a poet. He says: we are the comfort in Comfort Inn. The man in cot 5 threw a shoe at him.\n\nLater: cot 3 is empty. Cot 5 kept the other shoe. He holds it."
+		},
+		"comfort_inn_r204": {
+			"place": "comfort_inn",
+			"at": [
+				-19.8,
+				4.34,
+				-6.5
+			],
+			"yaw": 180,
+			"look": "clipboard",
+			"title": "Tape on the headboard",
+			"text": "If I am not here I am on the bus.\nIf the bus is not here I am at the window.\nIf I am not at the window please water me."
+		},
+		"americinn_desk": {
+			"place": "americinn",
+			"at": [
+				-3.95,
+				1.22,
+				-4.1
+			],
+			"yaw": 270,
+			"look": "paper",
+			"title": "Hunters' board",
+			"text": "Crane season: cancelled (cranes have opinions now).\nPheasant: 2.\nRabbit, large: 1. VERY large. It came through the wall of 118. We have moved the hunt to not being in 118.\n\nLodge rule: what you shoot you cook. What shoots back you leave."
+		},
+		"americinn_r210": {
+			"place": "americinn",
+			"at": [
+				2.44,
+				5.1,
+				-6.7
+			],
+			"yaw": 270,
+			"look": "paper",
+			"title": "Trophy tag, no trophy",
+			"text": "12-point buck. Missed. Missed. Missed.\nIt stood in the car park of the Quality Inn, reading the sign. I would swear to that in court.\n\nI have not hunted since. We nod."
+		},
+		"quality_inn_desk": {
+			"place": "quality_inn",
+			"at": [
+				-1.85,
+				1.22,
+				-4.1
+			],
+			"yaw": 270,
+			"look": "paper",
+			"title": "Inspection report, page 212",
+			"text": "Lobby: 1 dead plant (-2), 1 dead guest (-2), carpet (-5).\nStaff: none (+3, no complaints).\nBell: works.\n\nI was sent to inspect this hotel the week it happened. Nobody has told me to stop. Room by room. I am on the third floor now. It is not good, but it is consistent."
+		},
+		"quality_inn_r307": {
+			"place": "quality_inn",
+			"at": [
+				2.5,
+				8.29,
+				-7.3
+			],
+			"yaw": 180,
+			"look": "clipboard",
+			"title": "Final grade",
+			"text": "307: my own room. Bed: slept in alone. Window: faces the Crowne. Fifth floor light goes on at 3:12.\n\nCleanliness 2. Comfort 1. Company 0.\nOverall: would stay again. Would have to.\n\nSigned, the Inspector"
+		},
+		"younes_center_number": {
+			"place": "younes_center",
+			"at": [
+				0,
+				1.22,
+				-26.8
+			],
+			"yaw": 0,
+			"look": "paper",
+			"title": "Your number",
+			"text": "4,118\n\nPlease wait.\nPlease wait.\nPlease wait.\n\nThe board has said 4,117 for a very long time. Somewhere behind the curtain a little bell has just gone ding."
+		},
+		"younes_center_lane": {
+			"place": "younes_center",
+			"at": [
+				-19.0,
+				0.88,
+				-5.9
+			],
+			"yaw": 0,
+			"look": "clipboard",
+			"title": "Lane 2, last sheet",
+			"text": "Day 1: we asked their names.\nDay 3: we asked their numbers.\nDay 5: we asked them to hold still.\nDay 8: told to sort by 'yield'. Asked what that means. Told: you will know it when you see it grow.\n\nI took a white band off a boy and put a green one on. Nobody noticed. Do that. If you find this and you still have a lane: do that."
+		},
+		"younes_center_gallery": {
+			"place": "younes_center",
+			"at": [
+				-35.4,
+				4.34,
+				22.6
+			],
+			"yaw": 90,
+			"look": "terminal",
+			"title": "Observation post",
+			"text": "VIEW: GOOD.\nCROWD: CALM.\nBuses 1 to 8: correct. Bus 6 left with 0 aboard and arrived with 44. Do not log.\nBus 9: driver returned on foot, 22:10, asked for a glass of water, asked for his passengers' names, sat down in the lobby of the Crowne next to the night manager. They are both still there, in a manner of speaking."
+		},
+		"younes_center_queue": {
+			"place": "younes_center",
+			"at": [
+				1.6,
+				0.14,
+				-21.2
+			],
+			"yaw": 20,
+			"look": "paper",
+			"title": "Rules of the queue, not the government's",
+			"text": "1. A bag holds your place. Nobody moves a bag.\n2. Shoes hold your place at night.\n3. If the bag's owner is at the desk and does not come back, the bag stays. He is still in front of you.\n4. Lane 5 sings. Lane 6 has asked lane 5 to stop.\n5. The number is not you.\n\n(Different pen:) Day 9. Nobody in front of me but bags."
+		},
+		"younes_center_tickets": {
+			"place": "younes_center",
+			"at": [
+				0,
+				0.74,
+				-23.62
+			],
+			"yaw": 200,
+			"look": "clipboard",
+			"title": "Ticket desk, supply sheet",
+			"text": "Tickets ordered: 9,999. Tickets issued: 4,117.\nTickets handed back: 0.\n\nQuestion from the floor: what happens when we get to the end of the roll?\nAnswer from upstairs: we will not get to the end of the roll.\n\nQuestion from the floor: is that good?\n\n(No answer from upstairs.)"
+		}
+	}
+}

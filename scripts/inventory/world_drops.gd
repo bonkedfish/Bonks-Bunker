@@ -42,7 +42,7 @@ func _ready() -> void:
 		mat.roughness = 0.8
 		mesh.material = mat
 		_meshes[cat] = mesh
-	multiplayer.peer_connected.connect(_on_peer_connected)
+	NetState.on_join(self, _on_peer_connected)  # D-221
 	_watch_cells.call_deferred()
 
 
@@ -190,9 +190,16 @@ func _sender_player() -> Node:
 func _on_peer_connected(peer: int) -> void:
 	if not multiplayer.is_server():
 		return
-	for id: int in drops:
-		var d: Array = drops[id]
-		_spawn.rpc_id(peer, id, d[0], d[1], d[2], d[3])
+	var n := 0
+	for id: int in drops.keys():
+		n += 1
+		if n % 8 == 0:  # D-221 a few a tick
+			await get_tree().physics_frame
+			if not is_inside_tree() or not peer in multiplayer.get_peers():
+				return
+		if drops.has(id):
+			var d: Array = drops[id]
+			_spawn.rpc_id(peer, id, d[0], d[1], d[2], d[3])
 
 
 # --- host -> peers -------------------------------------------------------------------------

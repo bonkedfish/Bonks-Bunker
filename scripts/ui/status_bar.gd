@@ -59,6 +59,7 @@ func _draw() -> void:
 	for id: String in _effects:  # effects get their own row above, so they never run into the weapon/ammo text
 		ex = _chip(ex, y - CHIP_H - GAP, id, "%ds" % int(_effects[id]), -1.0, HudIcons.color_of(id), true)
 	if _warn != "":
+		draw_style_box(CaptionBox.style(Vector2i(6, 2)), Rect2(x, y + 1.0, _font.get_string_size(_warn, HORIZONTAL_ALIGNMENT_LEFT, -1, 12).x + 8.0, CHIP_H - 2.0))  # D-221
 		draw_string_outline(_font, Vector2(x + 4.0, y + CHIP_H * 0.68), _warn, HORIZONTAL_ALIGNMENT_LEFT, -1, 12, 4, Color(0, 0, 0, 0.9))
 		draw_string(_font, Vector2(x + 4.0, y + CHIP_H * 0.68), _warn, HORIZONTAL_ALIGNMENT_LEFT, -1, 12, Color(1.0, 0.55, 0.3))
 

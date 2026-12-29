@@ -1,7 +1,10 @@
 # Zombie — one pooled zombie body.
-#   Host:    perception (sight cone + line of sight at perception_hz; noise via hear()), ZombieBrain decisions,
-#            NavigationAgent3D movement, swipe resolution, and hit-capsule history for lag compensation.
-#   Clients: render only, interpolated NetClock.INTERP_DELAY behind (same as remote players).
+#   The PC that runs it (`runner`, D-221: the host, or the PC of the nearest player - EnemyNet decides): _run_step() - perception
+#            (sight cone + line of sight at perception_hz; noise via hear()), ZombieBrain decisions, NavWalk movement,
+#            when a blow or shot lands. In solo that is always the host. "host:" in the older notes below about how it moves
+#            means this PC.
+#   Host:    waking, health, whether a blow counts (host_claim), poses, barks, and hit-capsule history for lag compensation.
+#   Others:  render only, at NetClock.view_tick() (same as remote players).
 #   All peers: the Body is a CharacterAnimator (D-045) showing one of the enemy's "models" (pick_model: by pool index;
 #            retired pre-Mixamo zombies swapped, session 12-11), animated from movement, attacks, death, health drops.
 # Pooled by ZombieDirector (street zombies) and LairDirector (placed enemies + bosses, D-055): activate()/deactivate()
@@ -41,7 +44,10 @@
 # with its own steps, the average speed unchanged (_with_weight, CharacterAnimator.pace); every peer - ZombieGait leans
 # the Body over the standing leg, FootPlant (in CharacterAnimator) keeps the feet where they stand, ZombiePosture gives it
 # its own stoop, limp and arms and turns its head to a player it has noticed (_watch).
-# Depends on: ZombiePosture, ZombieGait, ZombieBrain, ZombieScare, Twitch, EyeShine, ZombieTypeRules, EnemyDB, CombatRules, CombatWorld, DialogueDB, PositionHistory,
+# D-221 what it costs (data/tuning/zombies.json "cost"): a body in its pool does nothing at all; one that nobody is near to thinks and collides every
+# 2nd or 4th tick and glides on in between (_glide: the place is new every tick, so it looks the same); its look is worked out less often when far from
+# or behind the camera (_look_every); paths look at a limited part of the map.
+# Depends on: EnemyNet, EnemyNetRules, ZombiePosture, ZombieGait, ZombieBrain, ZombieScare, Twitch, EyeShine, ZombieTypeRules, EnemyDB, CombatRules, CombatWorld, DialogueDB, PositionHistory,
 # SnapshotBuffer, NetClock, Health, CharacterAnimator, Sfx, ZombieLook, BloodDecals, BloodFx, ZombieFight, Corpses.
 extends CharacterBody3D
 
@@ -50,7 +56,7 @@ const EYE_HEIGHT := 1.6
 const WORLD_MASK := 1
 const RETARGET_DISTANCE := 0.75
 const RETARGET_SHARE := 0.1  # of the way there: 2 m of your running for one 20 m off
-const PATHS_PER_TICK := 3
+const PATHS_PER_TICK := 2
 const REPATH_MS := 400  # at the end of a path, to nearly the same place
 const SWIPE_ARC_DEGREES := 100.0
 const BURST_COLOR := Color(0.55, 0.75, 0.15, 0.55)
@@ -69,14 +75,18 @@ var def: Dictionary:  # talk-style interface for DialogueDirector.host_bark (sub
 	get:
 		return _def
 
-# Replicated host -> clients.
+# Host -> clients, through EnemyNet (D-221; no synchronizer).
 var net_enemy := "":  # enemy ID (EnemyDB) this body currently is
 	set(value):
 		if value != net_enemy:
 			net_enemy = value
 			if is_node_ready() and value != "":
 				_apply_def(EnemyDB.get_enemy(value))
-var net_active := false
+var net_active := false:
+	set(value):
+		net_active = value
+		if value:
+			set_physics_process(true)
 var net_position := Vector3.ZERO
 var net_yaw := 0.0
 var net_attacking := false
@@ -97,6 +107,11 @@ var net_pose := 0:  # ZombieScare.Pose
 			if is_node_ready() and value == ZombieScare.Pose.RISE:
 				_get_up(float(ZombieScare.tuning.feign.rise_s))
 
+var runner := 1        # D-221: the peer whose PC runs this body (EnemyNet)
+var runner_since := 0  # host: ms
+var storm_speed := 1.0 # D-224: how much faster a radiation storm makes it (WeatherDead sets it on every PC)
+var strikes := 0       # host: steps of the runner's that were too far
+var net_id := -1       # EnemyNet
 var brain: ZombieBrain
 var _def: Dictionary
 var _clock: NetClock
@@ -144,17 +159,32 @@ static var _steps_in_window := 0
 var _last_hp := -1.0  # D-139 health last frame (blood on a drop)
 var _noted: Array = []     # D-214 the shot this hit came from: [point, direction, kind] ([] = unknown)
 var _fell := false         # lying: the ragdoll / death clip has been started
+static var _cost := {}
+static var _rivals := {}        # team -> bodies of other factions, looked up four times a second for everybody
+static var _rivals_at := -1000
+var _near_m := 0.0              # to the nearest player, from the last look round
+var _owed := 0.0                # s of ticks glided since it last thought
+var _glide_v := Vector3.ZERO
+var _glide_yaw := 0.0
+var _look_owed := 0.0
+var _look_every := 1
+var _look_check := randi() % 15
+var _grounded := true  # the map under it is loaded on the host (a friend far away: it comes in the background); until then it stands still
+var _net: EnemyNet
+var _slip := Vector3.ZERO   # D-221 where it is drawn minus where the packets say, faded out after a change of runner
+var _slip_new := false
+var _coast := 0.0
+var _claim_ms := 0          # host: the runner's last blow
 var _swung := false        # net_attacking last step, for the strikes
 var _was_at := Vector3.INF
 var _going := Vector3.ZERO # how it has been moving, as this peer sees it
 var _extra := {}           # what set_model was given (a swapped-in body needs the same)
 var _stagger_left := 0.0   # host: seconds of stagger left
 
-@onready var nav: NavigationAgent3D = $Nav
+var nav := NavWalk.new(self)  # D-227
 @onready var health: Health = $Health
 @onready var collider: CollisionShape3D = $Collider
 @onready var body: CharacterAnimator = $Body
-@onready var sync: MultiplayerSynchronizer = $Sync
 
 
 func _ready() -> void:
@@ -162,7 +192,12 @@ func _ready() -> void:
 	_combat = get_tree().get_first_node_in_group("combat_world")
 	_dialogue = get_tree().get_first_node_in_group("dialogue")
 	_gravity = ProjectSettings.get_setting("physics/3d/default_gravity")
-	sync.synchronized.connect(_on_snapshot)
+	if _cost.is_empty():
+		_cost = DataLoader.load_json("res://data/tuning/zombies.json").cost
+	nav.path_search_max_polygons = int(_cost.path_polygons)
+	_net = EnemyNet.of(get_tree())
+	if _net:
+		_net.register(self)
 	health.died.connect(_on_died)
 	health.downed.connect(_on_downed)
 	_apply_active(false)
@@ -233,6 +268,7 @@ func _wear(enemy_def: Dictionary, s: float, has_model: bool) -> void:
 		if team == &"zombies":  # D-139
 			_look = ZombieLook.dress(body)
 			ZombieLook.vary(_look, net_style, enemy_def.get("tint", []))
+			ZombieLook.glow(_look, float(enemy_def.get("glow", 0.0)))  # D-224 C
 		_apply_posture()  # D-214
 		if enemy_def.has("tint") and not zombie_look:  # D-212 zombies are dyed by ZombieLook, no film over the skin
 			var t: Array = enemy_def.tint
@@ -277,6 +313,10 @@ func activate(pos: Vector3, yaw := 0.0) -> void:
 	_barked_aggro = false
 	_burst_done = false
 	_life += 1
+	_near_m = 0.0
+	_owed = 0.0
+	_look_every = 1
+	_grounded = _net == null or _net.ground_here(pos)
 	health.down_once = false
 	net_pose = ZombieScare.Pose.NORMAL
 	net_style = randi() & 0x7fffffff
@@ -292,6 +332,9 @@ func activate(pos: Vector3, yaw := 0.0) -> void:
 	net_yaw = rotation.y
 	net_attacking = false
 	net_active = true
+	if _net:
+		_net.host_reset(self)
+	_claim_ms = 0
 	add_to_group("hittable")
 	if bool(_def.get("boss", false)):
 		add_to_group("bosses")
@@ -303,6 +346,8 @@ func activate(pos: Vector3, yaw := 0.0) -> void:
 func deactivate() -> void:
 	driver = null  # D-218 F
 	net_active = false
+	if _net:
+		_net.host_reset(self)
 	net_attacking = false
 	remove_from_group("hittable")
 	if is_in_group("bosses"):
@@ -312,6 +357,10 @@ func deactivate() -> void:
 
 func hear(pos: Vector3) -> void:
 	if not net_active or health.is_dead():
+		return
+	if runner != 1 and multiplayer.is_server():  # D-221: the PC that runs it listens for it
+		if brain.state < ZombieBrain.State.CHASE:
+			_net.host_hear(self, pos)
 		return
 	if brain.state == ZombieBrain.State.CHASE or brain.state == ZombieBrain.State.ATTACK:
 		return
@@ -340,6 +389,14 @@ func hit_capsule_at(tick: float) -> Vector4:
 	return s
 
 
+# D-221: where `shooter` saw it at `tick`. The player whose PC runs it sees it where that PC has it, the others where the host has it.
+func hit_capsule_for(shooter: Node, tick: float) -> Vector4:
+	if runner != 1 and shooter.peer_id == runner and not _snapshots.is_empty():
+		var s := _snapshots.sample(tick, 6.0)
+		return Vector4(s.x, s.y, s.z, _hit_height())
+	return hit_capsule_at(tick)
+
+
 # Standing height, or lower for a crawler / a body lying down.
 func _hit_height() -> float:
 	return _scare.height(_height, net_pose) if _scare else _height
@@ -352,17 +409,61 @@ func has_scare() -> bool:
 # --- per tick --------------------------------------------------------------------
 
 func _physics_process(delta: float) -> void:
-	if multiplayer.has_multiplayer_peer() and multiplayer.is_server():
-		if net_active and not health.is_dead() and not frozen:
-			_host_step(delta)
-	elif net_active and not _snapshots.is_empty():
-		var s := _snapshots.sample(Time.get_ticks_msec() / 1000.0 - NetClock.INTERP_DELAY)
-		global_position = Vector3(s.x, s.y, s.z)
-		rotation.y = s.w
-	_update_visuals(delta)
+	if not net_active and not _shown_active:
+		set_physics_process(false)  # in the pool; net_active wakes it
+		return
+	if net_active and multiplayer.has_multiplayer_peer():
+		var server := multiplayer.is_server()
+		var alive := not health.is_dead() and not frozen
+		if server and alive and _scare:
+			_scare.host_pose(self, delta)
+		if runner == (1 if server else multiplayer.get_unique_id()):
+			if alive and _grounded and not _glide(delta):
+				_run_step(delta + _owed)
+				_owed = 0.0
+		else:
+			_follow(delta)
+			if server and alive:
+				_host_watch()
+	_look_owed += delta
+	_look_check -= 1
+	if _look_check <= 0:
+		_look_check = 15
+		_grounded = _net == null or runner != 1 or not multiplayer.has_multiplayer_peer() or not multiplayer.is_server() or _net.ground_here(global_position)
+		_look_every = _look_rate()
+	if _look_every == 1 or net_active != _shown_active or (Engine.get_physics_frames() + net_id) % _look_every == 0:
+		_update_visuals(_look_owed)
+		_look_owed = 0.0
 
 
-func _host_step(delta: float) -> void:
+# Ticks between two workings-out of its look, by where the camera is.
+func _look_rate() -> int:
+	var cam := get_viewport().get_camera_3d()
+	if cam == null or net_attacking:
+		return 1
+	var to := global_position - cam.global_position
+	var d := to.length()
+	if d > float(_cost.look_far_m) or (d > float(_cost.look_behind_m) and -cam.global_basis.z.dot(to) < 0.0):
+		return 4
+	return 2 if d > float(_cost.look_half_m) else 1
+
+
+# A tick in which it does not think: on it goes as it was going. False = this is a tick to think in.
+func _glide(delta: float) -> bool:
+	if _near_m < float(_cost.think_half_m) or driver != null or brain.state == ZombieBrain.State.ATTACK or _stagger_left > 0.0 \
+			or net_pose != ZombieScare.Pose.NORMAL or not is_on_floor():
+		return false
+	if (Engine.get_physics_frames() + net_id) % (4 if _near_m > float(_cost.think_far_m) else 2) == 0:
+		return false
+	_owed += delta
+	global_position += _glide_v * delta
+	rotation.y = rotate_toward(rotation.y, _glide_yaw, float(_def.turn_speed) * delta)
+	_host_record()
+	return true
+
+
+# This PC runs this body: see, think, move, swing. (The host in solo and near him, a guest near himself - D-221.)
+func _run_step(delta: float) -> void:
 	if driver != null and driver.host_drive(delta):  # D-218 F
 		_host_record()
 		return
@@ -386,7 +487,7 @@ func _host_step(delta: float) -> void:
 		_barked_aggro = true
 		_bark("aggro")
 
-	var mult := _scare.host_step(self, delta, target_ok, target_dist) if _scare else 1.0
+	var mult := _scare.run_step(self, delta, target_ok, target_dist) if _scare else 1.0
 	var busy := _scare != null and _scare.busy(net_pose)
 	_face_dir = Vector3.ZERO
 	if mult == 0.0 and net_pose == ZombieScare.Pose.NORMAL:
@@ -420,20 +521,26 @@ func _host_step(delta: float) -> void:
 			speed = 0.0
 
 	if brain.attack_landed and not busy:
-		if _def.has("burst"):
+		var what := "burst" if _def.has("burst") else "shot" if _def.has("ranged") and target_dist > float(_def.attack_reach) else "swipe"
+		if not multiplayer.is_server():  # D-221: the host decides
+			if what != "swipe" or _swipe_reaches():
+				_net.claim(self, what, _target)
+		elif what == "burst":
 			_burst()
 			return
-		if _def.has("ranged") and target_dist > float(_def.attack_reach):
+		elif what == "shot":
 			_resolve_shot()
-		else:
-			_resolve_swipe()
-	_move(delta, speed)
+		elif _swipe_reaches():
+			_swipe_lands()
+	_move(delta, speed * storm_speed)
 
 	_host_record()
 	net_attacking = brain.state == ZombieBrain.State.ATTACK
 
 
 func _host_record() -> void:
+	if not multiplayer.is_server():
+		return
 	_history.record(_clock.tick, global_position, _hit_height())
 	net_position = global_position
 	net_yaw = rotation.y
@@ -455,17 +562,23 @@ func _perceive() -> void:
 	var best: Node = null
 	var best_dist := float(_def.sight_range)
 	var space := get_world_3d().direct_space_state
-	for group: StringName in [&"players", &"hittable"]:
-		for p in get_tree().get_nodes_in_group(group):
-			if p == self or p.health.is_dead():
+	_near_m = INF
+	for others: Array in [get_tree().get_nodes_in_group(&"players"), _others()]:
+		for p: Variant in others:
+			if not is_instance_valid(p):
 				continue
-			if group == &"hittable" and not ("net_enemy" in p and p.team != team):
-				continue  # players were checked above; other enemy bodies only when they're another faction
-			if group == &"players" and _safe and _safe.contains(p.global_position):
-				continue  # nobody gets chased into a safe zone
 			var to: Vector3 = p.global_position - global_position
 			to.y = 0.0
 			var d := to.length()
+			_near_m = minf(_near_m, d)
+			if p.health.is_dead() or ("net_active" in p and not p.net_active):
+				continue
+			if _def.has("duel") and not FightRing.sees(p):  # D-227 a fighter in the ring: only his challenger, only between the bells
+				continue
+			if not "net_enemy" in p and _safe and _safe.contains(p.global_position):
+				continue  # nobody gets chased into a safe zone
+			if _def.has("manners") and _is_polite(p):  # D-227 a guest of the country club
+				continue
 			if d > best_dist:
 				continue
 			if d > close and forward.angle_to(to) > half_fov:
@@ -482,18 +595,79 @@ func _perceive() -> void:
 		_last_seen = best.global_position
 
 
-func _resolve_swipe() -> void:
+func _is_polite(p: Node) -> bool:
+	var m := get_tree().get_first_node_in_group("club_manners")
+	return m != null and m.polite(p)
+
+
+# The awake bodies of other factions (raiders for a zombie). One look round for all of them, four times a second.
+func _others() -> Array:
+	var now := Engine.get_physics_frames()
+	if now - _rivals_at >= 15 or now < _rivals_at:
+		_rivals_at = now
+		_rivals.clear()
+		var by_team := {}
+		for z: Node in get_tree().get_nodes_in_group(&"hittable"):
+			if "net_enemy" in z:
+				if not by_team.has(z.team):
+					by_team[z.team] = []
+				(by_team[z.team] as Array).append(z)
+		for t: StringName in by_team:
+			var out := []
+			for o: StringName in by_team:
+				if o != t:
+					out.append_array(by_team[o])
+			_rivals[t] = out
+	return _rivals.get(team, [])
+
+
+func _swipe_reaches() -> bool:
 	if not is_instance_valid(_target) or _target.health.is_dead():
+		return false
+	return CombatRules.melee_hits_capsule(global_position + Vector3.UP * EYE_HEIGHT, -global_basis.z, float(_def.attack_reach), SWIPE_ARC_DEGREES,
+		_target.global_position, _target.hit_radius, HEIGHT)
+
+
+# Host.
+func _swipe_lands() -> void:
+	_target.health.apply_damage(float(_def.attack_damage), peer_id)
+	if _target.has_method("host_shove") and float(_def.attack_damage) > 0.0:  # D-140
+		var a: Dictionary = body_tuning().attack
+		var away: Vector3 = _target.global_position - global_position
+		away.y = 0.0
+		_target.host_shove(away.normalized() * float(a.push_mps) * size, float(a.shake) * size)
+
+
+# Host, D-221: the PC that runs this body says it has done `what` to `target`. Only what is possible from where the host has both counts.
+func host_claim(what: String, target: Node) -> void:
+	if net_pose != ZombieScare.Pose.NORMAL or frozen:
 		return
-	var eye := global_position + Vector3.UP * EYE_HEIGHT
-	if CombatRules.melee_hits_capsule(eye, -global_basis.z, float(_def.attack_reach), SWIPE_ARC_DEGREES,
-			_target.global_position, _target.hit_radius, HEIGHT):
-		_target.health.apply_damage(float(_def.attack_damage), peer_id)
-		if _target.has_method("host_shove") and float(_def.attack_damage) > 0.0:  # D-140
-			var a: Dictionary = body_tuning().attack
-			var away: Vector3 = _target.global_position - global_position
-			away.y = 0.0
-			_target.host_shove(away.normalized() * float(a.push_mps) * size, float(a.shake) * size)
+	if what == "scream":
+		if _scare and bool(_scare.roles.get("screamer", false)) and _scare.host_may_scream():
+			_target = target
+			host_scream()
+		return
+	if not is_instance_valid(target) or target.health.is_dead() or target == self or target.team == team:
+		return
+	var off: Vector3 = target.global_position - global_position
+	var metres := Vector2(off.x, off.z).length()
+	var since := (Time.get_ticks_msec() - _claim_ms) / 1000.0
+	var t: Dictionary = NetClock.load_tuning().runner
+	if absf(off.y) > 2.5 + metres and what != "shot":
+		return
+	_target = target
+	match what:
+		"burst":
+			if _def.has("burst") and metres <= float(_def.attack_range) + 2.0 + float(t.swipe_slack_m):
+				_burst()
+		"shot":
+			if _def.has("ranged") and metres <= float(_def.attack_range) * 1.2 + 3.0 and EnemyNetRules.swipe_ok(_def, 0.0, 0.0, since, brain.cooldown_mult, t):
+				_claim_ms = Time.get_ticks_msec()
+				_resolve_shot()
+		"swipe":
+			if EnemyNetRules.swipe_ok(_def, metres, target.hit_radius, since, brain.cooldown_mult, t):
+				_claim_ms = Time.get_ticks_msec()
+				_swipe_lands()
 
 
 # Ranged enemies: one hitscan shot at the target's chest with some spread, through CombatWorld (tracer, noise,
@@ -511,7 +685,7 @@ func _resolve_shot() -> void:
 
 # Host: a boss line as a subtitle for players nearby (lines: DialogueDB barks "<bark_prefix><context>").
 func _bark(context: String) -> void:
-	if not _def.has("bark_prefix") or _dialogue == null:
+	if not _def.has("bark_prefix") or _dialogue == null or not multiplayer.is_server():
 		return
 	var lines := DialogueDB.barks(str(_def.bark_prefix) + context)
 	if not lines.is_empty():
@@ -539,8 +713,12 @@ func _move(delta: float, speed: float) -> void:
 	velocity.z = horizontal.z
 	velocity.y = 0.0 if is_on_floor() else velocity.y - _gravity * delta
 	move_and_slide()
+	_glide_v = get_real_velocity().limit_length(speed * 1.5 + 0.01) if is_on_floor() else Vector3.ZERO
 	if face.length_squared() > 0.0001:
-		rotation.y = rotate_toward(rotation.y, atan2(-face.x, -face.z), float(_def.turn_speed) * delta)
+		_glide_yaw = atan2(-face.x, -face.z)
+		rotation.y = rotate_toward(rotation.y, _glide_yaw, float(_def.turn_speed) * minf(delta, 1.0 / 60.0))
+	else:
+		_glide_yaw = rotation.y
 
 
 # D-214 host: works up to its speed and comes down from it, holds back while it is still turning round, and moves with its
@@ -605,7 +783,7 @@ func _burst() -> void:
 			var dmg := ZombieTypeRules.burst_damage(b, (t.global_position + Vector3.UP * 0.9).distance_to(centre))
 			if dmg > 0.0:
 				t.health.apply_damage(dmg, peer_id)
-	_fx_burst.rpc(centre, float(b.radius_m))
+	NetState.near_rpc(self, &"_fx_burst", [centre, float(b.radius_m)], centre)
 	if not health.is_dead():
 		health.apply_damage(health.current, peer_id)
 
@@ -641,7 +819,7 @@ func _fx_burst(at: Vector3, radius: float) -> void:
 
 # Host: the spotting scream - everyone near sees and hears it, and zombies within call_radius_m come running.
 func host_scream() -> void:
-	_fx_scream.rpc(global_position + Vector3.UP * _hit_height() * 0.85)
+	NetState.near_rpc(self, &"_fx_scream", [global_position + Vector3.UP * _hit_height() * 0.85], global_position)
 	var to: Vector3 = _target.global_position if is_instance_valid(_target) else global_position
 	var r := float(ZombieScare.tuning.scream.call_radius_m)
 	for n in get_tree().get_nodes_in_group("hittable"):
@@ -668,6 +846,8 @@ func _on_downed() -> void:
 func _on_died(_attacker_peer: int) -> void:
 	net_attacking = false
 	if multiplayer.is_server():
+		if _net:
+			_net.host_died(self)
 		if _def.has("burst") and not _burst_done:
 			_burst.call_deferred()
 		_bark("death")
@@ -681,20 +861,174 @@ func _corpse_gone(life: int) -> void:
 
 # --- visuals (all peers) -----------------------------------------------------------
 
-func _on_snapshot() -> void:
+# --- run by another PC (D-221, EnemyNet) -------------------------------------------------------------------------------
+
+func life() -> int:
+	return _life
+
+
+func lurking() -> bool:
+	return _scare != null and _scare.lurking
+
+
+# From now on `peer` runs it. What is drawn goes on from where it stands (_slip), with no jump on any screen.
+func set_runner(peer: int) -> void:
+	if runner == peer:
+		return
+	runner = peer
+	runner_since = Time.get_ticks_msec()
+	strikes = 0
+	_snapshots.clear()
+	_slip_new = true
+	_coast = 0.0
+
+
+# Host: what the next PC needs to go on with it.
+func hand_over() -> Array:
+	var hunting := brain.state >= ZombieBrain.State.CHASE
+	var seen := _last_seen
+	if runner != 1 and hunting:  # its runner knew better; the nearest player will do
+		var best := INF
+		for p: Node3D in get_tree().get_nodes_in_group("players"):
+			var d := p.global_position.distance_to(global_position)
+			if d < best and not p.health.is_dead():
+				best = d
+				seen = p.global_position
+	return [int(ZombieBrain.State.CHASE) if hunting else int(brain.state), maxf(brain.cooldown(), _claim_cooldown()), _home, lurking(),
+		_scare.lurk_face if _scare else Vector3.ZERO, seen, _enraged, nav.target_position if runner == 1 else _home]
+
+
+func _claim_cooldown() -> float:
+	return maxf(float(_def.attack_cooldown) * brain.cooldown_mult - (Time.get_ticks_msec() - _claim_ms) / 1000.0, 0.0) if _claim_ms > 0 else 0.0
+
+
+# This PC runs it from now on.
+func take_over(st: Array) -> void:
+	brain.resume(int(st[0]), float(st[1]))
+	_home = st[2]
+	if _scare:
+		_scare.take_over(bool(st[3]), st[4])
+	_last_seen = st[5]
+	_enraged = bool(st[6])
+	if _enraged:
+		brain.cooldown_mult = float((_def.get("enrage", {}) as Dictionary).get("cooldown_mult", 1.0))
+	net_attacking = false
+	_target = null
+	_sees_target = false
+	_heard = false
+	_perceive_timer = 0.0
+	_wander_wait = randf() * float(_def.wander_pause)
+	_go = Vector2(velocity.x, velocity.z).length()
+	_set_destination(_last_seen if brain.state == ZombieBrain.State.CHASE else st[7], true)
+
+
+# Drawn where the PC that runs it had it at the moment this PC is showing. Until its first packet it walks on as it was going.
+func _follow(delta: float) -> void:
+	if _snapshots.is_empty() or _net == null:
+		_coast += delta
+		if _coast < 0.35:
+			global_position += Vector3(velocity.x, 0.0, velocity.z) * delta
+		return
+	var s := _snapshots.sample(_net.view_of(runner), _net.ahead_ticks())
+	var at := Vector3(s.x, s.y, s.z)
+	if _slip_new:
+		_slip_new = false
+		_slip = global_position - at
+		if _slip.length() > 4.0:
+			_slip = Vector3.ZERO
+	_slip *= exp(-delta * 6.0)
+	at += _slip
+	if delta > 0.0:
+		velocity = (at - global_position).limit_length(12.0 * delta) / delta
+	global_position = at
+	rotation.y = s.w
+	if multiplayer.is_server():
+		_host_record()
+
+
+# Host: a step of the runner's. False = it cannot have walked that far.
+func host_state(tick: float, at: Vector3, yaw: float, state: int, attacking: bool, lurks: bool) -> bool:
+	var top := float(_def.chase_speed) * maxf(float((_def.get("enrage", {}) as Dictionary).get("speed_mult", 1.0)), 1.0) \
+		* (float(ZombieScare.tuning.scream.sprint_mult) if _scare else 1.0) * 1.25 * WeatherDead.top_speed()
+	var from := _snapshots.newest_pos() if not _snapshots.is_empty() else global_position
+	var seconds := (tick - _snapshots.newest_time()) / Engine.physics_ticks_per_second if not _snapshots.is_empty() else 1.0
+	if seconds <= 0.0:
+		return true  # an old packet
+	if not EnemyNetRules.step_ok(from, at, seconds, top, NetClock.load_tuning().runner):
+		strikes += 1
+		return false
+	_snapshots.push(tick, at, yaw)
+	brain.state = state
+	net_attacking = attacking
+	if _scare:
+		_scare.lurking = lurks
+	return true
+
+
+# Host: what a body run elsewhere still says here.
+func _host_watch() -> void:
+	var enrage: Dictionary = _def.get("enrage", {})
+	if not _enraged and not enrage.is_empty() and health.current <= health.max_health * float(enrage.get("below", 0.0)):
+		_enraged = true
+		brain.cooldown_mult = float(enrage.get("cooldown_mult", 1.0))
+		_bark("enrage")
+	if not _barked_aggro and brain.state == ZombieBrain.State.CHASE:
+		_barked_aggro = true
+		_bark("aggro")
+
+
+# Guest: it is near enough to know about: [ENTER, id, life, enemy, style, pose, place, yaw, health].
+func client_enter(e: Array) -> void:
 	if net_active:
-		_snapshots.push(Time.get_ticks_msec() / 1000.0, net_position, net_yaw)
+		client_leave()
+	net_enemy = str(e[3])
+	net_style = int(e[4])
+	net_pose = int(e[5])
+	_life = int(e[2])
+	net_position = e[6]
+	net_yaw = float(e[7])
+	health.current = float(e[8])
+	brain.reset()
+	_enraged = false
+	_barked_aggro = false
+	net_attacking = false
+	runner = 1
+	velocity = Vector3.ZERO
+	_snapshots.clear()
+	_slip = Vector3.ZERO
+	_slip_new = false
+	net_active = true
+	add_to_group("hittable")
+
+
+# Guest: gone, or too far away to matter.
+func client_leave() -> void:
+	net_active = false
+	net_attacking = false
+	runner = 1
+	if is_in_group("hittable"):
+		remove_from_group("hittable")
+	if _shown_active:
+		_apply_active(false)
+
+
+# Guest: a packet's word on it.
+func on_state(tick: float, at: Vector3, yaw: float) -> void:
+	net_position = at
+	net_yaw = yaw
+	_snapshots.push(tick, at, yaw)
 
 
 func _update_visuals(delta: float) -> void:
 	if net_active != _shown_active:
 		if net_active and not multiplayer.is_server():
-			_snapshots.clear()
 			global_position = net_position
 			rotation.y = net_yaw
 		_apply_active(net_active)
 		if net_active:  # D-139 a fresh body: no blood yet
 			_fresh()
+			if not multiplayer.is_server():
+				_last_hp = health.current  # D-221 it may have been hurt before this PC knew it
 	if net_active:
 		var down := health.is_dead() or net_pose == ZombieScare.Pose.DOWN
 		if _fell and not down:  # a client that never saw it put back in the pool in between (D-214)
@@ -799,7 +1133,7 @@ func _footfall(sd: Dictionary) -> void:
 	if _steps_in_window >= int(float(sd.max_steps_per_s) * 0.25):
 		return
 	_steps_in_window += 1
-	Sfx.play_at("zombie_step", global_position, pow(1.0 / size, float(sd.step_pitch_exp)), (size - 1.0) * float(sd.step_db_per_size))
+	Sfx.play_at("zombie_step", global_position, pow(1.0 / size, float(sd.step_pitch_exp)), (size - 1.0) * float(sd.step_db_per_size) + WeatherDirector.step_db)
 
 
 # --- the fight, all peers (D-214) ------------------------------------------------------------------------------------
@@ -823,7 +1157,7 @@ func _hit_react(frac: float) -> void:
 		body.fight.hit(at, dir, frac, str(_noted[2]) if not _noted.is_empty() else "other", size)
 		if big and not net_attacking and not (_scare and _scare.is_crawler()):
 			body.stagger(float(ht.clip_s), float(ht.clip_from_s))
-	if multiplayer.is_server() and big:
+	if big and runner == multiplayer.get_unique_id():
 		_stagger_left = maxf(_stagger_left, minf(frac * float(ht.stagger_s_per_frac), float(ht.stagger_max_s)) / size)
 
 

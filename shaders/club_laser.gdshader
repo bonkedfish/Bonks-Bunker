@@ -7,7 +7,7 @@ void vertex() {
 	vec3 a = (MODELVIEW_MATRIX * vec4(0.0, 0.0, 0.0, 1.0)).xyz;
 	vec3 b = (MODELVIEW_MATRIX * vec4(0.0, 0.0, -1.0, 1.0)).xyz;
 	vec3 p = mix(a, b, -VERTEX.z);
-	vec3 side = normalize(cross(b - a, p));
+	vec3 side = normalize(cross(b - a, p) + vec3(1e-6, 0.0, 0.0));
 	VERTEX = p + side * VERTEX.x * max(0.006, -p.z * 0.0012);
 	NORMAL = vec3(0.0, 0.0, 1.0);
 	tint = COLOR.rgb;

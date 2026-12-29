@@ -1,7 +1,7 @@
 # cloth_prints - what is printed, woven or sewn on a garment (D-216): plaid, stripes, flowers, tie-dye, patchwork, sequins,
 # trims along the edges, reflective bands, buttons. Painted flat in the garment's own layout (metres), shaded by the
 # folds of the original picture. Called by cast_textures.garment through build_people. Keys of "dye":
-#   print {kind, size [m], colors [[r, g, b] 0..1, ...], ...}, trim {color, width_m, above [m from the neck joint]}, bands [{y or x: [from, to] m from the neck
+#   print {kind, size [m], colors [[r, g, b] 0..1, ...], ...}, trim {color, width_m, above / below [m from the neck joint]}, bands [{y or x: [from, to] m from the neck
 #   joint / the middle, color, front (only there)}], buttons {y: [from, to], n, color, x, r}
 # Depends on: numpy, scipy, cast_textures (cloud, step).
 import numpy as np
@@ -60,6 +60,13 @@ def pattern(s, a, b, p, neck):
             if len(c) > 3:
                 out = mix(c[3], 0.6 * band(f, 0.28, 0.025))
         out = out * tw[:, None]
+    elif kind == "argyle":   # D-227 rhombs of two colours on the cloth, a thin line across them the other way
+        d = np.abs(fu - 0.5) * 2 + np.abs(((v * 0.62) % 1) - 0.5) * 2
+        turn = (np.floor(u) + np.floor(v * 0.62)).astype(int) % 2
+        out = np.where((d < 1.0)[:, None], np.where((turn == 0)[:, None], c[1], c[2]), out)
+        q, r = (u + v * 0.62) % 1, (u - v * 0.62) % 1
+        out = mix(c[3], 0.85 * ((np.abs(q - 0.5) < 0.022) | (np.abs(r - 0.5) < 0.022)).astype(np.float32))
+        out = out * (0.86 + 0.14 * (((a + b * 0.5) / 0.004) % 1 > 0.4))[:, None]   # knitted
     elif kind == "stripes":   # "along": "b" = the layout's other direction; "level": rings round the body by height
         f = {"a": fu, "b": fv}.get(s.get("along", "a"), None)
         if f is None:
@@ -171,6 +178,8 @@ def rework(dye, uv, pos, n, rim, neck):
             k = np.clip((float(t["width_m"]) - d) / 0.002, 0, 1)
             if "above" in t:   # shared by bodies of different length: no trim at the hem
                 k = k * (q[:, 1] > neck + t["above"])
+            if "below" in t:   # D-227 only the sleeves: round a small collar it smears
+                k = k * (q[:, 1] < neck + t["below"])
             c = put(k, t["color"])
         if "buttons" in dye:
             t = dye["buttons"]

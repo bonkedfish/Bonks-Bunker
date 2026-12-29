@@ -52,6 +52,8 @@
 		]
 	],
 	"night_note": "D-110: at night the per-cell cap is multiplied by night_cell_cap_mult and each type's weight by night_weight_mult, both faded in with how far into night it is. pool_size is still the hard ceiling on how many zombies can be awake at once anywhere.",
+	"cost_note": "D-221: what an awake enemy may cost. think_half_m / think_far_m: nobody nearer than that and it thinks and collides every 2nd / 4th tick, gliding in between. look_half_m / look_far_m: its walk is worked out every 2nd / 4th tick beyond this distance from the camera, look_behind_m: 4th beyond this behind it. path_polygons: how much of the navmesh one path may search.",
+	"cost": {"think_half_m": 5.0, "think_far_m": 30.0, "look_half_m": 14.0, "look_far_m": 60.0, "look_behind_m": 10.0, "path_polygons": 1500.0},
 	"retired_note": "session 12-11: the pre-Mixamo (Quaternius) zombie models. Zombie.pick_model swaps any of them in a zombie-team definition for the Mixamo model here, on every spawn path; tests/zombie_model_audit fails if one is ever drawn.",
 	"retired_models": {
 		"zombie_arm": "dead_nurse",

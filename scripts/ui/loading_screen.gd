@@ -1,6 +1,6 @@
 # LoadingScreen — D-195 a Fallout 4 style loading screen: black, one model from the prop catalog turning slowly under
 # a soft key light (its own little 3D world in a SubViewport), colour muted, a tip at the bottom, a spinner bottom
-# right. The mouse turns (drag) and zooms (wheel) the model. show_until(done) keeps it up at least min_s and until
+# right, a thin bar with what is being loaded (D-221); on a first start it says that shaders are being made. The mouse turns (drag) and zooms (wheel) the model. show_until(done) keeps it up at least min_s and until
 # done() is true (or max_s), then fades out and frees itself. Tuning + models + tips: data/art/loading_screen.json.
 # Depends on: DataLoader, PropFit (catalog).
 class_name LoadingScreen
@@ -33,6 +33,12 @@ var _base_dist := 1.0
 var _drag := false
 var _t := 0.0
 var _bounds_root: Node = null
+var fading := false
+var _done := Callable()
+var progress := Callable()  # D-221 -> [0..1, what is being loaded]; a thin bar and a line under the tip
+var _bar := ColorRect.new()
+var _what := Label.new()
+var _shown := 0.0
 
 
 func _ready() -> void:
@@ -99,17 +105,40 @@ func _ready() -> void:
 	_spin.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_spin.draw.connect(_draw_spinner)
 	_root.add_child(_spin)
+	_what.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM)
+	_what.offset_left = -300
+	_what.offset_right = 300
+	_what.offset_top = -44
+	_what.offset_bottom = -22
+	_what.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_what.add_theme_font_size_override("font_size", 14)
+	_what.add_theme_color_override("font_color", Color(0.86, 0.9, 0.82, 0.7))
+	_root.add_child(_what)
+	_bar.color = Color(0.86, 0.9, 0.82, 0.8)
+	_bar.set_anchors_preset(Control.PRESET_BOTTOM_LEFT)
+	_bar.anchor_left = 0.5
+	_bar.anchor_right = 0.5
+	_bar.offset_top = -48
+	_bar.offset_bottom = -46
+	_bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_root.add_child(_bar)
 	_root.gui_input.connect(_on_input)
 
 
 # Keeps the screen up until done() is true (at least min_s, at most max_s), then fades out and frees itself.
+# Called again before that: it stays up for the new reason instead (D-221: Play pressed while the first start is still at it).
 func show_until(done: Callable) -> void:
+	var running := _done.is_valid()
+	_done = done
+	if running:
+		return
 	var t0 := Time.get_ticks_msec()
 	while is_inside_tree():
 		var s := (Time.get_ticks_msec() - t0) / 1000.0
-		if s >= float(_cfg.get("max_s", 25.0)) or (s >= float(_cfg.get("min_s", 3.0)) and done.call()):
+		if s >= float(_cfg.get("max_s", 25.0)) or (s >= float(_cfg.get("min_s", 3.0)) and _done.call()):
 			break
 		await get_tree().process_frame
+	fading = true
 	var tw := create_tween()
 	tw.tween_property(_root, "modulate:a", 0.0, float(_cfg.get("fade_s", 0.6)))
 	await tw.finished
@@ -182,6 +211,16 @@ func _process(delta: float) -> void:
 	_cam.position = Vector3(0, -sin(_pitch), cos(_pitch)) * _dist
 	_cam.look_at(Vector3.ZERO)
 	_spin.queue_redraw()
+	if progress.is_valid():
+		var p: Array = progress.call()
+		_shown = maxf(_shown, lerpf(_shown, float(p[0]), minf(1.0, delta * 6.0)))  # never backwards
+		_bar.offset_left = -560.0
+		_bar.offset_right = -560.0 + 1120.0 * _shown
+		_what.text = str(p[1])
+	if FirstStart.needed():
+		_tip.text = FirstStart.TEXT
+		if not FirstStart.calm():
+			_what.text = "Preparing shaders: %d so far" % FirstStart.compiled()
 
 
 func _on_input(e: InputEvent) -> void:

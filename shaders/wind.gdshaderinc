@@ -30,5 +30,5 @@ vec3 wind_offset(vec3 root, vec3 world, float bend, float amount, float flutter,
 }
 
 vec3 wind_local(mat4 model, vec3 world_offset) {
-	return transpose(mat3(model)) * world_offset / dot(model[0].xyz, model[0].xyz);
+	return transpose(mat3(model)) * world_offset / max(dot(model[0].xyz, model[0].xyz), 1e-8);  // D-221 an unused instance has scale 0
 }

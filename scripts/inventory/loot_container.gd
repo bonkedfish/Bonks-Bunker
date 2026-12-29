@@ -2,8 +2,9 @@
 # The host rolls its loot table the first time anyone opens it and keeps the remaining `contents`
 # (keyed by `container_id`, which is what saves will store). Players open it (E while looking at it),
 # take one stack or everything (D-156: bottle caps go straight to the player who opens it); the host validates range/alive/availability and pushes the updated
-# contents to everyone who has it open. `net_remaining` replicates so prompts can show "(empty)".
-# `streamed` (D-056): a loot spot inside a generated map cell — no Sync child, no mesh, comes and goes with the cell;
+# contents to everyone who has it open. `net_remaining` goes to every peer when it changes and to whoever joins, so prompts can show "(empty)"
+# (D-221: by RPC; a synchronizer per container was one reliable packet each in the frame somebody joined).
+# `streamed` (D-056): a loot spot inside a generated map cell — net_remaining stays on the host, no mesh, comes and goes with the cell;
 # on the host it reads its saved contents from SaveDirector.world when it loads and writes them back when it unloads.
 # Group "loot_containers". Depends on: LootDB, LootRules, CarryRules (interact range), LootUI (group "loot_ui"),
 # SaveFormat + SaveDirector (group "save_director", streamed spots only), ContainerMesh + Sfx (session 12-11 look:
@@ -32,6 +33,13 @@ var _shown_open := false  # this peer's view, so the opener's own call and the h
 
 func _ready() -> void:
 	add_to_group("loot_containers")
+	var old_sync := get_node_or_null("Sync")  # landmarks built before D-221 carry one
+	if old_sync:
+		old_sync.queue_free()
+	if not streamed:
+		NetState.on_join(self, func(peer: int) -> void:
+			if net_remaining >= 0:
+				_set_remaining.rpc_id(peer, net_remaining), true)
 	_range = CarryRules.load_tuning().get("interact_range", 2.5)
 	var mesh := get_node_or_null("Mesh") as MeshInstance3D
 	if mesh:
@@ -50,7 +58,7 @@ func _ready() -> void:
 # wear from its id - built a physics frame in, once the walls round it are in the world. Presentation only.
 func _dress(mesh: MeshInstance3D) -> void:
 	await get_tree().physics_frame
-	if not is_inside_tree():
+	if not is_inside_tree() or not is_instance_valid(mesh):
 		return
 	var d := ContainerMesh.data()
 	var k := kind if kind != "" else ContainerMesh.kind_for(display_name)
@@ -80,6 +88,18 @@ func _dress(mesh: MeshInstance3D) -> void:
 		piv.add_child(mi)
 		_look(mi, vals)
 		_parts.append([piv, p])
+
+
+# D-224: containers in the open houses belong to the map cell and get their look only while somebody is near (HouseRooms).
+func dress(mesh: MeshInstance3D) -> void:
+	_dress(mesh)
+
+
+func undress() -> void:
+	if _tween:
+		_tween.kill()
+	_parts.clear()
+	_shown_open = false
 
 
 func _look(mi: MeshInstance3D, vals: Dictionary) -> void:
@@ -239,6 +259,13 @@ func _update_remaining() -> void:
 	for id: String in contents:
 		total += int(contents[id])
 	net_remaining = total
+	if not streamed and is_inside_tree() and _is_host() and not multiplayer.get_peers().is_empty():
+		_set_remaining.rpc(net_remaining)
+
+
+@rpc("authority", "call_remote", "reliable")
+func _set_remaining(n: int) -> void:
+	net_remaining = n
 
 
 func _sender() -> int:

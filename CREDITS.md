@@ -20,7 +20,7 @@
   assets/audio/zombie_groan, zombie_breath, zombie_scream, zombie_attack, heartbeat
 - Characters + animations: Quaternius Universal Base Characters [Standard] and Universal Animation Library [Standard], CC0 1.0 (https://quaternius.itch.io) — assets/characters/ubc/, assets/characters/ual/ (D-058)
 - Kenwood Elementary and Centennial pool layouts traced from Esri World Imagery as a reference only (no imagery is shipped)
-- Vehicles (D-116), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), from Sketchfab, textures reduced to 2K and
+- Vehicles (D-116), only in releases up to beta2.0 (replaced by our own cars in D-225), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), from Sketchfab, textures reduced to 2K and
   re-oriented / scaled for the game — assets/models/vehicles/:
   "Abandoned Generic Sedan 1 - Game Ready", "Abandoned Generic Sedan 2 - Game Ready", "Crashed Abandoned Car - Game Ready",
   "Rusty Abandoned Truck with Interior - Game Ready" and "Crashed Abandoned Truck - Game Ready" by Rashad Ibrahimli
@@ -74,7 +74,8 @@
 - assets/yanney/flower_atlas.png: our own, modelled and rendered by tools/yanney/build_flower_atlas.py.
 
 ## Futsal (D-198)
-- Futsal sounds (kick, pass, touch, post, net, whistle) synthesized for this game by tools/audio/build_futsal_sounds.py.
+- Futsal sounds (kick, pass, touch, post, net, whistle) synthesized for this game by tools/audio/build_futsal_sounds.py; boards, cage, body, slide, call and crowd by build_futsal_sounds2.py (D-226).
+- Futsal kits (D-226) made from our MakeHuman bodies (CC0) by tools/characters/build_futsal_kit.gd and paint_futsal_kit.py.
 - Soccer animations from Adobe Mixamo (assets/characters/mixamo/animations/futsal/, not redistributed; they ship only
   inside the export, like the other Mixamo files).
 
@@ -132,3 +133,13 @@
 ## Dorn, his railgun and relays (D-219)
 - Railgun "Q.E.D.", relay, their textures and all sounds: made for this game by its own scripts (tools/weapons/rail_kit.py, build_railgun.py, build_relay.py,
   tools/audio/build_railgun_sounds.py). Dorn's body, skin and base clothes: MakeHuman and the community items credited for the event people; his hair is our own.
+
+## Motorcycles (D-223)
+All seven motorcycles (models, badges, plates, clocks, tyre treads) and all their sounds are made by this project's own scripts (tools/vehicles, tools/audio/build_bike_sounds.py). No downloads, no recordings, no real makes.
+All abandoned cars since D-225 (models, lettering, plates, clocks) are made by this project's own scripts (tools/vehicles/cars). No downloads, no real makes; the firms on the vans are invented. The D-116 Sketchfab vehicles above are no longer used once the map cells have been reskinned.
+
+## Bomb crater (D-224)
+Ground, trucks, bomber, camp, crystals and all its sounds (Geiger clicks, bubbling, eruptions, wave, boulder, the boss's roar) are made by this project's own scripts (tools/landmarks/crater, tools/audio/build_crater_sounds.py). No downloads. The boss wears the game's Warrok body (Adobe Mixamo, not redistributed).
+
+## Hotels (D-226)
+All shapes, wallpapers, carpets, stone, signs and pictures of the hotels are made by this project's own scripts (tools/places/build_hotel_textures.py, build_hotel_prints.py), CC0. Lettering: Oswald and the other fonts credited above. No logos, no photographs.

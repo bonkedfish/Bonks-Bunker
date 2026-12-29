@@ -44,7 +44,8 @@ void fragment() {
 		float crack = smoothstep(0.52, 0.6, n) * smoothstep(1.0, 0.55, d);
 		c = vec3(1.0, 0.24, 0.03) * (glow * 0.45 * heat + crack * (0.55 * heat));
 		// the warning: an ember ring that closes in while the varnish starts to smoke
-		float ring = exp(-pow((d - mix(0.98, 0.35, warn)) * 9.0, 2.0));
+		float off = (d - mix(0.98, 0.35, warn)) * 9.0;
+		float ring = exp(-off * off);  // D-221 not pow(): off can be negative
 		c += vec3(1.0, 0.33, 0.05) * warn * (ring * 0.8 + crack * 0.5 + glow * 0.15);
 	}
 	ALBEDO = c;

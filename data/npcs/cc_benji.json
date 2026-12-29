@@ -1,0 +1,15 @@
+{
+	"note": "D-227 runs Distance Learning, which is now a radio. Hears the detention bell of the high school. Placed by data/quests/quest_sites.json.",
+	"display_name": "Benji Roth",
+	"dialogue_tree": "cc_benji_talk",
+	"bark_prefix": "cc_benji_",
+	"model": "cc_benji",
+	"talk_range": 3.5,
+	"subtitle_range": 18.0,
+	"greet_range": 7.0,
+	"face_range": 7.0,
+	"turn_speed": 3.0,
+	"bark_cooldown": 6.0,
+	"idle_bark_min": 35.0,
+	"idle_bark_max": 80.0
+}

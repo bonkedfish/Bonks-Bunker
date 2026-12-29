@@ -112,6 +112,8 @@ func _mask(root: Node3D, rect: Rect2) -> PackedByteArray:
 		var xf := _xform(mi, root)
 		for s in mi.mesh.get_surface_count():
 			_raster(data, mi.mesh.surface_get_arrays(s), xf, rect, value)
+			if str(mi.name).ends_with("line_mown"):  # D-227 thinner than a pixel: every pixel it runs through
+				_trace(data, mi.mesh.surface_get_arrays(s), xf, rect, value)
 	for sp: Array in _spill.get(_key_of(rect), []):
 		var pts: PackedVector2Array = sp[0]
 		var p := PackedVector2Array()
@@ -213,11 +215,33 @@ func _value_for(node_name: String) -> int:
 		return int(_v.sidewalk)
 	if node_name.begins_with("Street_"):
 		return int(_v.road)
-	if node_name == "Roofs" or node_name == "PitchedRoofs" or node_name == "Water":
+	if node_name.begins_with("Bridge_"):  # D-227 bare earth under a bridge
+		return int(_v.none)
+	if node_name == "RailBed" or node_name == "Roofs" or node_name == "PitchedRoofs" or node_name == "FlatRoofs" or node_name == "Water":
 		return int(_v.none)
 	if node_name.begins_with("Paint_"):
+		for k: String in _v:  # D-227 "Paint_..._pitch_mown": its own value (GrassField grows short grass there)
+			if k.ends_with("_mown") and node_name.ends_with(k):
+				return int(_v[k])
 		return int(_v.fairway) if node_name.ends_with("fairway") else int(_v.none)
 	return -1
+
+
+# Every pixel the triangles' edges run through gets min(current, value).
+func _trace(data: PackedByteArray, arrays: Array, xf: Transform3D, rect: Rect2, value: int) -> void:
+	var v: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+	var index: PackedInt32Array = arrays[Mesh.ARRAY_INDEX] if arrays[Mesh.ARRAY_INDEX] != null else PackedInt32Array(range(v.size()))
+	for t in range(0, index.size() - 2, 3):
+		for k in 3:
+			var a := xf * v[index[t + k]]
+			var b := xf * v[index[t + (k + 1) % 3]]
+			var n := maxi(1, ceili(a.distance_to(b) / (_m * 0.5)))
+			for i in n + 1:
+				var p := a.lerp(b, float(i) / n)
+				var x := int((p.x - rect.position.x) / _m)
+				var y := int((p.z - rect.position.y) / _m)
+				if x >= 0 and y >= 0 and x < _n and y < _n and data[y * _n + x] > value:
+					data[y * _n + x] = value
 
 
 # Every triangle's pixels (centre inside the triangle, x/z) get min(current, value).

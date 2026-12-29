@@ -7,8 +7,14 @@
 		"fog": {"weight": 1.2, "minutes": [3.0, 6.0], "rain": 0.0, "storm": 0.0, "fog": 1.0},
 		"rain": {"weight": 2.0, "minutes": [4.0, 9.0], "rain": 0.7, "storm": 0.0, "fog": 0.2},
 		"storm": {"weight": 1.5, "minutes": [3.0, 6.0], "rain": 1.0, "storm": 1.0, "fog": 0.1},
-		"dust": {"weight": 0.5, "minutes": [3.0, 6.0], "rain": 0.0, "storm": 0.0, "fog": 0.55, "dust": 1.0}
+		"dust": {"name": "Dust Storm", "weight": 0.5, "minutes": [3.0, 6.0], "rain": 0.0, "storm": 0.0, "fog": 0.55, "dust": 1.0},
+		"acid": {"name": "Acid Storm", "weight": 1.0, "minutes": [3.0, 5.0], "rain": 1.0, "storm": 0.45, "fog": 0.0, "acid": 1.0, "danger": true, "warn_s": 45.0},
+		"radiation": {"name": "Radiation Storm", "weight": 0.9, "minutes": [3.0, 5.0], "rain": 0.0, "storm": 0.75, "fog": 0.2, "rad": 1.0, "danger": true, "warn_s": 60.0, "night_mult": 2.0},
+		"tornado": {"name": "Tornado", "weight": 0.8, "minutes": [4.9, 4.9], "rain": 0.25, "storm": 0.95, "fog": 0.0, "gale": 1.0, "danger": true, "warn_s": 70.0, "season": {"winter": 0.0, "autumn": 0.5}, "night_mult": 0.4},
+		"ash": {"name": "Ash Fall", "weight": 0.45, "minutes": [6.0, 11.0], "rain": 0.0, "storm": 0.0, "fog": 0.4, "ash": 1.0},
+		"snow": {"name": "Snow", "weight": 0.45, "minutes": [7.0, 12.0], "rain": 0.0, "storm": 0.0, "fog": 0.3, "snow": 1.0, "season": {"winter": 5.0, "autumn": 1.6}}
 	},
+	"danger": {"note": "D-224: acid, radiation and tornado (\"danger\": true) together come about once an hour: none in the first first_min minutes a world is played, none until gap_min after the last one; while one is due their weights count x due_mult. warn_s: that long before it starts everybody is told (HUD line, sirens for the tornado) and the sky already goes omen of the way there. night_mult / season: weight x that at night / in that season (the ones not named x 1).", "first_min": 20.0, "gap_min": 34.0, "due_mult": 1.35, "omen": 0.4},
 	"lightning": {"interval_s": [5.0, 14.0], "near_chance": 0.3, "warn_s": 1.6, "radius_m": 4.5, "damage": 70.0,
 		"offset_m": [0.5, 2.5], "far_dist_m": [150.0, 900.0], "roof_check_m": 40.0, "sound_speed_mps": 343.0},
 	"hearing": {"rain": 0.75, "storm": 0.55, "fog": 0.9},
@@ -18,6 +24,15 @@
 	"wind": {"note": "D-137: foliage wind by weather (global shader uniforms wind_strength 0..1 and wind_gust 0..1, blended with the weather levels); the direction turns slowly through dir_turn_deg over dir_period_s.", "clear": [0.22, 0.3], "fog": [0.08, 0.1], "rain": [0.55, 0.55], "storm": [1.0, 1.0], "dir_deg": 200.0, "dir_turn_deg": 35.0, "dir_period_s": 300.0},
 	"rain": {"max_particles": 3000, "area_m": 28.0, "height_m": 14.0, "fall_mps": 18.0},
 	"dust": {"note": "D-162 dust storm: wind (strength, gust) while it blows; afterwards red_sunset_chance of a blood-red sky for red_sunset_s (the host decides and tells everyone; the red shows only at dusk).", "wind": [0.85, 0.9], "red_sunset_chance": 0.7, "red_sunset_s": 1500.0},
+	"cover_ground": {"note": "D-224: snow and ash settle on everything that lies open (the season's snow, SeasonDirector.set_weather_cover): up to max over settle_s of falling, gone over melt_s afterwards. snow stays a dusting (0.5): the trees are in leaf. step_db: how much quieter the dead walk in it; hearing: they hear worse too.", "snow_max": 0.5, "ash_max": 0.55, "settle_s": 150.0, "melt_s": 260.0, "ash_color": [0.33, 0.325, 0.32], "step_db": -9.0, "hearing": 0.85},
+	"flakes": {"note": "D-224: snow, ash and fallout in the air: one particle cloud round the camera (x the tier's ambient_particles, never under low_share); colour, size and fall speed by weather.", "amount": 4200, "low_share": 0.3, "box_m": [30.0, 13.0, 30.0], "life_s": 9.0,
+		"snow": {"color": [0.93, 0.95, 1.0, 0.95], "size_m": 0.055, "fall_mps": 1.4, "wind_mps": 1.8, "share": 1.0},
+		"ash": {"color": [0.13, 0.125, 0.12, 1.0], "size_m": 0.1, "fall_mps": 0.42, "wind_mps": 0.5, "share": 0.75},
+		"rad": {"color": [0.55, 1.0, 0.35, 0.95], "size_m": 0.03, "fall_mps": 0.9, "wind_mps": 2.4, "share": 0.4, "glows": true}},
+	"steam": {"note": "D-224: acid hissing off the ground round the camera (outside only).", "amount": 260, "radius_m": 14.0, "life_s": 1.8, "size_m": [0.2, 1.3], "rise_mps": 0.6, "color": [0.66, 0.68, 0.5, 0.2]},
+	"acid_rain_color": [0.62, 0.78, 0.2, 0.5],
+	"rad_bolt_color": [0.45, 1.0, 0.4],
+	"calm_flash": 0.22,
 	"screen_rain": {"note": "D-162 drops running down the screen while you stand outside in rain (graphics tier screen_rain): amount = rain x (0.35 + 0.65 x how far you look up); a lightning flash or turning your face up brings a burst.", "max": 0.9},
 	"characters": {"note": "D-162 soaked / dusty people (presentation, every peer works it out from what it sees): wet rises over wet_in_s of full rain while outside, dries over dry_s; dust builds over dust_in_s outside in clear or dust weather with wind >= dust_wind_min, rain washes it off. Hair drips while wet >= drip_wet (graphics fx_drips > 0).", "wet_in_s": 60.0, "dry_s": 300.0, "dust_in_s": 240.0, "dust_wind_min": 0.4, "drip_wet": 0.4, "roof_check_s": 0.5, "max_dust": 0.7}
 }

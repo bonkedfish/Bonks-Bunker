@@ -1,0 +1,15 @@
+{
+	"note": "Roz Kettler (D-222): guns and ammo by the Merryman downtown. Practical, deaf in one ear, never sold a gun she hadn't fired. Placed by VendorDirector.",
+	"display_name": "Roz Kettler",
+	"dialogue_tree": "ven_roz_talk",
+	"bark_prefix": "ven_roz_",
+	"model": "ven_roz",
+	"talk_range": 3.5,
+	"subtitle_range": 18.0,
+	"greet_range": 10.0,
+	"face_range": 8.0,
+	"turn_speed": 3.0,
+	"bark_cooldown": 6.0,
+	"idle_bark_min": 28.0,
+	"idle_bark_max": 60.0
+}

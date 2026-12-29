@@ -15,7 +15,7 @@ const FT := 3.28084
 const BAR_W := 560.0
 
 var _font: Font
-var _bg := StyleBoxFlat.new()
+var _bg: StyleBoxFlat
 var _me: Node
 var _aim_key := ""
 var _full := 0.0
@@ -27,8 +27,7 @@ func _ready() -> void:
 	add_to_group("bottom_prompts")  # D-211 captions move above it
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_font = ThemeDB.fallback_font
-	_bg.bg_color = Color(0, 0, 0, 0.55)
-	_bg.set_corner_radius_all(6)
+	_bg = CaptionBox.style(Vector2i(8, 8))  # D-221
 
 
 func _process(_delta: float) -> void:

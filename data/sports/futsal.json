@@ -1,207 +1,32 @@
 {
-	"note": "D-198 downtown futsal, D-206 Rematch-style rework (3v3, no keepers, small goals, full walls, timed match + golden goal). Court frame: x across (width), z along (length), origin = centre spot on the turf, metres; team 0 (blue) defends -z and attacks +z. Kicks go exactly where the player looks (no assist; error only from over-charging, sprinting, first-time and volleys). control: close control when walking (ball held close_ahead in front by a spring), sprint touches, first touch traps when walking and lets it run when sprinting, a defending stance widens control_r. moves: dodge / slide tackle (also run by SportMoves on the player body), knock-on, feint. stamina 0..1: sprinting drains, moves cost, tired below 0 until recover_at. All speeds m/s, times s. replay (D-207): every peer within view_m keeps the last seconds of what it shows (record_hz) and after a goal plays back before_s .. after_s around it at speed from a camera high in the corner behind that goal, delay_s after the goal; goal_pause covers it. D-209: AI players within ai.watch_ball_m of the ball face it while they jog (backpedal / side-step with the matching clips), tired players shoot with kick.error_tired_deg more spread.",
+	"note": "D-198 downtown futsal, D-226 as close to Rematch 3v3 as we get: no keepers, walls and nets always in play, no fouls. Court frame: x across (width), z along (length), origin = centre spot on the turf, metres; team 0 (blue) defends -z and attacks +z. What you FEEL (speeds, times, reach, camera) is in futsal_feel.json. match: match_s on the clock; level at 0:00 = next goal wins; otherwise the side with the ball gets one last attack (last_s at most); mercy goals ahead ends it. bots.levels: what makes a bot easy or hard (they run, touch, kick and tire by the same rules as people); a side of people that wins meets the next level, one that loses by down_by or more the one before. net: how the ball and the players travel. replay (D-207): the last seconds before every goal.",
 	"court": {
-		"length": 36.0,
-		"width": 18.0,
-		"board_h": 1.0,
-		"net_h": 4.6,
-		"roof_h": 5.2,
-		"goal_w": 3.0,
-		"goal_h": 1.5,
-		"goal_d": 1.0,
-		"post_r": 0.05,
-		"gate_w": 1.3,
-		"gate_z": [
-			-5.0,
-			5.0
-		]
+		"length": 40.0, "width": 24.0, "board_h": 1.0, "net_h": 5.4, "roof_h": 6.0,
+		"goal_w": 3.4, "goal_h": 1.8, "goal_d": 1.1, "post_r": 0.055,
+		"gate_w": 1.5, "gate_z": [-6.0, 6.0]
 	},
 	"match": {
-		"team_size": 3,
-		"start_delay": 5.0,
-		"kickoff_wait": 1.5,
-		"goal_pause": 5.5,
-		"end_pause": 9.0,
-		"leave_m": 45.0,
-		"stuck_reset": 8.0,
-		"team_names": [
-			"BLUE",
-			"RED"
+		"team_size": 3, "match_s": 240.0, "mercy": 4, "last_s": 20.0, "start_delay": 5.0, "kickoff_wait": 2.4,
+		"goal_pause": 5.5, "end_pause": 9.0, "leave_m": 45.0, "stuck_reset": 8.0,
+		"team_names": ["BLUE", "RED"],
+		"team_colors": [[0.16, 0.42, 0.95], [0.92, 0.2, 0.16]],
+		"formation": [[0.0, -3.2], [-6.0, -6.0], [1.5, -13.0]]
+	},
+	"bots": {
+		"think_hz": 12.0,
+		"start_level": 1,
+		"down_by": 3,
+		"levels": [
+			{"name": "Lunch break", "react": 0.38, "aim_deg": 6.0, "press": 0.7, "tackle": 0.035, "slide": 0.01, "skill": 0.05, "wall": 0.15, "shoot_m": 10.0, "see": 0.6, "extra": 0.1},
+			{"name": "Street", "react": 0.25, "aim_deg": 3.6, "press": 0.85, "tackle": 0.08, "slide": 0.03, "skill": 0.12, "wall": 0.35, "shoot_m": 13.0, "see": 0.8, "extra": 0.3},
+			{"name": "Club", "react": 0.17, "aim_deg": 2.2, "press": 1.0, "tackle": 0.14, "slide": 0.05, "skill": 0.2, "wall": 0.5, "shoot_m": 16.0, "see": 1.0, "extra": 0.6}
 		],
-		"team_colors": [
-			[
-				0.16,
-				0.42,
-				0.95
-			],
-			[
-				0.92,
-				0.2,
-				0.16
-			]
-		],
-		"formation": [
-			[
-				0.0,
-				-2.5
-			],
-			[
-				-4.5,
-				-8.0
-			],
-			[
-				4.0,
-				-12.0
-			]
-		],
-		"match_s": 300.0
-	},
-	"ball": {
-		"radius": 0.101,
-		"gravity": 9.81,
-		"drag": 0.012,
-		"roll_decel": 0.75,
-		"roll_drag": 0.06,
-		"bounce": 0.5,
-		"bounce_keep": 0.82,
-		"board_e": 0.62,
-		"net_e": 0.2,
-		"post_e": 0.55,
-		"body_e": 0.28,
-		"stop_speed": 0.06,
-		"spin_decay": 1.2,
-		"curve": 0.9
-	},
-	"control": {
-		"control_r": 0.85,
-		"reach": 1.15,
-		"control_max_speed": 7.5,
-		"control_max_h": 0.55,
-		"touch_sprint": 1.45,
-		"touch_every_sprint": 0.55,
-		"touch_push": 1.12,
-		"first_touch_ease": 0.45,
-		"steal_r": 0.75,
-		"lost_cooldown": 0.45,
-		"kick_cooldown": 0.35,
-		"header_min_h": 1.1,
-		"header_max_h": 2.3,
-		"header_speed": 9.5,
-		"close_ahead": 0.5,
-		"close_spring": 16.0,
-		"close_max_fix": 6.0,
-		"let_run_extra": 1.6,
-		"stance_control_r": 1.25
-	},
-	"kick": {
-		"shot_min": 10.0,
-		"shot_max": 27.0,
-		"shot_lift_min": 0.04,
-		"shot_lift_max": 0.2,
-		"pass_min": 5.0,
-		"pass_max": 19.0,
-		"lob_min": 8.0,
-		"lob_max": 18.0,
-		"lob_angle_deg": 38.0,
-		"error_base_deg": 0.4,
-		"error_over_deg": 7.0,
-		"over_from": 0.9,
-		"error_sprint_deg": 1.2,
-		"error_first_time_deg": 1.5,
-		"charge_seconds": 1.1,
-		"pitch_min": -0.06,
-		"pitch_max": 0.45,
-		"chip_min": 8.0,
-		"chip_max": 15.0,
-		"chip_angle_deg": 32.0,
-		"volley_mult": 1.08,
-		"error_volley_deg": 3.0,
-		"pass_ai_per_m": 0.7,
-		"pass_ai_base": 4.5,
-		"error_tired_deg": 2.0
-	},
-	"tackle": {
-		"range": 1.6,
-		"front_deg": 75.0,
-		"win_front": 0.62,
-		"win_side": 0.45,
-		"win_behind": 0.2,
-		"cooldown": 1.0,
-		"stumble": 0.7,
-		"knock_speed": 4.5,
-		"slide_reach": 1.15,
-		"slide_knock": 6.0
-	},
-	"ai": {
-		"think_hz": 10.0,
-		"reaction": 0.22,
-		"jog": 4.4,
-		"sprint": 6.6,
-		"accel": 9.0,
-		"turn_rate": 7.0,
-		"shoot_range": 11.0,
-		"shoot_clear_m": 1.1,
-		"pressure_m": 2.2,
-		"pass_lane_m": 1.3,
-		"tackle_try_m": 1.4,
-		"mark_gap": 2.5,
-		"spread_m": 6.0,
-		"shot_power": [
-			0.62,
-			0.95
-		],
-		"aim_error_deg": 7.0,
-		"keep_gap": 1.1,
-		"body_r": 0.32,
-		"cover_m": 2.6,
-		"dodge_chance": 0.3,
-		"slide_chance": 0.15,
-		"knock_space_m": 6.0,
-		"watch_ball_m": 14.0,
-		"anim_jog_ref": 3.0,
-		"wall_pass_chance": 0.5,
-		"wall_pass_extra": 1.3
+		"shoot_clear_m": 0.6, "pressure_m": 2.2, "lane_m": 0.95, "wing_x": 7.5, "call_s": 2.5
 	},
 	"net": {
-		"snap_hz": 30.0,
-		"interp_delay": 0.075,
-		"tick_hz": 60.0,
-		"own_blend_s": 0.15,
-		"pred_s": 0.3
-	},
-	"moves": {
-		"dodge_speed": 7.0,
-		"dodge_s": 0.22,
-		"dodge_cd": 0.75,
-		"evade_s": 0.32,
-		"slide_speed": 8.0,
-		"slide_s": 0.5,
-		"slide_min_speed": 4.5,
-		"slide_recover_s": 0.6,
-		"slide_recover_mult": 0.15,
-		"slide_cd": 1.2,
-		"knock_speed": 9.5,
-		"knock_cd": 0.25,
-		"feint_fool_m": 3.5,
-		"feint_fool_s": 0.6,
-		"feint_cd": 0.6
-	},
-	"stamina": {
-		"sprint_drain": 0.14,
-		"regen": 0.2,
-		"regen_delay": 0.7,
-		"dodge": 0.15,
-		"slide": 0.22,
-		"knock": 0.06,
-		"recover_at": 0.3
+		"snap_hz": 30.0, "near_m": 3.5, "far_m": 9.0, "blend_s": 0.16, "fix_rate": 11.0, "snap_m": 3.0
 	},
 	"replay": {
-		"before_s": 2.5,
-		"after_s": 0.5,
-		"speed": 0.7,
-		"delay_s": 0.6,
-		"record_hz": 30.0,
-		"view_m": 45.0,
-		"cam_h": 3.2
+		"before_s": 2.8, "after_s": 0.6, "speed": 0.75, "delay_s": 0.7, "record_hz": 30.0, "view_m": 45.0, "cam_h": 2.6
 	}
 }

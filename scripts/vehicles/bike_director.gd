@@ -5,7 +5,7 @@
 #         Cells unloading hide their bikes. E on a bike -> host_mount hands it to that player's BikeRider; getting off
 #         or crashing -> host_park puts it back as a record. Saves moved bikes + which cell bikes were taken.
 #   All:  _show / _hide build and free the ParkedBike nodes ("B_<id>"); players who join get every shown bike.
-# Depends on: BikeRules, ParkedBike, BikeRider (Player child "Bike"), WorldStreamer (group "world_streamer": cells,
+# Depends on: BikeRules, BikeMesh, AheadLoader, ParkedBike, BikeRider (Player child "Bike"), WorldStreamer (group "world_streamer": cells,
 # road markers), Player (group "players"), HUD (group "hud": toasts).
 class_name BikeDirector
 extends Node3D
@@ -19,16 +19,23 @@ var _parked: Dictionary = {}  # host: id -> {model, scheme, fuel, pos [x, y, z],
 var _shown: Dictionary = {}   # all peers: id -> ParkedBike
 var _streamer: Node
 var _view_m := 120.0
+var _ahead: AheadLoader      # D-223 the bikes' files, read in the background at the start and kept
 
 
 func _ready() -> void:
 	add_to_group("bike_director")
 	_view_m = float(BikeRules.tuning().get("parked_view_m", 120.0))
-	multiplayer.peer_connected.connect(_on_peer_connected)
+	_ahead = AheadLoader.new(BikeMesh.files())
+	NetState.on_join(self, _on_peer_connected)  # D-221
 	_streamer = get_tree().get_first_node_in_group("world_streamer")
 	if _streamer:
 		_streamer.cell_loaded.connect(_on_cell_loaded)
 		_streamer.cell_unloaded.connect(_on_cell_unloaded)
+
+
+func _process(_delta: float) -> void:
+	if _ahead.is_ready():
+		set_process(false)
 
 
 # --- host: save / load ---------------------------------------------------------------------------
@@ -71,7 +78,7 @@ func _on_cell_loaded(c: Vector2i) -> void:
 	var id := "c%d_%d" % [c.x, c.y]
 	if not _taken.has(id) and not _parked.has(id) and not _ridden(id):
 		var markers: Array[Node] = _streamer.spawn_points(c)
-		var spawn := BikeRules.cell_bike(_seed, c, markers.size())
+		var spawn := BikeRules.cell_bike(_seed, c, markers.size(), _streamer.grid.origin + (Vector2(c) + Vector2(0.5, 0.5)) * float(_streamer.grid.cell_size))
 		if not spawn.is_empty():
 			var at: Vector3 = (markers[int(spawn.marker)] as Node3D).global_position
 			var off: Array = spawn.offset
@@ -153,8 +160,11 @@ func _show_rec(id: String) -> void:
 func _on_peer_connected(peer: int) -> void:
 	if not multiplayer.is_server():
 		return
-	for id: String in _shown:
-		if _parked.has(id):
+	for id: String in _shown.keys():
+		await get_tree().physics_frame  # D-221 one a tick: each builds a bike over there
+		if not is_inside_tree() or not peer in multiplayer.get_peers():
+			return
+		if _shown.has(id) and _parked.has(id):
 			var r: Dictionary = _parked[id]
 			_show.rpc_id(peer, id, str(r.model), int(r.scheme), float(r.fuel), Vector3(r.pos[0], r.pos[1], r.pos[2]),
 				float(r.yaw), bool(r.tipped))

@@ -12,8 +12,11 @@
 # The page text: data/release/notes/<version>.md (if there is one), then the install commands with this release's file names.
 # Log: tests/_look/release_result.txt (written after every step).
 # Depends on: data/release/release.json, export_presets.cfg (a "Windows Desktop" and a "macOS" preset),
-# Godot export templates, Git and GitHub CLI (gh, logged in) on this PC.
+# shader_bake.gd, Godot export templates, Git and GitHub CLI (gh, logged in) on this PC.
 extends Node
+
+const Smoke := preload("res://tools/release/smoke.gd")
+const ShaderBake := preload("res://tools/release/shader_bake.gd")
 
 const CONFIG := "res://data/release/release.json"
 const BUILD_DIR := "res://build"
@@ -241,6 +244,9 @@ func _export(platform: String, path: String) -> bool:
 	if preset == "":
 		_say("no %s preset in export_presets.cfg" % platform)
 		return false
+	if platform == "Windows Desktop" and ShaderBake.run(_exec, _say) < 100:  # D-221
+		_say("PROBLEM: hardly any baked shaders; a first start would take minutes")
+		return false
 	return _godot(["--export-release", preset, path], "export " + platform)
 
 
@@ -255,8 +261,8 @@ func _preset_for(platform: String) -> String:
 	return ""
 
 
-func _godot(extra: Array, what: String) -> bool:
-	var args := ["--headless", "--path", _root]
+func _godot(extra: Array, what: String, headless := true) -> bool:
+	var args := (["--headless"] if headless else []) + ["--path", _root]
 	args.append_array(extra)
 	var t0 := Time.get_ticks_msec()
 	var r := _exec(OS.get_executable_path(), args)
@@ -271,13 +277,13 @@ func _godot(extra: Array, what: String) -> bool:
 # 0, which is how alpha3.1 shipped unplayable (EncounterSite used CarMesh, and the export leaves tools/ out).
 # So the output is read too, and any script or load error fails the release.
 func _smoke(exe_path: String) -> bool:
-	var r := _exec(exe_path, ["--quit-after", "600"])
+	var r := Smoke.run(exe_path)
 	var bad := PackedStringArray()
 	for needle: String in ["SCRIPT ERROR", "Parse Error", "Compile Error", "Failed to load script",
 			"Failed to instantiate", "Condition \"!script.is_valid()\""]:
 		if r.text.contains(needle) and not bad.has(needle):
 			bad.append(needle)
-	_say("smoke test Windows build: exit %d%s" % [r.code, "" if bad.is_empty() else "  BROKEN: " + ", ".join(bad)])
+	_say("smoke test Windows build: %s in %.0f s%s" % [["fine", "ended badly", "HUNG"][r.code], r.seconds, "" if bad.is_empty() else "  BROKEN: " + ", ".join(bad)])
 	if bad.is_empty():
 		return r.code == 0
 	var shown := 0

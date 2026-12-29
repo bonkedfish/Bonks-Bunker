@@ -1,0 +1,149 @@
+{
+	"note": "D-227 the lost wing of Central Community College: what still bites (scripts/world/wing_hazards.gd). Places in the frame of 'college_shops' (x east, z south, metres; floor .12). off = the quest flag that ends it: the main switch in the plant room, the gas cage in the yard.",
+	"hazards": [
+		{
+			"id": "electrics",
+			"kind": "arc",
+			"rect": [
+				-4.4,
+				13.2,
+				-0.2,
+				17.6
+			],
+			"y": [
+				-0.5,
+				2.6
+			],
+			"dps": 16,
+			"effect": "live_wire",
+			"off": "sq_college_power",
+			"at": [
+				[
+					-1.8,
+					0.16,
+					15.2
+				],
+				[
+					-3.0,
+					0.5,
+					14.0
+				],
+				[
+					-1.0,
+					1.0,
+					17.2
+				]
+			],
+			"say": "The puddle is live. There must be a main switch: PLANT ROOM."
+		},
+		{
+			"id": "corridor",
+			"kind": "arc",
+			"rect": [
+				-7.7,
+				16.4,
+				-5.3,
+				19.0
+			],
+			"y": [
+				-0.5,
+				2.6
+			],
+			"dps": 14,
+			"effect": "live_wire",
+			"off": "sq_college_power",
+			"at": [
+				[
+					-6.6,
+					0.16,
+					17.6
+				],
+				[
+					-5.6,
+					0.2,
+					18.6
+				]
+			],
+			"say": "The wet floor hums. There must be a main switch: PLANT ROOM."
+		},
+		{
+			"id": "shop_floor",
+			"kind": "arc",
+			"rect": [
+				20.4,
+				-18.6,
+				24.0,
+				-16.0
+			],
+			"y": [
+				-0.5,
+				2.6
+			],
+			"dps": 14,
+			"effect": "live_wire",
+			"off": "sq_college_power",
+			"at": [
+				[
+					21.4,
+					0.16,
+					-17.0
+				],
+				[
+					23.0,
+					0.2,
+					-17.8
+				]
+			],
+			"say": "A cable without its skin lies across the shop floor."
+		},
+		{
+			"id": "chemistry",
+			"kind": "gas",
+			"rect": [
+				-19.8,
+				25.2,
+				-8.2,
+				35.8
+			],
+			"y": [
+				-0.5,
+				3.4
+			],
+			"dps": 5,
+			"off": "sq_college_gas",
+			"at": [
+				[
+					-14.0,
+					1.0,
+					30.5
+				]
+			],
+			"say": "Gas. It comes out of the benches. The main tap is in the yard, in the cage with the bottles."
+		},
+		{
+			"id": "acid",
+			"kind": "acid",
+			"rect": [
+				-12.6,
+				31.4,
+				-10.2,
+				34.2
+			],
+			"y": [
+				-0.5,
+				1.2
+			],
+			"dps": 9,
+			"effect": "acid_burns",
+			"off": "sq_college_passed",
+			"at": [
+				[
+					-11.4,
+					0.16,
+					32.8
+				]
+			],
+			"say": "That was not water."
+		}
+	]
+}

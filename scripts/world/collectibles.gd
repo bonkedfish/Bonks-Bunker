@@ -30,6 +30,7 @@ var _shelf_timer := 4.0
 
 
 func _ready() -> void:
+	NetState.on_join(self, func(peer: int) -> void: _all.rpc_id(peer, taken.keys()))  # D-221
 	add_to_group("collectibles")
 	var raw := DataLoader.load_json(PATH)
 	types = raw.get("types", {})
@@ -222,3 +223,10 @@ func _picked(key: String, peer: int) -> void:
 		var item := str((spots.get(key, {}) as Dictionary).get("item", ""))
 		if hud:
 			hud.show_toast("Collected: %s" % str((types.get(item, {}) as Dictionary).get("name", item)), 2.5)
+
+
+# D-221: what is gone already, for somebody who joins.
+@rpc("authority", "call_remote", "reliable")
+func _all(keys: Array) -> void:
+	for k: String in keys:
+		_picked(k, 0)

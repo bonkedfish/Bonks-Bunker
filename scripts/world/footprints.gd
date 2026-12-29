@@ -2,7 +2,7 @@
 # Local decoration only (each peer draws its own from the bodies it sees). A fixed pool of Decals (graphics tier
 # "footprints": 0 = off) is reused oldest first, so nothing is allocated while walking; a print every step_m of
 # ground covered, left / right in turn, dropped onto whatever is underfoot with one ray; each fades out over fade_s.
-# Only while the season's snow >= min_snow. Depends on: SeasonDirector (parent: values.snow), Graphics,
+# Only while the season's snow >= min_snow. Depends on: SeasonDirector (parent: lying()), Graphics,
 # data/art/seasons.json "footprints".
 class_name Footprints
 extends Node3D
@@ -43,7 +43,7 @@ func _process(delta: float) -> void:
 	if _pool.is_empty():
 		return
 	var season := get_parent()
-	var snowing: bool = float(season.values.snow) >= float(_f.get("min_snow", 0.3))
+	var snowing: bool = float(season.lying()) >= float(_f.get("min_snow", 0.3))
 	var fade := float(_f.get("fade_s", 90.0))
 	for i in _pool.size():  # fade the old ones; all of them away when the snow goes
 		var d := _pool[i]

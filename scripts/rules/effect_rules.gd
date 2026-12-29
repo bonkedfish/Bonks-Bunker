@@ -6,6 +6,7 @@
 # effect runs out, its "after" effect starts at after_scale x the peak level (a weak, slow comedown).
 # mods() / look() / vomit() turn the strengths into numbers: multiplicative mods scale as 1 + (base - 1) x strength;
 # "look" values are per strength, or [per, from] = per x (strength - from) once above `from`.
+# D-224: hurt_per_second [per, from] = health lost a second above strength `from` (radiation); cure() takes doses away again.
 # Pure: no scene or rendering dependencies. Depends on: DataLoader.
 class_name EffectRules
 extends RefCounted
@@ -91,6 +92,19 @@ static func tick(active: Dictionary, delta: float, d: Dictionary) -> Dictionary:
 	return out
 
 
+# Takes `doses` of effect `id` away (iodine, a warm fire): no comedown for what was cured.
+static func cure(active: Dictionary, id: String, doses: float, d: Dictionary) -> Dictionary:
+	var out := active.duplicate(true)
+	if not out.has(id) or not d.has(id) or doses <= 0.0:
+		return out
+	var entry: Dictionary = out[id]
+	entry.left = float(entry.left) - float(d[id].seconds) * doses
+	entry.hold = 0.0
+	if float(entry.left) <= 0.0:
+		out.erase(id)
+	return out
+
+
 # { effect id: strength } for the active set.
 static func strengths(active: Dictionary, d: Dictionary) -> Dictionary:
 	var out := {}
@@ -100,9 +114,9 @@ static func strengths(active: Dictionary, d: Dictionary) -> Dictionary:
 	return out
 
 
-# { damage_taken, move_speed, hunger_drain, thirst_drain, heal_per_second, fov_add } from strengths.
+# { damage_taken, move_speed, hunger_drain, thirst_drain, heal_per_second, hurt_per_second, fov_add } from strengths.
 static func mods(str_by_id: Dictionary, d: Dictionary) -> Dictionary:
-	var m := {"heal_per_second": 0.0, "fov_add": 0.0}
+	var m := {"heal_per_second": 0.0, "hurt_per_second": 0.0, "fov_add": 0.0}
 	for k: String in MOD_KEYS:
 		m[k] = 1.0
 	for id: String in str_by_id:
@@ -114,6 +128,8 @@ static func mods(str_by_id: Dictionary, d: Dictionary) -> Dictionary:
 		for k: String in MOD_KEYS:
 			m[k] *= clampf(1.0 + (float(em.get(k, 1.0)) - 1.0) * s, MOD_MIN, MOD_MAX)
 		m.heal_per_second += float(e.get("heal_per_second", 0.0)) * s
+		var hurt: Array = e.get("hurt_per_second", [0.0, 0.0])
+		m.hurt_per_second += float(hurt[0]) * maxf(s - float(hurt[1]), 0.0)
 		m.fov_add += float(e.get("fov_add", 0.0)) * minf(s, 3.0)
 	for k: String in MOD_KEYS:
 		m[k] = clampf(float(m[k]), MOD_MIN, MOD_MAX)

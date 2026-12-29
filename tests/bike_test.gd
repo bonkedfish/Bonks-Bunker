@@ -1,10 +1,10 @@
-# BikeTest — motorcycles (D-083). Pure: the five bikes load; each gear tops out near its data speed on the limiter;
+# BikeTest — motorcycles (D-083). Pure (tests/bike_rules_test.tscn runs these without the game): the seven bikes load; each gear tops out near its data speed on the limiter;
 # letting the clutch out with no gas stalls, a launch on the gas doesn't; no shifting without the clutch; leaning back
 # in 1st lifts a wheelie on the dirt bike, not much on the cruiser; cell bikes are the same for the same world and
 # about spawn_chance of cells have one; refuel and crash damage math. In game (singleplayer, god mode, on Cope
 # Stadium's field between the tents): a test bike parks, E rides it (no gun in hand, no shots), clutch + E for 1st,
 # launch, 1st -> 2nd, a wheelie, braking, F gets off (the bike parks there and is saved as moved), dumping the clutch
-# stalls and B restarts it with the clutch in, R refuels from a gas can, a looped wheelie crashes you off, and all five
+# stalls and B restarts it with the clutch in, R refuels from a gas can, a looped wheelie crashes you off, and all
 # bikes parked in a row. Screenshots tests/_look/bike_*.png, perf while riding.
 # Results: tests/_look/bike_result.txt (ends with the failure count).
 # Depends on: scenes/main.tscn, BikeRules, BikeDirector (group "bike_director"), BikeRider, SaveStore, the cope_stadium landmark.
@@ -50,7 +50,7 @@ func _ready() -> void:
 
 func _pure() -> void:
 	var d := BikeRules.data()
-	_check(d.get("bikes", {}).size() == 5, "five bikes load: %s" % [d.get("bikes", {}).keys()])
+	_check(d.get("bikes", {}).size() == 7, "seven bikes load: %s" % [d.get("bikes", {}).keys()])
 	var t := BikeRules.tuning()
 	for id: String in d.bikes:
 		var b: Dictionary = d.bikes[id]
@@ -254,7 +254,8 @@ func _ride_tests(_main: Node) -> void:
 	Input.action_release("move_back")
 	_check(float(bike._s.speed) < 1.0, "brakes stop it, then S paddles it back (%.1f m/s)" % float(bike._s.speed))
 	# D-124: the rider's hands on the grips and feet on the pegs (riding and stopped), seen from the side.
-	_check(maxf(ride_err_moving, _me.body.ride_error) < 0.06, "rider pose: hands on the grips, feet on the pegs (worst %.3f m riding, %.3f stopped)" % [
+	_check(ride_err_moving < 0.06 and _me.body.ride_error < 0.1,  # stopped, a foot reaches for the ground (D-223)
+		 "rider pose: hands on the grips, feet on the pegs (worst %.3f m riding, %.3f stopped)" % [
 		ride_err_moving, _me.body.ride_error])
 	await _shot("bike_side.png", _me.global_position + _me.global_basis.x * 2.4 + Vector3.UP * 0.8, _me.global_position + Vector3.UP * 0.7)
 	# Down to 1st, wheelie: lean back + gas.
@@ -349,8 +350,8 @@ func _ride_tests(_main: Node) -> void:
 		rad_to_deg(peak), hp0, _me.health.current])
 	_me.health.damage_mult = 0.0
 	await _shot("bike_crashed.png", _me.global_position + _xf.basis * Vector3(3, 2.0, -3), _me.global_position)
-	# All five, parked in a row.
-	var x := -8.0
+	# All, parked in a row.
+	var x := -12.0
 	for m: String in BikeRules.data().bikes:
 		dir.host_spawn_test(m, 0, 5.0, _xf * Vector3(x, 0.15, -20), _xf.basis.get_euler().y + PI * 0.5)
 		x += 4.0

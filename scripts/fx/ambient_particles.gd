@@ -39,7 +39,10 @@ func _ready() -> void:
 		breath.append(_breath(b))
 		_breath_on.append(0.0)
 		_breath_in.append(float(i) * 0.7)
-	await get_tree().process_frame  # landmarks are placed by now
+	await get_tree().process_frame
+	var places := get_tree().get_first_node_in_group("landmark_loader")
+	if places and not places.is_settled():  # D-221 landmarks come in the background
+		await places.settled
 	var s: Dictionary = _cfg.smoke
 	for id: String in s.landmarks:
 		if smoke.size() >= int(s.max_columns):
@@ -74,7 +77,8 @@ func _process(delta: float) -> void:
 		_wind(rain)
 	var b: Dictionary = _cfg.breath
 	var ch: Array = b.cold_hours
-	var cold := (hour >= float(ch[0]) or hour <= float(ch[1])) or rain >= float(b.cold_weather) or fog >= float(b.cold_weather)
+	var cold: bool = (hour >= float(ch[0]) or hour <= float(ch[1])) or rain >= float(b.cold_weather) or fog >= float(b.cold_weather) \
+		or (_wd is WeatherDirector and _wd.air[4] > 0.3)  # D-224 snow
 	var players := get_tree().get_nodes_in_group("players")
 	for i in breath.size():
 		var p := breath[i]
@@ -103,7 +107,7 @@ func _wind(rain: float) -> void:
 		dir = WeatherRules.wind_dir(float(_wd._clock_s), WeatherRules.tuning())
 	var m := leaves.process_material as ParticleProcessMaterial
 	m.gravity = Vector3(dir.x, 0.0, dir.y) * float(l.wind_mps) * (0.4 + strength * 1.6) + Vector3.DOWN * float(l.fall_mps)
-	leaves.emitting = rain < 0.6  # wet leaves stay down
+	leaves.emitting = rain < 0.6 and not (_wd is WeatherDirector and _wd.fallen_snow + _wd.fallen_ash > 0.1)  # wet leaves stay down, and those under snow
 
 
 func _base(amount: int, life: float, visible_m: float) -> GPUParticles3D:
@@ -126,7 +130,7 @@ func _quad(size: float, mat: StandardMaterial3D) -> QuadMesh:
 	return q
 
 
-func _mat(unshaded: bool, tex: Texture2D = null) -> StandardMaterial3D:
+static func _mat(unshaded: bool, tex: Texture2D = null) -> StandardMaterial3D:
 	var m := StandardMaterial3D.new()
 	m.billboard_mode = BaseMaterial3D.BILLBOARD_PARTICLES
 	m.vertex_color_use_as_albedo = true
@@ -197,7 +201,12 @@ func _insects(s: Dictionary) -> GPUParticles3D:
 	return p
 
 
-func _puff_texture() -> GradientTexture2D:
+# D-224: the unlit see-through billboard the smoke and the breath use, for whoever else needs soft specks (WeatherFlakes): the same shader.
+static func puff_material(tex: Texture2D = null) -> StandardMaterial3D:
+	return _mat(true, tex if tex else _puff_texture())
+
+
+static func _puff_texture() -> GradientTexture2D:
 	var g := Gradient.new()
 	g.set_color(0, Color(1, 1, 1, 1))
 	g.set_color(1, Color(1, 1, 1, 0))

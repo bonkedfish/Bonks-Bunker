@@ -64,8 +64,8 @@ func _ready() -> void:
 	pause.open()
 	await get_tree().process_frame
 	_check(pause._weather.visible and pause._weather.text.contains("Storm"), "pause menu: '%s'" % pause._weather.text)
-	pause._cycle_weather()
-	_check(w.mode == "auto", "the button cycles back to Auto")
+	pause._pick_weather(0)
+	_check(w.mode == "auto", "picking Auto gives the schedule back")
 	pause.close()
 	me.global_position = outside
 	w.request_mode("storm")

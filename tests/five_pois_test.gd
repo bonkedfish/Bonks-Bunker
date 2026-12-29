@@ -24,9 +24,9 @@ const POIS := {
 	"rv_park": {"ground": Vector3(-138, 0, 130), "stand": Vector3(-112, 1.5, 118),
 		"shots": [[Vector3(150, 120, 150), Vector3(0, 0, 0)], [Vector3(25, 2, 5), Vector3(7.9, 1, -13.1)],
 			[Vector3(-118, 1.7, 125), Vector3(-95, 1.2, 125)], [Vector3(-105, 2, 75), Vector3(-125, 0.5, 100)]]},
-	"country_club": {"ground": Vector3(-45, 0, -44), "stand": Vector3(5, 1.5, -3),
-		"shots": [[Vector3(70, 60, 100), Vector3(10, 0, 10)], [Vector3(10, 1.7, -3), Vector3(-10, 1, -12)],
-			[Vector3(20, 2, -10), Vector3(40, -1, -28)], [Vector3(150, 30, 60), Vector3(450, 0, -10)]]},
+	"kcc_clubhouse": {"ground": Vector3(12, 0, 10.5), "stand": Vector3(-13, 1.5, 1.5),
+		"shots": [[Vector3(-10, 14, 60), Vector3(0, 4, -10)], [Vector3(-15, 1.7, 3), Vector3(-15, 1.4, -10)],
+			[Vector3(12, 1.8, -7), Vector3(18, 1.5, -22)], [Vector3(60, 14, 10), Vector3(20, 0, -20)]]},
 }
 
 var _log := PackedStringArray()

@@ -4,7 +4,8 @@
 # Also shows short notes from the host ("Game saved", quest news) via show_toast() (queued, one at a time), the
 # tracked quest's current objective + distance (top right, D-054) and a boss bar for the nearest live boss.
 # Health / food / water / Meepo / effects are icon chips in StatusBar (D-066); the Minimap sits top left (D-067).
-# Group: "hud". Depends on: Player (groups "local_player", "players"), WeaponHolder, LifeState, StatusBar, Minimap.
+# D-221 every text here stands on a CaptionBox as big as the text.
+# Group: "hud". Depends on: Player (groups "local_player", "players"), WeaponHolder, LifeState, StatusBar, Minimap, CaptionBox.
 extends Control
 
 const HIT_MARKER_TIME := 0.15
@@ -24,6 +25,7 @@ var _last_meepo := Vector2i(-2, -2)
 var _last_needs := Vector2i(-1, -1)
 var _last_ammo := Vector4i(-1, -1, -1, -1)
 var _last_weapon := ""
+var _ident_left := 0.0      # D-221 the weapon's name and condition are read 4x a second (and on every ammo / slot change)
 var _last_status := Vector4i(-1, -1, -1, -1)
 var _revive_target: Node = null
 var _scan_timer := 0.0
@@ -31,6 +33,8 @@ var _toast: Label
 var _toast_left := 0.0
 var _toast_queue: Array = []
 var _tracker: Label
+var _map: Control
+var _in_match := false  # D-226 a futsal match has its own picture: no map, no quest, no ammo line
 var _tracker_timer := 0.0
 var _boss: Label
 var _quests: Node
@@ -47,6 +51,8 @@ func _ready() -> void:
 	add_to_group("hud")
 	add_to_group("bottom_prompts")  # D-211 captions move above it
 	hit_marker.hide()
+	CaptionBox.fit(death_label, 0, false, Vector2i(16, 4))
+	CaptionBox.fit(ammo_label, -1, true)
 	death_label.hide()
 	health_label.hide()
 	status = StatusBar.new()
@@ -56,7 +62,8 @@ func _ready() -> void:
 	status.offset_right = 1200.0
 	status.offset_bottom = -14.0
 	add_child(status)
-	add_child(Minimap.new())
+	_map = Minimap.new()
+	add_child(_map)
 	_reload_bg = ColorRect.new()
 	_reload_bg.color = Color(0, 0, 0, 0.55)
 	_reload_bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -74,6 +81,7 @@ func _ready() -> void:
 	_toast.add_theme_font_size_override("font_size", 18)
 	_toast.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.85))
 	_toast.add_theme_constant_override("outline_size", 6)
+	CaptionBox.fit(_toast)
 	_toast.hide()
 	add_child(_toast)
 	# Tracked quest (top right) and the boss bar (top centre, under the toast line).
@@ -84,6 +92,7 @@ func _ready() -> void:
 	_tracker.offset_right = -16.0
 	_tracker.grow_horizontal = Control.GROW_DIRECTION_BEGIN
 	_tracker.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	CaptionBox.fit(_tracker, -1, false, Vector2i(8, 4))
 	add_child(_tracker)
 	_boss = _outlined_label(20)
 	_boss.set_anchors_and_offsets_preset(Control.PRESET_CENTER_TOP)
@@ -91,6 +100,7 @@ func _ready() -> void:
 	_boss.grow_horizontal = Control.GROW_DIRECTION_BOTH
 	_boss.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_boss.add_theme_color_override("font_color", Color(1.0, 0.45, 0.35))
+	CaptionBox.fit(_boss)
 	_boss.hide()
 	add_child(_boss)
 	_caps = _outlined_label(18)
@@ -101,6 +111,7 @@ func _ready() -> void:
 	_caps.grow_vertical = Control.GROW_DIRECTION_BEGIN
 	_caps.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	_caps.add_theme_color_override("font_color", Color(1.0, 0.85, 0.45))
+	CaptionBox.fit(_caps, -1, true)
 	_caps.hide()
 	add_child(_caps)
 	_quests = get_tree().get_first_node_in_group("quests")
@@ -120,6 +131,14 @@ func show_toast(text: String, seconds: float) -> void:
 		_toast_queue.append([text, seconds])
 		return
 	_toast.text = text
+	# never wider than the room between the minimap and the quest box: longer notes break into lines
+	var most := get_viewport_rect().size.x * 0.42
+	var wide := _toast.get_theme_font("font").get_string_size(text, HORIZONTAL_ALIGNMENT_CENTER, -1, 18).x > most
+	_toast.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART if wide else TextServer.AUTOWRAP_OFF
+	_toast.custom_minimum_size.x = most if wide else 0.0
+	_toast.offset_left = 0.0
+	_toast.offset_right = 0.0
+	_toast.reset_size()
 	_toast.show()
 	_toast_left = seconds
 
@@ -168,6 +187,8 @@ func _process(delta: float) -> void:
 	_tracker_timer -= delta
 	if _tracker_timer <= 0.0:
 		_tracker_timer = 0.25
+		_in_match = FutsalMatch.of(player) != null
+		_map.away = _in_match
 		_update_tracker(player)
 	_scan_timer -= delta
 	if _scan_timer <= 0.0:
@@ -180,7 +201,11 @@ func _process(delta: float) -> void:
 	var slot: int = player.selected_slot
 	var state := Vector4i(slot, w.net_mag, w.net_reserve, int(w.net_reloading) + 2 * w.net_slot)
 	var weapon := w.weapon_in_slot(slot)
-	var ident := "%s|%s" % [weapon.get("name", ""), weapon.get("cond", 1.0)]
+	_ident_left -= delta
+	var ident := _last_weapon
+	if _ident_left <= 0.0 or state != _last_ammo:
+		_ident_left = 0.25
+		ident = "%s|%s" % [weapon.get("name", ""), weapon.get("cond", 1.0)]
 	if state != _last_ammo or ident != _last_weapon:
 		_last_ammo = state
 		_last_weapon = ident
@@ -193,10 +218,14 @@ func _process(delta: float) -> void:
 			if w.net_reloading:
 				text += "   RELOADING"
 		ammo_label.text = text
+	var line_on: bool = ammo_label.text != "" and not player.house_rules() and not _in_match  # D-221 weapons away: no ammo line
+	if ammo_label.visible != line_on:
+		ammo_label.visible = line_on
 	var rp: float = w.reload_progress() if w.net_slot == slot else -1.0
 	if rp < 0.0 and w.charge_share() > 0.0:  # D-219 the same bar fills while a railgun charges
 		rp = w.charge_share()
-	_reload_bg.visible = rp >= 0.0
+	if _reload_bg.visible != (rp >= 0.0):
+		_reload_bg.visible = rp >= 0.0
 	if rp >= 0.0:
 		_reload_bg.position = Vector2(0.0, ammo_label.size.y + 2.0)
 		_reload_bg.size = Vector2(ammo_label.size.x, 5.0)
@@ -350,7 +379,7 @@ func _update_tracker(player: Node) -> void:
 					text += "\n%s" % ("%.1f km" % (d / 1000.0) if d >= 1000.0 else "%d m" % roundi(d))
 	if text != _tracker.text:
 		_tracker.text = text
-	_tracker.visible = not (_book and _book.visible)
+	_tracker.visible = text != "" and not _in_match and not (_book and _book.visible)
 	var boss: Node = null
 	var best := 60.0
 	for b in get_tree().get_nodes_in_group("bosses"):

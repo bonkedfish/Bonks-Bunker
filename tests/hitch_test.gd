@@ -15,6 +15,13 @@ var _t0 := 0
 
 
 func _ready() -> void:
+	if "--noprobes" in OS.get_cmdline_user_args():  # is it the rooms' light probes?
+		for t: String in Graphics._tiers:
+			Graphics._tiers[t]["interior_probes"] = false
+	if "--warm" in OS.get_cmdline_user_args():  # as the exported game starts
+		var warm := ShaderWarm.new()
+		add_child(warm)
+		await warm.tree_exited
 	var main: Node = load("res://scenes/main.tscn").instantiate()
 	add_child(main)
 	await get_tree().create_timer(1.0).timeout
@@ -43,7 +50,7 @@ func _ready() -> void:
 	_say("--- streamer slow events ---")
 	for e in w.slow_events:
 		_say(e)
-	var f := FileAccess.open("res://tests/_look/hitch_result.txt", FileAccess.WRITE)
+	var f := FileAccess.open("res://tests/_look/hitch_result%s.txt" % "".join(OS.get_cmdline_user_args()).replace("--", "_"), FileAccess.WRITE)
 	f.store_string("\n".join(_log))
 	f.close()
 	SaveStore.delete(main.saves.world_slug)
@@ -77,6 +84,9 @@ func _note(n: Node) -> void:
 	var by := n.get_parent()
 	var k := "%s in %s" % [sc.resource_path.get_file() if sc else n.get_class(), str(by.name) if by else ""]
 	if sc or n is Skeleton3D or n is PhysicsBody3D:
+		_new[k] = int(_new.get(k, 0)) + 1
+	else:  # everything else by its kind and whose child it is
+		k = "%s in %s" % [n.get_class(), str(by.name).rstrip("0123456789@") if by else ""]
 		_new[k] = int(_new.get(k, 0)) + 1
 
 

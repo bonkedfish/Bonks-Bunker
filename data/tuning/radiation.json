@@ -1,0 +1,18 @@
+{
+	"note": "D-224 C: radiation by depth in the bomb crater (rules: scripts/rules/radiation_rules.gd, done by scripts/world/crater_place.gd on the host). It gives doses of the same effect 'radiation' as the radiation storm (data/effects/effects.json: 0..5 doses, one wears off in 100 s, health goes above 1.5, you throw up from 3; Iodine Tablets take 2.5 away; worn armor keeps off what weather_hazards.json rad.cover says). depth: [height over the field, dose], top first: a body fills up towards that, gain_per_s of the place's dose every second. scald_from: a place above this dose also takes scald_per_s health a second for every dose more, at once (the pool). aura: what standing within aura_m of an enemy with \"radiates\" in enemies.json adds.",
+	"check_s": 1.0,
+	"gain_per_s": 0.02,
+	"scald_from": 3.0,
+	"scald_per_s": 1.0,
+	"aura_m": 3.2,
+	"clicks_min": 0.6,
+	"clicks_per_dose": 3.2,
+	"clicks_max": 26.0,
+	"zones": {
+		"bomb_crater": {
+			"r_m": 118.0, "fade_m": 22.0,
+			"depth": [[7.0, 0.1], [0.0, 0.35], [-5.0, 0.6], [-14.0, 1.1], [-24.0, 1.9], [-26.0, 2.0]],
+			"pool": {"r_m": 19.0, "top_y": -20.0, "dose": 5.0, "fade_m": 7.0}
+		}
+	}
+}

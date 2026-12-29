@@ -12,7 +12,7 @@ func _ready() -> void:
 		var w := line.split(" ", false)
 		var limit := float(w[1]) if w.size() > 1 else 180.0
 		var t0 := Time.get_unix_time_from_system()
-		var pid := OS.create_process(OS.get_executable_path(), ["--path", ProjectSettings.globalize_path("res://"), w[0]])
+		var pid := OS.create_process(OS.get_executable_path(), ["--path", ProjectSettings.globalize_path("res://"), w[0], "--"] + Array(w.slice(2)))  # "res://scene seconds --any=arg"
 		while OS.is_process_running(pid) and Time.get_unix_time_from_system() - t0 < limit:
 			await get_tree().create_timer(0.5).timeout
 		var state := "exit %d" % OS.get_process_exit_code(pid)

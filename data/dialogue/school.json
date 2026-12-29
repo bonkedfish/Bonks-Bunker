@@ -1,5 +1,37 @@
 {
 	"barks": {
+		"bed9_aggro": ["Visiting hours... are OVER.", "Nurse? Nurse. You are not the nurse."],
+		"bed9_enrage": ["I have been... very... PATIENT!", "Five years on my back. Let me show you what I learned about standing up."],
+		"bed9_machine": ["That was mine. That was BREATHING.", "Put it back. Put it back. It is my turn to have it.", "She said nobody touches the plugs."],
+		"bed9_last": ["Oh. It is quiet. ...I had forgotten quiet.", "There. Now it is just you and me and the ceiling."],
+		"bed9_death": ["Tell Dr. Marsh... I am ready... to go home.", "Good. Good. ...Turn the light off, would you."],
+		"tilley_aggro": ["The fifth floor is not available.", "Do you have a reservation? No. Nobody has a reservation.", "Checkout was at eleven. It is always at eleven."],
+		"tilley_enrage": ["I will have to ask you to keep your voice DOWN.", "Thirty-one years. Not ONE complaint!"],
+		"tilley_death": ["Please... ring the bell... when you leave.", "Is the bus back? ...No. Then I will wait up."],
+		"yield_aggro": [
+			"OFF. MY. FIELD.",
+			"You're standing in the beans."
+		],
+		"yield_root": [
+			"Rain's coming. I can feel it in my everything.",
+			"Told them. Let it sit a season. Let it SIT."
+		],
+		"yield_call": [
+			"HANDS! Everybody up! Daylight's burning!",
+			"Hired help. They don't eat much. They do now."
+		],
+		"yield_enrage": [
+			"HARVEST!",
+			"Two hundred bushels. Two hundred. I'll take it out of YOU."
+		],
+		"yield_reset": [
+			"That's right. Walk it off. Mind the rows.",
+			"Come back in the spring."
+		],
+		"yield_death": [
+			"Leave it... fallow...",
+			"Best soil... in the county..."
+		],
 		"hunter_idle": [
 			"Twenty-two. Three short. They don't like it when I'm short.",
 			"I can hear you in my hallway.",

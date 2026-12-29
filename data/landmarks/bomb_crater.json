@@ -1,0 +1,97 @@
+{
+	"note": "D-224 C: the bomb crater in the empty field north of the Archway. Origin = map (5696, 832), y 0 = the field there. Metres, degrees (0 = east, 90 = south, as map x / z). Shape: tools/landmarks/crater/crater_shape.gd; built by tools/landmarks/build_bomb_crater.tscn -> world/landmarks/bomb_crater.scn; put into the map cells by build_cells.gd (landmarks.json ground_holes) or, on a finished map, by tools/map_import/carve_crater.tscn. After a change of `shape` run --rects (build_bomb_crater.gd) and look at landmarks.json bomb_crater again. `arena` and `zones` are read by the game too (CraterFight, CraterPlace, CraterRadiation).",
+	"out_path": "res://world/landmarks/bomb_crater.scn",
+	"map": [5696.0, 832.0],
+	"shape": {
+		"seed": 224,
+		"profile_note": "[r, height] over the field: pool, arena floor, scree, wall, ledge, wall, ledge, wall, rim, ejecta",
+		"profile": [[0, -27.7], [12, -27.4], [18, -26.5], [23, -25.7], [34, -25.2], [46, -24.6], [53, -21.6], [57, -15.0], [59, -14.2], [66, -13.5], [68, -12.6], [72.5, -5.9], [74.5, -5.2], [81, -4.6], [83, -3.8], [87.5, 2.6], [92, 5.7], [97, 7.7], [101, 8.2], [108, 6.9], [120, 3.9], [133, 1.5], [146, 0.25], [152, 0.0]],
+		"reach_m": 150.0,
+		"edge_fade_m": 16.0,
+		"cut_r": 116.0,
+		"keep_out": [[-170, 58], [-126, 66], [-103, 86], [-92, 150], [-92, 170], [-190, 170], [-190, 58]],
+		"keep_out_note": "the lake to the south-west and its shore",
+		"pads": [
+			{"at": [127, 0], "r": 14.0, "fade": 9.0, "h": 2.5, "note": "the field station"},
+			{"at": [70.5, 70.5], "r": 3.6, "fade": 4.0, "h": 8.1, "note": "the overlook"}
+		],
+		"paths": [
+			{"id": "haul", "half": 3.1, "fade": 3.6, "note": "the convoy's road: from the rim in the east round the north side to the floor in the south-west",
+				"at": [[25, 146, 0.3], [24, 132, 1.0], [22, 118, 2.4], [17, 102, 3.9], [4, 92, 2.4], [-22, 86, -0.4], [-58, 80, -4.4], [-94, 76, -7.8], [-128, 70, -11.2], [-158, 64, -14.1], [-188, 58, -17.6], [-214, 51.5, -21.2], [-234, 45, -24.4], [-243, 38, -25.1]]},
+			{"id": "scramble", "half": 2.0, "fade": 2.8, "note": "the short way down on the south side, zigzag",
+				"at": [[76, 128, 2.4], [75, 114, 5.0], [74, 102, 7.0], [71, 93, 4.6], [62, 85, 0.4], [52, 78, -4.6], [60, 70, -9.8], [73, 64, -13.7], [87, 59.5, -17.0], [80, 52.5, -20.6], [71, 45, -24.2], [68, 40, -25.0]]}
+		]
+	},
+	"pool": {"y": -26.15, "r": 23.0},
+	"trucks_note": "at = [degrees, distance]; yaw: 0 = the front points to +z; roll / pitch / lift on top of the slope",
+	"trucks": [
+		{"at": [2, 93.7], "yaw": 188, "load": "canvas", "burnt": 0.15, "torn": 0.4, "seed": 3},
+		{"at": [-37, 85.9], "yaw": 226, "load": "tank", "burnt": 0.45, "gone": [1], "seed": 5, "roll": 2},
+		{"at": [-83, 65.0], "yaw": 312, "load": "canvas", "burnt": 0.9, "torn": 0.8, "gone": [0, 5], "seed": 8, "roll": -76, "lift": 1.1},
+		{"at": [156, 35.0], "yaw": 40, "load": "bare", "burnt": 1.0, "gone": [2, 3], "seed": 11, "pitch": 6, "roll": 7, "lift": -0.35},
+		{"at": [8, 134.0], "yaw": 95, "load": "bare", "burnt": 0.0, "hood_up": true, "seed": 14}
+	],
+	"plane": {
+		"tail": {"at": [101, 104.0], "yaw": 72, "pitch": 15, "roll": -7, "lift": 1.0},
+		"bay": {"at": [-52, 36.5], "yaw": 38, "pitch": 0, "roll": 3, "lift": 1.36},
+		"nose": {"at": [22, 62.5], "yaw": 105, "pitch": 4, "roll": -14, "lift": 1.3},
+		"wing": {"from": [166, 60.5, 0.7], "to": [176, 74.5, 1.2]},
+		"engines": [{"at": [62, 31.0], "yaw": 20, "lift": 0.25, "pitch": -9}, {"at": [-152, 78.0], "yaw": 130, "lift": 0.3}, {"at": [118, 121.0], "yaw": 200, "lift": 0.2, "single": true, "pitch": -14}],
+		"bomb": {"at": [-104, 30.0], "yaw": 70, "lift": 0.3, "pitch": 24}
+	},
+	"camp": {
+		"at": [127, 0], "yaw": -90,
+		"tents": [{"at": [-6.5, -7.0], "yaw": 14, "size": [4.6, 6.4, 1.7, 2.9], "torn": 0.3, "down": 0.0}, {"at": [1.8, -8.6], "yaw": -6, "size": [4.2, 5.6, 1.6, 2.7], "torn": 0.7, "down": 0.9}],
+		"lab": {"at": [7.6, 2.6], "yaw": -84},
+		"mast": {"at": [8.6, -7.8], "h": 13.0, "lean": 0.07},
+		"lamps": [[-1.6, 1.4], [-10.4, 1.8]],
+		"generator": {"at": [3.8, 9.2], "yaw": 60},
+		"fence": [{"at": [-3.0, -13.6], "yaw": 4, "n": 6, "lean": 0.12}, {"at": [11.8, -4.0], "yaw": 88, "n": 4, "lean": 0.5}],
+		"props_note": "[model of prop_catalog.json, x, z, yaw, lift, scale], camp frame",
+		"props": [["old_military_crate", -2.4, -2.6, 20], ["wooden_military_crate", -3.6, -1.7, 74], ["ammo_box", -2.3, -2.5, 50, 0.52], ["Barrel_01", 5.2, 7.4, 0], ["Barrel_02", 5.9, 7.7, 40], ["barrel_03", 5.5, 8.4, 80], ["metal_jerrycan_green", 4.6, 8.0, 15], ["wooden_picnic_table", -7.2, 2.6, 28], ["vintage_radio_transceiver", -7.4, 2.5, 200, 0.76], ["clipboard", -6.8, 2.9, 44, 0.76], ["old_gas_mask", -6.4, 2.4, 120, 0.76], ["folding_wooden_stool", -8.9, 3.0, 60], ["metal_office_desk", -6.8, -8.0, 12], ["vintage_day_bed", -7.9, -5.6, 14], ["medical_box", -5.0, -5.2, 100], ["portable_searchlight", -10.9, -3.4, 230], ["cement_bag", 6.6, -3.0, 10], ["cement_bag", 6.9, -3.4, 60], ["old_military_compressor", 1.8, 8.6, 200]]
+	},
+	"overlook": {"at": [70.5, 70.5], "yaw": 45, "w": 7.0, "d": 3.2},
+	"poles_note": "the power line north of the crater: [x, z, lean away from the blast in degrees, broken]",
+	"poles": [[-172, -128, 14, false], [-128, -146, 38, false], [-82, -160, 58, true], [-34, -168, 70, true], [16, -170, 64, false], [66, -164, 52, true], [114, -150, 33, false], [158, -132, 16, false]],
+	"fallen_trees": {"n": 84, "from_m": 121.0, "to_m": 206.0, "seed": 4},
+	"snags": {"n": 22, "from_m": 150.0, "to_m": 212.0, "seed": 9},
+	"boulders": {"big": 34, "small": 240, "seed": 6},
+	"signs": [
+		{"text": "SCENIC OVERLOOK", "sub": "please do not feed the yield", "style": "institution", "size": 26, "polar": [48.5, 105.0], "h": 1.9, "yaw_deg": 41},
+		{"text": "FIELD STATION 3", "sub": "S.O.U.P.  -  clean shirts required past this point", "style": "plaque_small", "size": 26, "polar": [14.0, 141.0], "h": 1.8, "yaw_deg": 78},
+		{"text": "DANGER\nRADIATION", "style": "warning", "size": 30, "polar": [28.0, 128.0], "h": 1.7, "yaw_deg": 62},
+		{"text": "DANGER\nRADIATION", "style": "warning", "size": 30, "polar": [79.5, 122.0], "h": 1.7, "yaw_deg": 12},
+		{"text": "ROAD CLOSED", "sub": "on account of the road", "style": "stop_red", "size": 30, "polar": [20.5, 106.0], "h": 1.7, "yaw_deg": 70},
+		{"text": "NO SWIMMING", "style": "warning", "size": 24, "polar": [140.0, 25.5], "h": 1.5, "yaw_deg": -50}
+	],
+	"loot_note": "polar [degrees, distance] stands on the ground there; in + at = inside something: metres in that part's own frame",
+	"loot": [
+		{"id": "camp_table", "name": "Field Kit", "table": "crater_camp", "kind": "crate", "size": [0.8, 0.5, 0.5], "in": "camp", "at": [-5.0, 0, -9.0]},
+		{"id": "camp_medic", "name": "Medical Locker", "table": "crater_medic", "kind": "locker", "size": [0.6, 1.5, 0.5], "in": "lab", "at": [0.75, 0.18, 1.9]},
+		{"id": "camp_lab", "name": "Sample Cabinet", "table": "crater_lab", "kind": "cabinet", "size": [0.7, 1.1, 0.5], "in": "lab", "at": [0.8, 0.18, -0.6]},
+		{"id": "camp_crate", "name": "Supply Crate", "table": "crater_convoy", "kind": "crate", "size": [0.9, 0.6, 0.6], "in": "camp", "at": [1.6, 0, 1.0]},
+		{"id": "truck_0", "name": "Convoy Crate", "table": "crater_convoy", "kind": "crate", "size": [0.9, 0.55, 0.6], "in": "truck_0", "at": [0.2, 1.1, -1.4]},
+		{"id": "truck_1", "name": "Driver's Bag", "table": "crater_convoy", "kind": "bag", "size": [0.5, 0.4, 0.4], "polar": [-34, 82.6]},
+		{"id": "truck_2", "name": "Spilled Crate", "table": "crater_convoy", "kind": "crate", "size": [0.9, 0.55, 0.6], "polar": [-78, 62.0]},
+		{"id": "nose", "name": "Flight Bag", "table": "crater_plane", "kind": "bag", "size": [0.55, 0.4, 0.4], "in": "nose", "at": [0.7, -1.02, 1.4]},
+		{"id": "wing", "name": "Survival Pack", "table": "crater_convoy", "kind": "bag", "size": [0.5, 0.4, 0.4], "polar": [172, 80.0]},
+		{"id": "bay_a", "name": "Bomb Bay Locker", "table": "crater_plane", "kind": "locker", "size": [0.7, 1.4, 0.45], "in": "bay", "at": [1.0, -1.34, -1.6]},
+		{"id": "bay_b", "name": "Weapons Crate", "table": "crater_bottom", "kind": "crate", "size": [1.1, 0.6, 0.6], "in": "bay", "at": [-0.95, -1.34, 1.2]},
+		{"id": "bottom_a", "name": "Fused Strongbox", "table": "crater_bottom", "kind": "safe", "size": [0.8, 0.8, 0.7], "polar": [150, 39.0]},
+		{"id": "bottom_b", "name": "Officer's Trunk", "table": "crater_bottom", "kind": "crate", "size": [1.0, 0.55, 0.6], "polar": [30, 41.0]}
+	],
+	"spawns_note": "[id, enemy, degrees, distance] LairDirector markers",
+	"spawns": [
+		["gate_a", "zombie_glowing", 10, 104], ["gate_b", "zombie_shambler", 24, 112], ["camp_a", "zombie_glowing", 4, 124], ["camp_b", "zombie_shambler", -4, 130],
+		["haul_a", "zombie_glowing", -20, 85], ["haul_b", "zombie_glowing", -48, 80], ["haul_c", "zombie_glowing_runner", -70, 79], ["haul_d", "zombie_glowing", -100, 75], ["haul_e", "zombie_glowing_bloater", -142, 67],
+		["ledge_a", "zombie_glowing", 35, 62], ["ledge_b", "zombie_glowing", 178, 63], ["ledge_c", "zombie_glowing_runner", -170, 78], ["ledge_d", "zombie_glowing", 128, 78], ["scramble_a", "zombie_glowing", 66, 66]
+	],
+	"boss": {"marker": "crater_boss", "enemy": "the_yield", "at": [-150, 25.0], "wake_m": 74.0},
+	"arena": {
+		"note": "read by CraterFight. covers = the big boulders on the floor [degrees, distance, height]: the radiation waves do not get round them",
+		"r": 46.0, "floor_y": -25.0, "pool_r": 19.5, "edge_r": 60.0, "top_y": -9.0,
+		"blocks_note": "wrecks on the floor he walks round: [x, z, half x, half z, yaw degrees]",
+		"blocks": [[22.5, -28.8, 2.6, 7.0, 38], [-32.0, 14.2, 1.4, 3.7, 40], [14.6, 27.4, 1.4, 2.0, 20]],
+		"covers": [[8, 33, 2.9], [48, 38, 2.7], [88, 33, 3.0], [124, 39, 2.8], [172, 33, 2.9], [-164, 40, 2.7], [-128, 34, 3.0], [-84, 40, 2.8], [-22, 40, 3.0]]
+	}
+}

@@ -1,0 +1,24 @@
+{
+	"note": "D-227 car parks. tools/map_import/parking/find_lots.py reads this and the map and writes data/map/parking_lots.json (run it again after a change here); parking_lots.gd lays them in build_cells.",
+	"stall": {"pitch_m": 2.75, "depth_m": 5.0, "aisle_half_m": 3.1, "aisle_half_least_m": 2.5, "least_in_row": 2},
+	"lift_m": 0.055,
+	"kerb": {"width_m": 0.15, "height_m": 0.12, "share_of_lots": 0.72, "gap_share": 0.1},
+	"island": {"least_stalls_in_row": 9, "least_lot_m2": 1500.0, "share": 0.6},
+	"lamp": {"spacing_m": 34.0, "least_lot_m2": 700.0, "height_m": 8.6, "leaning_share": 0.2, "fallen_share": 0.08},
+	"wheel_stop": {"share_of_rows": 0.4, "share_of_stalls": 0.72},
+	"corral": {"least_lot_m2": 2200.0, "stalls_per_corral": 45, "carts": [2, 6]},
+	"blue_stalls": {"near_door_m": 40.0, "per_lot": 3},
+	"signs": {"no_parking": "NO\nPARKING", "customers": "CUSTOMER\nPARKING\nONLY", "tow": "TOW-AWAY\nZONE", "blue": "RESERVED\nPARKING", "hour": "2 HOUR\nPARKING"},
+	"concrete_share": 0.14,
+	"fill": {"small": 0.24, "large": 0.13, "large_m2": 4000.0, "most_per_cell": 22},
+	"weeds_per_100_m2": 1.1,
+	"litter_per_1000_m2": 1.6,
+	"far_color": [0.27, 0.268, 0.262],
+	"far_color_concrete": [0.42, 0.41, 0.385],
+	"skip_landmarks": ["yanney_park", "centennial_dgc", "cottonmill_dgc", "country_club"],
+	"others_ground": {
+		"note": "map rectangles [x0, z0, x1, z1] whose car parks belong to somebody else (their landmarks bring them): downtown core, West Lincolnway Park, the ground under the 2nd Avenue viaduct, the college, the country club",
+		"downtown": [1640, -2130, 2020, -1400], "west_lincolnway_park": [-1660, -1715, -1300, -1540], "under_2nd_avenue": [1585, -1420, 1660, -1130],
+		"college": [-1662, -600, -1470, -302], "country_club": [-320, -2560, 60, -2260], "old_futsal_lot": [1955, -1625, 2030, -1560]
+	}
+}

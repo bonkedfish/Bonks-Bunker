@@ -30,6 +30,7 @@ var _view_mat: ShaderMaterial
 var _base_fov := 75.0
 var _time := 0.0
 var _lurch := Vector2.ZERO       # local: view kick still being applied (yaw, pitch rad)
+var _hurt_carry := 0.0           # host, D-224: part of a health point still to lose
 var _stop_left := 0.0            # local: throwing up, can't move
 var _rng := RandomNumberGenerator.new()
 
@@ -58,6 +59,19 @@ func host_add(id: String, doses := 1.0) -> void:
 		_publish()
 
 
+# D-224: iodine against radiation, a fire against the cold.
+func host_cure(id: String, doses: float) -> void:
+	if _active.has(id):
+		_active = EffectRules.cure(_active, id, doses, EffectRules.defs())
+		_str_left = 0.0
+		_publish()
+
+
+# Host: how many doses of `id` are in this body now.
+func host_level(id: String) -> float:
+	return EffectRules.level(_active[id], EffectRules.defs()[id]) if _active.has(id) else 0.0
+
+
 func host_clear() -> void:
 	_active = {}
 	_str_left = 0.0
@@ -71,6 +85,11 @@ func host_tick(delta: float, alive: bool) -> void:
 	_active = EffectRules.tick(_active, delta, d)
 	if alive and float(_mods.heal_per_second) > 0.0:
 		health.current = minf(health.current + float(_mods.heal_per_second) * delta, health.max_health)
+	if alive and float(_mods.hurt_per_second) > 0.0:
+		_hurt_carry += float(_mods.hurt_per_second) * delta
+		if _hurt_carry >= 1.0:
+			_hurt_carry -= 1.0
+			health.apply_inner_damage(1.0)
 	_str_left -= delta
 	if _str_left <= 0.0 or _active.is_empty():
 		_publish()

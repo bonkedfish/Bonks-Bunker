@@ -16,7 +16,7 @@ void fragment() {
 	float lo = (floor(u) + 0.5) / n * 6.2831853;
 	vec3 fn = (MODEL_MATRIX * vec4(cos(la) * cos(lo), sin(la), cos(la) * sin(lo), 0.0)).xyz;
 	vec3 r = reflect(-normalize((INV_VIEW_MATRIX * vec4(VIEW, 0.0)).xyz), normalize(fn));
-	float g = pow(0.5 + 0.5 * sin(r.x * 9.0 + r.y * 5.0) * sin(r.z * 8.0 - r.y * 3.0), 6.0);
+	float g = pow(0.5001 + 0.4999 * sin(r.x * 9.0 + r.y * 5.0) * sin(r.z * 8.0 - r.y * 3.0), 6.0);
 	NORMAL = normalize((VIEW_MATRIX * vec4(fn, 0.0)).xyz);
 	ALBEDO = mix(vec3(0.75), vec3(0.02), gap);
 	METALLIC = 1.0;

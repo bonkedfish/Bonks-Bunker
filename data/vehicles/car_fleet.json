@@ -1,0 +1,253 @@
+{
+	"note": "D-225 the cars standing about. bodies: name, paints / second (numbers of the colours in shaders/car.gdshader PAINT, twice = more often), modes [[0 plain, 1 roof in the second colour, 2 lower side, 3 both], weight], use = weight in each place. places: states = weight of each state (a body that lacks one skips it; the models are assets/cars/<body>_<state>_{near,mid,far}.res), wear 0 clean .. 1 rust hulk. CarFleet (scripts/vehicles/car_fleet.gd) picks; the map import and reskin_cars place them.",
+	"lod": {"near_m": 32.0, "mid_m": 105.0, "far_m": 290.0, "margin_m": 3.0},
+	"thin": {"note": "how many of the import's car spots stay (tools/map_import/car_planter.gd): share by place, group_max = cars of one jam, group_m = how close cars are one group, lane_m = free way that must be left on a road, rural_m = this far from downtown farm vehicles take over", "traffic": 0.45, "parking": 0.5, "driveway": 0.5, "lawn": 0.6, "crashed": 0.6, "group_max": 4, "group_m": 14.0, "lane_m": 2.3, "rural_m": 3300.0, "apart_same_body_m": 45.0, "apart_same_paint_m": 28.0, "max_slope_deg": 14.0, "trailer_chance": 0.55},
+	"encounter_bodies": {
+		"sedan": ["sedan_80", "sedan_03", "coupe_68"],
+		"suv": ["suv_95", "crossover_15"],
+		"pickup": ["pickup_66", "pickup_18"],
+		"van": ["van_97", "minivan_96"]
+	},
+	"encounter_paints": {
+		"blue": [7, 8],
+		"white": [0, 1],
+		"red": [5, 6],
+		"green": [11, 24],
+		"dark": [3, 4],
+		"yellow": [14],
+		"rust": [16, 23],
+		"wood": [16]
+	},
+	"bodies": {
+		"sedan_50": {
+		 "name": "Buckley Statesman '54",
+		 "paints": [10, 6, 1, 9, 4, 13, 8, 19],
+		 "second": [1, 0, 1, 4],
+		 "modes": [
+		  [0, 3],
+		  [1, 6]
+		 ],
+		 "use": {"driveway": 2, "parking": 1.5, "traffic": 2, "crashed": 0, "lawn": 2, "farm": 2}
+		},
+		"coupe_68": {
+		 "name": "Corsair Monarch '68",
+		 "paints": [13, 6, 17, 4, 9, 12, 0, 16],
+		 "second": [4, 1, 4, 16],
+		 "modes": [
+		  [0, 3],
+		  [1, 5]
+		 ],
+		 "use": {"driveway": 2.5, "parking": 2, "traffic": 2.5, "crashed": 2, "lawn": 2, "farm": 1}
+		},
+		"muscle_70": {
+		 "name": "Stallard Rebel 440",
+		 "paints": [15, 5, 14, 7, 4, 24, 26],
+		 "second": [4, 0, 4],
+		 "modes": [
+		  [0, 3],
+		  [1, 5]
+		 ],
+		 "use": {"driveway": 2, "parking": 1.5, "traffic": 1.5, "crashed": 2, "lawn": 2.5, "farm": 0.5}
+		},
+		"sedan_80": {
+		 "name": "Plainsman LX '85",
+		 "paints": [8, 17, 2, 6, 18, 3, 16, 25],
+		 "second": [1, 4, 16],
+		 "modes": [
+		  [0, 7],
+		  [1, 2]
+		 ],
+		 "use": {"driveway": 4, "parking": 4, "traffic": 4, "crashed": 3, "lawn": 3, "farm": 1.5}
+		},
+		"sedan_03": {
+		 "name": "Meridian S '03",
+		 "paints": [22, 0, 3, 2, 7, 5, 17, 4, 25],
+		 "second": [4],
+		 "modes": [
+		  [0, 1]
+		 ],
+		 "use": {"driveway": 5, "parking": 6, "traffic": 6, "crashed": 4, "lawn": 2, "farm": 1}
+		},
+		"hatch_94": {
+		 "name": "Pip 1.3 '94",
+		 "paints": [5, 9, 0, 24, 14, 7, 2],
+		 "second": [4],
+		 "modes": [
+		  [0, 1]
+		 ],
+		 "use": {"driveway": 3, "parking": 4, "traffic": 3, "crashed": 3, "lawn": 2, "farm": 0.5}
+		},
+		"wagon_78": {
+		 "name": "Homestead Estate '78",
+		 "paints": [18, 1, 12, 17, 6, 16],
+		 "second": [4, 1],
+		 "modes": [
+		  [0, 1]
+		 ],
+		 "use": {"driveway": 2.5, "parking": 2, "traffic": 2.5, "crashed": 1, "lawn": 2, "farm": 1.5}
+		},
+		"minivan_96": {
+		 "name": "Carry-All '96",
+		 "paints": [24, 6, 22, 8, 10, 3, 7, 0],
+		 "second": [17, 2],
+		 "modes": [
+		  [0, 5],
+		  [2, 3]
+		 ],
+		 "use": {"driveway": 4, "parking": 5, "traffic": 4, "crashed": 3, "lawn": 1.5, "farm": 0.7}
+		},
+		"suv_95": {
+		 "name": "Bluffs 4x4 '95",
+		 "paints": [7, 11, 0, 6, 4, 17, 3, 5],
+		 "second": [2, 17, 3],
+		 "modes": [
+		  [0, 4],
+		  [2, 4]
+		 ],
+		 "use": {"driveway": 3.5, "parking": 4, "traffic": 4, "crashed": 2.5, "lawn": 2, "farm": 2}
+		},
+		"crossover_15": {
+		 "name": "Aster X '15",
+		 "paints": [7, 22, 0, 4, 5, 3, 2],
+		 "second": [3],
+		 "modes": [
+		  [0, 1]
+		 ],
+		 "use": {"driveway": 4, "parking": 5, "traffic": 5, "crashed": 3, "lawn": 1, "farm": 0.7}
+		},
+		"police_06": {
+		 "name": "Guardian '06",
+		 "paints": [4, 21, 4],
+		 "second": [0],
+		 "modes": [
+		  [1, 1]
+		 ],
+		 "use": {"driveway": 0, "parking": 0.5, "traffic": 0.9, "crashed": 0.8, "lawn": 0, "farm": 0},
+		 "letters": true
+		},
+		"pickup_66": {
+		 "name": "Hayes 100 '66",
+		 "paints": [10, 5, 11, 1, 9, 16, 13],
+		 "second": [0, 1],
+		 "modes": [
+		  [0, 4],
+		  [1, 3]
+		 ],
+		 "use": {"driveway": 2.5, "parking": 2, "traffic": 2.5, "crashed": 0, "lawn": 2.5, "farm": 7}
+		},
+		"pickup_18": {
+		 "name": "Titanus 1500 '18",
+		 "paints": [0, 4, 3, 6, 7, 22, 5],
+		 "second": [3],
+		 "modes": [
+		  [0, 1]
+		 ],
+		 "use": {"driveway": 5, "parking": 4, "traffic": 5, "crashed": 3, "lawn": 1, "farm": 4}
+		},
+		"van_97": {
+		 "name": "Hauler 250 '97",
+		 "paints": [0, 0, 1, 9, 22],
+		 "second": [2, 0],
+		 "modes": [
+		  [0, 1]
+		 ],
+		 "use": {"driveway": 1, "parking": 1.5, "traffic": 1.5, "crashed": 1.2, "lawn": 0.5, "farm": 0.5}
+		},
+		"boxtruck_05": {
+		 "name": "Hauler 350 box truck",
+		 "paints": [0, 0, 14, 7],
+		 "second": [2],
+		 "modes": [
+		  [0, 1]
+		 ],
+		 "use": {"driveway": 0, "parking": 0.7, "traffic": 0.8, "crashed": 0, "lawn": 0, "farm": 0.3}
+		},
+		"ambulance_02": {
+		 "name": "Hauler 350 ambulance",
+		 "paints": [0],
+		 "second": [15, 5],
+		 "modes": [
+		  [2, 1]
+		 ],
+		 "use": {"driveway": 0, "parking": 0.25, "traffic": 0.5, "crashed": 0.5, "lawn": 0, "farm": 0}
+		},
+		"schoolbus_92": {
+		 "name": "Kearney Schools bus",
+		 "paints": [20],
+		 "second": [4],
+		 "modes": [
+		  [0, 1]
+		 ],
+		 "use": {"driveway": 0, "parking": 0.25, "traffic": 0.45, "crashed": 0.25, "lawn": 0, "farm": 0.2}
+		},
+		"grain_58": {
+		 "name": "Hayes C-60 grain truck",
+		 "paints": [5, 11, 8, 1],
+		 "second": [24, 16, 6],
+		 "modes": [
+		  [2, 1]
+		 ],
+		 "use": {"driveway": 0, "parking": 0.2, "traffic": 0.6, "crashed": 0, "lawn": 0, "farm": 3}
+		},
+		"semi_88": {
+		 "name": "Prairie Star 120",
+		 "paints": [6, 7, 4, 0, 24],
+		 "second": [2, 14],
+		 "modes": [
+		  [0, 2],
+		  [2, 3]
+		 ],
+		 "use": {"driveway": 0, "parking": 0.25, "traffic": 0.7, "crashed": 0, "lawn": 0, "farm": 0.3},
+		 "highway": true
+		},
+		"trailer_90": {
+		 "name": "Box trailer",
+		 "paints": [0],
+		 "second": [2],
+		 "modes": [
+		  [0, 1]
+		 ],
+		 "use": {"driveway": 0, "parking": 0.12, "traffic": 0, "crashed": 0, "lawn": 0, "farm": 0.3}
+		},
+		"tractor_72": {
+		 "name": "Harvest King 806",
+		 "paints": [5, 24, 11, 15],
+		 "second": [3],
+		 "modes": [
+		  [0, 1]
+		 ],
+		 "use": {"driveway": 0, "parking": 0, "traffic": 0.15, "crashed": 0, "lawn": 0.2, "farm": 4}
+		}
+	},
+	"places": {
+		"driveway": {
+		 "states": {"closed": 3, "flat": 5, "hood": 1.2, "trunk": 0.6, "blocks": 1.4, "doors": 0.5, "burned": 0.25},
+		 "wear": [0.4, 0.97]
+		},
+		"parking": {
+		 "states": {"closed": 4, "flat": 5, "doors": 0.9, "trunk": 0.7, "hood": 0.6, "blocks": 0.5, "burned": 0.5, "side": 0.4},
+		 "wear": [0.4, 0.92]
+		},
+		"traffic": {
+		 "states": {"closed": 3, "doors": 3.2, "flat": 3, "trunk": 1, "hood": 1, "crash": 0.8, "side": 0.7, "burned": 0.9},
+		 "wear": [0.4, 0.92]
+		},
+		"crashed": {
+		 "states": {"crash": 6, "side": 3, "burned": 1.5},
+		 "wear": [0.4, 0.9]
+		},
+		"lawn": {
+		 "states": {"flat": 4, "blocks": 3, "hood": 1.5, "burned": 0.8, "closed": 1},
+		 "wear": [0.6, 1.0]
+		},
+		"farm": {
+		 "states": {"flat": 4, "closed": 3, "hood": 1, "blocks": 1, "doors": 0.5, "burned": 0.3},
+		 "wear": [0.6, 1.0]
+		},
+		"story": {
+		 "states": {"doors": 1},
+		 "wear": [0.35, 0.75],
+		 "use": "traffic"
+		}
+	}
+}

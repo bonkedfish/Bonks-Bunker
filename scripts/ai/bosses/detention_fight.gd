@@ -68,7 +68,7 @@ func _ready() -> void:
 	_looks.name = "Looks"
 	add_child(_looks)
 	_looks.setup(self)
-	multiplayer.peer_connected.connect(_on_peer_connected)
+	NetState.on_join(self, _on_peer_connected)  # D-221
 
 
 func _on_peer_connected(id: int) -> void:

@@ -1,0 +1,449 @@
+{
+	"note": "D-226 what can be read in the hotels. WRITTEN BY tools/places/hotel_plans.py from tools/places/hotels/crowne.py (PlaceNotes puts them there; format: notes.json).",
+	"notes": {
+		"crowne_plaza_r213": {
+			"place": "crowne_plaza",
+			"at": [
+				-13.75,
+				5.1,
+				6.85
+			],
+			"yaw": 270,
+			"look": "paper",
+			"title": "A note under a plastic dinosaur",
+			"text": "RULES FOR THE TENT\n1. No zombys.\n2. Grown ups may come in if they are crying.\n3. If the counting people come, we are FOUR, not five. Toby is a coat.\n4. Mum said the bus is nicer than the tent. Mum has not seen the tent."
+		},
+		"crowne_plaza_r216": {
+			"place": "crowne_plaza",
+			"at": [
+				2.36,
+				5.1,
+				7.2
+			],
+			"yaw": 90,
+			"look": "paper",
+			"title": "Room service slip, table 4",
+			"text": "Room 216. 11 club sandwiches, 11 lemonades.\nGuest signs as: the Federal Government.\n\nKitchen note: he eats one bite of each and writes down which one. Do not ask. He tips in clean one-dollar bills, all the same number."
+		},
+		"crowne_plaza_r305": {
+			"place": "crowne_plaza",
+			"at": [
+				-5.36,
+				8.1,
+				-6.25
+			],
+			"yaw": 270,
+			"look": "paper",
+			"title": "Score sheet",
+			"text": "Game 1 to 47: draw.\nGame 48: he moved the horse. I said it was my turn. He said it was his. We agreed to sleep on it.\n\nIt has been my turn for a while now."
+		},
+		"crowne_plaza_r308": {
+			"place": "crowne_plaza",
+			"at": [
+				9.7,
+				8.28,
+				-8.4
+			],
+			"yaw": 180,
+			"look": "paper",
+			"title": "An IOU on hotel paper",
+			"text": "I, D. Hooper, waffle attendant, owe Colin of the Casino ONE (1) vending machine, full.\n\nI do not have a vending machine. I know where 212 of them are. The ballroom, behind the wedding. If anybody asks: they fell off the convention."
+		},
+		"crowne_plaza_r314": {
+			"place": "crowne_plaza",
+			"at": [
+				-5.8,
+				8.87,
+				7.7
+			],
+			"yaw": 270,
+			"look": "wall",
+			"title": "Written on the wallpaper",
+			"text": "They knock, and it's their voice, and they say it's checkout.\nIt is not checkout. I paid until Sunday."
+		},
+		"crowne_plaza_r403": {
+			"place": "crowne_plaza",
+			"at": [
+				-13.5,
+				11.935,
+				-9.0
+			],
+			"yaw": 180,
+			"look": "clipboard",
+			"title": "Marisol's ledger",
+			"text": "4th floor.\n402 green. 403 green. 405 YELLOW, the hospital on 22nd. 406 yellow. 408 white, gone in the night, bed still warm, towels unused. I count towels. They count people. My numbers are the honest ones.\n\nBus 9: forty-one yellow bands. I packed them forty-one sandwiches.\n\nThe little ones I took across the road to the Hampton before the count. 312. Knock like housekeeping.\n\nThe swans are so that somebody was expected.\n- M. Quint",
+			"flag": "sq_checkout_ledger"
+		},
+		"crowne_plaza_r407": {
+			"place": "crowne_plaza",
+			"at": [
+				6.54,
+				11.5,
+				-6.7
+			],
+			"yaw": 90,
+			"look": "terminal",
+			"title": "Site 3 laptop",
+			"text": "SITE 3, DAY 11. Guests processed: 4,117. Guests remaining: 380. Difference is within tolerance.\n\nDAY 12. Night manager continues to check people out politely. This is not our procedure. It is slower. People seem to prefer it.\n\nDAY 13. Night manager asked where Bus 9 is. Told him: in transit. He wrote it in his own book, in ink. Move him to 5, for observation."
+		},
+		"crowne_plaza_r415": {
+			"place": "crowne_plaza",
+			"at": [
+				-5.35,
+				11.5,
+				7.1
+			],
+			"yaw": 270,
+			"look": "paper",
+			"title": "A place card, both sides written on",
+			"text": "June and Walt. Ballroom North, five o'clock.\n\nWe did get married. The groundwater man did it, he is a notary. The vending people threw quarters. Best day of my life, and I have had several since it all ended.\n\nIf you find us: we were not sad. We were tired. Close the drapes, would you."
+		},
+		"crowne_plaza_mezz": {
+			"place": "crowne_plaza",
+			"at": [
+				10.6,
+				5.39,
+				-4.5
+			],
+			"yaw": 0,
+			"look": "paper",
+			"title": "A napkin with a drawing of the lobby",
+			"text": "From up here you can hit anybody at the desk. I timed it.\n\nNobody has come to the desk in four months. I still have the shot. I check every morning. It is a very good shot."
+		},
+		"crowne_plaza_desk": {
+			"place": "crowne_plaza",
+			"at": [
+				11.4,
+				1.22,
+				4.9
+			],
+			"yaw": 0,
+			"look": "paper",
+			"title": "On the front desk, in fountain pen",
+			"text": "TO WHOEVER TAKES THE DESK\n\nBreakfast is over. The pool is closed. The fifth floor is not available, whatever they tell you.\n\nIf you need a bed, take one. If you need an answer: Marisol, housekeeping, wrote down everything I was told not to. Her cart is on the fourth floor. She folds when she is frightened.\n\nPlease ring the bell when you leave. I like to know.\n\nA. Tilley, Night Manager (31 years)",
+			"flag": "sq_checkout_start",
+			"requires": [
+				"!boss_night_manager_dead"
+			],
+			"before": "The ink has run. \"...ring the bell when you leave. I like to know.\""
+		},
+		"crowne_plaza_bell": {
+			"place": "crowne_plaza",
+			"at": [
+				13.2,
+				1.27,
+				4.85
+			],
+			"yaw": 0,
+			"look": "none",
+			"title": "Check him out",
+			"text": "TILLEY, AMBROSE. Room: all of them. Nights: 31 years and then some.\nBalance: paid.\n\nYou ring the bell. Somewhere upstairs, for the first time in years, nothing moves.",
+			"flag": "sq_checkout_done",
+			"requires": [
+				"boss_night_manager_dead",
+				"sq_checkout_start"
+			],
+			"before": "A brass bell. You ring it. Five floors up, something heavy puts down its pen."
+		},
+		"crowne_plaza_queue": {
+			"place": "crowne_plaza",
+			"at": [
+				15.0,
+				0.88,
+				-7.7
+			],
+			"yaw": 270,
+			"look": "clipboard",
+			"title": "Intake sheet, letters A to K",
+			"text": "Name. Age. Any fever? Any relatives we should not mention?\n\nAlvarez, Beth, 34. GREEN.\nBauer, Hank, 61. YELLOW. Says it is hay fever. It is always hay fever.\nBooker, Toby, 5. (not here. his sister says he is a coat)\nBrandt, twins. One GREEN, one YELLOW. They have swapped. We think."
+		},
+		"crowne_plaza_office": {
+			"place": "crowne_plaza",
+			"at": [
+				9.0,
+				0.9,
+				9.6
+			],
+			"yaw": 0,
+			"look": "paper",
+			"title": "Carbon copy of a cheque",
+			"text": "Pay to: Crowne Plaza Kearney\nThe sum of: all of it\nFor: 172 rooms, 1 ballroom, 1 water park, until further notice\nSigned: an eagle\n\nPencilled below: Bank says the account number is a phone number. I rang it. It said thank you."
+		},
+		"crowne_plaza_bar": {
+			"place": "crowne_plaza",
+			"at": [
+				-8.6,
+				1.22,
+				-1.15
+			],
+			"yaw": 0,
+			"look": "paper",
+			"title": "Tab, never closed",
+			"text": "Vending Expo, party of 30.\n40 beers. 12 whiskeys. 1 lemonade.\nDay 2: 60 beers.\nDay 3: they paid in quarters. It took four hours. Nobody had anywhere to be.\nDay 4: men in clean shirts bought the bar. All of it. They poured it out. Into labelled jars."
+		},
+		"crowne_plaza_kitchen": {
+			"place": "crowne_plaza",
+			"at": [
+				-10.4,
+				1.06,
+				6.2
+			],
+			"yaw": 0,
+			"look": "paper",
+			"title": "Kitchen order book, last page",
+			"text": "4,117 lunches in 13 days. On a grill built for ninety.\n\nRenata says if one more clean shirt asks what is IN the soup she will tell him. It is the vending machines. We are down to Row C.\n\nHave noticed they never eat it themselves. They only weigh it."
+		},
+		"crowne_plaza_register": {
+			"place": "crowne_plaza",
+			"at": [
+				4.2,
+				15.02,
+				6.9
+			],
+			"yaw": 0,
+			"look": "paper",
+			"title": "The night register",
+			"text": "Checked in: 4,117.\nChecked out, properly, with a receipt: 1,803.\nTaken by bus, no receipt: 2,273.\nBus 9: forty-one. I have their room keys. I will not close the page.\n\nThey have put me on the fifth floor so I stop asking. They do not understand nights. You do not stop. You make the rounds.\n\nSome of the guests have come back. They do not remember their room numbers. I do."
+		},
+		"crowne_plaza_west_r222": {
+			"place": "crowne_plaza_west",
+			"at": [
+				-18.16,
+				5.1,
+				-7.45
+			],
+			"yaw": 270,
+			"look": "paper",
+			"title": "Seating plan",
+			"text": "Table 1: us.\nTable 2: Walt's side. No sharp objects.\nTable 3: June's side. No microphones.\nTable 4: the Groundwater Society, who are only here because they booked the wrong week, and who danced best.\nTable 5: vending. They brought a machine as a gift. It gives you two if you hit it."
+		},
+		"crowne_plaza_west_r226": {
+			"place": "crowne_plaza_west",
+			"at": [
+				-0.7,
+				4.34,
+				-4.4
+			],
+			"yaw": 180,
+			"look": "paper",
+			"title": "Luggage tag",
+			"text": "WHITE BAND. BUS 6.\nThey said bring nothing, so I packed nothing. This is nothing: three jumpers, the good pan, Grandad.\n\n(The bag is still here. The bus is not.)"
+		},
+		"crowne_plaza_west_r249": {
+			"place": "crowne_plaza_west",
+			"at": [
+				11.9,
+				4.92,
+				8.7
+			],
+			"yaw": 0,
+			"look": "clipboard",
+			"title": "Fever list, second floor",
+			"text": "38.4 / 39.1 / 39.8 / 40.6\n\nNobody is told what the next number is.\nThe yellow band goes on at 39. Then the hospital on 22nd Avenue takes them, and they are very good there, and nobody has rung to say so.\n\nI asked for the telephone number. They said it has a waiting room."
+		},
+		"crowne_plaza_west_r324": {
+			"place": "crowne_plaza_west",
+			"at": [
+				-10.0,
+				8.92,
+				-5.5
+			],
+			"yaw": 90,
+			"look": "wall",
+			"title": "Taped to the wall",
+			"text": "CHANNEL 3 IS STATIC\nCHANNEL 3 HAS ALWAYS BEEN STATIC\nCHANNEL 3 SAID MY NAME\n\nshow starts at 3:12. bring your own chair."
+		},
+		"crowne_plaza_west_r346": {
+			"place": "crowne_plaza_west",
+			"at": [
+				1.1,
+				7.54,
+				5.5
+			],
+			"yaw": 0,
+			"look": "paper",
+			"title": "Inside a hotel Bible, page one",
+			"text": "I have lived in 346 for a year and two months. I have read the breakfast menu more often than this.\n\nThe tomatoes like the window. The window likes nobody. I water them with what the ice machine cries at night.\n\nIf you are hungry take one. If you are a clean shirt, take the green ones."
+		},
+		"crowne_plaza_west_r350": {
+			"place": "crowne_plaza_west",
+			"at": [
+				17.0,
+				7.54,
+				7.8
+			],
+			"yaw": 0,
+			"look": "paper",
+			"title": "Label on a jar",
+			"text": "BATHTUB RESERVE\nNotes of soap, Tuesday, and regret.\nServe at room temperature. There is only room temperature."
+		},
+		"crowne_plaza_west_r441": {
+			"place": "crowne_plaza_west",
+			"at": [
+				-20.8,
+				10.74,
+				8.5
+			],
+			"yaw": 0,
+			"look": "tape",
+			"title": "Tape 31",
+			"text": "...three, three, five, three. That's not music, that's a deck of cards being dealt.\n\nIt taps S, O, U, P. Then it waits. I tapped back HUNGRY, for a laugh.\n\nIt tapped: HOW MANY.\n\nI have not touched the radio since. It has touched itself."
+		},
+		"crowne_plaza_west_r525": {
+			"place": "crowne_plaza_west",
+			"at": [
+				-3.4,
+				14.69,
+				-7.3
+			],
+			"yaw": 180,
+			"look": "paper",
+			"title": "Under the lamp",
+			"text": "Counted myself: 1.\nCounted the site: 380.\nCounted the bus: 41.\n\nThe list says 41 delivered to 22nd Avenue at 18:55. The hospital doors shut at 18:40. I was the clerk. It was my pen.\n\nI put the true list where they keep clean things: across the road, Fairfield, 407."
+		},
+		"crowne_plaza_west_coffee": {
+			"place": "crowne_plaza_west",
+			"at": [
+				-12.9,
+				1.22,
+				-4.4
+			],
+			"yaw": 90,
+			"look": "paper",
+			"title": "Chalk on the counter, then ink",
+			"text": "TODAY'S BEANS: none\nYESTERDAY'S BEANS: also none\nTOMORROW: we dry the grounds and tell them a story.\n\nWaffles: moved to the Hampton. Dale says it is a matter of principle. Dale has taken the iron."
+		},
+		"crowne_plaza_west_gym": {
+			"place": "crowne_plaza_west",
+			"at": [
+				1.15,
+				0.14,
+				-7.2
+			],
+			"yaw": 160,
+			"look": "clipboard",
+			"title": "Treadmill sign-up sheet",
+			"text": "06:00 Hank. 06:30 Hank. 07:00 Hank. 07:30 Hank.\n\nSite staff: Hank has covered 212 km and is still in Kearney.\nHank says that is more than Bus 9."
+		},
+		"crowne_plaza_west_manager": {
+			"place": "crowne_plaza_west",
+			"at": [
+				-20.6,
+				0.9,
+				9.3
+			],
+			"yaw": 0,
+			"look": "clipboard",
+			"title": "Staff meeting, day 5",
+			"text": "1. The clean shirts are guests. They are also the management. Smile twice.\n2. Housekeeping: do NOT strip the beds of guests who are 'on the bus'. Leave as is. (Marisol: why?) (Do not ask why.)\n3. Lifeguard: the water park is a hygiene station now. Kip to stay in his chair.\n4. Ambrose has the nights. Ambrose always has the nights.\n5. Cake in the staff room."
+		},
+		"crowne_plaza_west_laundry": {
+			"place": "crowne_plaza_west",
+			"at": [
+				-5.0,
+				1.07,
+				5.3
+			],
+			"yaw": 0,
+			"look": "paper",
+			"title": "Pinned to a pillowcase",
+			"text": "Pockets, day 9:\n- 41 yellow wristbands, cut off, clean, tied in a bow\n- a bus key\n- a child's tooth, in a napkin, labelled FAIRY PLEASE\n\nI put a quarter under the pillow in 214. It is what the vending people would have wanted.\n- M.Q."
+		},
+		"crowne_plaza_west_plant": {
+			"place": "crowne_plaza_west",
+			"at": [
+				13.6,
+				0.17,
+				8.6
+			],
+			"yaw": 0,
+			"look": "paper",
+			"title": "Work order 88",
+			"text": "Boiler 1: fine. Boiler 2: fine. Pool heater: they told me turn it UP. To 60. For 'hygiene'.\nNobody can swim in 60. Nobody has swum since Thursday.\nLifts: I sent for a part. The part is in Omaha. Omaha is in a different condition."
+		},
+		"crowne_waterpark_guard": {
+			"place": "crowne_waterpark",
+			"at": [
+				4.6,
+				0.14,
+				2.2
+			],
+			"yaw": 0,
+			"look": "paper",
+			"title": "Lifeguard log, Kip",
+			"text": "Day 6. They filled the river with something green. It is 'hygiene'.\nDay 7. In at the stairs, once round, out at the end, band on. No splashing. A man tried to float. I blew the whistle. First time in my life somebody listened.\nDay 9. Not everyone who goes round comes round.\nDay 10. I am not allowed in. I am not allowed out of the chair.\nDay 11. I can see them on the bottom. They are walking."
+		},
+		"crowne_waterpark_slide": {
+			"place": "crowne_waterpark",
+			"at": [
+				10.2,
+				6.32,
+				1.34
+			],
+			"yaw": 0,
+			"look": "wall",
+			"title": "Sign at the top of the slide",
+			"text": "THE SLIDE IS CLOSED.\n\n(under it, in crayon:) toby went down it anyway and came out at the hampton"
+		},
+		"crowne_conference_wedding": {
+			"place": "crowne_conference",
+			"at": [
+				-16.2,
+				0.9,
+				-9.1
+			],
+			"yaw": 0,
+			"look": "paper",
+			"title": "Best man's speech, card 3 of 3",
+			"text": "...and Walt said, if the world ends before the cake, we cut it anyway.\n\n(The sirens. We thought it was the DJ.)\n\nSo. To June and Walt. To the vending people, who opened the wall and brought the coffee. To the groundwater man, who is a notary, thank God. Nobody go outside. Somebody turn the music up."
+		},
+		"crowne_conference_vending": {
+			"place": "crowne_conference",
+			"at": [
+				1.6,
+				1.62,
+				-28.88
+			],
+			"yaw": 0,
+			"look": "wall",
+			"title": "Panel notes: Is Row E Dead?",
+			"text": "Moderator: the answer was no.\n\nDay 3: Row E is feeding four hundred people.\nDay 6: Rows A and B are empty. We drew lots who gets the last peanut one.\nDay 9: men in clean shirts want to know who has the keys. All of us have the keys. That is what a convention IS.\nDay 12: hid the good machine. Room 307 owes me one."
+		},
+		"crowne_conference_count": {
+			"place": "crowne_conference",
+			"at": [
+				24.9,
+				0.9,
+				-9.7
+			],
+			"yaw": 180,
+			"look": "terminal",
+			"title": "Lane 2 counter",
+			"text": "NOW SERVING 4117\n\nNEXT: --\nNEXT: --\nNEXT: 1\n\nOPERATOR NOTE: it went back to one by itself. There is somebody at the front of the lane again. I can see the rail move."
+		},
+		"crowne_conference_bags": {
+			"place": "crowne_conference",
+			"at": [
+				30.0,
+				1.62,
+				14.12
+			],
+			"yaw": 0,
+			"look": "wall",
+			"title": "Sign over the luggage",
+			"text": "WHITE TAGS: owner relocated.\nYELLOW TAGS: owner at the hospital, 22nd Avenue.\nGREEN TAGS: owner staying.\n\nPlease do not open. (Everybody opened.) Please do not take. (Everybody took.) Please do not put things BACK, it confuses the count."
+		},
+		"crowne_conference_board": {
+			"place": "crowne_conference",
+			"at": [
+				-21.0,
+				0.9,
+				25.6
+			],
+			"yaw": 0,
+			"look": "clipboard",
+			"title": "Minutes, one page, no names",
+			"text": "Item 1: Site 3 is full. Item 2: Site 3 is on schedule. (Both carried.)\nItem 3: the hospital has stopped answering. The buses still go. Nobody wants to be the one who stops the buses.\nItem 4: the field north of the Archway reports GROWTH. Send flowers? Send a convoy.\nItem 5: we leave on Thursday. Tell no one. Tell the night manager he is in charge. He will like that."
+		}
+	}
+}

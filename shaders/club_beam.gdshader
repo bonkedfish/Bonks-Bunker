@@ -13,7 +13,7 @@ void fragment() {
 	float along = UV.y;                       // 0 at the lamp, 1 at the end
 	float face = abs(dot(normalize(NORMAL), VIEW));
 	float body = pow(face, 1.6);
-	float fall = pow(1.0 - along, 1.35) * 0.85 + exp(-along * 26.0) * 1.6;
+	float fall = pow(max(1.0 - along, 0.0), 1.35) * 0.85 + exp(-along * 26.0) * 1.6;
 	float smoke = 0.55 + 0.9 * vn(wp * 1.1 + vec3(TIME * 0.13, -TIME * 0.06, TIME * 0.09)) * vn(wp * 0.35 - vec3(TIME * 0.05));
 	float near = smoothstep(0.3, 2.2, length(VERTEX));  // walking through one doesn't white out the screen
 	ALBEDO = tint * body * fall * smoke * near;

@@ -2,6 +2,7 @@
 # data/tuning/graphics.json (D-038). The F3 overlay shows these numbers; over-budget ones turn red.
 # While hosting it also appends one CSV line per sample to user://perf/<date_time>.csv (keeps the
 # newest keep_files logs) so a slow session can be sent over and read.
+# cpu_ms / physics_ms are the WORST frame of the last second (that is what Godot's monitors hold). D-221 F: child SessionNote.
 # Per frame it only tracks the worst frame time; everything else happens once per sample.
 # Depends on: GraphicsRules (budgets), Graphics autoload (tier), zombie director (group "zombie_director").
 extends Node
@@ -30,6 +31,7 @@ var _accum := 0.0
 var _worst_in_interval := 0.0
 var _file: FileAccess
 var _started_ms := 0
+var note: SessionNote  # D-221 F what a crash leaves behind
 
 
 func _ready() -> void:
@@ -42,6 +44,9 @@ func _ready() -> void:
 	for key: String in budgets:
 		over[key] = false
 	_started_ms = Time.get_ticks_msec()
+	note = SessionNote.new()
+	note.name = "SessionNote"
+	add_child(note)
 
 
 func _process(delta: float) -> void:

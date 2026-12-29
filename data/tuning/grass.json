@@ -1,5 +1,5 @@
 {
-	"note": "3D grass near the camera (D-115). Placement: tools/map_import/build_grass_masks.tscn writes one density mask per cell (mask_m metres per pixel, 0..255) from the baked cells - roads, their edges and sidewalks none (D-134: roads are just road), buildings / water / greens / bunkers / tees / cart paths none, fairways some; run it after every build_cells. Runtime (GrassField): chunks of chunk_m around the camera out to the tier's radius_m, density = clumps per square metre at full mask, each clump dropped onto the Terrain collider with a ray (anything else under it - a building, a landmark floor, a car - means no grass). The last fade_share of the radius shrinks the blades to nothing, so there is no pop. wind_m (D-137) = blade-tip lean at full wind; strength and gusts come from the weather. Low tier draws none. Session 12-11 (grass on sidewalks): masks at 0.5 m, paving / roofs grow by paving_buffer_m in the mask. D-219 (user: realistic grass): tufts from the plant atlas (assets/plants/ground_plants.png, pictures named in data/art/plant_atlas.json). zones = what grows in a patch: a noise zone_m across runs about -0.6..0.6, the first zone whose up_to is above it is used; each species has its picture, weight, height_m and tint. fill (per tier) = how many low tufts from the zone's fill list stand round every clump on the same slope (no ray of their own). tints = colour x per picture. thick_m = size of thin and thick patches, thin_least = share left in the thinnest. build_ms / build_near_ms = time a frame for building chunks (near = the one you stand by).",
+	"note": "3D grass near the camera (D-115). Placement: tools/map_import/build_grass_masks.tscn writes one density mask per cell (mask_m metres per pixel, 0..255) from the baked cells - roads, their edges and sidewalks none (D-134: roads are just road), buildings / water / greens / bunkers / tees / cart paths none, fairways some; run it after every build_cells. Runtime (GrassField): chunks of chunk_m around the camera out to the tier's radius_m, density = clumps per square metre at full mask, each clump dropped onto the Terrain collider with a ray (anything else under it - a building, a landmark floor, a car - means no grass). The last fade_share of the radius shrinks the blades to nothing, so there is no pop. wind_m (D-137) = blade-tip lean at full wind; strength and gusts come from the weather. Low tier draws none. mown (D-227) = short grass on painted turf (paint layers whose name ends in a mask_values key, soccer fields): a mask value inside band; the value says how tall: tall = factor at the ends of the band, so lines (line_mown) keep the shortest and the rims the tallest; density = share of the clumps, line_density where the value is at most line_max (painted lines, no carpet there: they stay readable). Session 12-11 (grass on sidewalks): masks at 0.5 m, paving / roofs grow by paving_buffer_m in the mask. D-219 (user: realistic grass): tufts from the plant atlas (assets/plants/ground_plants.png, pictures named in data/art/plant_atlas.json). zones = what grows in a patch: a noise zone_m across runs about -0.6..0.6, the first zone whose up_to is above it is used; each species has its picture, weight, height_m and tint. fill (per tier) = how many low tufts from the zone's fill list stand round every clump on the same slope (no ray of their own). tints = colour x per picture. thick_m = size of thin and thick patches, thin_least = share left in the thinnest. build_ms / build_near_ms = time a frame for building chunks (near = the one you stand by).",
 	"mask_dir": "res://world/generated/grass",
 	"mask_m": 0.5,
 	"paving_buffer_m": 0.3,
@@ -9,6 +9,9 @@
 		"road_edge": 0,
 		"sidewalk": 0,
 		"fairway": 70,
+		"line_mown": 88,
+		"pitch_mown": 104,
+		"rough_mown": 132,
 		"none": 0
 	},
 	"chunk_m": 16.0,
@@ -34,6 +37,23 @@
 	"zone_m": 26.0,
 	"thick_m": 7.0,
 	"thin_least": 0.25,
+	"mown": {
+		"band": [84, 142],
+		"tall": [0.55, 1.6],
+		"density": 0.8,
+		"line_max": 96,
+		"line_density": 0.3,
+		"species": [
+			{"pic": "short", "weight": 7, "height_m": [0.075, 0.12]},
+			{"pic": "clover", "weight": 2, "height_m": [0.06, 0.10]},
+			{"pic": "dead", "weight": 2, "height_m": [0.08, 0.13]}
+		],
+		"fill": [
+			{"pic": "short", "weight": 8, "height_m": [0.06, 0.10]},
+			{"pic": "clover", "weight": 2, "height_m": [0.05, 0.08]},
+			{"pic": "dead", "weight": 2, "height_m": [0.06, 0.10]}
+		]
+	},
 	"zones": [
 		{
 			"name": "rough lawn",

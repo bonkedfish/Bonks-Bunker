@@ -71,16 +71,22 @@ func _ready() -> void:
 	_check("zombies can't spawn in the park", dg.blocks_spawn(course.basket_position(4)))
 	var mph := dg.wind.length() / DiscFlightRules.MPH
 	_check("your throw at the start, wind %.1f mph from %s" % [mph, DiscFlightRules.wind_from(dg.wind)], dg.turn == me and mph <= 15.01)
-	dg.turn = 999  # someone else's throw: yours is refused
 	_stand(player, course.tee_position(0), course.basket_position(0))
+	dg.turn = 999  # someone else's throw and their disc is in the air (the director leaves the turn alone until it lands): yours is refused
+	dg._in_flight[999] = [30.0, Vector3.ZERO, false, [], Vector3.INF]
 	dg.request_throw("disc_driver", 0.5, player.yaw, 0.0, 0.0, "backhand")
 	await get_tree().create_timer(0.2).timeout
 	_check("throw out of turn refused", not dg.is_flying(me) and int(dg.card[me].throws) == 0 and dg.waiting_turn())
-	dg._host_next_turn()
+	dg._in_flight.erase(999)
+	await get_tree().create_timer(0.7).timeout  # that player is gone: the director notices by itself
 	_check("turn back to you", dg.turn == me and not dg.waiting_turn())
+	dg.turn = 999  # and somebody who left the moment before you throw holds nobody up
+	dg.request_throw("no_such_disc", 0.5, player.yaw, 0.0, 0.0, "backhand")
+	_check("a stale turn is put right by the throw itself", dg.turn == me and not dg.is_flying(me))
 	# Tee 1 view + power HUD.
 	_stand(player, course.tee_position(0), course.basket_position(0))
-	player.disc._next_disc()
+	if not player.disc.active:  # D-202: in a round it is out by itself
+		player.disc._next_disc()
 	await get_tree().create_timer(1.0).timeout
 	player.disc.charge = 0.6
 	await _shot("dg_tee1.png")

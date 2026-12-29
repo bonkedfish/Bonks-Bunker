@@ -1,5 +1,5 @@
 {
-	"note": "Timed effects (D-052, compounding D-082). Started by items whose use block has \"effect\": id (+ optional \"doses\", default 1). seconds = time per dose; doses add up to max_doses; strength = 1 + gain x (doses - 1), and fades out as the last dose wears off. hold_from / hold_seconds: at that many doses the level holds before wearing off. mods multiply at strength 1 and scale with strength: damage_taken, move_speed, hunger_drain, thirst_drain; heal_per_second adds HP; fov_add widens the view; tint [r,g,b,a] colours the screen (alpha scales with strength), pulse_hz > 0 cycles the hue. look (per strength, or [per, from] = only above `from`): sway_deg camera roll, drift_deg_s the view wanders (aim too), stumble pushes your walking sideways (0-1), double_px double vision, blur blurred edges (0-1), lurch sudden view jolts (0-1), impair disc throw error + power bar jitter (0-1). vomit {from (strength), every_s [min, max], food, water, stop_s}. When an effect runs out, its \"after\" effect starts at after_scale x the peak doses. Not saved.",
+	"note": "Timed effects (D-052, compounding D-082). Started by items whose use block has \"effect\": id (+ optional \"doses\", default 1). seconds = time per dose; doses add up to max_doses; strength = 1 + gain x (doses - 1), and fades out as the last dose wears off. hold_from / hold_seconds: at that many doses the level holds before wearing off. mods multiply at strength 1 and scale with strength: damage_taken, move_speed, hunger_drain, thirst_drain; heal_per_second adds HP; fov_add widens the view; tint [r,g,b,a] colours the screen (alpha scales with strength), pulse_hz > 0 cycles the hue. look (per strength, or [per, from] = only above `from`): sway_deg camera roll, drift_deg_s the view wanders (aim too), stumble pushes your walking sideways (0-1), double_px double vision, blur blurred edges (0-1), lurch sudden view jolts (0-1), impair disc throw error + power bar jitter (0-1). vomit {from (strength), every_s [min, max], food, water, stop_s}. hurt_per_second [per, from] (D-224): health lost a second above strength `from`, armor doesn't help. When an effect runs out, its \"after\" effect starts at after_scale x the peak doses. Not saved.",
 	"effects": {
 		"baked": {
 			"name": "Baked", "seconds": 300.0, "max_doses": 3, "gain": 0.5,
@@ -69,6 +69,40 @@
 			"mods": { "damage_taken": 1.05, "move_speed": 0.95, "thirst_drain": 1.5 },
 			"tint": [0.5, 0.45, 0.3, 0.05], "pulse_hz": 0.0, "fov_add": 0.0,
 			"look": { "blur": 0.08 }
+		},
+		"radiation": {
+			"name": "Radiation", "seconds": 100.0, "max_doses": 5, "gain": 1.0,
+			"mods": { "damage_taken": 1.06, "move_speed": 0.96, "hunger_drain": 1.2 },
+			"hurt_per_second": [0.35, 1.5],
+			"tint": [0.45, 0.8, 0.2, 0.03], "pulse_hz": 0.0, "fov_add": 0.0,
+			"look": { "sway_deg": [0.7, 2.0], "blur": [0.12, 2.0], "impair": [0.08, 2.0] },
+			"vomit": { "from": 3.0, "every_s": [22.0, 40.0], "food": 8.0, "water": 10.0, "stop_s": 1.4 }
+		},
+		"arc_eye": {
+			"name": "Arc Eye", "seconds": 3.5, "max_doses": 1, "gain": 0.0,
+			"mods": { "move_speed": 0.9 },
+			"tint": [0.93, 1.0, 0.95, 0.62], "pulse_hz": 0.0, "fov_add": 0.0,
+			"look": { "sway_deg": 0.8, "double_px": 7.0, "blur": 0.6 }
+		},
+		"live_wire": {
+			"name": "Shocked", "seconds": 1.2, "max_doses": 1, "gain": 0.0,
+			"mods": { "move_speed": 0.7 },
+			"tint": [0.72, 0.85, 1.0, 0.16], "pulse_hz": 0.0, "fov_add": 3.0
+		},
+		"acid_burns": {
+			"name": "Acid Burns", "seconds": 4.0, "max_doses": 1, "gain": 0.0,
+			"mods": { "damage_taken": 1.05 },
+			"tint": [0.72, 0.78, 0.12, 0.07], "pulse_hz": 0.0, "fov_add": 0.0
+		},
+		"adrenaline": {
+			"name": "Adrenaline", "seconds": 25.0, "max_doses": 2, "gain": 0.3,
+			"mods": { "move_speed": 1.15, "damage_taken": 0.85, "thirst_drain": 1.6 },
+			"tint": [0.9, 0.85, 0.7, 0.03], "pulse_hz": 0.0, "fov_add": 5.0
+		},
+		"chilled": {
+			"name": "Chilled", "seconds": 60.0, "max_doses": 3, "gain": 0.6,
+			"mods": { "move_speed": 0.94, "hunger_drain": 1.5 },
+			"tint": [0.6, 0.72, 0.9, 0.04], "pulse_hz": 0.0, "fov_add": 0.0
 		}
 	}
 }

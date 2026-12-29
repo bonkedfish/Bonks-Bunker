@@ -660,6 +660,25 @@
 			},
 			"caps": 60
 		},
+		"sq_yield": {
+			"name": "The Yield",
+			"act": 1,
+			"main": false,
+			"start": "sq_yield_start",
+			"summary": "The bombs that were meant for somewhere else came down in a bean field north of the Archway. The Suits set up a station on the rim to measure what grew there. They stopped measuring when it started measuring them.",
+			"objectives": [
+				{"text": "Read the log in the field station on the eastern rim of the crater", "flag": "sq_yield_term", "at": {"landmark": "bomb_crater", "offset": [125.28, 3.7, 7.86]}},
+				{"text": "Find the bomber's flight recorder in its nose, on the lower ledge", "flag": "sq_yield_box", "at": {"landmark": "bomb_crater", "offset": [60.17, -13.47, 23.59]}},
+				{"text": "Find the convoy's orders in the wrecked hull at the bottom", "flag": "sq_yield_orders", "at": {"landmark": "bomb_crater", "offset": [25.0, -24.84, -26.42]}},
+				{"text": "Put The Yield out of its misery", "flag": "boss_the_yield_dead", "at": {"landmark": "bomb_crater", "offset": [-21.6, -25.2, -12.5]}},
+				{"text": "File the final report at the field station", "flag": "sq_yield_filed", "at": {"landmark": "bomb_crater", "offset": [125.28, 3.7, 7.86]}}
+			],
+			"reward": {"iodine_tablets": 2, "trinitite_shard": 4},
+			"caps": 350
+		},
+		"sq_checkout": {"name": "Late Checkout", "act": 1, "main": false, "start": "sq_checkout_start", "summary": "The Crowne Plaza was full once: four thousand people with coloured bands on their wrists. The night manager still has the fifth floor, and the last guests still have a bill open. Somebody in housekeeping wrote down what he was told not to know.", "objectives": [{"text": "Find Marisol's cart: a room full of towel swans on the fourth floor of the Crowne Plaza", "flag": "sq_checkout_ledger", "at": {"landmark": "crowne_plaza", "offset": [-10.8, 10.72, -6.0]}}, {"text": "Knock like housekeeping: room 312 of the Hampton, across the road", "flag": "sq_checkout_marisol", "at": {"landmark": "hampton", "offset": [15.05, 7.52, -5.5]}}, {"text": "Take the clean shirts' card to room 407 of the Fairfield and read the list", "flag": "sq_checkout_list", "at": {"landmark": "fairfield", "offset": [-8.76, 10.72, -5.5]}}, {"text": "Floor five of the Crowne Plaza: check the night manager out", "flag": "boss_night_manager_dead", "at": {"landmark": "crowne_plaza", "offset": [6.6, 13.92, 6.0]}}, {"text": "Ring the bell on the front desk", "flag": "sq_checkout_done", "at": {"landmark": "crowne_plaza", "offset": [13.2, 0.12, 4.0]}}], "reward": {"casino_chip": 12, "shot_whiskey": 2}, "caps": 400},
+		"sq_ward9": {"name": "Visiting Hours", "act": 1, "main": false, "start": "sq_ward_start", "summary": "In the first weeks the buses from the hotels brought their sick to the new hospital on 22nd Avenue. Then it locked its doors, and the town never forgave it. Somebody inside is still running a generator for one single patient.", "objectives": [{"text": "Look at the registration book in the lobby of Kearney Regional", "flag": "sq_ward_book", "at": {"landmark": "regional", "offset": [7.6, 0.12, -1.1]}}, {"text": "Find out from Dr. Marsh's log in the emergency ward why the doors were shut", "flag": "sq_ward_log", "at": {"landmark": "regional", "offset": [36.2, 0.12, 28.65]}}, {"text": "Find the man who keeps the current on: the plant room", "flag": "sq_ward_walt", "at": {"landmark": "regional", "offset": [-13.4, 0.12, 24.0]}}, {"text": "Take the isolation card out of the chapel's offering box", "flag": "sq_ward_key", "have": {"key_isolation": 1}, "at": {"landmark": "regional", "offset": [10.5, 0.12, 20.6]}}, {"text": "Upstairs, Isolation Ward 9: switch off the machines and let Bed Nine go", "flag": "boss_bed_nine_dead", "at": {"landmark": "regional", "offset": [32.0, 3.6, 31.0]}}, {"text": "Read the discharge summary in Dr. Marsh's office", "flag": "sq_ward_filed", "at": {"landmark": "regional", "offset": [33.5, 3.6, 48.35]}}], "reward": {"trauma_kit": 1, "pudding_cup": 4}, "caps": 300},
+		"sq_college": {"name": "Continuing Education", "act": 1, "main": false, "start": "sq_college_start", "summary": "Central Community College still takes attendance. Half of it, anyway: the science and trades wing was welded shut from the inside in the first week, and the man who ran that seam is still teaching behind it.", "objectives": [{"text": "Enroll with Dean Oland, in her office at Central Community College", "flag": "sq_college_enrolled", "at": {"landmark": "college", "offset": [2.75, 0.12, 34.6]}}, {"text": "Shut the gas tap on the bottle cage, in the yard behind the shops", "flag": "sq_college_gas", "at": {"landmark": "college_shops", "offset": [27.3, 0.12, 17.6]}}, {"text": "Throw the main switch in the plant room of the lost wing", "flag": "sq_college_power", "at": {"landmark": "college_shops", "offset": [0.3, 0.12, -12.0]}}, {"text": "Welding shop: tell Old Flux that class is over", "flag": "boss_old_flux_dead", "at": {"landmark": "college_shops", "offset": [17.0, 0.12, -13.0]}}, {"text": "Hand in your grade: talk to Dean Oland", "flag": "sq_college_passed", "at": {"landmark": "college", "offset": [2.75, 0.12, 34.6]}}], "reward": {"diploma": 1, "trauma_kit": 1}, "caps": 320},
 		"sq_last_call": {
 			"name": "Last Call",
 			"act": 1,
@@ -985,6 +1004,7 @@
 			"caps": 45
 		},
 		"sq_dorn": {"name": "Signal from the Top", "act": 1, "main": false, "start": "dorn_rumor", "summary": "A light blinks on top of the Bunge elevator off Grand Avenue, and it corrects people's spelling. Its owner says the static on the radios is a weather order, and that Nebraska ought to be told.", "objectives": [{"text": "Climb the ladders of the Bunge elevator and find out who blinks up there", "flag": "sq_dorn_met", "at": {"landmark": "bunge_elevator", "offset": [5.4, 0, -3.6]}}, {"text": "Hear Dorn out", "flag": "sq_dorn_start", "at": {"landmark": "bunge_elevator", "offset": [12.4, 36.72, -40.6]}}, {"text": "Relay: observation deck of the tower in Yanney Park", "flag": "sq_dorn_r1", "at": {"landmark": "yanney_tower", "offset": [4.93, 18.3, -3.74]}}, {"text": "Relay: top walk of the west stand, Cope Stadium", "flag": "sq_dorn_r2", "at": {"landmark": "cope_stadium", "offset": [-63.8, 8.15, 28.5]}}, {"text": "Relay: by the glass over the interstate, the Archway", "flag": "sq_dorn_r3", "at": {"landmark": "archway", "offset": [4.5, 9.0, 44.0]}}, {"text": "Climb back up to Dorn", "flag": "sq_dorn_ready", "at": {"landmark": "bunge_elevator", "offset": [12.4, 36.72, -40.6]}}, {"text": "Tell Dorn to start the broadcast", "flag": "sq_dorn_on", "at": {"landmark": "bunge_elevator", "offset": [12.4, 36.72, -40.6]}}, {"text": "Keep them away from the cable box at the foot of the elevator", "flag": "sq_dorn_held", "at": {"landmark": "bunge_elevator", "offset": [11.0, 0.05, -12.0]}}, {"text": "Ask Dorn who answered", "flag": "sq_dorn_gun", "at": {"landmark": "bunge_elevator", "offset": [12.4, 36.72, -40.6]}}], "reward": {"scrap_metal": 8, "painkillers": 2}, "caps": 300},
+		"sq_club": {"name": "Guest of a Member", "act": 1, "main": false, "start": "sq_club_start", "summary": "Harriet Pell, 79, is the last paid-up member of the Kearney Country Club, and the people who used to be on its waiting list will not let her in. She wants to know who is sitting in her husband's chair, and then she wants him out of it.", "objectives": [{"text": "Read the membership ledger in the records room upstairs", "flag": "sq_club_ledger", "at": {"landmark": "kcc_clubhouse", "offset": [-21.5, 4.0, -1.8]}}, {"text": "Take the chair from the chairman in the ballroom", "flag": "boss_kcc_chairman_dead", "at": {"landmark": "kcc_clubhouse", "offset": [17, 1, -15]}}, {"text": "Sign Harriet into the guest book in the foyer", "flag": "sq_club_signed", "at": {"landmark": "kcc_clubhouse", "offset": [-15, 1, -1.5]}}, {"text": "Tell Harriet at the bridge", "flag": "sq_club_done", "at": {"landmark": "kcc_clubhouse", "offset": [8.2, -8.6, 137]}}], "reward": {"hole_in_one_ball": 1}, "caps": 350},
 		"cq_bonk1": {
 			"name": "Gerald Runs Again",
 			"act": 1,
@@ -1363,6 +1383,22 @@
 				"casino_chip": 500
 			},
 			"caps": 0
+		},
+		"sq_overdue": {
+			"name": "Overdue",
+			"act": 1,
+			"main": false,
+			"start": "sq_overdue_start",
+			"ordered": false,
+			"summary": "Three books are out past the 14th, and Odile Farr of Circulation does not consider the end of the world an excuse.",
+			"objectives": [
+				{"text": "Find SOD & STATIC at the radio station", "flag": "sq_overdue_book1", "at": {"landmark": "radio", "offset": [-4.0, 1.04, 1.1]}},
+				{"text": "Find what is left of THE HUM at Yanda's Music", "flag": "sq_overdue_yandas", "at": {"landmark": "yandas", "offset": [-3.0, 0.16, 5.3]}},
+				{"text": "Find FIFTY WAYS WITH CORN in the kitchen of Cunningham's Journal", "flag": "sq_overdue_book3", "at": {"landmark": "cunningham", "offset": [3.0, 1.0, 6.6]}},
+				{"text": "Put all three into the library's return slot", "flag": "sq_overdue_done", "at": {"landmark": "library", "offset": [1.2, 1.18, -3.5]}}
+			],
+			"reward": {"coffee_real": 2, "painkillers": 2},
+			"caps": 110
 		}
 	}
 }

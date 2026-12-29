@@ -1,0 +1,15 @@
+{
+	"note": "Jo Vance (D-222): bike and scrap parts by the Big Apple in the south. Fixes everything, throws nothing away. Placed by VendorDirector.",
+	"display_name": "Jo Vance",
+	"dialogue_tree": "ven_jo_talk",
+	"bark_prefix": "ven_jo_",
+	"model": "ven_jo",
+	"talk_range": 3.5,
+	"subtitle_range": 18.0,
+	"greet_range": 10.0,
+	"face_range": 8.0,
+	"turn_speed": 3.0,
+	"bark_cooldown": 6.0,
+	"idle_bark_min": 28.0,
+	"idle_bark_max": 60.0
+}

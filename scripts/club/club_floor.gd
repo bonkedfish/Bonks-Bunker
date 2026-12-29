@@ -28,6 +28,12 @@ func _ready() -> void:
 	add_to_group("club_floors")
 
 
+# D-221 LandmarkLooks loaded the room's meshes again: their materials start without the wear.
+func looks_shown() -> void:
+	if not _cfg.is_empty():
+		ClubWear.dress(get_parent(), _wear)
+
+
 func _process(delta: float) -> void:
 	var me := get_tree().get_first_node_in_group("local_player") as Node3D
 	if me == null:
@@ -36,7 +42,7 @@ func _process(delta: float) -> void:
 	var eyes := _ears(p)
 	_outside = minf(_from_walls(p), _from_walls(eyes))
 	if _cfg.is_empty():
-		if _outside > 90.0:
+		if _outside > 90.0 or not LandmarkLooks.shown(get_parent()):
 			return
 		_cfg = DataLoader.load_json("res://data/club/%s.json" % club_id)
 		_tracks = DataLoader.load_json("res://data/club/music.json")

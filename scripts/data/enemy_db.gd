@@ -17,9 +17,9 @@ const SCHEMA := {
 	"attack_damage": TYPE_FLOAT, "wander_radius": TYPE_FLOAT, "wander_pause": TYPE_FLOAT,
 	"models": TYPE_ARRAY,  # CharacterAnimator model IDs (data/art/character_models.json), picked per pool slot
 }
-const OPTIONAL := ["scale", "tint", "boss", "armed", "ranged", "enrage", "drops", "bark_prefix", "subtitle_range",
+const OPTIONAL := ["scale", "duel", "tint", "boss", "armed", "ranged", "enrage", "drops", "bark_prefix", "subtitle_range",
 	"faction", "weapon_slot", "kill_count_as", "armor", "burst", "hearing_mult", "rush_noise", "drop_table",
-	"hit_width"]  # D-140 hit_width: hit capsule radius multiplier (bulky types)
+	"hit_width", "glow", "radiates", "manners", "lair_drop_table"]  # D-227 manners: ClubManners, lair_drop_table: LairDirector; D-140 hit_width: hit capsule radius multiplier (bulky types); D-224 C glow: how strongly the skin glows (ZombieLook.glow), radiates: dose added near it in the crater
 
 static var _enemies: Dictionary = {}
 static var _loaded := false

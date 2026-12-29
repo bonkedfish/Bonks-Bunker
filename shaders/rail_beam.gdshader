@@ -26,8 +26,10 @@ void fragment() {
 	float glow = exp(-x * x * 9.0) * hot * 0.8;
 	float a = v_z * 2.6 + age * 3.0;
 	float r = 0.42 + 0.2 * age;
-	float s1 = exp(-pow((x - r * sin(a)) * 9.0, 2.0)) * (0.55 + 0.45 * cos(a));
-	float s2 = exp(-pow((x + r * sin(a)) * 9.0, 2.0)) * (0.55 - 0.45 * cos(a));
+	float d1 = (x - r * sin(a)) * 9.0;  // D-221 d * d: pow() of a negative number is not a number
+	float d2 = (x + r * sin(a)) * 9.0;
+	float s1 = exp(-d1 * d1) * (0.55 + 0.45 * cos(a));
+	float s2 = exp(-d2 * d2) * (0.55 - 0.45 * cos(a));
 	float air = (s1 + s2) * cool * cool * 0.9 + exp(-x * x * 5.0) * 0.12 * cool;
 	float near = smoothstep(0.0, 0.8, v_z);
 	float edge = 1.0 - x * x;

@@ -50,7 +50,7 @@ func open() -> void:
 	var me := get_tree().get_first_node_in_group("local_player")
 	if me == null or not _load():
 		return
-	for group in ["inventory_ui", "loot_ui", "crafting_ui", "quest_book"]:
+	for group in ["inventory_ui", "loot_ui", "crafting_ui", "quest_book", "shop_ui"]:
 		var other := get_tree().get_first_node_in_group(group)
 		if other and other.visible:
 			other.close()

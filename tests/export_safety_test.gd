@@ -37,6 +37,8 @@ func _ready() -> void:
 	var used := 0
 	for root: String in SHIPPED:
 		for path: String in _scripts_under(root) + _files_under(root, ".tscn"):
+			if Array(excluded).any(func(d: String) -> bool: return path.begins_with("res://" + d + "/")):
+				continue  # not shipped itself (addons/baked_shaders, D-221)
 			var text := FileAccess.get_file_as_string(path)
 			if text == "":
 				continue

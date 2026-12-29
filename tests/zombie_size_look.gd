@@ -124,7 +124,7 @@ func _ready() -> void:
 	brute._target = me
 	me.health.invulnerable = false
 	me.health.damage_mult = 0.0
-	brute._resolve_swipe()
+	brute._swipe_lands()
 	var peak := 0.0
 	for f in 30:  # the shake fades fast: keep the peak
 		await get_tree().process_frame

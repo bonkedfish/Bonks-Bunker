@@ -8,21 +8,22 @@
 #            before the next (D-089: the host enforces it, this only stops sending clicks it would ignore).
 #   "pool":  (D-084, a PoolTable) on your shot hold left click to charge, release to shoot where you look; with ball in
 #            hand the table takes the click (places the cue ball) instead.
-#   "futsal": (D-198, Rematch-style since D-206, a FutsalMatch) left click = shot, right click = pass, both charged
-#            while held and aimed exactly where you look (Q held = chip / lofted pass); right click held away from the
-#            ball = defending stance, released = tackle; R = fake shot, F = knock-on. Sends request_kick / request_move /
-#            request_stance; the host decides. Shows its own kick at once (FutsalMatch.predict_kick).
-# Right click cancels a swing / charge (not in futsal, where it passes). Sends only intents to the game node (request_shot / request_hit); the host
+#   "futsal": (D-198, D-226, a FutsalMatch) only collects the futsal keys: futsal_flags() goes out with every movement intent, FutsalRunner makes the moves of
+#            it on the host and here. Besides: the ball call, and holding E leaves the match.
+# Right click cancels a swing / charge (not in futsal). Sends only intents to the game node (request_shot / request_hit); the host
 # decides. While a mode is on, the weapon is hidden and doesn't fire (Player checks `mode`), and the disc is put away.
 # Golf game nodes answer: aim_ball() (global ball, INF = none), aim_ready() (can swing now), aim_cup(), aim_clubs(),
 # aim_power_mult() (the lie), aim_slope() (m/s2 downhill), aim_ground(Vector3) (point on the ground below / above),
 # aim_flying() and aim_flight_pos() (the ball while it's in the air).
 # HUD reads mode / club_id() / charge / meter / last_grade. Depends on: GolfBallRules (tuning), SwingMeter, GolfView,
-# PickleballRules (swing timing), FutsalRules (kick tuning), Player (parent: is_local, yaw, viewmodel, disc, health), the game nodes (DzRange, DzPutting, DzCourt, CourseGolf).
+# PickleballRules (swing timing), Player (parent: is_local, yaw, viewmodel, disc, health), the game nodes (DzRange, DzPutting, DzCourt, CourseGolf).
 class_name SportInput
 extends Node
 
 const GOLF := ["range", "putt", "course"]
+const FUTSAL_KEYS := {"sprint": 2, "futsal_stance": 4, "futsal_push": 512, "futsal_shoot": 2048, "futsal_pass": 4096, "futsal_lob": 8192, "futsal_tackle": 16384,
+	"futsal_flick": 32768}  # D-226 action -> Player intent flag
+const LEAVE_S := 1.1  # s of holding E
 
 var mode := ""
 var game: Node = null
@@ -33,10 +34,8 @@ var meter := SwingMeter.new()
 var last_grade := ""
 var grade_time := 0.0  # seconds the last grade has left on screen
 
-var futsal_kind := "shot"  # D-198: what the charge bar is for ("shot" / "lob")
-var _right_t := -1.0       # D-198: seconds the right button has been held (-1 = up)
-var _stance := false       # D-206 futsal: right click held away from the ball = defending stance
-var _leg: FpKickLeg = null # D-209 the first-person kicking leg (futsal only)
+var leave_share := 0.0      # D-226 0..1 how long E has been held to leave the futsal match
+var _leaving := false
 var pickle_ready_at := 0.0  # seconds (engine clock) when the next pickleball swing can start
 var _view: GolfView = null
 var _last_ball := Vector3.INF
@@ -65,9 +64,6 @@ func enter(new_mode: String, node: Node) -> void:
 			_view = GolfView.new()
 			_view.name = "GolfView"
 			add_child(_view)
-	if mode == "futsal" and player.is_local and _leg == null:
-		_leg = FpKickLeg.new()
-		player.add_child(_leg)
 
 
 func leave(node: Node) -> void:
@@ -81,9 +77,7 @@ func leave(node: Node) -> void:
 	player.viewmodel.visible = not player.disc.active
 	if _view:
 		_view.stop(player)
-	if _leg:
-		_leg.queue_free()
-		_leg = null
+	leave_share = 0.0
 
 
 func is_golf() -> bool:
@@ -211,64 +205,27 @@ func _pick_club(ball: Vector3) -> void:
 	club_index = pick
 
 
-# D-206 futsal (Rematch-style): left = shot, right = pass (both charge while held, go exactly where you look; Q held
-# on release = chip / lofted pass); right held away from the ball = defending stance, released = poke tackle; R = fake
-# shot (cancels a charge) / feint; F = knock the ball ahead. Dodge (V) and slide (crouch while sprinting) move the body
-# (Player / SportMoves).
+# D-226 futsal: which futsal keys are held, as the player's intent flags (see FutsalMatch.FLAGS). The host and this PC both read them through FutsalRunner.
+func futsal_flags() -> int:
+	var flags := 0
+	for a: String in FUTSAL_KEYS:
+		if Input.is_action_pressed(a):
+			flags |= int(FUTSAL_KEYS[a])
+	return flags
+
+
+# What is not a move: calling for the ball, and holding the use key to leave the match.
 func _futsal_process(delta: float) -> void:
 	var can: bool = Input.mouse_mode == Input.MOUSE_MODE_CAPTURED and not player.health.is_dead()
-	var k: Dictionary = FutsalRules.tuning().kick
-	var aim: Vector3 = -(player.camera.global_basis.z as Vector3)
-	var lob := Input.is_action_pressed("futsal_lob")
-	if can and Input.is_action_just_pressed("futsal_feint"):
-		charging = false
-		charge = 0.0
-		_right_t = -1.0
-		game.request_move.rpc_id(1, "feint", aim)
-		return
-	if can and Input.is_action_just_pressed("futsal_knock"):
-		var run := Vector3(player.velocity.x, 0.0, player.velocity.z)
-		game.request_move.rpc_id(1, "knock", run if run.length() > 0.5 else Vector3(aim.x, 0.0, aim.z))
-	var right := can and Input.is_mouse_button_pressed(MOUSE_BUTTON_RIGHT)
-	if right:
-		if _right_t < 0.0:
-			_stance = not game.near_ball(player)
-			if _stance:
-				game.request_stance.rpc_id(1, true)
-		_right_t = maxf(_right_t, 0.0) + delta
-		futsal_kind = "lob" if lob else "pass"
-		charging = not _stance
-		charge = minf(1.0, _right_t / float(k.charge_seconds))
-		return
-	if _right_t >= 0.0:
-		_right_t = -1.0
-		if _stance:
-			game.request_stance.rpc_id(1, false)
-		if can:
-			_kick("lob" if lob else "pass", charge, aim)
-		_stance = false
-		charging = false
-		charge = 0.0
-		futsal_kind = "shot"
-		return
-	if can and Input.is_action_pressed("fire"):
-		futsal_kind = "chip" if lob else "shot"
-		charging = true
-		charge = minf(1.0, charge + delta / float(k.charge_seconds))
-	elif charging:
-		charging = false
-		if can:
-			_kick("chip" if lob else "shot", charge, aim)
-		charge = 0.0
-
-
-func _kick(kind: String, power: float, aim: Vector3) -> void:
-	game.request_kick.rpc_id(1, kind, power, aim)
-	game.predict_kick(kind, power, aim)
-	if game.near_ball(player):  # D-211 your own body kicks (seen looking down); the D-209 stand-in leg if it can't
-		var clip := "futsal_pass" if kind == "pass" else ("futsal_chip" if kind in ["chip", "lob"] else "futsal_shot")
-		var secs: float = player.body.clip_length(clip)
-		if secs > 0.0:
-			player.body.one_shot(clip, minf(secs, 0.9))
-		elif _leg:
-			_leg.kick(power if kind != "pass" else power * 0.6)
+	if can and Input.is_action_just_pressed("futsal_call"):
+		game.request_call.rpc_id(1)
+	if can and Input.is_action_just_pressed("interact"):
+		_leaving = true  # not the press that brought him in
+	if can and _leaving and Input.is_action_pressed("interact"):
+		leave_share += delta / LEAVE_S
+		if leave_share >= 1.0:
+			leave_share = 0.0
+			game.request_use.rpc_id(1, 0)
+	else:
+		leave_share = 0.0
+		_leaving = false

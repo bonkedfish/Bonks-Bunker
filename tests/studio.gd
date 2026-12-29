@@ -68,6 +68,17 @@ func _ready() -> void:
 		await load("res://tests/gait_strip.gd").new().run(self, job, out)
 	if job.has("fight"):  # D-214 F falls, hits, attacks
 		await load("res://tests/fight_strip.gd").new().run(self, job, out)
+	if job.has("sky"):  # D-221 U brightness of the sky while the camera moves
+		await load("res://tests/sky_lab.gd").new().run(self, job, out)
+	for path: String in job.get("shaders", []):  # D-221 U does it compile? (errors in the log)
+		var q := MeshInstance3D.new(); q.mesh = QuadMesh.new(); q.position = cam.position + Vector3(0, 0, -2)
+		var m := ShaderMaterial.new(); m.shader = load("res://shaders/%s.gdshader" % path); q.material_override = m; add_child(q)
+		for i in 3:
+			await get_tree().process_frame
+		print("shader ", path, " drawn"); q.queue_free()
+	if job.has("captions"):  # D-221 U
+		cam.position = Vector3(0, 1.7, 8); cam.rotation = Vector3(0.25, 1.0, 0)
+		await load("res://tests/caption_look.gd").new().run(self, job, out)
 	for s: Dictionary in job.get("shots", []):
 		await _shot(s, out)
 	get_tree().quit()
@@ -166,6 +177,16 @@ func _shot(s: Dictionary, out: String) -> void:
 			var ap := p._player
 			ap.seek(ap.current_animation_length * float(s.t), false)
 		await get_tree().process_frame
+		await get_tree().process_frame
+	if s.has("hood"):  # D-227 Old Flux's welding hood on everybody, opened by so many degrees
+		for p in people:
+			if not p.has_meta("hood"):
+				var ml := MaskLooks.new()
+				add_child(ml)
+				ml._dress(p)
+				ml.set_process(false)
+				p.set_meta("hood", ml)
+			(p.get_meta("hood") as MaskLooks)._hinge.rotation.x = deg_to_rad(float(s.hood))
 		await get_tree().process_frame
 	_overlay(bool(s.get("bones", false)))
 	if bool(s.get("print", false)):

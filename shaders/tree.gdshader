@@ -87,7 +87,8 @@ void fragment() {
 		bool twig = kind > 8.5;
 		vec3 tint = deciduous && !twig ? season_foliage(COLOR.rgb, tree_pos) : COLOR.rgb;
 		// a card seen edge-on smears its leaves into streaks: it melts away before that, its neighbours fill the place
-		float facing = abs(dot(normalize(cross(dFdx(VERTEX), dFdy(VERTEX))), normalize(VERTEX)));
+		vec3 flat_n = cross(dFdx(VERTEX), dFdy(VERTEX));  // D-221 may be zero on a sliver: no normalize()
+		float facing = abs(dot(flat_n, VERTEX)) / max(length(flat_n) * length(VERTEX), 1e-12);
 		ALPHA = t.a * (shadow_pass > 0.5 ? 1.0 : smoothstep(edge_on.x, edge_on.y, facing));
 		if (deciduous && !twig && leaf_drop > 0.0) {  // whole trees bare first, then holes in the crowns
 			float tree_h = season_hash(floor(tree_pos) + 7.0);
@@ -100,7 +101,8 @@ void fragment() {
 		vec4 n = texture(cards_n, UV);
 		vec2 tilt = n.rg * 2.0 - 1.0;
 		// the crown's own normal on both faces (a flipped back face would be black), tipped by the single leaf
-		vec3 face = normalize(cross(TANGENT, NORMAL));
+		vec3 face = cross(TANGENT, NORMAL);
+		face /= max(length(face), 1e-4);
 		vec3 crown = FRONT_FACING ? NORMAL : -NORMAL;
 		NORMAL = normalize(crown + (TANGENT * tilt.x + face * tilt.y) * 0.55);
 		AO = 0.2 + 0.8 * n.b * n.b;

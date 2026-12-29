@@ -305,6 +305,7 @@ func Zombie_frozen(on: bool) -> void:
 # Moves the player to the first candidate spot that has a flat, open line of sight (60 m ahead, 55 m behind, 12 m to
 # the right with the ground within 0.6 m of the player's feet over the first 12 m ahead).
 func _go_open() -> void:
+	# No damage on the way down: the ground is there at once since D-227, he lands from 40 m, and a dead player has no collider and falls through the map
 	var spots := [["bonk_house", Vector3(0, 0, 40)], ["bonk_house", Vector3(40, 0, 40)], ["dropzone", Vector3(0, 0, 60)],
 		["country_club", Vector3(100, 0, -150)]]
 	for spot: Array in spots:
@@ -312,12 +313,14 @@ func _go_open() -> void:
 		if lm == null:
 			continue
 		var at: Vector3 = lm.global_transform * (spot[1] as Vector3)
+		_me.health.damage_mult = 0.0
 		_me.global_position = at + Vector3.UP * 40.0
 		_me.velocity = Vector3.ZERO
 		await get_tree().create_timer(4.0).timeout
 		_me.global_position = _ground(at) + Vector3.UP * 0.2
 		_me.velocity = Vector3.ZERO
 		await get_tree().create_timer(1.0).timeout
+		_me.health.damage_mult = 1.0
 		var space := _me.get_world_3d().direct_space_state
 		for i in 16:
 			_me.yaw = TAU * float(i) / 16.0

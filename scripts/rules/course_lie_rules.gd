@@ -19,7 +19,7 @@ func _init(course_bounds: Array, paint_path := PAINT_PATH) -> void:
 	var paint := DataLoader.load_json(paint_path)
 	for kind: String in ORDER:
 		for p: Dictionary in paint.get("polys", []):
-			if str(p.mat) != kind:
+			if str(p.mat).get_slice("_", 0) != kind:  # D-227 "green_kept", "green_wild" are both greens
 				continue
 			var poly := PackedVector2Array()
 			for q: Array in p.poly:

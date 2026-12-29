@@ -19,7 +19,7 @@ const CARD_AFTER_HOLE := 5.0
 const CARD_AFTER_ROUND := 15.0
 
 var _font: Font
-var _bg := StyleBoxFlat.new()
+var _bg: StyleBoxFlat
 var _redraw := 0.0
 var _reach: Dictionary = {}  # disc id -> reach table
 var _card_left := 0.0
@@ -35,9 +35,7 @@ func _ready() -> void:
 	add_to_group("bottom_prompts")  # D-211 captions move above it
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_font = ThemeDB.fallback_font
-	_bg.bg_color = Color(0, 0, 0, 0.55)
-	_bg.set_corner_radius_all(6)
-	_bg.set_content_margin_all(8)
+	_bg = CaptionBox.style(Vector2i(8, 8))  # D-221
 	# reach tables are built per disc and throw style the first time each is in hand (D-117)
 
 

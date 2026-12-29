@@ -480,6 +480,7 @@
 		],
 		"parapet_h_m": 0.5,
 		"detail_visible_m": 220.0,
+		"fine_visible_m": 135.0,
 		"street_life": {
 			"note": "D-148: house numbers beside the front door (digits from the footprint, odd / even by side of the street), doormats, window AC units (chance per window, houses), satellite dishes high on the front wall, storefront signs over big buildings' doors with letters missing (Label3D, drawn to sign_visible_m).",
 			"number_chance": 0.85,

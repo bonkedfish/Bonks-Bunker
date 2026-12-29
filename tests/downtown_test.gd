@@ -79,6 +79,8 @@ func _ready() -> void:
 	var zombie: Node3D = null
 	var near_raider: Node3D = null
 	for r: Node3D in raiders:
+		if absf(r.global_position.y - _player.global_position.y) > 2.0:
+			continue  # up on a roof or a lookout: they can't reach each other
 		if near_raider == null or r.global_position.distance_to(_player.global_position) < near_raider.global_position.distance_to(_player.global_position):
 			near_raider = r
 	for z in zd.get_children():

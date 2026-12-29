@@ -83,10 +83,22 @@ func _paint(canvas: Node2D, size: Vector2i) -> void:
 			canvas.draw_colored_polygon(poly, _col(c[layer]))
 	for r: Array in _rivers:
 		canvas.draw_polyline(r[0], _col(c.water), r[1], true)
+	for l: Dictionary in DataLoader.load_json("res://data/map/parking_lots.json").get("lots", []):  # D-227 N car parks
+		for flat: Array in l.far:
+			var poly := PackedVector2Array()
+			for i in range(0, flat.size(), 2):
+				poly.append(_to_px(Vector2(flat[i], flat[i + 1])))
+			canvas.draw_colored_polygon(poly, _col(c.get("lot", c.path)))
+	var landmarks := DataLoader.load_json(LANDMARKS_PATH)
+	for m: Dictionary in _map.get("marks", []):  # D-224 the bomb crater
+		var lm: Dictionary = landmarks[m.landmark]
+		for ring: Array in m.rings:
+			canvas.draw_circle(_to_px(_proj.to_local(float(lm.lat), float(lm.lon))), float(ring[0]) / _mpp, Color(ring[1], ring[2], ring[3], ring[4]), true, -1.0, true)
 	var major: Array = _map.major_roads
 	for r: Array in _roads:  # paths first, then casings, then fills (majors last, on top)
 		if r[2] in PATHS:
 			canvas.draw_polyline(r[0], _col(c.path), maxf(r[1], 1.0), true)
+	_paint_railway(canvas)
 	for r: Array in _roads:
 		if not r[2] in PATHS:
 			canvas.draw_polyline(r[0], _col(c.road_casing), r[1] + 2.0, true)
@@ -96,10 +108,36 @@ func _paint(canvas: Node2D, size: Vector2i) -> void:
 				canvas.draw_polyline(r[0], _col(c.major_road if pass_major else c.road), r[1], true)
 
 
+# D-227: the railway, under the roads: sidings thin and dark, the main line a dark line with light dashes. Colours: world_map.json "railway".
+func _paint_railway(canvas: Node2D) -> void:
+	var c: Dictionary = _map.get("railway", {})
+	if c.is_empty():
+		return
+	var mains: Array = []
+	for el: Dictionary in DataLoader.load_json(str(DataLoader.load_json("res://data/map/railway.json").source)).get("elements", []):
+		var tags: Dictionary = el.get("tags", {})
+		if el.get("type", "") != "way" or str(tags.get("railway", "")) != "rail":
+			continue
+		if str(tags.get("usage", "")) == "main":
+			mains.append(_px(el.geometry))
+		else:
+			canvas.draw_polyline(_px(el.geometry), _col(c.line), float(c.side_px), true)
+	for line: PackedVector2Array in mains:
+		canvas.draw_polyline(line, _col(c.line), float(c.main_px), true)
+	for line: PackedVector2Array in mains:
+		_dashes(canvas, line, c)
+
+
+func _dashes(canvas: Node2D, line: PackedVector2Array, c: Dictionary) -> void:
+	for i in line.size() - 1:
+		canvas.draw_dashed_line(line[i], line[i + 1], _col(c.dash), float(c.dash_px), float(c.dash_every_px))
+
+
 # --- sources -------------------------------------------------------------------------------
 
 func _collect() -> void:
 	var src := DataLoader.load_json(str(_cfg.source_path))
+	preload("res://tools/map_import/own_roads.gd").add(src, DataLoader.load_json(LANDMARKS_PATH), _proj)  # D-227
 	var water: Dictionary = DataLoader.load_json(WATER_PATH)
 	var scale := float(_map.road_width_scale)
 	var signs := DataLoader.load_json(StreetSigns.DATA_PATH)

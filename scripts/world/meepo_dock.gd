@@ -76,7 +76,7 @@ func _ready() -> void:
 	label.visibility_range_end = 25.0
 	label.rotation.y = PI  # read from the front (-Z)
 	add_child(label)
-	multiplayer.peer_connected.connect(_on_peer_connected)
+	NetState.on_join(self, _on_peer_connected)  # D-221
 	multiplayer.peer_disconnected.connect(_on_peer_disconnected)
 
 

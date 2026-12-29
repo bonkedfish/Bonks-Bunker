@@ -2,7 +2,7 @@
 # icon centred on `c` about `s` pixels across onto any CanvasItem during its _draw(). Icons: health (heart),
 # food (can), water (drop), meepo (longboard), and one per chem effect: baked (leaf), tripping_shrooms (mushroom),
 # tripping_acid (blotter tab), rolling (pill), nodding (Zz), comedown (down arrow), fried (lightning), dope_sick (sick
-# face), drunk (beer mug, D-082), hungover (wavy line). Unknown ids get a plain dot. Presentation only. Depends on: nothing.
+# face), drunk (beer mug, D-082), hungover (wavy line), radiation, acid_burns, chilled (D-224). Unknown ids get a plain dot. Presentation only. Depends on: nothing.
 class_name HudIcons
 extends RefCounted
 
@@ -11,6 +11,7 @@ const COLORS := {
 	"meepo": Color(0.2, 0.9, 1.0), "baked": Color(0.35, 0.8, 0.3), "tripping_shrooms": Color(0.85, 0.25, 0.2),
 	"tripping_acid": Color(0.95, 0.5, 1.0), "rolling": Color(1.0, 0.5, 0.75), "nodding": Color(0.6, 0.55, 0.95),
 	"comedown": Color(0.6, 0.65, 0.75), "fried": Color(1.0, 0.85, 0.2), "dope_sick": Color(0.55, 0.75, 0.3),
+	"radiation": Color(0.55, 0.95, 0.3), "acid_burns": Color(0.8, 0.85, 0.15), "chilled": Color(0.6, 0.85, 1.0),
 	"drunk": Color(0.95, 0.7, 0.2), "hungover": Color(0.7, 0.65, 0.45),
 }
 
@@ -108,5 +109,23 @@ static func draw(ci: CanvasItem, id: String, c: Vector2, s: float) -> void:
 			for i in 9:
 				wave.append(c + Vector2(-h * 0.8 + i * h * 0.2, sin(i * 1.4) * h * 0.25))
 			ci.draw_polyline(wave, col, maxf(2.0, h * 0.18))
+		"radiation":  # D-224 three blades round a dot
+			for i in 3:
+				var a := deg_to_rad(-90.0 + i * 120.0)
+				var blade := PackedVector2Array([c + Vector2.from_angle(a - 0.5) * h * 0.3, c + Vector2.from_angle(a - 0.5) * h, c + Vector2.from_angle(a) * h, c + Vector2.from_angle(a + 0.5) * h, c + Vector2.from_angle(a + 0.5) * h * 0.3])
+				ci.draw_colored_polygon(blade, col)
+			ci.draw_circle(c, h * 0.17, col)
+		"acid_burns":  # a drop eating a hole
+			ci.draw_circle(c + Vector2(0, -h * 0.05), h * 0.42, col)
+			ci.draw_colored_polygon(PackedVector2Array([c + Vector2(0, -h * 0.98), c + Vector2(h * 0.38, -h * 0.2), c + Vector2(-h * 0.38, -h * 0.2)]), col)
+			ci.draw_polyline(PackedVector2Array([c + Vector2(-h * 0.9, h * 0.6), c + Vector2(-h * 0.45, h * 0.6), c + Vector2(-h * 0.25, h * 0.92), c + Vector2(h * 0.25, h * 0.92), c + Vector2(h * 0.45, h * 0.6), c + Vector2(h * 0.9, h * 0.6)]), col, maxf(2.0, h * 0.14))
+		"chilled":  # snow crystal
+			for i in 3:
+				var d := Vector2.from_angle(PI * i / 3.0 + PI / 6.0) * h * 0.95
+				ci.draw_line(c - d, c + d, col, maxf(2.0, h * 0.13))
+				for s2: float in [-1.0, 1.0]:
+					var at := c + d * 0.6 * s2
+					ci.draw_line(at, at + (d * s2).rotated(0.8) * 0.32, col, maxf(1.5, h * 0.09))
+					ci.draw_line(at, at + (d * s2).rotated(-0.8) * 0.32, col, maxf(1.5, h * 0.09))
 		_:
 			ci.draw_circle(c, h * 0.6, col)

@@ -44,11 +44,6 @@ fog_enabled = true
 fog_light_color = Color(0.62, 0.55, 0.45, 1)
 fog_density = 0.008
 
-[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_clock"]
-properties/0/path = NodePath(".:net_tick")
-properties/0/spawn = true
-properties/0/replication_mode = 1
-
 [node name="Main" type="Node3D"]
 script = ExtResource("1_main")
 
@@ -66,10 +61,6 @@ script = ExtResource("21_atmos")
 
 [node name="NetClock" type="Node" parent="." groups=["net_clock"]]
 script = ExtResource("3_clock")
-
-[node name="Sync" type="MultiplayerSynchronizer" parent="NetClock"]
-replication_interval = 0.05
-replication_config = SubResource("SceneReplicationConfig_clock")
 
 [node name="Combat" type="Node3D" parent="." groups=["combat_world"]]
 script = ExtResource("4_combat")

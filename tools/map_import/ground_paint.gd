@@ -5,17 +5,19 @@
 # no shadows; made solid with the streets by solid_ground.gd (D-214). Used only by the offline importer (build_cells).
 # Paint file: {materials {id: {color, roughness?, texture?, tile_m?, edge_m?}}, layers [id, ...] (bottom to top),
 #   polys [{mat, poly [[x, z], ...]}], paths [{mat, width, line [[x, z], ...]}]}
+# lift_m (D-227): how high over the ground, instead of one step per layer.
 # edge_m (D-129): the paint fades out over this far inside each shape's edge (distance to the edge per vertex in UV2 into
 # shaders/ground_paint.gdshader: noise-broken, alpha-blended, layers ordered by render_priority; optional noise_m /
-# breakup), so leaf litter / worn dirt blend into the grass instead of ending in a hard line (paths fade across
+# breakup; mown turf D-227: stripe_* fringe_* dry* bare*, see the shader), so leaf litter / worn dirt blend into the grass instead of ending in a hard line (paths fade across
 # their width, from the centre line out); a texture's normal.jpg
-# is used too when it has one.
+# is used too when it has one. lift_m: metres above the ground for this layer (soft layers never hide each other: render_priority orders them).
 # Depends on: imported textures (assets/textures/<id>/albedo.jpg).
 extends RefCounted
 
 const LIFT_BASE := 0.03
 const LIFT_STEP := 0.02
 const TEXTURES_DIR := "res://assets/textures"
+const TURF := ["stripe_m", "stripe_dir", "stripe_gain", "fringe_m", "fringe_tint", "dry", "dry_tint", "dry_m", "bare", "bare_col"]
 const SOFT_SHADER := preload("res://shaders/ground_paint.gdshader")
 
 var _mat_dir := ""
@@ -37,7 +39,7 @@ func add(paint: Dictionary, prefix: String, pos: Vector2, rot: float) -> void:
 		var id := str(layers[i])
 		var key := prefix + "_" + id
 		_order.append(key)
-		_lift[key] = LIFT_BASE + LIFT_STEP * i
+		_lift[key] = float(paint.materials[id].get("lift_m", LIFT_BASE + LIFT_STEP * i))  # D-227: under 1.2 cm = solid_ground.gd banks no earth up against it (hard strips beside a soft edge)
 		_mats[key] = _material(key, paint.materials[id], i)
 		_edge[key] = float(paint.materials[id].get("edge_m", 0.0))
 	for p: Dictionary in paint.get("polys", []):
@@ -169,6 +171,12 @@ func _soft_material(key: String, spec: Dictionary, layer: int) -> Material:
 	m.set_shader_parameter("edge_m", float(spec.get("edge_m", 1.0)))
 	m.set_shader_parameter("noise_m", float(spec.get("noise_m", 7.0)))
 	m.set_shader_parameter("breakup", float(spec.get("breakup", 0.9)))
+	if spec.has("vary"):  # D-227
+		m.set_shader_parameter("vary", float(spec.vary))
+	for k: String in TURF:  # D-227 mown grass
+		if spec.has(k):
+			var v: Variant = spec[k]
+			m.set_shader_parameter(k, v if v is float else (Vector2(v[0], v[1]) if v.size() == 2 else Color(v[0], v[1], v[2])))
 	if spec.has("texture"):
 		m.set_shader_parameter("albedo_tex", load("%s/%s/albedo.jpg" % [TEXTURES_DIR, spec.texture]))
 		var nrm := "%s/%s/normal.jpg" % [TEXTURES_DIR, spec.texture]

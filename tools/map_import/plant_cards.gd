@@ -98,6 +98,21 @@ static func weeds(rng: RandomNumberGenerator, len_m: float, h: float) -> ArrayMe
 	return mesh
 
 
+# D-227 a dusty tuft between the ties: thin dry stems and a few leaves, no wide green cards (data/art/decay.json rail_weeds).
+static func rail_weeds(rng: RandomNumberGenerator, len_m: float, h: float) -> ArrayMesh:
+	build_ready()
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	for k in rng.randi_range(2, 3):
+		var at := Vector3(rng.randf_range(-0.5, 0.5) * len_m, 0, rng.randf_range(-0.12, 0.12))
+		var v := rng.randf_range(0.46, 0.64)
+		_cross(st, rng, at, h * rng.randf_range(0.5, 1.0), ["dead", "weed", "dead", "seed", "weed"][rng.randi() % 5], 3, Color(v * 1.04, v * 0.92, v * 0.86), Vector2(at.x, at.z), 0.3)
+	st.index()
+	var mesh := st.commit()
+	mesh.surface_set_material(0, load(DIR + "/weeds.tres"))
+	return mesh
+
+
 # The loose tuft of build_cells' "grass_clump" (scaled 4.5 to 7 there, so it is 0.13 m high here).
 static func clump(rng: RandomNumberGenerator, i: int) -> ArrayMesh:
 	build_ready()

@@ -1,0 +1,307 @@
+{
+	"note": "D-227 J: everything to read in Central Community College (format of notes.json; PlaceNote merges it). place = college (the held wing, turned 44 degrees) or college_shops (the lost wing), at in that place's frame. Edit freely: nothing has to be built again.",
+	"notes": {
+		"cc_sign": {
+			"place": "college",
+			"at": [
+				-19.1,
+				1.2,
+				-18.2
+			],
+			"yaw": 90,
+			"look": "clipboard",
+			"title": "Visitors' book",
+			"text": "PLEASE SIGN IN.\n\nName / Purpose of visit / Armed? / How armed?\n\nMost people have written \"soup\". One person has written \"to enroll in anything\". Under \"How armed?\" somebody has drawn a duck.\n\nAt the bottom, in red: Dean Oland sees new students in her office, end of the hall, any time.",
+			"flag": "sq_college_start"
+		},
+		"cc_attendance": {
+			"place": "college",
+			"at": [
+				-1.12,
+				1.7,
+				-12.6
+			],
+			"yaw": -90,
+			"look": "none",
+			"title": "the whiteboard in the commons",
+			"text": "MONDAY. ENROLLED 71. PRESENT 69.\nSOUP: CORN. AGAIN. IT IS CORN. STOP ASKING.\nWATCH: DEKE / VOSS / DEKE / DEKE\nFUTSAL: MOVED. NOT OUR PROBLEM.\nBELL FROM THE HIGH SCHOOL LAST NIGHT: 3x\n   (nobody answers it. nobody.)\nDAYS SINCE LAST INCIDENT: 4\n\nThe 4 has been a 0 many times. You can see all the zeros under it."
+		},
+		"cc_menu": {
+			"place": "college",
+			"at": [
+				-12,
+				0.87,
+				-10.4
+			],
+			"yaw": 10,
+			"look": "paper",
+			"title": "Rules of the long table",
+			"text": "1. Everybody eats. 2. Nobody eats alone. 3. If you cried in the walk-in, wash your hands before you serve. 4. The person who says \"at least it is hot\" does the pots. 5. No guns on the table. Under the table is a grey area. 6. If you hear knocking from the gate, chew louder.\n\nL. Finch, kitchen"
+		},
+		"cc_fines": {
+			"place": "college",
+			"at": [
+				3.65,
+				0.88,
+				7.1
+			],
+			"yaw": 20,
+			"look": "clipboard",
+			"title": "Overdue",
+			"text": "Closed list, most serious cases first.\n\nFLUCKIGER, E. (Welding): Principles of Welding Metallurgy, 3rd ed. 1,644 days. $411.00.\nCONNER, H. (from the high school, on a guest card): How to Win Friends and Influence People. Never returned. I do not think it helped.\nSUTTON, B.: Knots. Returned early, in tears, with a rope. We talked. She works in the kitchen now.\n\nN. Quist"
+		},
+		"cc_radio_log": {
+			"place": "college",
+			"at": [
+				0.55,
+				0.87,
+				20.92
+			],
+			"yaw": 175,
+			"look": "clipboard",
+			"title": "KCCC log, night shift",
+			"text": "0140 Trucker near Lexington, says the road is \"mostly road\".\n0255 High school bell. Three times. Voice: \"Detention.\" No students that I know of.\n0312 The hum. East by south-east, the Archway again. Needle goes to 4 and stays. Behind our gate they all start knocking at once, in time.\n0319 Stops.\n0320 The man on the grain elevator comes on, very happy, asks did I hear that. I say hear what. I don't like how happy he is."
+		},
+		"cc_clinic": {
+			"place": "college",
+			"at": [
+				-1.5,
+				1.6,
+				21.59
+			],
+			"yaw": 0,
+			"look": "wall",
+			"title": "Clinic hours",
+			"text": "OPEN when the door is open.\n\nWE TREAT: cuts, burns, teeth, fear.\nWE DO NOT TREAT: anybody with a blue wristband, until I have counted the pulse TWICE, out loud, with a witness.\n\nIf your friend says he feels \"very well, thank you\" and he never talked like that before, bring him to me and stand behind him.\n\nO. Pruitt, RN, instructor"
+		},
+		"cc_voss_board": {
+			"place": "college",
+			"at": [
+				19.12,
+				1.65,
+				5.6
+			],
+			"yaw": 90,
+			"look": "none",
+			"title": "the board in room 111",
+			"text": "TODAY: THE NOTE.\nA good note says 1) what happened 2) what to do 3) nothing else.\n\nBAD:  \"It was the worst night of our lives and we never thought\"\nGOOD: \"FLOOR ROTTEN. WALK LEFT.\"\n\nHOMEWORK: write the note you wish somebody had left you.\n\nSixteen are pinned to the cork beside it. Eleven of them say: COME HOME."
+		},
+		"cc_teel": {
+			"place": "college",
+			"at": [
+				14.6,
+				0.87,
+				6.7
+			],
+			"yaw": 0,
+			"look": "paper",
+			"title": "Bed plan, courtyard",
+			"text": "North: corn (ours, from seed, does not wave).\nMiddle: beans, squash, beans.\nSouth: do not plant south. I dug down to see why nothing grows and the soil is warm.\n\nThe man on the radio offers me \"improved seed\" from a field north of the Archway. I asked, improved at what. He said: at coming back.\n\nI told him we are an accredited institution."
+		},
+		"cc_dean_letters": {
+			"place": "college",
+			"at": [
+				1.6,
+				0.89,
+				35.15
+			],
+			"yaw": 8,
+			"look": "paper",
+			"title": "Letter, returned to sender",
+			"text": "To: Mr. H. Conner, Kearney High School, directly to our south.\n\nDear Mr. Conner, the eight persons on your list are enrolled HERE, full time, and cannot attend your detention. Please find their withdrawal forms attached. Kindly stop ringing the bell after midnight.\n\nIt has come back. Every spelling is corrected in red. There are no mistakes in it: he has corrected words that were right. At the bottom: \"SEE ME.\""
+		},
+		"cc_dean_diary": {
+			"place": "college",
+			"at": [
+				0.2,
+				0.89,
+				34.95
+			],
+			"yaw": -6,
+			"look": "clipboard",
+			"title": "Attendance, day 6",
+			"text": "Present, 71. Mr. Fluckiger, absent.\n\nI want it written down by somebody. He counted them past him through the door: students, then staff, then the janitor's dog. He had the hood up on his head like a hat. I said Ernst, come on. He said, \"This door opens outward, Ardis. It has to be done from in here.\" Then he told me to look away, because of my eyes.\n\nI looked away. It took him eleven minutes. It is the only time he ever let me see him hurry."
+		},
+		"cc_records": {
+			"place": "college",
+			"at": [
+				14.3,
+				0.88,
+				36.2
+			],
+			"yaw": 0,
+			"look": "paper",
+			"title": "A transcript nobody claimed",
+			"text": "BRANNIGAN, T.  Welding I: F.  Welding I (repeated): F.\n\nInstructor's remarks, first time: \"Beads like chewing gum.\" Second time: \"Better gum.\" Third entry, no course, no date, in the same hand, hard enough to go through the paper: \"She has it. Do not tell her yet.\""
+		},
+		"cc_exams": {
+			"place": "college",
+			"at": [
+				40.09,
+				1.6,
+				48.0
+			],
+			"yaw": 90,
+			"look": "wall",
+			"title": "Testing Center: before you begin",
+			"text": "You may begin.\n\nQuestion 1. A bus arrives with 22 patients. All of them say they are fine. How many are fine?\nQuestion 2. Show your working.\n\nOn the lines under it, four different hands, four years of ink: 22. 22. 0. 0."
+		},
+		"cc_faculty": {
+			"place": "college",
+			"at": [
+				55.4,
+				0.87,
+				50.4
+			],
+			"yaw": 30,
+			"look": "paper",
+			"title": "Minutes of the last faculty meeting",
+			"text": "Item 1, parking: no agreement. Item 2, the light in the sky: Mr. Voss asks if it will affect finals. Item 3, Mr. Fluckiger reports a bus on the west lot, men in white shirts, \"clinical practice\", paid in advance. Nobody ordered it. Dr. Teel asks who signs for them. The man in the white shirt says: you just did.\n\nMeeting closed 4:15. Item 1 to be continued."
+		},
+		"cc_storm": {
+			"place": "college",
+			"at": [
+				50.6,
+				0.88,
+				40.9
+			],
+			"yaw": 15,
+			"look": "paper",
+			"title": "Room 127",
+			"text": "We are not using 127 any more. The roof came down on a Sunday, so nobody was in it. That is the whole note, Mr. Voss, you said keep it short. FLOOR WET. SKY IN ROOM. WALK LEFT."
+		},
+		"cc_gate": {
+			"place": "college_shops",
+			"at": [
+				-0.1,
+				1.55,
+				47.05
+			],
+			"yaw": 136,
+			"look": "none",
+			"title": "chalk on the lockers beside the gate",
+			"text": "TALLY OF THE NIGHT WATCH\n|||| |||| |||| |||| (knocks)\n\"3:12 again\"\n\"3:12 again\"\n\"he is welding something. who is he welding it for\"\n\"blue light. looked at my shoes. they are nice shoes\"\n\nLower, in a neat old hand, from before: \"THIS WALL IS GOOD. E.F.\"",
+			"flag": "sq_college_start"
+		},
+		"cc_chem": {
+			"place": "college_shops",
+			"at": [
+				-16.6,
+				1.01,
+				29.6
+			],
+			"yaw": 0,
+			"look": "paper",
+			"title": "Lab book, chemistry II",
+			"text": "Tue: made soap. It works. Everybody pleased.\nWed: made aspirin, sort of. Everybody asleep, sort of.\nThu: Mr. K. from the bus asks politely if we have anything for his thirst. We gave him water. He gave it back. It was warm.\nFri: tried to make what is in the blue band shots, from the drop that was left. It climbs. It climbs UP the glass. It goes to the east side of the beaker, whichever way you turn it.\nSat: left the gas on so nobody can use this room again. Sorry about the benches."
+		},
+		"cc_bio": {
+			"place": "college_shops",
+			"at": [
+				-12.4,
+				1.01,
+				18.0
+			],
+			"yaw": 90,
+			"look": "paper",
+			"title": "Slide 7",
+			"text": "Under 400x: small, tidy, not moving.\nAt 3:12: small, tidy, all turned the same way.\n\nI turned the slide. They turned back.\n\nI have shown it to nobody. I am going to put it in the drawer and get a job in Omaha."
+		},
+		"cc_nursing": {
+			"place": "college_shops",
+			"at": [
+				-13.3,
+				1.21,
+				6.8
+			],
+			"yaw": 90,
+			"look": "clipboard",
+			"title": "Clinical practice, group sheet",
+			"text": "22 patients, 8 dummies, 30 beds and chairs.\n\nBed 1 pulse 0. Bed 2 pulse 0. Bed 3 (dummy) pulse 0. Bed 4 pulse 0, pleasant. Bed 5 pulse 0. Bed 6 (dummy) pulse 0.\n\nInstructor's note: \"Ha ha. Do it again, properly, both hands.\"\n\nSecond column, same day, 03:11: Bed 3 (dummy) pulse 40."
+		},
+		"cc_sim": {
+			"place": "college_shops",
+			"at": [
+				-13.6,
+				0.89,
+				-1.05
+			],
+			"yaw": 180,
+			"look": "terminal",
+			"title": "Simulator control",
+			"text": "SIMMAN 4 SESSION LOG\n02:58 scenario: CHEST PAIN, MALE, 54\n03:12 scenario ended by operator\n03:12 no operator logged in\n03:12 scenario: SIT UP\n03:12 this unit has no motor for SIT UP\n03:12 scenario complete. Student grade: PASS"
+		},
+		"cc_lecture": {
+			"place": "college_shops",
+			"at": [
+				-9,
+				0.89,
+				-21.9
+			],
+			"yaw": 180,
+			"look": "paper",
+			"title": "Orientation, opening remarks",
+			"text": "Good evening, class of next year. Look to your left. Look to your right.\n\n(pause for laughter)\n\nWe asked you here at night because the men from Site 3 say it is safest, and because they brought sandwiches. You will each get a blue band. It is only for the sandwiches.\n\nThe rest of the page is a list of names. He got as far as H."
+		},
+		"cc_plant": {
+			"place": "college_shops",
+			"at": [
+				-4.86,
+				1.6,
+				-13.4
+			],
+			"yaw": 90,
+			"look": "wall",
+			"title": "Plant room",
+			"text": "TO WHOM IT MAY CONCERN\n\nThis switch feeds science, nursing, electrics and the shop floor. It does NOT feed the diesel set in welding. He brought that himself. He says the college current is \"lumpy\".\n\nIf you turn this off you will hear from him."
+		},
+		"cc_crib": {
+			"place": "college_shops",
+			"at": [
+				-1.8,
+				1.05,
+				-19.5
+			],
+			"yaw": 90,
+			"look": "paper",
+			"title": "Tool crib, sign-out",
+			"text": "Out: 1 clamp, 1 clamp, 1 clamp, 40 lb rod, E. Fluckiger.\nOut: 60 lb rod, E.F.\nOut: every rod we have, E.F.\nReason: \"DOOR\".\n\nIn: 1 clamp. He brought back one clamp. He never in his life brought back a clamp."
+		},
+		"cc_office": {
+			"place": "college_shops",
+			"at": [
+				-2.0,
+				0.89,
+				34.9
+			],
+			"yaw": 0,
+			"look": "paper",
+			"title": "Skilled Trades: lesson plan",
+			"text": "Week 1: safety. Week 2: safety. Week 3: strike an arc. Week 4: again.\n\nWhat I tell them: a weld is two things that decided to be one thing. It does not hold because it is strong. It holds because you took your time.\n\nMarjorie always said I would sooner talk to steel. She was right. Steel does not go to Omaha."
+		},
+		"cc_auto": {
+			"place": "college_shops",
+			"at": [
+				15.4,
+				1.05,
+				33.5
+			],
+			"yaw": 0,
+			"look": "paper",
+			"title": "Work order 0417",
+			"text": "Vehicle: government bus, white, no plates. Complaint: \"Smells\". Work done: aired. Found under the seats: 22 paper crowns, sandwich wrappers, one child's drawing of the Archway with a mouth.\n\nCustomer refuses estimate. Customer says bill the Hotel. Which hotel? \"All of them.\""
+		},
+		"cc_flux": {
+			"place": "college_shops",
+			"at": [
+				11.3,
+				0.99,
+				-15.8
+			],
+			"yaw": 20,
+			"look": "paper",
+			"title": "Final exam, practical",
+			"text": "One joint. Vertical, overhead, any rod you like. I will not tell you what it is for.\n\nYou pass if it holds with everything you love on the other side of it.\n\nE. Fluckiger\n\nUnder it in shaky capitals, much later: STILL HOLDS. STILL HOLDS. STILL HOLDS. WHO IS KNOCKING. IS THAT ME."
+		}
+	}
+}

@@ -36,7 +36,11 @@ var _quests: Node
 var _clock: Node
 
 
+var _told := {}  # host, D-221: slot -> {open: args, ambush: seed, hidden: true}
+
+
 func _ready() -> void:
+	NetState.on_join(self, _on_peer_connected)  # D-221
 	add_to_group("encounters")
 	_rng.randomize()
 	_t = DataLoader.load_json(TUNING_PATH)
@@ -120,7 +124,9 @@ func host_open(id: String, at: Vector3, yaw := 0.0) -> int:
 	EncounterRules.mark_fired(state, id, _now(), bool(defs[id].get("once", false)))
 	_global_until = _now() + float(_t.get("global_cooldown_s", 240.0))
 	_opened_at[slot] = _now()
-	_open.rpc(slot, id, at, yaw, int(_rng.randi()))
+	var site_seed := int(_rng.randi())
+	_told[slot] = {"open": [slot, id, at, yaw, site_seed]}
+	_open.rpc(slot, id, at, yaw, site_seed)
 	return slot
 
 
@@ -131,6 +137,7 @@ func host_close(slot: int) -> void:
 	if lairs and lairs.has_method("host_release"):
 		lairs.host_release((sites[slot] as EncounterSite).ambush_prefix())
 	_opened_at.erase(slot)
+	_told.erase(slot)
 	_close.rpc(slot)
 
 
@@ -169,7 +176,7 @@ func _find_spot(who: Node3D, players: Array) -> Vector3:
 		var d := who.global_position.distance_to(point)
 		if d < float(band[0]) or d > float(band[1]):
 			continue
-		if safe and safe.contains(point):
+		if safe and safe.quiet(point):
 			continue
 		var too_close := false
 		for slot: int in sites:
@@ -285,12 +292,26 @@ func _run_action(site: EncounterSite, action: Dictionary, player: Node) -> void:
 			_spring(site.slot)
 			var npc := site.get_node_or_null("Npc")
 			if npc:
+				(_told.get(site.slot, {}) as Dictionary)["hidden"] = true
 				_hide_npc.rpc(site.slot)
 
 
 func _spring(slot: int) -> void:
 	if sites.has(slot) and not (sites[slot] as Node).has_node("Ambush"):
-		_ambush.rpc(slot, int(_rng.randi()))
+		var site_seed := int(_rng.randi())
+		(_told.get(slot, {}) as Dictionary)["ambush"] = site_seed
+		_ambush.rpc(slot, site_seed)
+
+
+# D-221: the open sites for somebody who joins (before, they were not there for him, and what happened at them reached nobody).
+func _on_peer_connected(peer: int) -> void:
+	for slot: int in _told:
+		var o: Dictionary = _told[slot]
+		callv("rpc_id", [peer, &"_open"] + (o.open as Array))
+		if o.has("ambush"):
+			_ambush.rpc_id(peer, slot, o.ambush)
+		if o.has("hidden"):
+			_hide_npc.rpc_id(peer, slot)
 
 
 # --- saves (host) --------------------------------------------------------------------------

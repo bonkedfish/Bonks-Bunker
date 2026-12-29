@@ -79,6 +79,8 @@ func _lm(key: String) -> Node3D:
 
 
 func _go(at: Vector3) -> void:
+	var mult: float = _me.health.damage_mult
+	_me.health.damage_mult = 0.0  # D-227 he lands from 40 m
 	_me.global_position = at + Vector3.UP * 40.0
 	_me.velocity = Vector3.ZERO
 	await get_tree().create_timer(4.0).timeout
@@ -86,6 +88,7 @@ func _go(at: Vector3) -> void:
 	_me.global_position = ((hit.position as Vector3) if not hit.is_empty() else at) + Vector3.UP * 0.3
 	_me.velocity = Vector3.ZERO
 	await get_tree().create_timer(2.0).timeout
+	_me.health.damage_mult = mult
 
 
 func _look_at(target: Vector3) -> void:
@@ -125,8 +128,10 @@ func _safe_zones() -> void:
 	var club := _lm("country_club")
 	_check(safe.contains(cent) and safe.contains(cent + Vector3(0, 0, 150)) and not safe.contains(cent + Vector3(0, 0, 400)),
 		"Centennial: inside, inside 30 m past its edge, outside 150 m past it")
-	_check(club != null and safe.contains(club.global_position) and safe.contains(club.global_transform * Vector3(-640, 0, 0)),
-		"Country Club: the clubhouse and 40 m past the west edge of the course are safe")
+	_check(club != null and safe.contains(club.global_transform * Vector3(300, 0, -60)) and safe.contains(club.global_transform * Vector3(-640, 0, 0)),
+		"Country Club: the course and 40 m past its west edge are safe")
+	_check(club != null and not safe.contains(club.global_position) and not safe.contains(club.global_transform * Vector3(2, 0, 80)),
+		"Country Club: the clubhouse and its drive are not (D-227: people live there)")
 	_check(not safe.contains(_lm("bonk_house").global_position), "Bonk's house is not a safe zone")
 	_check(not bool(zd.call("_spawn_ok", cent, [], _me.get_world_3d().direct_space_state)), "street zombies never spawn on a course")
 	# a zombie dropped inside Centennial walks out, and doesn't target a player there
@@ -139,8 +144,8 @@ func _safe_zones() -> void:
 	z.net_enemy = "zombie_shambler"
 	z.activate(_me.global_position + Vector3(4, 0, 0))
 	await get_tree().create_timer(1.5).timeout
-	var exit: Vector3 = safe.exit_point(cent)
-	_check(not bool(z.get("_sees_target")) and Vector2(z.nav.target_position.x - exit.x, z.nav.target_position.z - exit.z).length() < 200.0
+	var way := Vector2(z.nav.target_position.x - cent.x, z.nav.target_position.z - cent.z).length()   # the middle is as far from the north side as from the south one: a centimetre decides which way he goes
+	_check(not bool(z.get("_sees_target")) and way > 170.0 and way < 200.0
 		and not safe.contains(z.nav.target_position), "a zombie inside a course ignores the player there and heads out (%s)" % str(z.nav.target_position.round()))
 	z.deactivate()
 

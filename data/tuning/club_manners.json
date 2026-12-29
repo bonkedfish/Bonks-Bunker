@@ -1,0 +1,8 @@
+{
+	"note": "D-227 what a guest pass is worth at the Kearney Country Club (scripts/world/club_manners.gd). private = rooms no guest may enter [x0, y0, z0, x1, y1, z1] in the clubhouse's frame: ballroom, everything upstairs, cellar, kitchen and staff stair.",
+	"flag": "sq_club_pass",
+	"private": [[10.6, -0.5, -24.0, 24.0, 7.0, -6.6], [-24.0, 2.6, -24.0, 10.0, 7.0, 4.0], [0.0, -4.0, -29.0, 10.0, -0.7, -9.8], [1.2, -0.5, -24.0, 10.0, 3.2, -16.9]],
+	"seen_m": 9.0,
+	"near_m": 140.0,
+	"forget_s": 90.0
+}

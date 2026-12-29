@@ -1,0 +1,243 @@
+{
+	"note": "D-227 the wrecked freight trains, built by tools/rail/build_trains.tscn (scenes world/landmarks/rail_*.scn, words into data/lore/railway.json). at = map metres [x, z]. trains: cars stand coupled on a track (0 north / 1 middle / 2 south main, or an OSM way id) from the place next to 'from' in the direction 'dir' (+1 = the way the track is drawn, mains: east). A car: [model, looks...] or {model, id, flip, gap, a, b, wear, flags, seed}. strays: cars off the rails, set on the ground: yaw 95 = along the main line to the east, roll 90 = on its side. things with 'car' use that car's own frame (x right, y from its rail top, z along it). colours a / b: 0 boxcar red, 1 oxide, 2 grey, 3 hopper grey, 4 tan, 5 black, 6 armour yellow, 7 light grey, 8 green, 9 blue, 10 dark blue, 11 white, 12 orange, 13 maroon, 14 galvanised, 15 pale green. flags: 1 burned out, 2 no graffiti.",
+	"sites": {
+		"rail_coal": {
+			"name": "Coal Drag",
+			"at": [-1880, -980],
+			"trains": [
+				{"track": 2, "from": [-1752, -993], "dir": -1, "cars": [
+					{"model": "engine", "id": "lead", "a": 6, "b": 7, "wear": 0.6, "seed": 0.21, "flags": 2}, {"model": "engine", "id": "second", "flip": true, "a": 6, "b": 7, "wear": 0.75, "seed": 0.62},
+					{"model": "coal", "a": 5, "b": 1, "wear": 0.55, "seed": 0.11}, {"model": "coal", "a": 5, "b": 1, "wear": 0.8, "seed": 0.34}, {"model": "coal", "a": 2, "b": 1, "wear": 0.6, "seed": 0.52}, {"model": "coal", "id": "climb", "a": 5, "b": 1, "wear": 0.7, "seed": 0.73}, {"model": "coal", "a": 5, "b": 1, "wear": 0.5, "seed": 0.95},
+					{"model": "coal", "a": 0, "b": 1, "wear": 0.85, "seed": 0.27}, {"model": "coal", "a": 5, "b": 1, "wear": 0.6, "seed": 0.44, "gap": 9.0}, {"model": "coal", "a": 5, "b": 1, "wear": 0.7, "seed": 0.66}, {"model": "coal", "a": 2, "b": 1, "wear": 0.8, "seed": 0.08}, {"model": "coal", "a": 5, "b": 1, "wear": 0.55, "seed": 0.81}, {"model": "coal", "a": 5, "b": 1, "wear": 0.9, "seed": 0.39}
+				]}
+			],
+			"strays": [
+				{"model": "coal", "id": "over", "at": [-1979.5, -964.5], "yaw": 116, "roll": 84, "a": 5, "b": 1, "wear": 0.8, "seed": 0.57, "sink": 0.25},
+				{"model": "coal", "at": [-1996.5, -971.5], "yaw": 88, "roll": 13, "a": 5, "b": 1, "wear": 0.7, "seed": 0.19, "sink": 0.5}
+			],
+			"things": [
+				{"model": "coal_heap", "at": [-1981, -960.5], "yaw": 20}, {"model": "coal_heap", "at": [-1975, -958.8], "yaw": 140, "scale": 0.8}, {"model": "loose_ties", "at": [-1988, -976], "yaw": 60}, {"model": "truck", "at": [-1988.8, -962.8], "yaw": 40, "roll": 24}, {"model": "wheelset", "at": [-1969.6, -962], "yaw": 150, "roll": 14}, {"model": "bent_rails", "at": [-1986, -974], "yaw": 100}
+			],
+			"torn": [[2, -2002, -1972]],
+			"ladders": [{"car": "climb", "at": [1.5, 7.27], "out": [1, 0], "top": 3.35, "in": 0.9, "slide": 0.6}],
+			"climb_on": ["lead", "second"],
+			"loot": [
+				{"car": "lead", "id": "cab", "name": "Crew Lunch Cooler", "table": "place_kitchen", "at": [-0.95, 1.99, 6.75], "size": [0.45, 0.32, 0.35], "color": [0.20, 0.28, 0.42]},
+				{"car": "second", "id": "tools", "name": "Engine Tool Chest", "table": "toolbox", "at": [0.95, 1.99, 5.55], "size": [0.7, 0.4, 0.4], "color": [0.42, 0.12, 0.09]},
+				{"car": "climb", "id": "coal_bag", "name": "Bag in the Coal", "table": "story_stash", "at": [0.4, 3.25, -2.0], "size": [0.6, 0.35, 0.4], "color": [0.22, 0.20, 0.15]},
+				{"id": "ditch", "name": "Torn Mail Sack", "table": "junk_pile", "at": [-1968, -959], "size": [0.8, 0.35, 0.6], "color": [0.34, 0.31, 0.24]}
+			],
+			"spawns": [["crew_1", "zombie_shambler", [-1796, -982]], ["crew_2", "zombie_shambler", [-1850, -978]], ["bank_1", "zombie_shambler", [-1965, -957]], ["bank_2", "zombie_runner", [-1990, -955]], ["track_1", "zombie_shambler", [-1920, -987]]],
+			"notes": [
+				{"car": "lead", "id": "rail_dispatch", "at": [0.90, 2.95, 6.86], "yaw": 180, "look": "clipboard", "title": "Train orders, coal drag",
+					"text": "TO: crew, coal drag, mile 191\nFROM: dispatcher\n\n1. Hold at Kearney. Something ahead at Fifth Avenue.\n2. Still holding. I know. I can hear you sighing from here.\n3. The something is another train and it is lying down.\n4. Nobody is relieving you. Nobody is relieving me either.\n5. If you see men in clean white shirts on the right of way, you did not see a train and you have never met June Abbott.\n6. Lock the cab. Go home along the canal, not through town.\n7. It has been a pleasure being ignored by you both."}
+			]
+		},
+		"rail_canal": {
+			"name": "Car Carrier Train",
+			"at": [-190, -1155],
+			"trains": [
+				{"track": 2, "from": [-128, -1160], "dir": -1, "cars": [
+					{"model": "boxcar_open", "id": "store", "a": 0, "b": 0, "wear": 0.6, "seed": 0.44},
+					{"model": "autorack", "id": "rack", "a": 6, "b": 14, "wear": 0.45, "seed": 0.31}, {"model": "autorack", "a": 6, "b": 14, "wear": 0.6, "seed": 0.71}, {"model": "autorack", "a": 12, "b": 14, "wear": 0.55, "seed": 0.03}
+				]}
+			],
+			"strays": [{"model": "boxcar_shut", "id": "diver", "at": [-101.5, -1146.5], "yaw": 52, "roll": 9, "a": 9, "b": 9, "wear": 0.65, "seed": 0.87, "sink": 0.6}],
+			"things": [
+				{"model": "ramp", "car": "store", "at": [0, 0, 0], "yaw": 0}, {"model": "wheelset", "at": [-112, -1151], "yaw": 20, "roll": 10}, {"model": "loose_ties", "at": [-108, -1154], "yaw": 20}, {"model": "crate_plain", "at": [-96.5, -1138.5], "yaw": 33}, {"model": "crate_plain", "at": [-94.9, -1139.6], "yaw": 80}
+			],
+			"torn": [[2, -122, -100]],
+			"ladders": [{"car": "rack", "at": [1.51, 13.1], "out": [1, 0], "top": 5.32, "in": 0.9}],
+			"props": [["wooden_crate_01", "store", [-0.8, 1.12, 5.9], 10], ["wooden_crate_02", "store", [0.7, 1.12, 6.6], 40], ["k_box_large", "store", [-0.9, 1.12, -6.6], 5], ["cardboard_box_01", "store", [0.2, 1.12, -6.9], 70], ["cardboard_box_01", "store", [0.75, 1.12, -6.2], 20], ["plastic_crate_01", "store", [-0.7, 1.12, -5.3], 80]],
+			"loot": [
+				{"car": "store", "id": "groceries", "name": "Broken Pallet of Groceries", "table": "place_store", "at": [0.6, 1.12, -4.6], "size": [1.0, 0.7, 0.9], "color": [0.44, 0.36, 0.24]},
+				{"car": "store", "id": "clothes", "name": "Box of Work Clothes", "table": "place_clothes", "at": [-0.7, 1.12, 4.4], "size": [0.9, 0.6, 0.7], "color": [0.42, 0.33, 0.22]},
+				{"id": "bank", "name": "Washed-up Crate", "table": "place_hardware", "at": [-92.8, -1137.2], "size": [0.9, 0.6, 0.6], "color": [0.40, 0.31, 0.20]},
+				{"car": "rack", "id": "roof", "name": "Lookout's Bag", "table": "story_stash", "at": [0.3, 5.5, 3.0], "size": [0.5, 0.35, 0.4], "color": [0.20, 0.24, 0.16]}
+			],
+			"spawns": [["trail_1", "zombie_shambler", [-79, -1132]], ["trail_2", "zombie_shambler", [-112, -1138]], ["box_1", "zombie_runner", [-136, -1150]], ["box_2", "zombie_shambler", [-170, -1147]]],
+			"notes": [
+				{"car": "store", "id": "rail_racks", "at": [-1.36, 2.35, 3.2], "yaw": 90, "look": "wall", "title": "Taped inside the boxcar",
+					"text": "INVENTORY, CAR CARRIERS (3)\n\nArrived with: 45 new cars, keys in the visor, 6 miles on the clock.\nTaken by the gang from the bars: 45 new cars.\nBrought back by the gang from the bars: 45 new cars. \"No fuel in 'em.\"\nTaken again, with fuel.\n\nThey now all ride motorcycles. Nobody here will say what happened to the 45 cars. There were ditches involved."},
+				{"car": "rack", "id": "rail_lookout", "at": [-0.35, 5.55, 2.2], "yaw": 20, "look": "paper", "title": "Left on the roof",
+					"text": "You can see a long way from a car carrier.\n\nWest: a coal train that never moved again.\nEast: Fifth Avenue, and all that lying across it.\nSouth: Yanney tower, somebody up there with a lamp.\nEvery night, far off to the east, one red light on the elevator. It blinks in words. Last night it blinked: YOUR SPELLING IS IMPROVING."}
+			]
+		},
+		"rail_burn": {
+			"name": "Burned Tank Cars",
+			"at": [628, -1236],
+			"trains": [
+				{"track": 0, "from": [672, -1241], "dir": -1, "cars": [
+					{"model": "tank", "a": 5, "b": 5, "wear": 0.6, "seed": 0.23, "flags": 2}, {"model": "tank", "id": "soot", "a": 5, "b": 5, "wear": 0.95, "seed": 0.51, "flags": 1}
+				]},
+				{"track": 0, "from": [596, -1233], "dir": -1, "cars": [
+					{"model": "tank", "a": 11, "b": 5, "wear": 1.0, "seed": 0.77, "flags": 1}, {"model": "tank", "id": "climb", "a": 11, "b": 5, "wear": 0.7, "seed": 0.35}, {"model": "tank", "a": 5, "b": 5, "wear": 0.6, "seed": 0.12}
+				]}
+			],
+			"strays": [
+				{"model": "tank", "id": "split", "at": [631, -1246], "yaw": 131, "roll": 62, "a": 5, "b": 5, "wear": 1.0, "seed": 0.9, "flags": 1, "sink": 0.35},
+				{"model": "tank", "at": [613.5, -1229], "yaw": 72, "roll": -24, "a": 11, "b": 5, "wear": 1.0, "seed": 0.42, "flags": 1, "sink": 0.45}
+			],
+			"things": [
+				{"model": "bent_rails_b", "at": [622, -1237], "yaw": 85, "flags": 1}, {"model": "loose_ties", "at": [620, -1240], "yaw": 10, "flags": 1}, {"model": "truck", "at": [640, -1236], "yaw": 60, "roll": 170, "flags": 1}, {"model": "wheelset", "at": [603, -1240.5], "yaw": 35, "roll": 9, "flags": 1}, {"model": "earth_bank", "at": [641.5, -1252], "yaw": 40}
+			],
+			"torn": [[0, 604, 646], [1, 612, 634]],
+			"scorch": [[624, -1240, 17], [634, -1249, 12], [610, -1229, 13], [645, -1238, 10]],
+			"ladders": [{"car": "climb", "at": [1.62, 0.0], "out": [1, 0], "top": 4.08, "in": 0.75}],
+			"loot": [
+				{"car": "climb", "id": "dome", "name": "Tool Roll on the Platform", "table": "toolbox", "at": [-0.86, 4.02, 0.7], "size": [0.45, 0.25, 0.5], "color": [0.30, 0.24, 0.16]},
+				{"id": "burned", "name": "Scorched Strongbox", "table": "ammo_cache", "at": [645, -1231], "size": [0.6, 0.4, 0.45], "color": [0.10, 0.09, 0.08]}
+			],
+			"spawns": [["ash_1", "zombie_shambler", [652, -1252]], ["ash_2", "zombie_runner", [618, -1250]], ["ash_3", "zombie_shambler", [596, -1226]], ["ash_4", "zombie_bloater", [630, -1229]]],
+			"notes": [
+				{"id": "rail_burn", "at": [646.4, 0, -1229.6], "yaw": 25, "look": "paper", "title": "Singed page",
+					"text": "FIRE REPORT (nobody asked for one)\n\n01:10 The dead come up out of the west side by the hundred. They follow the rails. It is flat, it is straight, and nobody honks.\n01:25 Vote: eleven for, one against. (The one against owns a house on Railroad Street.)\n01:31 Opened the valve on car four.\n01:32 Regretted standing next to car four.\n\nThey stopped. So did the street. You could read a newspaper in Gibbon by it."}
+			]
+		},
+		"rail_wreck": {
+			"name": "Fifth Avenue Wreck",
+			"at": [1430, -1317],
+			"trains": [
+				{"track": 1, "from": [1581, -1332], "dir": -1, "cars": [
+					{"model": "engine", "id": "lead", "a": 6, "b": 7, "wear": 0.5, "seed": 0.40}, {"model": "engine", "id": "second", "a": 6, "b": 7, "wear": 0.7, "seed": 0.93, "flags": 2}, {"model": "tank", "a": 5, "b": 5, "wear": 0.6, "seed": 0.68}
+				]},
+				{"track": 1, "from": [1246, -1299], "dir": -1, "cars": [
+					{"model": "hopper", "a": 3, "b": 3, "wear": 0.5, "seed": 0.28}, {"model": "hopper", "a": 7, "b": 7, "wear": 0.7, "seed": 0.61}, {"model": "boxcar_shut", "a": 1, "b": 1, "wear": 0.6, "seed": 0.84}, {"model": "well", "a": 6, "b": 0, "wear": 0.5, "seed": 0.15}
+				]}
+			],
+			"strays": [
+				{"model": "boxcar_open", "id": "lot7", "at": [1498.5, -1327.5], "yaw": 112, "roll": 4, "a": 11, "b": 11, "wear": 0.45, "seed": 0.12, "flags": 2, "sink": 0.55},
+				{"model": "hopper", "at": [1482, -1336.5], "yaw": 73, "roll": 86, "a": 3, "b": 3, "wear": 0.6, "seed": 0.44, "sink": 0.3},
+				{"model": "tank", "at": [1470, -1318.5], "yaw": 146, "roll": 11, "a": 11, "b": 5, "wear": 0.65, "seed": 0.36, "sink": 0.6},
+				{"model": "gondola", "id": "scrap", "at": [1455.5, -1333], "yaw": 48, "roll": 5, "a": 5, "b": 1, "wear": 0.8, "seed": 0.75, "sink": 0.5},
+				{"model": "boxcar_shut", "at": [1441, -1315.5], "yaw": 103, "roll": -84, "a": 0, "b": 0, "wear": 0.7, "seed": 0.52, "sink": 0.3},
+				{"model": "autorack", "at": [1414, -1327.5], "yaw": 124, "roll": 16, "a": 6, "b": 14, "wear": 0.6, "seed": 0.23, "sink": 0.6},
+				{"model": "container", "at": [1418, -1304], "yaw": 17, "roll": 0, "a": 0, "b": 0, "wear": 0.6, "seed": 0.66, "sink": 0.12},
+				{"model": "container_open", "id": "box", "at": [1398.5, -1306], "yaw": 158, "roll": 0, "a": 0, "b": 0, "wear": 0.6, "seed": 0.91, "sink": 0.10},
+				{"model": "boxcar_half", "id": "lean", "at": [1379, -1317], "yaw": 78, "roll": -11, "a": 8, "b": 8, "wear": 0.65, "seed": 0.08, "sink": 0.5},
+				{"model": "coal", "at": [1361.5, -1308.5], "yaw": 108, "roll": 9, "a": 5, "b": 1, "wear": 0.7, "seed": 0.33, "sink": 0.5},
+				{"model": "boxcar_shut", "at": [1343.5, -1314.5], "yaw": 88, "roll": 3, "a": 9, "b": 9, "wear": 0.5, "seed": 0.71, "sink": 0.4},
+				{"model": "boxcar_open", "id": "cross", "at": [1277, -1306.5], "yaw": 113, "roll": 2, "a": 0, "b": 0, "wear": 0.6, "seed": 0.59, "sink": 0.35}
+			],
+			"things": [
+				{"model": "ramp", "car": "cross", "at": [0, 0, 0], "yaw": 180}, {"model": "ramp", "car": "lot7", "at": [0, 0, 0], "yaw": 0},
+				{"model": "grain_bank", "at": [1487, -1329.5], "yaw": 70}, {"model": "grain_heap", "at": [1477, -1341], "yaw": 0}, {"model": "coal_heap", "at": [1368, -1302.5], "yaw": 30},
+				{"model": "bent_rails", "at": [1429, -1322], "yaw": 80}, {"model": "bent_rails_b", "at": [1464, -1326], "yaw": 250}, {"model": "bent_rails_b", "at": [1391, -1313], "yaw": 110}, {"model": "loose_ties", "at": [1449, -1322], "yaw": 20}, {"model": "loose_ties", "at": [1430, -1332], "yaw": 120}, {"model": "loose_ties", "at": [1387, -1322], "yaw": 70},
+				{"model": "earth_bank", "at": [1405, -1337], "yaw": 60}, {"model": "earth_bank", "at": [1461, -1343], "yaw": 110}, {"model": "earth_bank", "at": [1386, -1308.5], "yaw": 95}, {"model": "earth_bank", "at": [1490, -1318], "yaw": 100, "scale": 0.8},
+				{"model": "truck", "at": [1463, -1347], "yaw": 25, "roll": 20}, {"model": "truck", "at": [1427, -1311], "yaw": 70, "roll": 176}, {"model": "truck", "at": [1444, -1341], "yaw": 130, "roll": 12}, {"model": "wheelset", "at": [1452, -1307], "yaw": 60, "roll": 8}, {"model": "wheelset", "at": [1393, -1338], "yaw": 10, "roll": 14}, {"model": "wheelset", "at": [1288, -1312.5], "yaw": 80, "roll": 5},
+				{"model": "crate_lot7", "car": "lot7", "at": [-0.6, 1.12, 4.6], "yaw": 4}, {"model": "crate_lot7", "car": "lot7", "at": [-0.65, 1.12, 5.7], "yaw": -3}, {"model": "crate_lot7", "car": "lot7", "at": [0.65, 1.12, 5.5], "yaw": 88}, {"model": "crate_lot7", "car": "lot7", "at": [-0.6, 2.07, 5.1], "yaw": 7}, {"model": "crate_lot7", "car": "lot7", "at": [0.6, 1.12, 6.8], "yaw": 0}, {"model": "crate_lot7", "car": "lot7", "at": [-0.6, 1.12, 6.9], "yaw": 2},
+				{"model": "crate_lot7", "car": "lot7", "at": [-0.6, 1.12, -4.4], "yaw": 5}, {"model": "crate_lot7", "car": "lot7", "at": [0.55, 1.12, -6.7], "yaw": -8}, {"model": "crate_lot7", "at": [1504.5, -1332.4], "yaw": 40}, {"model": "crate_lot7", "at": [1506.4, -1331.4], "yaw": 100}, {"model": "crate_lot7", "at": [1501.6, -1335.0], "yaw": 15},
+				{"model": "crate_plain", "car": "lean", "at": [0.4, 1.12, 5.8], "yaw": 10}, {"model": "crate_plain", "at": [1408.8, -1299.5], "yaw": 130}
+			],
+			"torn": [[1, 1336, 1512], [0, 1372, 1494], [2, 1356, 1482]],
+			"climb_on": ["lead", "second"],
+			"props": [["old_military_crate", "lot7", [0.7, 1.12, -4.9], 95], ["barrel_stove", "box", [0.5, 0.16, 2.6], 0], ["k_bedroll_packed", "box", [-0.7, 0.16, -4.6], 90], ["plastic_monobloc_chair_01", "box", [-0.6, 0.16, 2.2], 100], ["wooden_crate_02", "box", [0.8, 0.16, -4.9], 12], ["portable_generator", "", [1511, -1335.5], 200], ["portable_searchlight", "", [1505, -1337.5], 330]],
+			"signs": [{"text": "CROSSING CLOSED\nTRAIN IS TIRED", "at": [1272.6, 1.9, -1312.0], "yaw_deg": 290, "size": 30, "style": "scrawl_plank", "mount": "post", "visible_m": 60.0}],
+			"lights": [{"car": "box", "at": [0.4, 2.1, 1.8], "color": [1.0, 0.62, 0.32], "energy": 1.1, "range": 7.0}, {"car": "lot7", "at": [0, 3.7, 0.0], "color": [0.85, 0.92, 1.0], "energy": 0.9, "range": 7.0}],
+			"loot": [
+				{"car": "lot7", "id": "office", "name": "Office Field Case", "table": "suit_truck", "at": [0.75, 1.12, -5.7], "size": [0.8, 0.45, 0.5], "color": [0.16, 0.18, 0.17]},
+				{"car": "lead", "id": "cab", "name": "Engineer's Grip", "table": "story_car", "at": [-0.95, 1.99, 6.75], "size": [0.45, 0.30, 0.35], "color": [0.18, 0.13, 0.09]},
+				{"car": "box", "id": "camp", "name": "June's Footlocker", "table": "story_camp", "at": [-0.7, 0.16, -2.9], "size": [0.9, 0.5, 0.5], "color": [0.24, 0.28, 0.20]},
+				{"car": "lean", "id": "radios", "name": "Case of Radios", "table": "place_electronics", "at": [0.5, 1.12, 4.3], "size": [0.9, 0.6, 0.6], "color": [0.40, 0.33, 0.23]},
+				{"car": "scrap", "id": "scrap", "name": "Scrap Load", "table": "junk_pile", "at": [0.2, 1.14, 1.0], "size": [1.4, 0.6, 1.0], "color": [0.28, 0.17, 0.11]},
+				{"car": "cross", "id": "hardware", "name": "Hardware Shipment", "table": "place_hardware", "at": [0.4, 1.12, 5.2], "size": [1.0, 0.7, 0.8], "color": [0.42, 0.34, 0.22]}
+			],
+			"spawns": [["suit_1", "suit_guard", [1507, -1335]], ["suit_2", "suit_guard", [1514, -1322.5]], ["suit_3", "suit_guard", [1492, -1343.5]], ["pile_1", "zombie_shambler", [1452, -1303]], ["pile_2", "zombie_shambler", [1431, -1339]], ["pile_3", "zombie_runner", [1403, -1342]], ["pile_4", "zombie_shambler", [1374, -1327]], ["cross_1", "zombie_shambler", [1290, -1318]], ["cross_2", "zombie_shambler", [1312, -1328]]],
+			"notes": [
+				{"car": "lot7", "id": "rail_manifest", "at": [-1.36, 2.3, 3.4], "yaw": 90, "look": "wall", "title": "Waybill, car 4",
+					"text": "CONTENTS: \"vitamins\"\nSHIPPER: the Office\nROUTE: Kearney - Gibbon - Shelton - Wood River - Grand Island - Central City - Columbus - Fremont - Omaha\nSTOP AT EVERY COUNTY SEAT. LEAVE TWELVE CRATES. SMILE.\n\nThe whole route is struck out in red. Beside it, in a very tidy hand:\n\"Delayed at Kearney. Will not be resumed. Locate the conductor.\""},
+				{"car": "lead", "id": "rail_event", "at": [0.90, 2.95, 6.86], "yaw": 180, "look": "terminal", "title": "Event recorder, last minute",
+					"text": "03:11:20  47 mph, throttle 6, eastbound\n03:11:44  HORN: long, long, short, long\n03:12:00  every light in the cab dims. Nobody has touched anything.\n03:12:04  EMERGENCY BRAKE - applied from the conductor's side\n03:12:05  engineer, on tape: \"June? JUNE. What did you DO\"\n03:12:09  conductor, on tape: \"I read the waybill, Buck.\"\n03:12:31  0 mph, engines\n03:12:38  0 mph, everything else, all over the place"},
+				{"car": "box", "id": "rail_june", "at": [0.55, 0.17, 1.2], "yaw": 200, "look": "paper", "title": "June Abbott, conductor",
+					"text": "They put a car on my train with no number and told me not to open it. So I opened it.\n\nThere is a list in there of every town on the river. There is a tick next to ours. I grew up in the next one.\n\nBuck jumped clear and broke his wrist and has not spoken to me since, apart from bringing soup. I cut the rear half off by hand so the ambulances could use Fifth. That is thirty cars' worth of hand.\n\nIf I am not here I am in the crew car in the yard. Knock like a train: long, long, short, long."}
+			]
+		},
+		"rail_yard": {
+			"name": "Railroad Yard",
+			"at": [2440, -1535],
+			"trains": [
+				{"track": 237127907, "from": [2572, -1590], "dir": 1, "cars": [
+					{"model": "boxcar_shut", "a": 1, "b": 1, "wear": 0.7, "seed": 0.33}, {"model": "boxcar_open", "id": "den", "a": 0, "b": 0, "wear": 0.6, "seed": 0.57}, {"model": "hopper", "a": 3, "b": 3, "wear": 0.6, "seed": 0.25}, {"model": "boxcar_half", "a": 8, "b": 8, "wear": 0.75, "seed": 0.69, "gap": 7.0},
+					{"model": "tank", "a": 5, "b": 5, "wear": 0.5, "seed": 0.83}, {"model": "boxcar_shut", "a": 0, "b": 0, "wear": 0.6, "seed": 0.06}, {"model": "boxcar_open", "id": "bunk", "a": 4, "b": 4, "wear": 0.7, "seed": 0.92}
+				]},
+				{"track": 237127908, "from": [2434, -1554], "dir": -1, "cars": [
+					{"model": "hopper", "a": 7, "b": 7, "wear": 0.5, "seed": 0.14}, {"model": "hopper", "a": 3, "b": 3, "wear": 0.8, "seed": 0.47}, {"model": "gondola", "id": "tub", "a": 5, "b": 1, "wear": 0.8, "seed": 0.36}, {"model": "hopper", "a": 4, "b": 4, "wear": 0.6, "seed": 0.79, "gap": 12.0}
+				]},
+				{"track": 237127910, "from": [2500, -1555], "dir": 1, "cars": [
+					{"model": "caboose", "id": "crew", "a": 13, "b": 4, "wear": 0.5, "seed": 0.21, "gap": 5.0}, {"model": "boxcar_shut", "a": 9, "b": 9, "wear": 0.6, "seed": 0.41}, {"model": "autorack", "a": 6, "b": 14, "wear": 0.6, "seed": 0.55}, {"model": "gondola", "a": 1, "b": 1, "wear": 0.8, "seed": 0.99}
+				]},
+				{"track": 237127908, "from": [2790, -1660], "dir": 1, "cars": [
+					{"model": "hopper", "a": 3, "b": 3, "wear": 0.6, "seed": 0.17}, {"model": "hopper", "a": 7, "b": 7, "wear": 0.6, "seed": 0.58}, {"model": "hopper", "a": 3, "b": 3, "wear": 0.7, "seed": 0.31}, {"model": "tank", "a": 11, "b": 5, "wear": 0.6, "seed": 0.74}, {"model": "tank", "a": 5, "b": 5, "wear": 0.7, "seed": 0.02}
+				]},
+				{"track": 1, "from": [2835, -1655], "dir": 1, "cars": [
+					{"model": "well", "a": 6, "b": 0, "wear": 0.5, "seed": 0.27}, {"model": "well", "a": 6, "b": 0, "wear": 0.6, "seed": 0.63}, {"model": "well", "a": 2, "b": 0, "wear": 0.6, "seed": 0.89}
+				]}
+			],
+			"strays": [
+				{"model": "boxcar_shut", "id": "jumped", "at": [2353, -1493], "yaw": 126, "roll": 78, "a": 0, "b": 0, "wear": 0.7, "seed": 0.49, "sink": 0.3},
+				{"model": "container_open", "id": "shop", "at": [2462, -1533], "yaw": 286.5, "roll": 0, "a": 0, "b": 0, "wear": 0.6, "seed": 0.38, "sink": 0.1}
+			],
+			"things": [
+				{"model": "ramp", "car": "den", "at": [0, 0, 0], "yaw": 0}, {"model": "ramp", "car": "den", "at": [0, 0, 0], "yaw": 180}, {"model": "ramp", "car": "bunk", "at": [0, 0, 0], "yaw": 0}, {"model": "ramp", "car": "crew", "at": [-0.12, 0, 5.2], "yaw": 0},
+				{"model": "barricade", "at": [2484, -1539.1], "yaw": 106.5}, {"model": "barricade", "at": [2418, -1520.5], "yaw": 286.5}, {"model": "barricade", "at": [2436.5, -1524.5], "yaw": 280},
+				{"model": "tie_pile", "at": [2427, -1521.9], "yaw": 16}, {"model": "tie_pile", "at": [2431.5, -1524.8], "yaw": 24}, {"model": "wheelset", "at": [2424.6, -1522], "yaw": 106}, {"model": "wheelset", "at": [2423.2, -1521.5], "yaw": 108}, {"model": "wheelset", "at": [2421.8, -1521.1], "yaw": 103}, {"model": "truck", "at": [2411.5, -1517.9], "yaw": 60},
+				{"model": "crate_plain", "car": "den", "at": [-0.7, 1.12, 6.9], "yaw": 4}, {"model": "crate_plain", "car": "den", "at": [0.6, 1.12, 6.8], "yaw": -5}
+			],
+			"torn": [[237127910, 2338, 2366]],
+			"ladders": [{"car": "den", "at": [1.58, 7.38], "out": [1, 0], "top": 4.13, "in": 0.8}, {"car": "bunk", "at": [1.58, 7.38], "out": [1, 0], "top": 4.13, "in": 0.8}],
+			"props": [
+				["barrel_stove", "", [2448, -1528.9], 0], ["wooden_picnic_table", "", [2452.6, -1529.9], 16], ["plastic_monobloc_chair_01", "", [2446.3, -1529.2], 60], ["plastic_monobloc_chair_01", "", [2447.4, -1527.1], 170], ["Barrel_01", "", [2470.6, -1534.9], 0], ["Barrel_02", "", [2471.4, -1535.9], 50], ["barrel_03", "", [2415.6, -1520.7], 0], ["portable_generator", "", [2470.4, -1536.9], 110], ["pp_bicycle", "", [2474, -1536.3], 15],
+				["k_bedroll_packed", "bunk", [-0.8, 1.12, -5.8], 90], ["old_bed_frame", "bunk", [0.75, 1.12, -5.6], 0], ["old_bed_frame", "bunk", [-0.75, 1.12, 5.4], 0], ["wooden_crate_01", "bunk", [0.9, 1.12, 6.8], 10], ["wooden_lantern_01", "bunk", [0.9, 1.72, 6.8], 10],
+				["WoodenTable_01", "den", [0.2, 1.12, -5.2], 90], ["WoodenChair_01", "den", [-0.8, 1.12, -4.9], 80], ["old_military_crate", "den", [0.7, 1.12, 4.6], 90], ["metal_toolbox", "shop", [-0.7, 0.16, -3.0], 20], ["worn_metal_rack", "shop", [0.85, 0.16, -4.6], 270], ["tool_cart", "shop", [-0.75, 0.16, 4.4], 80]
+			],
+			"signs": [
+				{"text": "SECTION GANG\nPAY THE TIE", "at": [2415.5, 2.3, -1517.7], "yaw_deg": 286, "size": 40, "style": "scrawl_plank", "mount": "post", "visible_m": 70.0},
+				{"text": "QUIET CAR", "car": "bunk", "at": [1.62, 3.4, 2.6], "yaw_deg": 90, "size": 26, "style": "paper", "mount": "free", "visible_m": 30.0}
+			],
+			"lights": [{"at": [2448, 0.9, -1528.9], "color": [1.0, 0.58, 0.26], "energy": 1.8, "range": 9.0}, {"car": "den", "at": [0, 3.6, -3.5], "color": [1.0, 0.72, 0.42], "energy": 1.1, "range": 8.0}, {"car": "bunk", "at": [0, 3.4, 5.5], "color": [1.0, 0.70, 0.40], "energy": 0.8, "range": 6.0}, {"car": "crew", "at": [0, 3.1, -1.0], "color": [1.0, 0.76, 0.48], "energy": 0.9, "range": 7.0}],
+			"loot": [
+				{"car": "den", "id": "stash", "name": "Section Gang Strongbox", "table": "raider_stash", "at": [0.75, 1.12, -6.8], "size": [0.9, 0.6, 0.6], "color": [0.30, 0.16, 0.10]},
+				{"car": "den", "id": "ammo", "name": "Track Torpedo Box", "table": "raider_ammo", "at": [-0.9, 1.12, 4.9], "size": [0.6, 0.45, 0.45], "color": [0.34, 0.08, 0.06]},
+				{"car": "bunk", "id": "bunks", "name": "Under the Bunk", "table": "house_clothes", "at": [0.75, 1.12, -3.9], "size": [0.7, 0.4, 0.5], "color": [0.26, 0.24, 0.20]},
+				{"car": "shop", "id": "shop", "name": "Car Knocker's Bench", "table": "toolbox", "at": [0.7, 0.16, -1.8], "size": [0.6, 0.8, 1.2], "color": [0.32, 0.30, 0.26]},
+				{"car": "tub", "id": "tub", "name": "Gondola Full of Copper", "table": "junk_pile", "at": [0.3, 1.14, -2.5], "size": [1.4, 0.6, 1.2], "color": [0.32, 0.18, 0.10]},
+				{"car": "crew", "id": "crew", "name": "Conductor's Locker", "table": "story_house", "at": [-1.05, 1.13, 1.9], "size": [0.45, 1.5, 0.6], "color": [0.24, 0.30, 0.25]}
+			],
+			"spawns": [
+				["gang_1", "raider_gunner", [2450.5, -1531.6]], ["gang_2", "raider_gunner", [2443, -1527]], ["gang_3", "raider_gunner", [2479, -1538.1]], ["gang_4", "raider_brute", [2440, -1526.6]], ["gang_5", "raider_gunner", [2407, -1516.8]],
+				["lost_1", "zombie_shambler", [2350, -1510]], ["lost_2", "zombie_shambler", [2335, -1512]], ["lost_3", "zombie_shambler", [2820, -1640]], ["lost_4", "zombie_runner", [2870, -1655]]
+			],
+			"notes": [
+				{"car": "den", "id": "rail_rules", "at": [1.36, 2.4, -3.6], "yaw": 270, "look": "wall", "title": "SECTION GANG: rules",
+					"text": "1. This is OUR yard. We counted it: 9 tracks.\n2. Toll for walking on a tie: one cap. There are 41,000 ties. We are going to be so rich.\n3. Nobody touches the crew car. The lady in it has a flare gun and a point.\n4. No more \"all aboard\". It stopped being funny.\n5. Copperhead owes us a train. We will take it in motorcycles."},
+				{"car": "crew", "id": "rail_crewcar", "at": [-1.0, 1.90, -3.0], "yaw": 90, "look": "paper", "title": "Crew car: standing orders",
+					"text": "Rules for whoever finds this car:\n\n- Stove draws if you kick it on the left.\n- Lower bunk is Buck's. He says his wrist is better. He is lying.\n- The gang outside is harmless before ten in the morning.\n- At 3:12 the rails sing. Do not put your ear on them. I did. It is not a train. It is one long note and it comes from the southeast, under that arch.\n\nThe man on the Bunge elevator and I talk with lamps. He says the frequency is \"impolite\". If you are going up, take him batteries.\n- J. Abbott"},
+				{"car": "shop", "id": "rail_knocker", "at": [-0.05, 0.17, -1.8], "yaw": 270, "look": "clipboard", "title": "Car knocker's book",
+					"text": "PVGX 57093 - bad door. Fixed.\nPVGX 462117 - bad wheel. Fixed.\nBFOX 810017 - bad smell. Did not open.\nNo number, white, came in with a guard on it - \"Do not inspect.\" So I inspected.\n\nBrakes: perfect. Bearings: perfect. Load: humming, very quietly.\n\nTold June. June went very quiet and asked me how one would stop a train, hypothetically, if one were a conductor."}
+			]
+		},
+		"rail_grain": {
+			"name": "Grain Train",
+			"at": [3420, -2088],
+			"trains": [
+				{"track": 237127903, "from": [3420, -2038], "dir": 1, "cars": [
+					{"model": "hopper", "a": 3, "b": 3, "wear": 0.5, "seed": 0.03}, {"model": "hopper", "id": "climb", "a": 3, "b": 3, "wear": 0.6, "seed": 0.52}, {"model": "hopper", "a": 7, "b": 7, "wear": 0.55, "seed": 0.40}, {"model": "hopper", "a": 4, "b": 4, "wear": 0.7, "seed": 0.94}, {"model": "hopper", "a": 3, "b": 3, "wear": 0.6, "seed": 0.68}, {"model": "hopper", "a": 0, "b": 0, "wear": 0.75, "seed": 0.29}
+				]},
+				{"track": 237127903, "from": [3428, -2193], "dir": 1, "cars": [{"model": "engine", "id": "lead", "a": 6, "b": 7, "wear": 0.6, "seed": 0.18, "flags": 2}]}
+			],
+			"strays": [],
+			"things": [{"model": "grain_heap", "at": [3417.6, -2059], "yaw": 40, "scale": 0.62}, {"model": "grain_bank", "at": [3422.6, -2077], "yaw": 90, "scale": 0.6}, {"model": "grain_heap", "at": [3417.8, -2094], "yaw": 100, "scale": 0.55}],
+			"ladders": [{"car": "climb", "at": [1.5, 7.25], "out": [1, 0], "top": 4.44, "in": 0.9}],
+			"climb_on": ["lead"],
+			"loot": [
+				{"car": "lead", "id": "cab", "name": "Crew Bag", "table": "story_car", "at": [-0.95, 1.99, 6.75], "size": [0.45, 0.30, 0.35], "color": [0.16, 0.18, 0.22]},
+				{"car": "climb", "id": "roof", "name": "Bucket under the Hatch", "table": "story_stash", "at": [0.0, 4.50, 1.6], "size": [0.4, 0.35, 0.4], "color": [0.36, 0.37, 0.36]}
+			],
+			"spawns": [["grain_1", "zombie_shambler", [3414, -2113]], ["grain_2", "zombie_shambler", [3436, -2188]]],
+			"notes": [
+				{"car": "lead", "id": "rail_grain", "at": [0.90, 2.95, 6.86], "yaw": 180, "look": "clipboard", "title": "Loading ticket, spur 3",
+					"text": "TO LOAD: 6 cars corn, for \"Processing Site 3, kitchen\"\nLOADED: 6 cars corn\nWEIGHT OFF SCALE: 0.00\n\nThe man on the roof of the elevator would like it noted that he unscrewed the gates at night and let all of it out on the ground, that the crows send their regards, and that \"Site 3\" does not have a kitchen. He asked. It has a very long table.\n\nBalance of the account: birds, 600 tons."}
+			]
+		}
+	}
+}

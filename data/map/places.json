@@ -1,5 +1,5 @@
 {
-	"note": "D-208 places on the map (WorldMapUI, Minimap) Fallout-style: a place's marker and name show once discovered - any player walking within radius_m of it unlocks it for the whole group (Discoveries, saved in the world). always: true = geography shown from the start (rivers, roads); known_at_start = discovered in a new world. Position: a landmark id (data/map/landmarks.json), a poi id (data/map/pois.json) or lat / lon. size: major (big gold name), minor (small), poi (red marker), store (small red marker, shown when zoomed in). below: name under its dot.",
+	"note": "D-208 places on the map (WorldMapUI, Minimap) Fallout-style: a place's marker and name show once discovered - any player walking within radius_m of it unlocks it for the whole group (Discoveries, saved in the world). always: true = geography shown from the start (rivers, roads); known_at_start = discovered in a new world. Position: a landmark id (data/map/landmarks.json), a poi id (data/map/pois.json), a vendor id (data/vendors/vendors.json, D-222) or lat / lon. size: major (big gold name), minor (small), poi (red marker), store (small red marker, shown when zoomed in). below: name under its dot.",
 	"known_at_start": [
 		"bonk_house"
 	],
@@ -56,6 +56,12 @@
 			"lat": 40.669747,
 			"lon": -99.038342,
 			"radius_m": 180.0
+		},
+		"bomb_crater": {
+			"name": "The Crater",
+			"size": "major",
+			"landmark": "bomb_crater",
+			"radius_m": 175.0
 		},
 		"platte_river": {
 			"name": "Platte River",
@@ -155,8 +161,14 @@
 			"landmark": "kenwood",
 			"radius_m": 70.0
 		},
+		"lincolnway_park": {
+			"name": "West Lincolnway Park",
+			"size": "poi",
+			"landmark": "lincolnway_park",
+			"radius_m": 150.0
+		},
 		"futsal_court": {
-			"name": "Street Soccer (Downtown Futsal)",
+			"name": "Street Soccer (Lincolnway Park)",
 			"size": "poi",
 			"landmark": "futsal_court",
 			"radius_m": 50.0
@@ -203,6 +215,12 @@
 			"landmark": "bunge_elevator",
 			"radius_m": 110.0
 		},
+		"rail_yard": { "name": "Railroad Yard", "size": "major", "landmark": "rail_yard", "radius_m": 130.0, "below": true },
+		"rail_wreck": { "name": "Fifth Avenue Wreck", "size": "poi", "landmark": "rail_wreck", "radius_m": 90.0 },
+		"rail_coal": { "name": "Coal Drag", "size": "store", "landmark": "rail_coal", "radius_m": 70.0 },
+		"rail_canal": { "name": "Car Carrier Train", "size": "store", "landmark": "rail_canal", "radius_m": 70.0 },
+		"rail_burn": { "name": "Burned Tank Cars", "size": "store", "landmark": "rail_burn", "radius_m": 60.0 },
+		"rail_grain": { "name": "Grain Train", "size": "store", "landmark": "rail_grain", "radius_m": 55.0 },
 		"coop_elevator": {
 			"name": "Kearney Co-op Elevator",
 			"size": "poi",
@@ -215,48 +233,28 @@
 			"landmark": "sweet_sensations",
 			"radius_m": 40.0
 		},
-		"poi_00": {
-			"name": "Perkins",
-			"size": "store",
-			"poi": "poi_00",
-			"radius_m": 35.0
-		},
+		"poi_00": { "name": "Perkins", "size": "store", "landmark": "perkins", "radius_m": 31.0 },
 		"poi_01": {
 			"name": "Bish's RV of Kearney",
 			"size": "store",
 			"poi": "poi_01",
 			"radius_m": 35.0
 		},
-		"poi_02": {
-			"name": "Conoco",
-			"size": "store",
-			"poi": "poi_02",
-			"radius_m": 35.0
-		},
+		"poi_02": { "name": "Conoco", "size": "store", "landmark": "conoco", "radius_m": 45 },
 		"poi_03": {
 			"name": "VFW Post 759",
 			"size": "store",
 			"poi": "poi_03",
 			"radius_m": 35.0
 		},
-		"poi_04": {
-			"name": "Walgreens",
-			"size": "store",
-			"poi": "poi_04",
-			"radius_m": 35.0
-		},
+		"poi_04": { "name": "Walgreens", "size": "store", "landmark": "walgreens", "radius_m": 40 },
 		"poi_05": {
 			"name": "Corner Store",
 			"size": "store",
 			"poi": "poi_05",
 			"radius_m": 35.0
 		},
-		"poi_06": {
-			"name": "Arby's",
-			"size": "store",
-			"poi": "poi_06",
-			"radius_m": 35.0
-		},
+		"poi_06": { "name": "Arby's", "size": "store", "landmark": "arbys", "radius_m": 28.0 },
 		"poi_07": {
 			"name": "Trius Federal Credit Union",
 			"size": "store",
@@ -275,18 +273,8 @@
 			"poi": "poi_09",
 			"radius_m": 35.0
 		},
-		"poi_10": {
-			"name": "Red Lobster",
-			"size": "store",
-			"poi": "poi_10",
-			"radius_m": 35.0
-		},
-		"poi_11": {
-			"name": "McDonald's",
-			"size": "store",
-			"poi": "poi_11",
-			"radius_m": 35.0
-		},
+		"poi_10": { "name": "Red Lobster", "size": "store", "landmark": "red_lobster", "radius_m": 28.0 },
+		"poi_11": { "name": "McDonald's", "size": "store", "landmark": "mcdonalds_25th", "radius_m": 32 },
 		"poi_12": {
 			"name": "Cunningham's Journal on the Lake",
 			"size": "store",
@@ -298,6 +286,91 @@
 			"size": "store",
 			"poi": "poi_13",
 			"radius_m": 35.0
-		}
+		},
+		"vendor_roz": {
+			"name": "Kettler's Lead Exchange (guns)",
+			"size": "poi",
+			"vendor": "roz",
+			"radius_m": 40.0
+		},
+		"vendor_mai": {
+			"name": "Hot Beans & Bandages (food, medicine)",
+			"size": "poi",
+			"vendor": "mai",
+			"radius_m": 40.0
+		},
+		"vendor_lamar": {
+			"name": "Whitlock & Nobody (clothes, armor)",
+			"size": "poi",
+			"vendor": "lamar",
+			"radius_m": 40.0
+		},
+		"vendor_jo": {
+			"name": "Vance Used Everything (parts)",
+			"size": "poi",
+			"vendor": "jo",
+			"radius_m": 40.0
+		},
+		"vendor_quill": {
+			"name": "The Cabinet of Reasonable Prices (oddities)",
+			"size": "poi",
+			"vendor": "quill",
+			"radius_m": 40.0
+		},
+		"vendor_dutch": {
+			"name": "Dutch's Bait & Bullets (hunting)",
+			"size": "poi",
+			"vendor": "dutch",
+			"radius_m": 40.0
+		},
+		"collins_park": {"name": "Collins Park", "size": "minor", "landmark": "collins_park", "radius_m": 92, "d224": true},
+		"yandas": { "name": "Yanda's Music", "size": "store", "landmark": "yandas", "radius_m": 24, "d224": true },
+		"abc_drug": { "name": "ABC Drug", "size": "store", "landmark": "abc_drug", "radius_m": 24, "d224": true },
+		"kearney_combat": { "name": "Kearney Combat", "size": "store", "landmark": "kearney_combat", "radius_m": 24, "d224": true },
+		"library": { "name": "Kearney Public Library", "size": "store", "landmark": "library", "radius_m": 44, "d224": true },
+		"coffee": { "name": "Coffee Roasters", "size": "store", "landmark": "coffee", "radius_m": 21, "d224": true },
+		"donuts": { "name": "Daylight Donuts", "size": "store", "landmark": "donuts", "radius_m": 21, "d224": true },
+		"radio": { "name": "The Voice of the Platte", "size": "store", "landmark": "radio", "radius_m": 20, "d224": true },
+		"thunderhead": { "name": "Thunderhead Brewing", "size": "store", "landmark": "thunderhead", "radius_m": 20, "d224": true },
+		"cunningham": { "name": "Cunningham's Journal", "size": "store", "landmark": "cunningham", "radius_m": 22, "d224": true },
+		"mona": { "name": "Museum of Nebraska Art", "size": "store", "landmark": "mona", "radius_m": 40, "d224": true },
+		"college": { "name": "Central Community College", "size": "major", "landmark": "college", "radius_m": 105, "d224": true },
+		"mcdonalds": { "name": "McDonald's", "size": "store", "landmark": "mcdonalds", "radius_m": 31.0, "d224": true },
+		"runza": { "name": "Runza", "size": "store", "landmark": "runza", "radius_m": 28.0, "d224": true },
+		"taco_bell": { "name": "Taco Bell", "size": "store", "landmark": "taco_bell", "radius_m": 28.0, "d224": true },
+		"wendys": { "name": "Wendy's", "size": "store", "landmark": "wendys", "radius_m": 30.0, "d224": true },
+		"qdoba": { "name": "Qdoba", "size": "store", "landmark": "qdoba", "radius_m": 28.0, "d224": true },
+		"phillips66": { "name": "Phillips 66", "size": "store", "landmark": "phillips66", "radius_m": 50, "d224": true },
+		"caseys": { "name": "Casey's", "size": "store", "landmark": "caseys", "radius_m": 50, "d224": true },
+		"holiday_inn": { "name": "Holiday Inn", "size": "store", "landmark": "holiday_inn", "radius_m": 72, "d224": true },
+		"hampton": { "name": "Hampton Inn & Suites", "size": "store", "landmark": "hampton", "radius_m": 62, "d224": true },
+		"fairfield": { "name": "Fairfield Inn & Suites", "size": "store", "landmark": "fairfield", "radius_m": 60, "d224": true },
+		"candlewood": { "name": "Candlewood Suites", "size": "store", "landmark": "candlewood", "radius_m": 60, "d224": true },
+		"tru_home2": { "name": "Tru and Home2 Suites", "size": "store", "landmark": "tru_home2", "radius_m": 76, "d224": true },
+		"crowne_plaza": { "name": "Crowne Plaza", "size": "major", "landmark": "crowne_plaza", "radius_m": 95, "d224": true },
+		"crowne_conference": { "name": "Younes Conference Center North", "size": "store", "landmark": "crowne_conference", "radius_m": 70, "d224": true },
+		"la_quinta": { "name": "La Quinta Inn & Suites", "size": "store", "landmark": "la_quinta", "radius_m": 50, "d224": true },
+		"comfort_inn": { "name": "Comfort Inn", "size": "store", "landmark": "comfort_inn", "radius_m": 50, "d224": true },
+		"americinn": { "name": "AmericInn", "size": "store", "landmark": "americinn", "radius_m": 48, "d224": true },
+		"quality_inn": { "name": "Quality Inn", "size": "store", "landmark": "quality_inn", "radius_m": 46, "d224": true },
+		"younes_center": { "name": "Younes Convention Center", "size": "store", "landmark": "younes_center", "radius_m": 62, "d224": true },
+		"holiday_express": { "name": "Holiday Inn Express", "size": "store", "landmark": "holiday_express", "radius_m": 48, "d224": true },
+		"microtel": { "name": "Microtel Inn & Suites", "size": "store", "landmark": "microtel", "radius_m": 42, "d224": true },
+		"country_inn": { "name": "Country Inn & Suites", "size": "store", "landmark": "country_inn", "radius_m": 46, "d224": true },
+		"days_inn": { "name": "Days Inn", "size": "store", "landmark": "days_inn", "radius_m": 42, "d224": true },
+		"clarion": { "name": "Clarion Inn", "size": "store", "landmark": "clarion", "radius_m": 66, "d224": true },
+		"motel6": { "name": "Motel 6", "size": "store", "landmark": "motel6", "radius_m": 48, "d224": true },
+		"super8": { "name": "Super 8", "size": "store", "landmark": "super8", "radius_m": 48, "d224": true },
+		"victorian_inn": { "name": "New Victorian Inn", "size": "store", "landmark": "victorian_inn", "radius_m": 48, "d224": true },
+		"regional": { "name": "Kearney Regional Medical Center", "size": "major", "landmark": "regional", "radius_m": 130, "d224": true },
+		"pizza_ranch": { "name": "Pizza Ranch", "size": "store", "landmark": "pizza_ranch", "radius_m": 31.0, "d224": true },
+		"okellys": { "name": "Carlos O'Kelly's", "size": "store", "landmark": "okellys", "radius_m": 29.0, "d224": true },
+		"hy_vee": { "name": "Hy-Vee", "size": "store", "landmark": "hy_vee", "radius_m": 48, "d224": true },
+		"menards": { "name": "Menards", "size": "store", "landmark": "menards", "radius_m": 52, "d224": true },
+		"target": { "name": "Target", "size": "store", "landmark": "target", "radius_m": 44, "d224": true },
+		"hospital": { "name": "Good Samaritan Hospital", "size": "major", "landmark": "hospital", "radius_m": 70, "d224": true },
+		"police": { "name": "Kearney Police Station", "size": "store", "landmark": "police", "radius_m": 44, "d224": true },
+		"world_theatre": { "name": "The World Theatre", "size": "store", "landmark": "world_theatre", "radius_m": 38, "d224": true },
+		"cinema8": { "name": "Kearney Cinema 8", "size": "store", "landmark": "cinema8", "radius_m": 46, "d224": true }
 	}
 }

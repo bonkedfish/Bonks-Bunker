@@ -182,7 +182,7 @@ func _report(head: String, final: bool) -> void:
 		for x in g:
 			if x > SINK_LIMIT:
 				sunk += 1
-		var float_limit := EDGE_LIMIT if k in ["curb", "curb_ramp", "ground by paving"] or k in ["asphalt", "concrete", "gravel"] else FLOAT_LIMIT
+		var float_limit := EDGE_LIMIT if k in ["curb", "curb_ramp", "ground by paving"] or k in ["asphalt", "concrete", "gravel", "lot", "lot_concrete"] else FLOAT_LIMIT
 		if k == "doorstep":
 			float_limit = STEP_LIMIT
 		var bad := hi > SINK_LIMIT or lo < -float_limit

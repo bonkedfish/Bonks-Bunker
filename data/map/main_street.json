@@ -1,0 +1,30 @@
+{
+	"note": "D-227 The Bricks: the brick streets of downtown Kearney as paved in 1915 (tools/map_import/main_street.gd). Inside 'bounds' [x0, z0, x1, z1] the OSM ways listed here are not built as usual roads: brick from kerb to kerb with a crown, concrete sidewalks up to the shop fronts with a brick band behind the kerb, corners that reach out into the parking lane. half = half the carriageway, walk = kerb to fronts, park = angled | parallel | none, main = keeps its crown at crossings. 'fronts' (the houses' outlines and floor heights) are in main_street_fronts.json, written by tools/places/bricks_plan.py.",
+	"bounds": [1634, -1963, 1990, -1396],
+	"ways": {
+		"379689184": {"name": "Central Avenue", "half": 8.6, "walk": 6.2, "park": "angled", "park_m": 5.2, "main": true},
+		"14030370": {"name": "1st Avenue", "half": 7.4, "walk": 5.0, "park": "parallel", "park_m": 2.4, "main": true},
+		"14029177": {"name": "Avenue A", "half": 7.0, "walk": 5.0, "park": "parallel", "park_m": 2.4, "main": true},
+		"1133016417": {"name": "West 21st Street", "half": 6.2, "walk": 4.6, "park": "parallel", "park_m": 2.3},
+		"14029564": {"name": "East 21st Street", "half": 6.2, "walk": 4.6, "park": "parallel", "park_m": 2.3},
+		"14032130": {"name": "West 22nd Street", "half": 6.2, "walk": 4.6, "park": "parallel", "park_m": 2.3},
+		"379689192": {"name": "West 22nd Street", "half": 6.2, "walk": 4.6, "park": "none", "park_m": 2.3},
+		"14031927": {"name": "East 22nd Street", "half": 6.2, "walk": 4.6, "park": "parallel", "park_m": 2.3},
+		"14032103": {"name": "West 23rd Street", "half": 6.2, "walk": 4.6, "park": "parallel", "park_m": 2.3},
+		"14032552": {"name": "East 23rd Street", "half": 6.2, "walk": 4.6, "park": "parallel", "park_m": 2.3},
+		"14029508": {"name": "West 24th Street", "half": 6.2, "walk": 4.6, "park": "parallel", "park_m": 2.3},
+		"14029262": {"name": "East 24th Street", "half": 6.2, "walk": 4.6, "park": "parallel", "park_m": 2.3}
+	},
+	"skip_ways": [379689199],
+	"lift_m": 0.02,
+	"crown_m": 0.05,
+	"kerb_top_m": 0.15,
+	"kerb_m": 0.17,
+	"band_m": 1.0,
+	"tile_m": 3.0,
+	"bulb_m": 6.0,
+	"bulb_taper_m": 2.6,
+	"corner_r_m": 3.2,
+	"crosswalk_m": 2.4,
+	"front_blend_m": 2.6
+}

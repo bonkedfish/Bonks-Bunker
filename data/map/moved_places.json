@@ -1,0 +1,6 @@
+{
+	"note": "D-227 places that moved: what an older save has inside the old walls is put before the new gate, once (scripts/save/moved_places.gd). from = the old middle in map metres, yaw_deg = how it stood, half = half its size with the gates' steps, to = where they wake, in the landmark's own frame.",
+	"places": {
+		"futsal_d227": {"landmark": "futsal_court", "from": [1995.12, -1584.67], "yaw_deg": 89.13, "half": [14.2, 22.8], "to": [15.4, 0.2, 6.0]}
+	}
+}

@@ -10,7 +10,7 @@
 #            Downed at 0 HP; gets himself up after self_revive_seconds (or a player revives him with E).
 #            D-133: while he is up himself, a downed player within revive_search_m makes him drop everything, run
 #            over and revive them (the same revive as a player holding E, from within the revive range).
-#   Clients: render only, interpolated NetClock.INTERP_DELAY behind like zombies.
+#   Clients: render only, at NetClock.view_tick() like zombies; place and yaw come with NetState (CompanionWire, D-221).
 # "finds" in his data: now and then he hands the nearest player something he picked up (Evan).
 # While away from home: groups "players" (zombies target him, players can revive him) and "hittable" (lag-comp hits).
 # Always in group "companions", Bonk also in "bonk".
@@ -52,6 +52,9 @@ var _gun: Dictionary
 var _bat: Dictionary
 var _history := PositionHistory.new()
 var _snapshots := SnapshotBuffer.new()
+var wire_last := Vector3.INF  # host, CompanionWire: what was sent last
+var wire_yaw := 0.0
+var wire_until := 0
 var _gravity := 9.8
 var _perceive_timer := 0.0
 var _enemy: Node3D = null
@@ -109,7 +112,6 @@ func _ready() -> void:
 	health.damaged.connect(_on_damaged)
 	life.bled_out.connect(_on_get_up.bind("self_revive"))
 	life.revived.connect(_on_get_up.bind("revived_by_player"))
-	sync.synchronized.connect(_on_snapshot)
 	if body.set_model(str(def.get("model", ""))) and def.has("hat_color"):
 		add_child(FoilHat.build(def))
 	_idle_timer = randf_range(float(def.get("idle_bark_min", 25.0)), float(def.get("idle_bark_max", 55.0)))
@@ -189,9 +191,11 @@ func bark(context: String) -> void:
 
 func _physics_process(delta: float) -> void:
 	if multiplayer.has_multiplayer_peer() and multiplayer.is_server():
-		_host_step(delta)
+		var map := get_tree().get_first_node_in_group("world_streamer")
+		if map == null or not map.has_method("has_ground") or map.has_ground(global_position):  # D-221 far from the host's player the ground comes in the background
+			_host_step(delta)
 	elif multiplayer.has_multiplayer_peer() and not _snapshots.is_empty():
-		var s := _snapshots.sample(Time.get_ticks_msec() / 1000.0 - NetClock.INTERP_DELAY)
+		var s := _snapshots.sample(_clock.view_tick(), 6.0)
 		global_position = Vector3(s.x, s.y, s.z)
 		rotation.y = s.w
 	_update_life_visuals()
@@ -398,7 +402,7 @@ func _context_barks(delta: float) -> void:
 			_ctx_last["meepo"] = now
 			bark("meepo")
 			return
-		if not p.effects.net_effects.is_empty() and now - _ctx_last.get("high", -INF) > gap:
+		if p.effects.net_effects.keys().any(func(e: String) -> bool: return not e in ["radiation", "acid_burns", "chilled"]) and now - _ctx_last.get("high", -INF) > gap:
 			_ctx_last["high"] = now
 			bark("high")
 			return
@@ -549,8 +553,8 @@ func _on_damaged(_amount: float, attacker_peer: int) -> void:
 
 # --- visuals (all peers) -------------------------------------------------------------
 
-func _on_snapshot() -> void:
-	_snapshots.push(Time.get_ticks_msec() / 1000.0, net_position, net_yaw)
+func on_state(tick: int) -> void:
+	_snapshots.push(tick, net_position, net_yaw)
 
 
 func _update_life_visuals() -> void:

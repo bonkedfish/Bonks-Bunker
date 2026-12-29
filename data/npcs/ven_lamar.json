@@ -1,0 +1,15 @@
+{
+	"note": "Lamar Whitlock (D-222): clothes and armor at Kearney High. A tailor with standards, dressing the end of the world. Placed by VendorDirector.",
+	"display_name": "Lamar Whitlock",
+	"dialogue_tree": "ven_lamar_talk",
+	"bark_prefix": "ven_lamar_",
+	"model": "ven_lamar",
+	"talk_range": 3.5,
+	"subtitle_range": 18.0,
+	"greet_range": 10.0,
+	"face_range": 8.0,
+	"turn_speed": 3.0,
+	"bark_cooldown": 6.0,
+	"idle_bark_min": 28.0,
+	"idle_bark_max": 60.0
+}

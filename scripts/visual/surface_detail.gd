@@ -8,7 +8,19 @@ class_name SurfaceDetail
 extends RefCounted
 
 const FABRIC := "res://assets/characters/cloth/%s/%s_%s_1k.jpg"
+const PORES := "res://assets/characters/skin/skin_pores_nrm.png"
 static var _mats := {}
+
+
+# The fabrics of these "cloth_detail" rules (LookFiles).
+static func files(rules: Array) -> Array:
+	var out := []
+	for r: Dictionary in rules:
+		for layer: String in ["a", "b"]:
+			var fab := str(r.get(layer, r.a))
+			for kind: String in ["nor_gl", "rough", "diff"]:
+				out.append(FABRIC % [fab, fab, kind])
+	return out
 
 
 # The first rule whose "tex_re" matches the material's colour texture path, or {}.
@@ -36,9 +48,9 @@ static func cloth(src: BaseMaterial3D, rule: Dictionary, look: Dictionary) -> Sh
 	m.set_shader_parameter("normal_tex", nrm)
 	for layer: String in ["a", "b"]:
 		var fab := str(rule.get(layer, rule.a))
-		m.set_shader_parameter(layer + "_normal", load(FABRIC % [fab, fab, "nor_gl"]))
-		m.set_shader_parameter(layer + "_rough", load(FABRIC % [fab, fab, "rough"]))
-		m.set_shader_parameter(layer + "_diff", load(FABRIC % [fab, fab, "diff"]))
+		m.set_shader_parameter(layer + "_normal", LookFiles.fetch(FABRIC % [fab, fab, "nor_gl"]))
+		m.set_shader_parameter(layer + "_rough", LookFiles.fetch(FABRIC % [fab, fab, "rough"]))
+		m.set_shader_parameter(layer + "_diff", LookFiles.fetch(FABRIC % [fab, fab, "diff"]))
 		m.set_shader_parameter(layer + "_tile", float(rule.get(layer + "_tile", rule.get("tile", 6.0))))
 	if rule.has("b_rect"):
 		var r: Array = rule.b_rect
@@ -60,7 +72,7 @@ static func skin(tex: Texture2D, tint: Color, look: Dictionary) -> ShaderMateria
 	m.shader = load("res://shaders/skin_detail.gdshader")
 	m.set_shader_parameter("albedo_tex", tex)
 	m.set_shader_parameter("albedo_tint", tint)
-	m.set_shader_parameter("pores", load(str(look.get("pores", "res://assets/characters/skin/skin_pores_nrm.png"))))
+	m.set_shader_parameter("pores", LookFiles.fetch(str(look.get("pores", PORES))))
 	for k: String in ["pore_tile", "pore_strength", "pore_rough", "roughness", "specular", "sss"]:
 		if look.has(k):
 			m.set_shader_parameter(k, float(look[k]))

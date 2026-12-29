@@ -17,7 +17,8 @@
 		"litter_heap": {"gen": "litter", "variants": 4, "radius_m": 1.5, "pieces": [16, 30], "mix": {"paper": 4, "cardboard": 4, "can": 3, "bottle": 2, "bag": 3},
 			"colors": {"paper": [[0.8, 0.78, 0.7], [0.66, 0.62, 0.52]], "cardboard": [[0.55, 0.42, 0.27], [0.42, 0.33, 0.22]],
 				"can": [[0.62, 0.12, 0.1], [0.2, 0.32, 0.6], [0.7, 0.7, 0.72]], "bottle": [[0.22, 0.36, 0.2], [0.42, 0.27, 0.12]], "bag": [[0.12, 0.12, 0.13], [0.3, 0.32, 0.3]]},
-			"visible_m": 60.0, "shadows": false}
+			"visible_m": 60.0, "shadows": false},
+		"rail_weeds": {"note": "D-227 dusty tufts between the ties; where: tools/map_import/rail_builder.gd weeds()", "gen": "weeds", "variants": 5, "length_m": [0.2, 0.5], "height_m": [0.12, 0.34], "sway_m": 0.015, "visible_m": 45.0, "shadows": false}
 	},
 	"rules": {
 		"ivy_on_walls": {"prop": "ivy_patch", "classes": ["house", "large"], "chance": 0.32, "patches": [1, 3], "boarded_mult": 1.8, "burned_mult": 0.0, "min_edge_m": 2.5},
@@ -30,10 +31,10 @@
 		"litter_by_trash": {"prop": "litter_heap", "around": "trash", "chance": 0.45},
 		"litter_alleys": {"prop": "litter_heap", "along": "alley_edge", "spacing_m": 22.0, "chance": 0.4},
 		"wreck_pileups": {"cars": "crashed", "at": "intersection", "chance": 0.07, "count": [2, 3], "spread_m": 3.5},
-		"abandoned_on_lawns": {"cars": "driveway", "at": "front_yard", "chance": 0.05, "flat_sink_m": 0.14, "boarded_mult": 3.0}
+		"abandoned_on_lawns": {"cars": "lawn", "at": "front_yard", "chance": 0.05, "boarded_mult": 3.0}
 	},
-	"rust": {"match": ["car_*", "power_pole", "street_lamp", "hydrant", "trash_can", "utility_box", "fence_*", "barrel", "wheel_rim"],
-		"amount": {"default": 0.35, "car_rusty_truck": 0.6, "car_crashed_car": 0.5, "car_crashed_truck": 0.55, "car_bus": 0.5, "car_cadillac": 0.45, "hydrant": 0.45, "fence_panel": 0.5, "fence_post": 0.5},
+	"rust": {"match": ["power_pole", "street_lamp", "hydrant", "trash_can", "utility_box", "fence_*", "barrel", "wheel_rim"],
+		"amount": {"default": 0.35, "hydrant": 0.45, "fence_panel": 0.5, "fence_post": 0.5},
 		"color": [0.45, 0.21, 0.08], "dark_color": [0.2, 0.1, 0.05], "scale_m": 0.45, "low_bias": 0.35},
 	"boarded_doors": {"boarded_house_chance": 0.85, "other_house_chance": 0.05, "large_boarded_chance": 0.6, "planks": [4, 6], "cross": true}
 }

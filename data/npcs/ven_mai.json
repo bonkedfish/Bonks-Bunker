@@ -1,0 +1,15 @@
+{
+	"note": "Mai Lindgren (D-222): food, water and medicine at Kenwood Elementary, near Bonk's house. The school nurse, still on duty. Placed by VendorDirector.",
+	"display_name": "Mai Lindgren",
+	"dialogue_tree": "ven_mai_talk",
+	"bark_prefix": "ven_mai_",
+	"model": "ven_mai",
+	"talk_range": 3.5,
+	"subtitle_range": 18.0,
+	"greet_range": 10.0,
+	"face_range": 8.0,
+	"turn_speed": 3.0,
+	"bark_cooldown": 6.0,
+	"idle_bark_min": 28.0,
+	"idle_bark_max": 60.0
+}

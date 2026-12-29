@@ -3,12 +3,15 @@
 # packaged models (-- --check-models, D-112). Nothing is committed, pushed or published - this is a playable copy for
 # this PC (release.tscn makes real releases). Writes outside build/ so copy_build still picks the newest release.
 # Log: tests/_look/export_local.txt. Depends on: export_presets.cfg ("Windows Desktop" preset), Godot export
-# templates, data/release/release.json (exe_name).
+# templates, data/release/release.json (exe_name), shader_bake.gd.
 extends Node
 
 const DEST := "C:/Users/Fishb/BonksAlpha"
 const NEEDLES := ["SCRIPT ERROR", "Parse Error", "Compile Error", "Failed to load script", "Failed to instantiate",
 	"Condition \"!script.is_valid()\""]
+
+const Smoke := preload("res://tools/release/smoke.gd")
+const ShaderBake := preload("res://tools/release/shader_bake.gd")
 
 var _log := PackedStringArray()
 
@@ -21,11 +24,17 @@ func _ready() -> void:
 	var dir := "%s/dev-%s" % [DEST, day]
 	DirAccess.make_dir_recursive_absolute(dir)
 	var exe := "%s/%s.exe" % [dir, exe_name]
+	for f in DirAccess.get_files_at(dir):  # left by an export that died
+		if f.ends_with(".tmp"):
+			DirAccess.remove_absolute(dir + "/" + f)
 	var preset := _preset("Windows Desktop")
 	if preset == "":
 		_say("FAILED: no Windows Desktop preset in export_presets.cfg")
 		return _done()
 	var t0 := Time.get_ticks_msec()
+	var baked := ShaderBake.run(_exec, _say)  # D-221: without it a player's first start takes minutes
+	if baked < 100:
+		_say("PROBLEM: only %d baked shader files" % baked)
 	var r := _exec(OS.get_executable_path(), ["--headless", "--path", root, "--export-release", preset, exe])
 	_say("export: exit %d in %.0f s" % [r.code, (Time.get_ticks_msec() - t0) / 1000.0])
 	if r.code != 0 or not FileAccess.file_exists(exe):
@@ -36,12 +45,12 @@ func _ready() -> void:
 		return _done()
 	if FileAccess.file_exists("res://override.cfg"):  # this PC's window placement (which monitor), git-ignored
 		DirAccess.copy_absolute(root + "/override.cfg", dir + "/override.cfg")
-	var smoke := _exec(exe, ["--quit-after", "600"])
+	var smoke := Smoke.run(exe)
 	var bad := PackedStringArray()
 	for n: String in NEEDLES:
 		if smoke.text.contains(n):
 			bad.append(n)
-	_say("smoke test: exit %d%s" % [smoke.code, "" if bad.is_empty() else "  BROKEN: " + ", ".join(bad)])
+	_say("smoke test: %s in %.0f s%s" % [["fine", "ended badly", "HUNG"][smoke.code], smoke.seconds, "" if bad.is_empty() else "  BROKEN: " + ", ".join(bad)])
 	var lines: PackedStringArray = str(smoke.text).split("\n")
 	for i in lines.size():  # the broken lines and the "at:" line after each, so the cause is in the log
 		for n: String in NEEDLES:
@@ -51,6 +60,9 @@ func _ready() -> void:
 	var models := _exec(exe, ["--headless", "--", "--check-models"])
 	var models_ok: bool = models.text.contains("MODELS: OK")
 	_say("models inside the build: %s" % ("OK" if models_ok else "NOT OK"))
+	for l in lines:
+		if l.contains("ShaderWarm:") or l.contains("Boot:"):
+			_say("  " + l.strip_edges())
 	for f: String in DirAccess.get_files_at(dir):
 		_say("  %s  %.0f MB" % [f, FileAccess.open(dir + "/" + f, FileAccess.READ).get_length() / 1048576.0])
 	_say(("READY: " if bad.is_empty() and smoke.code == 0 and models_ok else "PROBLEM: ") + exe)

@@ -1,0 +1,113 @@
+{
+	"note": "D-227 what there is to read in West Lincolnway Park, at the futsal arena and on the old lot downtown (PlaceNote reads this beside notes.json; same rules). Words: edit freely, nothing has to be built again. at / yaw are filled in by tools/places/lincolnway_plan.py.",
+	"notes": {
+		"lw_moved": {
+			"place": "old_futsal_lot",
+			"at": [
+				11.6,
+				0.56,
+				4.2
+			],
+			"yaw": 20,
+			"look": "paper",
+			"title": "Where the game went",
+			"text": "TO WHOM IT MAY CONCERN, AND GARY\n\nThe game has moved. Copperfields lost its last whole window to a volley from the edge of the area, and the raiders came over with a petition. It had a fuse.\n\nGo west on Railroad Street until 30th Avenue, then north to the park with the airplane in it. Follow the fairy lights. Same boards, same nets, same crowd (we carried them, they are lighter than you'd think).\n\nBonk took the cage down in one night and put it up again in one night, facing the other way. He says that was the plan.\n\nThe lot is a parking lot again. Two hours. Nobody will check.\n\n- Tilda, who keeps the tape"
+		},
+		"lw_rules": {
+			"place": "futsal_court",
+			"at": [
+				14.7,
+				0.94,
+				-10.6
+			],
+			"yaw": 100,
+			"look": "clipboard",
+			"title": "House rules, 14th version",
+			"text": "1. No guns in the cage. No, not that one either.\n2. Winner stays on. Loser fetches water.\n3. Water rights, seed potatoes, the good generator and who said what about whose sister: best of three, Thursdays.\n4. If the ball leaves the cage, it was not a ball. Ask how.\n5. No blue wristbands. They came once, five of them, very polite. They did not sweat. They did not get tired. They thanked us for every goal we scored and they would not stop playing. We locked the gate at dawn and they were still thanking us.\n6. The crowd is a tape. Let people have it.\n\n- Tilda"
+		},
+		"lw_crowd": {
+			"place": "futsal_court",
+			"at": [
+				14.67,
+				0.47,
+				-3.2
+			],
+			"yaw": 80,
+			"look": "paper",
+			"title": "Season tickets",
+			"text": "ROW 1: Mr. Haver (menswear, no left hand), Denise\nROW 2: Denise's sister, the Colonel, Both Bobs\nROW 3: The Judge. Do not move the Judge. The one time we moved the Judge we lost to dentists.\n\nThey came out of a shop window downtown. They have never missed a match, never thrown a bottle, and never once told me how they'd have done it.\n\nAway fans are on the pallets. We don't talk to them. They started it."
+		},
+		"lw_order": {
+			"place": "lincolnway_park",
+			"at": [
+				-35.24,
+				0.092,
+				70.14
+			],
+			"yaw": 40,
+			"look": "clipboard",
+			"title": "Acre Air, work order 311",
+			"text": "CUSTOMER: (a stamp. An eagle.)\nJOB: one pass, low, over the park on 30th Avenue\nWHEN: Saturday, 2:30. \"There is a soccer tournament. We expect nine hundred.\"\nPRODUCT: customer's own. LOT 7, liquid, 300 gallons.\nRATE: heavy.\nPAID: cash, all of it, before. First time in thirty years.\n\nIn the box for REMARKS somebody has typed: vitamins.\n\nUnder it, in pencil: \"For WHO? I do beans.\""
+		},
+		"lw_pilot": {
+			"place": "lincolnway_park",
+			"at": [
+				-33.43,
+				-0.38,
+				68.37
+			],
+			"yaw": 10,
+			"look": "tape",
+			"title": "Cockpit recorder",
+			"text": "\"This is Merle Acre, Acre Air, number two-seven. If somebody finds this, hello.\n\nI've sprayed nine counties and I never asked what was in the drum. Today I spilled a drop on my thumb and my thumb went to sleep. It's still asleep. It just waved at me.\n\nI've wired the valve shut. They're on the radio, very friendly, asking why I'm late. If I go back to their strip they'll only find a pilot with fewer questions.\n\nSo I'm setting her down where they can't get her up again. Middle of a soccer field. Everybody's off it but one fella in black, and he's showing me a red card.\n\nSorry about the grass, ref.\"\n\n(A long noise. Then, quite near, a whistle.)"
+		},
+		"lw_referee": {
+			"place": "lincolnway_park",
+			"at": [
+				-31.6,
+				-0.386,
+				60.6
+			],
+			"yaw": 25,
+			"look": "paper",
+			"title": "Referee's report, field two",
+			"text": "HIGHWAY 30 ROVERS 2 - TUESDAY IS FINE FC 2\n61st minute: one (1) aircraft entered the field of play without my permission. Shown the red card. It did not leave.\n\nThe match is NOT abandoned. It is suspended. Law 5: the referee decides. Play resumes with a dropped ball at the centre spot as soon as the centre spot can be reached.\n\nThe pilot apologised, asked for a wrench and walked north with it. He told both captains not to let anybody drain the tank, not for money, not for a badge.\n\nThree men in clean shirts came on Sunday with a tanker. Both teams formed a wall. Ten yards, too. Best wall I ever saw.\n\nI will wait for the wrench."
+		},
+		"lw_team": {
+			"place": "lincolnway_park",
+			"at": [
+				27.28,
+				-0.198,
+				60.32
+			],
+			"yaw": 30,
+			"look": "clipboard",
+			"title": "Tuesday Is Fine FC, minutes of the team meeting",
+			"text": "Day 7,702 of half... of the 61st minute.\n\nPRESENT: six, and the goalkeeper's boots.\n1. Do we concede? Six against, none for. The boots abstained.\n2. The Rovers' last man has moved to the RV park and married. He says it still counts as 2 - 2.\n3. The grass where the plane leaked an inch before the valve held: do not sit on it. It is greener. It leans toward you.\n4. Water: we play Thursday in the cage. If we lose again it is the ditch.\n5. Shirts washed.\n\nNext meeting: Tuesday. Tuesday is fine."
+		},
+		"lw_stand": {
+			"place": "lincolnway_stand",
+			"at": [
+				1.7,
+				1.06,
+				-5.2
+			],
+			"yaw": 160,
+			"look": "paper",
+			"title": "Health inspection (by ourselves)",
+			"text": "HANDS: washed, mostly mine\nFREEZER: off since the flash. Contents: do not open. Contents: opened. Contents: gone, and it left through the door like anybody else.\nNACHO CHEESE: has not changed in any way in twenty-one years. Neither colour nor opinion. We use it to grease the gate at the futsal cage.\nRAT: large (2 caps) is two small ones. I am sorry. That is what \"honest\" means on the menu.\nSCORE: 61 of 100. We hung it where nobody looks.\n\nPS. A man offered a case of new vitamin water for the counter, free, blue caps. I told him we only sell things that can kill you the ordinary way."
+		},
+		"lw_bracket": {
+			"place": "lincolnway_park",
+			"at": [
+				6.06,
+				1.22,
+				33.1
+			],
+			"yaw": 200,
+			"look": "none",
+			"title": "The Lincolnway Open",
+			"text": "Two semi-finals, one Saturday, no final.\n\nField one: Union Pacific Utd 1 - Real Kearney 1. Half time. They went to the cars for orange slices and the sky went white.\n\nField two: 2 - 2 in the 61st minute, because of an airplane.\n\nUnder the last line somebody has added the winner in a different pen, crossed it out, added another, and crossed that out too. The oldest one says GRASS.\n\nIt is ahead."
+		}
+	}
+}

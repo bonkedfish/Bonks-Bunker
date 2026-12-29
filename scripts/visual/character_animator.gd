@@ -40,8 +40,7 @@
 # Realistic models (D-127): a weapon whose weapon_anims.json entry names a "model" (.glb from
 # tools/weapons/bake_real_weapons.py: grip at the origin, muzzle -Z, up +Y, metres) is drawn with that mesh instead,
 # fitted onto the kit mesh's grip and axes.
-# Riding (D-124): set_ride_pose() puts the hands on the bar grips and the feet on the pegs (ArmIK, "leg_l" / "leg_r"
-# rig entries) with the torso tucked forward, on top of the "ride" clip, while on_bike.
+# Riding (D-124, D-223): while on_bike and ride_pose is set (BikeSeat fills it), RidePose puts the whole body on the motorcycle after the clip.
 # MakeHuman models (D-131): "retarget_from" (a scene whose AnimationPlayer clips HumanoidRetarget puts on this
 # skeleton; "clips" names which, keys as usual), "hide_mesh_re" (regex: the file's own meshes to drop, e.g. hair that
 # came along in an outfit export), "skin_texture" on the meshes matching "skin_mesh_re", and "parts" [{from, mesh_re,
@@ -109,10 +108,13 @@ var _last_pos := Vector3.INF
 var _speed := 0.0
 var loco_key := ""     # D-209: when set (and the model has it), played instead of idle / walk / run (one-shots still win)
 var loco_speed := 1.0
+var loco_way := INF    # D-226 rad: the way the loco_key clip walks against where the body faces (0 ahead, PI back, +PI/2 left): with it the clip runs by the ground
+                       # covered and its feet are held like in a walk; INF = it runs at loco_speed as before
 var _last_health := INF
 var _hit_left := 0.0
 var _oneshot_key := ""
 var _oneshot_left := 0.0
+var _oneshot_from := 0.0
 var _accum := 0.0
 var _blend := 0.2
 var riding := false  # standing on the Meepo: idle pose instead of walk/run (D-057)
@@ -140,8 +142,11 @@ var _disc_dir := Vector3.FORWARD
 var throw_ik_error := 0.0  # m: how far the hand tip ended up from the swing's target last pose (tests)
 var limp := 0.0         # D-214 0 normal .. 1 = clip, gait and foot planting fully off (ragdoll)
 var plant_feet := true  # D-214 owner's switch
+var ride_pose: RidePose = null    # D-223 on a motorcycle: seat, grips, levers, pegs
 var climb_pose: LadderPose = null  # D-219 on a ladder: hands and feet on its rungs
 var body_pose: RefCounted = null  # D-214 ZombiePosture: apply(skeleton, node, delta, planted share) after the clip
+var after_feet: RefCounted = null  # D-226 FutsalPose: apply_feet(skeleton, node, delta) once the feet stand (a leg that goes to a ball)
+var fade_s := 0.0        # D-226 > 0: the next change of clip takes this long instead of the usual blend
 var stands_l := 1.0     # D-214 how much each foot stands now, by the clip (1 / 1 when not walking)
 var stands_r := 1.0
 var _legs: Array = []
@@ -161,6 +166,7 @@ var foot_lift := [1.0, 1.0]   # D-214 habits: how high each foot lifts, how far 
 var foot_splay := [0.0, 0.0]
 var _far_m := 35.0
 var _far_period := 0.1
+var _unseen: Dictionary = {}  # D-221 F
 var _half_m := 20.0  # D-214 m from the camera where the pose is worked out every second tick, half the bodies at a time
 var _odd := bool(randi() & 1)
 var clip_remap: Dictionary = {}  # clip key -> clip key played instead (D-114)
@@ -214,16 +220,6 @@ var _ks := GunPose.Sample.new()
 var hand_sample := GunPose.Sample.new()  # D-213 parts: this frame's left / left_at / right_at / left_grab / right_grab
 var gun_parts: GunParts          # D-213 parts: slide, magazine ... of the gun in hand (null = none)
 const PARTS_FAR_M := 12.0        # D-213 parts: other people's guns move their parts only in a reload this near
-var _ride_on := false             # D-124 riding pose targets (this node's frame)
-var _ride_grip_l := Vector3.ZERO
-var _ride_grip_r := Vector3.ZERO
-var _ride_peg_l := Vector3.ZERO
-var _ride_peg_r := Vector3.ZERO
-var _ride_tuck := 0.0
-var ride_hip := Vector3.INF  # D-204: the hip joint in this node's frame as the ride clip holds it (BikeRider seats it)
-var _hip_bone := -2
-var _ik_leg_l: ArmIK
-var _ik_leg_r: ArmIK
 var ride_error := 0.0  # m: the farthest hand / foot from its grip / peg last pose (tests)
 var grip_error_r := 0.0  # m: right hand tip to the grip last pose (tests)
 var gun_debug_on := false  # tests: fill gun_debug each pose
@@ -253,11 +249,7 @@ func set_model(id: String, first_person := false, extra := {}) -> bool:
 	if not models.has(id):
 		push_error("CharacterAnimator: unknown model '%s'" % id)
 		return false
-	var hops := 0
-	while models[id].has("fallback") and models[id].has("path") and _files_missing(models[id]) \
-			and models.has(str(models[id].fallback)) and hops < 4:
-		id = str(models[id].fallback)  # the file isn't on this machine (Mixamo is kept out of the repo)
-		hops += 1
+	id = _here(id)
 	_model_id = id
 	_def = models[id]
 	if not extra.is_empty():
@@ -266,6 +258,7 @@ func set_model(id: String, first_person := false, extra := {}) -> bool:
 	_blend = float(_data.get("blend_seconds", 0.2))
 	_far_m = float(_data.get("far_animation_m", 35.0))
 	_half_m = float(_data.get("half_animation_m", 20.0))
+	_unseen = _data.get("unseen", {})
 	_far_period = 1.0 / maxf(float(_data.get("far_animation_hz", 10.0)), 1.0)
 	var sig := ""
 	if keep_models and not first_person:
@@ -288,8 +281,6 @@ func set_model(id: String, first_person := false, extra := {}) -> bool:
 	_ik_l = null
 	_body_hands = null
 	gun_parts = null  # D-213 it drove the old weapon node
-	_ik_leg_l = null
-	_ik_leg_r = null
 	_held = null
 	_held_src = null
 	_gun_mesh = ""
@@ -297,15 +288,14 @@ func set_model(id: String, first_person := false, extra := {}) -> bool:
 	_act = ""
 	_throw_style = ""
 	_first_person = first_person
-	var scene := load(str(_def.path) if _def.has("path") else "%s/%s" % [_data.kit_dir, _def.gltf]) as PackedScene
+	LookFiles.building = id
+	var scene := LookFiles.fetch(str(_def.path) if _def.has("path") else "%s/%s" % [_data.kit_dir, _def.gltf]) as PackedScene
 	if scene == null:
 		push_error("CharacterAnimator: can't load %s" % _def.gltf)
 		return false
 	var model := scene.instantiate() as Node3D
 	add_child(model)
 	_model = model
-	_hip_bone = -2
-	ride_hip = Vector3.INF
 	_dress(model)
 	for g: Node in model.find_children("*", "GeometryInstance3D", true, false):
 		(g as GeometryInstance3D).layers = 2048  # D-173 render layer 12: interior lamps leave moving people out of their (cached) shadows
@@ -466,6 +456,7 @@ static func _files_missing(def: Dictionary) -> bool:
 # the engine is still up; Main calls it on exit. Release builds crashed at quit (heap corruption) once bodies had
 # been built, because these statics were torn down after the servers.
 static func release_caches() -> void:
+	LookFiles.release()
 	ClipOverlay._made.clear()  # D-214 F
 	BodyRig._rigs.clear()
 	_warm_gen += 1
@@ -482,6 +473,22 @@ static func release_caches() -> void:
 			FpArms._cuts, HandPose._grips, CharacterFit._mats, CharacterFit._tex, CharacterFit._refs, WearImport._src, WearImport._fit,
 			StrideClip._cache, ClipFade._tracks, HumanoidRetarget._libs, CharacterShading._mats, CharacterShading._tables]:
 		d.clear()
+
+
+# The model that is really used for `id` on this machine (Mixamo is kept out of the repo: its fallback).
+static func _here(id: String) -> String:
+	var models: Dictionary = _data.get("models", {})
+	var hops := 0
+	while models.has(id) and models[id].has("fallback") and models[id].has("path") and _files_missing(models[id]) \
+			and models.has(str(models[id].fallback)) and hops < 4:
+		id = str(models[id].fallback)
+		hops += 1
+	return id
+
+
+static func model_here(id: String) -> Dictionary:
+	model_def(id)
+	return _data.get("models", {}).get(_here(id), {})
 
 
 static func model_def(id: String) -> Dictionary:
@@ -615,7 +622,7 @@ func _dress(model: Node3D) -> void:
 	if _def.has("anim_source"):
 		var src := str(_def.anim_source)
 		if not _anim_libs.has(src):
-			var inst := (load(src) as PackedScene).instantiate()
+			var inst := (LookFiles.fetch(src) as PackedScene).instantiate()
 			var aps := inst.find_children("*", "AnimationPlayer", true, false)
 			if aps.size() > 0:
 				_anim_libs[src] = (aps[0] as AnimationPlayer).get_animation_library("")
@@ -663,7 +670,7 @@ func _dress(model: Node3D) -> void:
 	for hair_path: String in hairs:
 		if skel == null:
 			break
-		var hair := (load(hair_path) as PackedScene).instantiate()
+		var hair := (LookFiles.fetch(hair_path) as PackedScene).instantiate()
 		for hm: MeshInstance3D in hair.find_children("*", "MeshInstance3D", true, false):
 			var copy := hm.duplicate() as MeshInstance3D
 			skel.add_child(copy)
@@ -727,7 +734,7 @@ func _dress(model: Node3D) -> void:
 static func _prop_mesh(from: String, node: String) -> Mesh:
 	var key := from + "|" + node
 	if not _prop_meshes.has(key):
-		var inst := (load(from) as PackedScene).instantiate()
+		var inst := (LookFiles.fetch(from) as PackedScene).instantiate()
 		var found := inst.find_child(node, true, false) as MeshInstance3D
 		_prop_meshes[key] = found.mesh if found else null
 		inst.free()
@@ -778,8 +785,11 @@ func _add_extra_clips(lib: AnimationLibrary, rest_key: String, model: Node3D, sk
 			var xa := xl.get_animation(key)
 			if bool(ex.get("loop", false)):  # D-209 locomotion clips (futsal jogs, ready stance)
 				xa.loop_mode = Animation.LOOP_LINEAR
-			if bool(ex.get("in_place", false)):
-				_flatten_root(xa)
+			if ex.has("in_place") and str(ex.in_place) != "false":
+				if str(ex.in_place) == "whole":
+					_nail_root(xa, skel)
+				else:
+					_flatten_root(xa)
 			lib.add_animation(key, xa)
 
 
@@ -858,6 +868,44 @@ static func files_of(id: String) -> Array:
 	for pr: Dictionary in def.get("props", []):
 		out.append(str(pr.from))
 	return out.filter(func(p: String) -> bool: return p != "")
+
+
+# The same and everything else its entry names: hair, hand-held things, fabrics, its weapons' own models (LookFiles, first round).
+static func look_files(def: Dictionary) -> Array:
+	var out := [str(def.get("path", "")), str(def.get("skin_texture", "")), str(def.get("anim_source", ""))]
+	for pr: Dictionary in def.get("props", []) + def.get("parts", []):
+		out.append(str(pr.from))
+	for w: Dictionary in def.get("wear", []):
+		if w.get("glb") is Dictionary:
+			out.append(str((w.glb as Dictionary).get("path", "")))
+	out.append_array(def.hair if def.get("hair") is Array else [str(def.get("hair", ""))])
+	for id: Variant in def.get("weapon_ids_by_slot", []):
+		if str(id) != "":
+			out.append(str(GunPose.weapon(str(id)).get("model", "")))
+	out.append_array(SurfaceDetail.files(def.get("cloth_detail", [])))
+	if def.has("skin_texture"):
+		out.append(SurfaceDetail.PORES)
+	return out
+
+
+# Second round: what the materials of its own model lead to.
+static func more_look_files(def: Dictionary, scene: PackedScene) -> Array:
+	if scene == null:
+		return []
+	var model := scene.instantiate()
+	var out := []
+	if str(def.get("anim_set", "")) == "mixamo_zombie":
+		for mi: MeshInstance3D in model.find_children("*", "MeshInstance3D", true, false):
+			for s in (mi.mesh.get_surface_count() if mi.mesh and mi.skin else 0):
+				if mi.get_active_material(s) is BaseMaterial3D:
+					out.append_array(ZombieLook.files(mi.get_active_material(s)))
+	else:
+		out = CharacterShading.files(model, def)
+		var skin := str(def.get("skin_texture", ""))
+		if skin != "":   # the body wears this one instead of its own
+			out.append(skin.get_base_dir().path_join(skin.get_file().replace("_diffuse", "_normal")))
+	model.free()
+	return out
 
 
 # One model after the other. gen: release_caches ends a run by raising _warm_gen.
@@ -1284,7 +1332,7 @@ static func _model_mesh(path: String) -> Mesh:
 		return null
 	if not _real_meshes.has(path):
 		var mesh: Mesh = null
-		var scene := load(path) as PackedScene if ResourceLoader.exists(path) else null
+		var scene := LookFiles.fetch(path) as PackedScene if ResourceLoader.exists(path) else null
 		if scene:
 			var inst := scene.instantiate()
 			var found := inst.find_children("*", "MeshInstance3D", true, false)
@@ -1306,11 +1354,21 @@ func _ready_left() -> bool:
 
 
 # Plays clip `key` (e.g. "attack") for `seconds`, over whatever update() would pick.
-func one_shot(key: String, seconds: float) -> void:
+# from / rate (D-226): where in the clip it starts and how fast it plays; fade: s from the clip before.
+func one_shot(key: String, seconds: float, from := 0.0, rate := 0.0, fade := 0.0) -> void:
 	_oneshot_key = key
 	_oneshot_left = seconds
-	_oneshot_rate = clampf(clip_length(key) / maxf(seconds, 0.1), 0.6, 1.6) if key == "stand_up" else 1.0  # D-214 F
+	_oneshot_from = from
+	_oneshot_rate = clampf(clip_length(key) / maxf(seconds, 0.1), 0.6, 1.6) if key == "stand_up" else (rate if rate > 0.0 else 1.0)  # D-214 F
+	fade_s = fade
 	_current = ""
+
+
+# D-226 a one-shot ends here (the owner has another idea).
+func end_one_shot(fade := 0.0) -> void:
+	if _oneshot_left > 0.0:
+		_oneshot_left = 0.0
+		fade_s = fade
 
 
 # A disc throw (D-117): plays style `style_id`'s swing from `from_t` (0 = address) to the end with disc `disc_id` in
@@ -1526,7 +1584,12 @@ func update(delta: float, attacking: bool, dead: bool, health: float, armed := f
 	_near_hands = cam_d < WeaponHands.near_m()  # D-213
 	_walk_on(went)
 	_odd = not _odd
-	if _accum >= _far_period if far else (cam_d < _half_m or _odd):
+	var rest := _rest_period(cam, cam_d, pos)  # D-221 F nobody looks: the pose waits
+	if rest > 0.0:
+		if _accum < rest:
+			return
+		_accum = minf(_accum, 0.5)
+	if _accum >= _far_period if far else (_odd or (cam_d < _half_m and _full_rate(cam_d))):
 		var step := _accum  # D-214 F
 		_advance(_accum)
 		_accum = 0.0
@@ -1549,12 +1612,43 @@ func update(delta: float, attacking: bool, dead: bool, health: float, armed := f
 		if body_pose:
 			body_pose.apply(_skeleton, self, step, cam_d)
 		_plant_feet(step, cam_d)
+		if after_feet:
+			after_feet.apply_feet(_skeleton, self, step)
 	_apply_throw(delta)
 	if climb_pose == null:
 		_apply_gun(delta)
 	elif advanced:  # D-219
 		climb_pose.apply(self, _skeleton, _data.get("throw_rigs", []))
 	_apply_ride()
+
+
+# D-221 N: in a crowd only the bodies right in front of you are posed every tick, the rest every second one.
+static var _full_at := -1
+static var _full_n := 0
+static var _full_was := 0
+
+func _full_rate(cam_d: float) -> bool:
+	if not fight:
+		return true  # players, dancers, friends
+	var now := Engine.get_physics_frames()
+	if now != _full_at:
+		_full_at = now
+		_full_was = _full_n
+		_full_n = 0
+	_full_n += 1
+	return _full_was <= 6 or cam_d < 5.0
+
+
+# D-221 F seconds between two poses for a body nobody can see properly (0 = as usual): hidden, out of the picture (its shadow may still fall
+# into it, so near ones keep moving a little), or very far away. Numbers: character_models.json "unseen".
+func _rest_period(cam: Camera3D, cam_d: float, pos: Vector3) -> float:
+	if _first_person or cam == null or _unseen.is_empty():
+		return 0.0
+	if cam_d > float(_unseen.asleep_m) or not is_visible_in_tree():
+		return float(_unseen.asleep_s)
+	if cam_d > float(_unseen.from_m) and -cam.global_basis.z.dot(pos - cam.global_position) < float(_unseen.edge_cos) * cam_d:
+		return float(_unseen.near_s if cam_d < float(_unseen.shadow_m) else _unseen.far_s)
+	return float(_unseen.dot_s) if cam_d > float(_unseen.dot_m) else 0.0
 
 
 func _find_legs() -> void:
@@ -1574,10 +1668,11 @@ func _find_legs() -> void:
 func _read_stride() -> void:
 	var was := _stride
 	_stride = null
-	if _legs.is_empty() or loco_key != "" or not (_current in GAITS):  # the owner's own clip runs at the owner's rate
+	var loco := loco_key != "" and _current == loco_key and loco_way != INF  # D-226
+	if _legs.is_empty() or not (loco or (loco_key == "" and _current in GAITS)):  # the owner's own clip runs at the owner's rate
 		return
 	var a := _player.get_animation(str(_def.clips[_current]))
-	var s := StrideClip.of(a, _skeleton, _legs, _to_node(), _legs_path)
+	var s := StrideClip.of(a, _skeleton, _legs, _to_node(), _legs_path, loco_way if loco else 0.0)
 	if s.stride <= 0.01:
 		return
 	_stride = s
@@ -1603,6 +1698,8 @@ func _walk_on(went: float) -> void:
 	var scl := maxf(global_basis.get_scale().y, 0.01)
 	var st: Dictionary = _def.get("stride", _data.stride)
 	var want := clampf(pow(maxf(_cruise / (_stride.speed() * scl), 0.05), float(st.warp_exp)), float(st.warp_min), float(st.warp_max))
+	if loco_key != "":
+		want = 1.0  # D-226 side-steps and backpedals keep the clip's own steps
 	_warp = want if _way == 0.0 else lerpf(_warp, want, 0.08)
 	_way = fposmod(_way + went / (scl * _warp), _stride.stride)
 	var phase := _stride.phase_at(_way)
@@ -1663,7 +1760,7 @@ func _plant_feet(delta: float, cam_d: float) -> void:
 	var base := global_transform
 	if up:
 		base = up.global_transform * Transform3D(Basis(Vector3.UP, rotation.y).scaled(scale), Vector3(position.x, 0.0, position.z))
-	_plant.apply(_skeleton, base, delta, stands_l if _stride else -1.0, stands_r, _warp, _heading, want, loose)
+	_plant.apply(_skeleton, base, delta, stands_l if _stride else -1.0, stands_r, _warp, _heading if loco_key == "" else 0.0, want, loose)
 
 
 # D-211: shrinks / restores the self-view bones after the clip has posed them (clips carry no scale keys, so a bone
@@ -1716,87 +1813,18 @@ func _turn_bone(group: String, axis: Vector3, angle: float) -> void:
 		_skeleton.set_bone_pose_rotation(i, (pb.inverse() * turn * own).get_rotation_quaternion())
 
 
-func _rest_chain(ik: ArmIK) -> void:
-	if ik.valid:
-		_skeleton.reset_bone_pose(ik.upper)
-		_skeleton.reset_bone_pose(ik.lower)
-		_skeleton.reset_bone_pose(ik.end)
-
-
-# D-124: hands on the bar grips, feet on the pegs, torso tucked by `tuck` (rad), every frame while riding.
-func set_ride_pose(grip_l: Vector3, grip_r: Vector3, peg_l: Vector3, peg_r: Vector3, tuck: float) -> void:
-	_ride_on = true
-	_ride_grip_l = grip_l
-	_ride_grip_r = grip_r
-	_ride_peg_l = peg_l
-	_ride_peg_r = peg_r
-	_ride_tuck = tuck
-
-
-func clear_ride_pose() -> void:
-	_ride_on = false
-	if _model and not _first_person:
-		_model.position = Vector3.ZERO  # back from sliding up the seat
-
-
 func _apply_ride() -> void:
-	if not _ride_on or not on_bike or not advanced or _skeleton == null or not _ready_ik() or not _ready_left():
+	if ride_pose == null or not on_bike or not advanced or _skeleton == null or _first_person:
 		return
-	if _ik_leg_l == null:
-		_ik_leg_l = ArmIK.find(_skeleton, _data.get("throw_rigs", []), "leg_l")
-		_ik_leg_r = ArmIK.find(_skeleton, _data.get("throw_rigs", []), "leg_r")
-	# Start from the rest pose for the bones the pose drives: a ride clip that doesn't key them would otherwise keep
-	# last frame's bend / IK and pile it up every frame.
-	_rest_chain(_ik)
-	_rest_chain(_ik_l)
-	_rest_chain(_ik_leg_l)
-	_rest_chain(_ik_leg_r)
-	for bone in _ik.spine:
-		_skeleton.reset_bone_pose(bone)
+	ride_pose.apply(self, _model, _skeleton, _data.get("throw_rigs", []))
+	ride_error = ride_pose.error
+
+
+# D-223 off the bike: the model stands on its node again.
+func clear_ride_pose() -> void:
+	ride_pose = null
 	if _model and not _first_person:
 		_model.position = Vector3.ZERO
-	var node_to_skel := _skeleton.global_transform.affine_inverse() * global_transform
-	var skel_to_node := node_to_skel.affine_inverse()
-	var b := node_to_skel.basis
-	if _hip_bone == -2:
-		_hip_bone = -1
-		for n: String in ["pelvis", "Pelvis", "Hips", "hips", "mixamorig:Hips", "mixamorig_Hips"]:
-			if _skeleton.find_bone(n) >= 0:
-				_hip_bone = _skeleton.find_bone(n)
-				break
-	if _hip_bone >= 0:
-		ride_hip = skel_to_node * _skeleton.get_bone_global_pose(_hip_bone).origin
-	_ik.bend(_skeleton, b, 0.0, _ride_tuck)
-	var reach_r := _ik.arm_length(_skeleton) * 0.97
-	var reach_l := _ik_l.arm_length(_skeleton) * 0.97
-	for k in 8:  # bars out of reach (a long tank, a short rider): lean further forward, a bit at a time
-		if _ik.shoulder(_skeleton).distance_to(node_to_skel * _ride_grip_r) <= reach_r \
-				and _ik_l.shoulder(_skeleton).distance_to(node_to_skel * _ride_grip_l) <= reach_l:
-			break
-		_ik.bend(_skeleton, b, 0.0, 0.08)
-	# Still short (a reclined seat pose): slide the rider up the seat toward the bars until the arms reach.
-	var sh_mid := skel_to_node * (_ik.shoulder(_skeleton) + _ik_l.shoulder(_skeleton)) * 0.5
-	var g_mid := (_ride_grip_r + _ride_grip_l) * 0.5
-	var short := maxf(_ik.shoulder(_skeleton).distance_to(node_to_skel * _ride_grip_r) - reach_r,
-		_ik_l.shoulder(_skeleton).distance_to(node_to_skel * _ride_grip_l) - reach_l) * skel_to_node.basis.get_scale().x
-	if short > 0.0 and _model:
-		var flat := Vector3(g_mid.x - sh_mid.x, 0.0, g_mid.z - sh_mid.z)
-		if flat.length() > 0.001:
-			_model.position += flat.normalized() * minf(short + 0.02, 0.45)
-			node_to_skel = _skeleton.global_transform.affine_inverse() * global_transform
-			skel_to_node = node_to_skel.affine_inverse()
-			b = node_to_skel.basis
-	_ik.reach(_skeleton, node_to_skel * _ride_grip_r, b * Vector3(1.0, -0.6, 0.3))
-	_ik_l.reach(_skeleton, node_to_skel * _ride_grip_l, b * Vector3(-1.0, -0.6, 0.3))
-	ride_error = maxf((skel_to_node * _ik.hand_tip(_skeleton)).distance_to(_ride_grip_r),
-		(skel_to_node * _ik_l.hand_tip(_skeleton)).distance_to(_ride_grip_l))
-	if _ik_leg_l.valid and _ik_leg_r.valid:
-		var up := Vector3(0, 0.07, 0)  # the ankle sits above the peg
-		# D-204: knees forward and only a little out, against the tank (0.4 out splayed them bow-legged)
-		_ik_leg_l.reach(_skeleton, node_to_skel * (_ride_peg_l + up), b * Vector3(-0.1, 0.2, -1.0))
-		_ik_leg_r.reach(_skeleton, node_to_skel * (_ride_peg_r + up), b * Vector3(0.1, 0.2, -1.0))
-		ride_error = maxf(ride_error, maxf((skel_to_node * _ik_leg_l.hand_tip(_skeleton)).distance_to(_ride_peg_l + up),
-			(skel_to_node * _ik_leg_r.hand_tip(_skeleton)).distance_to(_ride_peg_r + up)))
 
 
 # After the clip is sampled (D-123): the held weapon moved by the playing clips about the right-hand grip, the right
@@ -2086,11 +2114,12 @@ func _play(key: String, speed: float, armed: bool) -> void:
 	if _fade:
 		var was := _player.current_animation
 		if was != "" and _player.has_animation(was) and limp <= 0.0:
-			_fade.start(_player.get_animation(was), _player.current_animation_position, _blend * (1.5 if body_pose else 1.0))
+			_fade.start(_player.get_animation(was), _player.current_animation_position, fade_s if fade_s > 0.0 else _blend * (1.5 if body_pose else 1.0))
+		fade_s = 0.0
 	_current = k
 	_player.play(clip, 0.0 if _fade else _blend)
 	if step < 0.0 and _player.get_animation(clip).loop_mode == Animation.LOOP_NONE:
-		_player.seek(0.0)  # an ended one-shot stays on its last frame (_advance): from the top again
+		_player.seek(_oneshot_from if k == _oneshot_key and _oneshot_left > 0.0 else 0.0)  # an ended one-shot stays on its last frame (_advance): from the top again
 	if step >= 0.0:
 		_player.seek(step * _player.current_animation_length)
 	_read_stride()
@@ -2113,6 +2142,24 @@ static func _flatten_root(a: Animation) -> void:
 			var v: Vector3 = a.track_get_key_value(t, k)
 			var gone := travel * (a.track_get_key_time(t, k) / maxf(a.length, 0.001))
 			a.track_set_key_value(t, k, Vector3(v.x - gone.x, v.y, v.z - gone.z))
+
+
+# D-226 "in_place": "whole": only the hips' height is left, the owner moves the body (tackles, falls, a kick at a run). Which of the track's numbers is the
+# height the skeleton's rest pose tells (this rig's hips stand along their own x).
+static func _nail_root(a: Animation, skel: Skeleton3D) -> void:
+	for t in a.get_track_count():
+		if a.track_get_type(t) != Animation.TYPE_POSITION_3D:
+			continue
+		var b := skel.find_bone(str(a.track_get_path(t)).get_slice(":", 1))
+		if b < 0:
+			continue
+		var rest := skel.get_bone_rest(b).origin
+		var up := rest.abs().max_axis_index()
+		for k in a.track_get_key_count(t):
+			var v: Vector3 = a.track_get_key_value(t, k)
+			var out := rest
+			out[up] = v[up]
+			a.track_set_key_value(t, k, out)
 
 
 func _bounds(node: Node) -> AABB:
@@ -2140,7 +2187,7 @@ func _local_xform(n: Node, root: Node) -> Transform3D:
 # restyle starts from it again.
 func _apply_skin(model: Node3D) -> void:
 	var skin_re := RegEx.create_from_string(str(_def.get("skin_mesh_re", ".")))
-	var tex := load(str(_def.skin_texture)) as Texture2D
+	var tex := LookFiles.fetch(str(_def.skin_texture)) as Texture2D
 	for mi: MeshInstance3D in model.find_children("*", "MeshInstance3D", true, false):
 		if tex and mi.mesh and skin_re.search(str(mi.name)):
 			if not mi.has_meta("skin_src"):
@@ -2171,7 +2218,7 @@ func _build_parts(skel: Skeleton3D, model: Node3D) -> void:
 			break
 		var key := str(part.from) + "|" + str(part.get("mesh_re", "."))
 		if not _part_src.has(key):
-			var pscene := load(str(part.from)) as PackedScene
+			var pscene := LookFiles.fetch(str(part.from)) as PackedScene
 			if pscene == null:
 				continue
 			var pinst := pscene.instantiate()
@@ -2316,7 +2363,7 @@ func load_parts(dresses: Array) -> void:
 			var key := str(part.from) + "|" + str(part.get("mesh_re", "."))
 			if _part_src.has(key):
 				continue
-			var pscene := load(str(part.from)) as PackedScene
+			var pscene := LookFiles.fetch(str(part.from)) as PackedScene
 			if pscene == null:
 				continue
 			var pinst := pscene.instantiate()

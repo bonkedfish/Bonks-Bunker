@@ -1,0 +1,326 @@
+{
+	"barks": {
+		"bk_petra_idle": [
+			"Boots! Pairs extra!",
+			"Everything on this table was somebody's. Now it's nobody's. That's called wholesale.",
+			"If it still has a price tag, I ignore the tag.",
+			"We pack up at half past seven. Not before eight. Before eight is how you become merchandise."
+		],
+		"bk_petra_greet": [
+			"Morning. Hands out of the stew, eyes on the boots.",
+			"You walked in over the bricks? Good. Cars break an axle, feet don't.",
+			"Customer! Act natural, everybody."
+		],
+		"bk_petra_busy": [
+			"One mouth at a time, please.",
+			"There is a line. You are looking at the back of it."
+		],
+		"bk_otis_idle": [
+			"Nobody looks up. Sixty years I lived here and nobody looks up.",
+			"These bricks went down in 1915. They will be here when the zombies retire.",
+			"I had a table at the drugstore. Second from the door. Somebody died in it."
+		],
+		"bk_otis_greet": [
+			"You look like somebody who takes the stairs.",
+			"Watch the third brick from the kerb. No reason. I just like that one."
+		],
+		"bk_otis_busy": [
+			"I am old, not a queue.",
+			"Somebody is talking. It might be me."
+		],
+		"bk_marn_idle": [
+			"Bicycle wheel, bicycle wheel, church pew. That's a cart.",
+			"It pulls to the left. So do I.",
+			"Who takes ONE pedal? Who does that?"
+		],
+		"bk_marn_greet": [
+			"If it rolls, I fixed it. If it doesn't, I'm about to."
+		],
+		"bk_marn_busy": [
+			"Hold this. No, the other one. Never mind."
+		],
+		"bk_scav_idle": [
+			"Shoe. Shoe. Shoe. All lefts.",
+			"If it's bolted down, it's just waiting for the right day.",
+			"I had an office on this street. Fourth floor. There is no fourth floor. That was the trouble.",
+			"Two more blocks, then home. Wherever that is."
+		],
+		"bk_scav_greet": [
+			"Not hiring, not fighting, not sharing.",
+			"You take that side, I take this side.",
+			"Morning. If it is one."
+		],
+		"bk_scav_busy": [
+			"Mm? Talking already.",
+			"Get in line. It's a short one."
+		]
+	},
+	"trees": {
+		"bk_petra_talk": {
+			"start": "start",
+			"nodes": {
+				"start": {
+					"speaker": "Petra",
+					"text": "Day market. Open while the sun is. What do you need, and what will you miss least?",
+					"choices": [
+						{
+							"text": "Let's trade.",
+							"next": "trade"
+						},
+						{
+							"text": "What happens at night?",
+							"next": "q0"
+						},
+						{
+							"text": "Who runs downtown?",
+							"next": "q1"
+						},
+						{
+							"text": "Anything worth looking into?",
+							"next": "q2"
+						},
+						{
+							"text": "Another time.",
+							"next": "bye"
+						}
+					]
+				},
+				"menu": {
+					"speaker": "Petra",
+					"text": "Still open. For now.",
+					"choices": [
+						{
+							"text": "Let's trade.",
+							"next": "trade"
+						},
+						{
+							"text": "What happens at night?",
+							"next": "q0"
+						},
+						{
+							"text": "Who runs downtown?",
+							"next": "q1"
+						},
+						{
+							"text": "Anything worth looking into?",
+							"next": "q2"
+						},
+						{
+							"text": "Another time.",
+							"next": "bye"
+						}
+					]
+				},
+				"trade": {
+					"speaker": "Petra",
+					"text": "Pick it up, put it back, or pay for it. Those are the three things.",
+					"shop": "petra",
+					"end": true
+				},
+				"bye": {
+					"speaker": "Petra",
+					"text": "Be off the street by eight. I'm not being poetic.",
+					"end": true
+				},
+				"q0": {
+					"speaker": "Petra",
+					"text": "The bars open. The men in them come out, light the barrels, and walk up and down like they own the brick. They are drunk, so they miss. They are many, so it evens out.",
+					"choices": [
+						{
+							"text": "Let's trade.",
+							"next": "trade"
+						},
+						{
+							"text": "Something else.",
+							"next": "menu"
+						}
+					]
+				},
+				"q1": {
+					"speaker": "Petra",
+					"text": "We do, from breakfast to supper. They do, from supper to breakfast. We never signed anything. We just don't own the same hours.",
+					"choices": [
+						{
+							"text": "Let's trade.",
+							"next": "trade"
+						},
+						{
+							"text": "Something else.",
+							"next": "menu"
+						}
+					]
+				},
+				"q2": {
+					"speaker": "Petra",
+					"text": "The gym up the block pays caps to anybody who wins with bare hands. And the library is still sending out notices. I got one. I returned the book.",
+					"choices": [
+						{
+							"text": "Let's trade.",
+							"next": "trade"
+						},
+						{
+							"text": "Something else.",
+							"next": "menu"
+						}
+					]
+				}
+			}
+		},
+		"bk_otis_talk": {
+			"start": "start",
+			"nodes": {
+				"start": {
+					"speaker": "Otis",
+					"text": "Sit down. Or stand. The bench has opinions.",
+					"choices": [
+						{
+							"text": "What was this place?",
+							"next": "q0"
+						},
+						{
+							"text": "How do I get around the raiders?",
+							"next": "q1"
+						},
+						{
+							"text": "Take care.",
+							"next": "bye"
+						}
+					]
+				},
+				"menu": {
+					"speaker": "Otis",
+					"text": "I have time. It is most of what I have.",
+					"choices": [
+						{
+							"text": "What was this place?",
+							"next": "q0"
+						},
+						{
+							"text": "How do I get around the raiders?",
+							"next": "q1"
+						},
+						{
+							"text": "Take care.",
+							"next": "bye"
+						}
+					]
+				},
+				"bye": {
+					"speaker": "Otis",
+					"text": "You too. Look up now and then.",
+					"end": true
+				},
+				"q0": {
+					"speaker": "Otis",
+					"text": "Main street. Shoes there, shoes there, a man who sold only hats. On Saturdays you could not park. Look at it now. You can park anywhere.",
+					"choices": [
+						{
+							"text": "Something else.",
+							"next": "menu"
+						}
+					]
+				},
+				"q1": {
+					"speaker": "Otis",
+					"text": "Over them. Ladder behind the west side of the twenty-one hundred block. From there it is roofs and planks the whole way. The planks are mine. Do not run on the planks.",
+					"choices": [
+						{
+							"text": "Something else.",
+							"next": "menu"
+						}
+					]
+				}
+			}
+		},
+		"bk_marn_talk": {
+			"start": "start",
+			"nodes": {
+				"start": {
+					"speaker": "Marn",
+					"text": "Don't lean on that one. Or that one. You can lean on me, I'm bolted down.",
+					"choices": [
+						{
+							"text": "Busy?",
+							"next": "q0"
+						},
+						{
+							"text": "Good luck.",
+							"next": "bye"
+						}
+					]
+				},
+				"bye": {
+					"speaker": "Marn",
+					"text": "Luck is a wheel. I've got a box of those.",
+					"end": true
+				},
+				"q0": {
+					"speaker": "Marn",
+					"text": "Four carts, five wheels. I've been doing the arithmetic since spring. If you find a bicycle that nobody is attached to, I'd like to hear about it.",
+					"choices": [
+						{
+							"text": "Good luck.",
+							"next": "bye"
+						}
+					]
+				}
+			}
+		},
+		"bk_scav_talk": {
+			"start": "start",
+			"nodes": {
+				"start": {
+					"speaker": "Scavenger",
+					"text": "Make it quick. Daylight is the only thing here nobody has stolen.",
+					"choices": [
+						{
+							"text": "Found anything good?",
+							"next": "q0"
+						},
+						{
+							"text": "Where do you go at night?",
+							"next": "q1"
+						},
+						{
+							"text": "Good hunting.",
+							"next": "bye"
+						}
+					]
+				},
+				"q0": {
+					"speaker": "Scavenger",
+					"text": "Half a guitar. Forty library cards, all in the same name. And the drugstore still smells like cherry.",
+					"choices": [
+						{
+							"text": "Where do you go at night?",
+							"next": "q1"
+						},
+						{
+							"text": "Good hunting.",
+							"next": "bye"
+						}
+					]
+				},
+				"q1": {
+					"speaker": "Scavenger",
+					"text": "Not here. When the barrels are lit, this belongs to the bars. They don't look up and they don't look twice, but they do shoot once.",
+					"choices": [
+						{
+							"text": "Found anything good?",
+							"next": "q0"
+						},
+						{
+							"text": "Good hunting.",
+							"next": "bye"
+						}
+					]
+				},
+				"bye": {
+					"speaker": "Scavenger",
+					"text": "If you find a right shoe, you know who to ask.",
+					"end": true
+				}
+			}
+		}
+	}
+}

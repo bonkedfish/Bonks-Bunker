@@ -6,6 +6,7 @@ extends RefCounted
 const P := preload("res://tools/landmarks/elevator/parts.gd")
 const Parts := preload("res://tools/landmarks/landmark_parts.gd")
 const Smooth := preload("res://tools/landmarks/smooth_kit.gd")
+const TrainParts := preload("res://tools/rail/train_parts.gd")  # D-227
 
 
 static func build(k: LandmarkKit, d: Dictionary) -> void:
@@ -33,8 +34,19 @@ static func build(k: LandmarkKit, d: Dictionary) -> void:
 		WornFurniture.crate(k, Transform3D(Basis(Vector3.UP, deg_to_rad(float(c[3]))), Vector3(c[0], float(c[4]), c[1])), Vector3(c[2], c[2], c[2]), "crate_board")
 
 
+# D-227: a sixth number = the middle of the railway spur that runs through under it: open below 5.3 m, a wall on each side of the train.
 static func _shed(k: LandmarkKit, s: Array) -> void:
 	var h := float(s[4])
+	if s.size() > 5:
+		var x := float(s[5])
+		for w: Array in [[s[0], x - 1.95], [x + 1.95, s[2]]]:
+			P.block(k, Vector3(w[0], 0, s[1]), Vector3(w[1], 5.3, s[3]), "shed_wall", true, ["bottom", "top"])
+			P.block(k, Vector3(float(w[0]) - 0.12, 0, float(s[1]) - 0.12), Vector3(float(w[1]) + 0.12, 0.6, float(s[3]) + 0.12), "slab", false, ["bottom"])
+		P.block(k, Vector3(s[0], 5.3, s[1]), Vector3(s[2], h, s[3]), "shed_wall", true, ["top"])
+		P.block(k, Vector3(float(s[0]) - 0.25, h, float(s[1]) - 0.25), Vector3(float(s[2]) + 0.25, h + 0.18, float(s[3]) + 0.25), "galv_roof")
+		for q in 3:  # chutes down to the hatches of the cars
+			P.pipe(k, Vector3(x, 5.6, lerpf(s[1], s[3], (q + 0.5) / 3.0)), Vector3(x, 4.75, lerpf(s[1], s[3], (q + 0.5) / 3.0)), 0.22, "rust", 10)
+		return
 	P.block(k, Vector3(s[0], 0, s[1]), Vector3(s[2], h, s[3]), "shed_wall", true, ["bottom", "top"])
 	P.block(k, Vector3(float(s[0]) - 0.25, h, float(s[1]) - 0.25), Vector3(float(s[2]) + 0.25, h + 0.18, float(s[3]) + 0.25), "galv_roof")
 	P.block(k, Vector3(float(s[0]) - 0.12, 0, float(s[1]) - 0.12), Vector3(float(s[2]) + 0.12, 0.6, float(s[3]) + 0.12), "slab", false, ["bottom"])
@@ -150,47 +162,7 @@ static func _siding(k: LandmarkKit, s: Dictionary) -> void:
 			P.bar(k, Vector3(x + q, 0, e), Vector3(x + q, 1.1, e), 0.14, 0.14, "rust")
 		P.bar(k, Vector3(x - 0.95, 1.0, e), Vector3(x + 0.95, 1.0, e), 0.3, 0.3, "tie_wood", true)
 	for c: Array in s.cars:
-		_hopper(k, Transform3D(Basis(), Vector3(x, 0.2, c[0])), str(c[1]))
-
-
-# Covered hopper car, 16 m: ribbed sides that slope in under the sill, bays below, trucks, roof hatches, ladder.
-static func _hopper(k: LandmarkKit, xf: Transform3D, mat: String) -> void:
-	var L := 15.4
-	var sec := [[1.25, 1.35], [1.5, 1.9], [1.5, 3.75], [1.05, 4.25], [0.0, 4.4]]
-	for s: float in [-1.0, 1.0]:
-		for i in sec.size() - 1:
-			var a := Vector3(s * float(sec[i][0]), sec[i][1], 0); var b := Vector3(s * float(sec[i + 1][0]), sec[i + 1][1], 0)
-			var t := (b - a).normalized(); var n := Vector3(t.y, -t.x, 0) * s
-			if n.x * s < 0.0 and i < 3:
-				n = -n
-			if i == 3:
-				n = Vector3(absf(n.x) * s * 0.3, 1, 0).normalized()
-			var h := Vector3(0, 0, L * 0.5)
-			Smooth.quad(k, [xf * (a - h), xf * (a + h), xf * (b + h), xf * (b - h)], [n, n, n, n], mat)
-		for i in 15:
-			var z := lerpf(-L * 0.5 + 0.1, L * 0.5 - 0.1, i / 14.0)
-			k._draw_box(xf * Transform3D(Basis(), Vector3(s * 1.54, 2.8, z)), Vector3(0.09, 1.95, 0.09), mat, [])
-		k._draw_box(xf * Transform3D(Basis(), Vector3(s * 1.45, 1.35, 0)), Vector3(0.12, 0.28, L + 0.6), mat, [])
-	for z: float in [-L * 0.5, L * 0.5]:
-		k._draw_box(xf * Transform3D(Basis(), Vector3(0, 2.85, z)), Vector3(2.9, 2.7, 0.08), mat, [])
-		k._draw_box(xf * Transform3D(Basis(), Vector3(0, 1.15, z * 1.05)), Vector3(2.7, 0.25, 1.0), "rust", [])
-		k._draw_box(xf * Transform3D(Basis(), Vector3(0, 0.85, z * 1.12)), Vector3(0.3, 0.25, 0.7), "frame_steel", [])
-		for r in 9:
-			P.pipe(k, xf * Vector3(0.9, 1.4 + r * 0.33, z * 1.02), xf * Vector3(1.35, 1.4 + r * 0.33, z * 1.02), 0.012, "frame_steel", 5)
-	for z: float in [-4.6, -1.55, 1.55, 4.6]:   # bays
-		for s: float in [-1.0, 1.0]:
-			var q := Basis(Vector3.RIGHT, s * 0.75)
-			k._draw_box(xf * Transform3D(q, Vector3(0, 1.0, z + s * 0.75)), Vector3(2.4, 1.15, 0.06), mat, [])
-		k._draw_box(xf * Transform3D(Basis(), Vector3(0, 0.55, z)), Vector3(1.9, 0.2, 0.7), "rust", [])
-	for i in 5:
-		k._draw_box(xf * Transform3D(Basis(), Vector3(0, 4.45, lerpf(-6.0, 6.0, i / 4.0))), Vector3(0.75, 0.14, 2.3), "galv_roof", [])
-	for z: float in [-L * 0.5 + 1.7, L * 0.5 - 1.7]:   # trucks
-		for w: float in [-0.88, 0.88]:
-			for s: float in [-0.75, 0.75]:
-				Smooth.lathe(k, xf * Transform3D(Basis(Vector3.FORWARD, PI * 0.5), Vector3(s - 0.07, 0.44, z + w)), [[0.0, 0.0], [0.44, 0.0], [0.42, 0.13], [0.2, 0.14], [0.0, 0.14]], "rust", 18)
-		for s: float in [-1.0, 1.0]:
-			k._draw_box(xf * Transform3D(Basis(), Vector3(s * 1.0, 0.5, z)), Vector3(0.14, 0.35, 2.3), "frame_steel", [])
-	k._add_box(xf * Transform3D(Basis(), Vector3(0, 2.3, 0)), Vector3(3.0, 4.2, L + 1.0))
+		TrainParts.put(k, "hopper", Transform3D(Basis(), Vector3(x, 0.2, c[0])), Vector4(c[1], float(c[2]) * 33.0, c[3], 0.0))  # D-227 the railway's own cars
 
 
 # Farm semi hopper trailer, unhitched on its legs.

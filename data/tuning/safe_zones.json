@@ -1,10 +1,15 @@
 {
-	"note": "D-101: places that are always free of hostiles. A zone is a course from data/discgolf/courses.json (its map 'bounds') or a rect [x0, z0, x1, z1] in a landmark's local metres. buffer_m is added on every side.",
+	"note": "D-101: places that are always free of hostiles. A zone is a course from data/discgolf/courses.json (its map 'bounds') or a rect [x0, z0, x1, z1] in a landmark's local metres. buffer_m is added on every side (a zone may have its own). D-221 weapons_away: in the rect, between the two local heights y, every player's weapons are put away; line = the note on screen. D-227 \"except\": parts of the rect that are NOT safe (the country club's house and drive belong to the members; the course round it stays safe); street zombies still never spawn there. D-227 only_weapons: such a rect is not free of hostiles, it only puts weapons away. D-224 \"vendors\": true = every stand of data/vendors/vendors.json, buffer_m to each side of it.",
 	"buffer_m": 60.0,
 	"zones": [
 		{ "id": "centennial_dgc", "course": "centennial" },
 		{ "id": "cottonmill_dgc", "course": "cottonmill" },
-		{ "id": "country_club", "landmark": "country_club", "rect": [-600, -330, 510, 290] },
-		{ "id": "drop_zone", "landmark": "dropzone", "rect": [-90, -100, 245, 30] }
+		{ "id": "country_club", "landmark": "country_club", "rect": [-600, -330, 510, 290], "except": [[-46, -43, 55, 9], [-46, 9, 30, 118], [30, 20, 47, 52]] },
+		{ "id": "drop_zone", "landmark": "dropzone", "rect": [-90, -100, 245, 30] },
+		{ "id": "vendors", "vendors": true, "buffer_m": 25.0 },
+		{ "id": "casino", "landmark": "casino", "rect": [-15, -20, 15, 20], "buffer_m": 1.0, "weapons_away": { "line": "Weapons away: house rules", "y": [-0.5, 6.5] } },
+		{ "id": "kearney_combat", "landmark": "kearney_combat", "rect": [-7.4, -13.4, 7.4, 9.1], "buffer_m": 0.0, "only_weapons": true, "weapons_away": { "line": "Guns in the basket: fists only", "y": [-0.5, 4.2] } },
+		{ "id": "college", "landmark": "college", "rect": [-31, -24.8, 66, 61], "buffer_m": 0.0 },
+		{ "id": "college_shops", "landmark": "college_shops", "rect": [-22, -26, 44, 58], "buffer_m": 2.0, "requires": ["sq_college_passed"] }
 	]
 }

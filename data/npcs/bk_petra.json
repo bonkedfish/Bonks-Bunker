@@ -1,0 +1,19 @@
+{
+	"note": "D-227 The Bricks: runs the scavengers' day market in the 2200 block of Central Avenue; sells what downtown gives. Placed by tools/places/bricks/street.py; gone at night (hours).",
+	"display_name": "Petra Lund",
+	"dialogue_tree": "bk_petra_talk",
+	"bark_prefix": "bk_petra_",
+	"model": "ubc_ranger_f",
+	"talk_range": 3.5,
+	"subtitle_range": 18.0,
+	"greet_range": 10.0,
+	"face_range": 8.0,
+	"turn_speed": 3.0,
+	"bark_cooldown": 6.0,
+	"idle_bark_min": 28.0,
+	"idle_bark_max": 60.0,
+	"hours": [
+		6.5,
+		19.5
+	]
+}

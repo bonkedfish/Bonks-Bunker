@@ -6,7 +6,7 @@ extends Label3D
 
 const TUNING_PATH := "res://data/tuning/name_tags.json"
 const SCHEMA := {"max_length": TYPE_FLOAT, "visible_m": TYPE_FLOAT, "fade_m": TYPE_FLOAT, "height_m": TYPE_FLOAT,
-	"font_size": TYPE_FLOAT}
+	"font_size": TYPE_FLOAT, "note": TYPE_STRING}
 
 static var tuning: Dictionary = {}
 
@@ -42,7 +42,9 @@ func _process(_delta: float) -> void:
 		visible = false
 		return
 	var d := cam.global_position.distance_to(global_position)
-	var a := clampf((_visible_m + _fade_m - d) / _fade_m, 0.0, 1.0)
+	var a := snappedf(clampf((_visible_m + _fade_m - d) / _fade_m, 0.0, 1.0), 0.0625)  # D-221 steps: every new value rebuilds the text mesh
 	visible = a > 0.0
+	if a == modulate.a:
+		return
 	modulate.a = a
 	outline_modulate.a = 0.85 * a

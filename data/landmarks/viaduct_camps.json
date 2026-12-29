@@ -1,0 +1,46 @@
+{
+	"note": "D-227 what lies under (and hangs from) the overpasses: tools/landmarks/build_viaduct_camps.tscn -> world/landmarks/<id>.scn. map = origin [x, z] in map metres, everything else in metres from it (x east, z south), heights are taken from the ground there. props [catalog id, x, z, yaw, scale, lift]; tents [x, z, yaw, w, l, wall, ridge, torn, down]; cars [body.state, x, z, yaw, paint, second, mode, wear, seed]; tarps [x, z, yaw, w, d, high, low]; signs [style, text, x, y, z, yaw, size]; loot [id, name, table, x, z, [w, h, d], yaw, kind]; spawns [enemy, x, z]; lamps [x, y, z]; hang = the car over the edge of a viaduct: [viaduct, metres along, half + walkway, body.state, paint ...].",
+	"sites": {
+		"viaduct_second": {
+			"map": [1612, -1263], "out_path": "res://world/landmarks/viaduct_second.scn",
+			"tents": [[-7, 4.5, 25, 2.6, 3.4, 1.0, 1.9, 0.35, 0.0], [6.5, -7.5, 200, 2.4, 3.0, 0.9, 1.7, 0.6, 0.5]],
+			"tarps": [[-1.5, 8.4, 0, 5.0, 3.2, 2.5, 1.9]],
+			"cars": [["muscle_70.blocks", -10.5, -7.5, 74, 9, 0, 0, 0.92, 0.41], ["schoolbus_92.flat", 1.5, -22.6, 92, 5, 0, 0, 0.9, 0.18], ["van_97.doors", 11.2, 1.2, 8, 2, 0, 0, 0.85, 0.63]],
+			"props": [["barrel_stove", 0.2, 1.2, 0, 1.0], ["sofa_02", -2.0, 2.6, 128, 1.0], ["ArmChair_01", 2.4, 2.4, 232, 1.0], ["plastic_monobloc_chair_01", 1.8, -0.9, 318, 1.0], ["plastic_monobloc_chair_01", 3.6, 0.5, 80, 1.0],
+				["k_tyre_truck", -0.6, -1.3, 0, 1.0], ["boombox", -3.5, 3.6, 150, 1.0, 0.0], ["k_pallet", -4.2, 7.2, 10, 1.0], ["k_pallet", -4.15, 7.25, 14, 1.0, 0.15], ["pp_cooler", -4.2, 7.2, 20, 1.0, 0.3], ["old_bed_frame", 0.4, 8.6, 88, 1.0],
+				["trashbag", 4.8, 6.6, 0, 1.0], ["trashbag", 5.4, 6.9, 70, 1.1], ["trashbag", 5.1, 7.5, 130, 0.9], ["cardboard_box_01", -5.6, 1.4, 33, 1.2], ["cardboard_box_01", -5.3, 1.9, 80, 1.0], ["vintage_suitcase", -4.9, 5.6, 100, 0.6],
+				["k_shopping_cart", 6.6, 9.6, 90, 1.0], ["k_shopping_cart", 7.2, 9.62, 91, 1.0], ["k_shopping_cart", 7.8, 9.58, 89, 1.0], ["k_shopping_cart", 8.4, 9.61, 90, 1.0], ["k_shopping_cart", 9.0, 9.6, 90, 1.0], ["k_shopping_cart", 9.6, 9.57, 92, 1.0], ["k_shopping_cart", 10.9, 8.2, 35, 1.0], ["k_shopping_cart", -12.0, 8.8, 250, 1.0],
+				["wooden_crate_02", -9.2, 1.4, 12, 1.0], ["old_tyre", -9.0, -4.8, 0, 1.0], ["k_tyre", -11.6, -4.4, 20, 1.0], ["metal_toolbox", -8.7, -6.0, 40, 1.0], ["concrete_cat_statue", 9.9, 7.2, 200, 2.2], ["korean_public_payphone_01", 12.4, 8.6, 270, 1.0]],
+			"signs": [["spray", "CART RETURN", 8.2, 1.75, 11.02, 180, 60], ["scrawl_plank", "TOLL: ONE CART", 5.0, 1.35, 9.9, 200, 40], ["spray", "TROLL IN", -10.8, 1.7, 11.02, 180, 70]],
+			"loot": [["tollbox", "Toll Box", "story_stash", 9.1, 7.0, [0.6, 0.5, 0.45], 200, "crate"], ["cooler", "Cooler", "house_kitchen", -4.2, 6.4, [0.8, 0.6, 0.5], 20, "crate"], ["van", "Back of the Van", "story_camp", 11.0, 4.6, [1.4, 0.9, 1.0], 8, "crate"], ["bus", "Bus Seats", "place_lost", 1.6, -20.6, [1.6, 1.0, 0.8], 92, "crate"], ["toolbox", "Toolbox", "toolbox", -8.7, -6.0, [0.5, 0.45, 0.4], 40, "toolbox"]],
+			"spawns": [["zombie_shambler", -11.0, 3.0], ["zombie_shambler", 8.5, -13.0], ["zombie_runner", -6.0, -18.0]],
+			"lamps": [[-1.5, 2.2, 7.6]],
+			"hang": ["second_avenue", 1092, 7.6, "boxtruck_05.closed", 3, 0, 0, 0.8, 0.37]
+		},
+		"viaduct_m": {
+			"map": [3181, -1669], "out_path": "res://world/landmarks/viaduct_m.scn",
+			"tents": [[-5.6, 4.6, 140, 3.0, 4.2, 1.2, 2.2, 0.2, 0.0]],
+			"tarps": [[4.2, -3.8, 90, 4.6, 3.4, 2.7, 2.0]],
+			"cars": [["pickup_66.hood", 6.2, 5.6, 205, 7, 0, 0, 0.8, 0.77], ["sedan_80.closed", -7.4, -7.6, 96, 11, 0, 0, 0.88, 0.29]],
+			"props": [["barrel_stove", -0.4, 0.4, 0, 1.0], ["painted_wooden_bench", -2.2, 1.2, 60, 1.0], ["wooden_crate_01", 1.6, 1.2, 15, 1.2], ["wooden_crate_02", 4.6, -5.2, 90, 1.0], ["wooden_crate_02", 4.6, -5.2, 82, 1.0, 0.47], ["old_military_crate", 3.8, -2.4, 4, 1.0],
+				["Barrel_01", -3.2, -4.4, 0, 1.0], ["Barrel_02", -3.9, -4.6, 30, 1.0], ["barrel_03", -3.5, -5.1, 60, 1.0], ["metal_jerrycan", 5.0, 3.2, 80, 1.0], ["metal_jerrycan_green", 5.3, 3.5, 20, 1.0], ["portable_generator", 2.0, -5.6, 10, 1.0], ["k_tyre_truck", 6.6, -0.8, 0, 1.0], ["k_tyre_truck", 6.6, -0.8, 40, 1.0, 0.8], ["flood_lights", 2.8, -6.4, 160, 1.0],
+				["WoodenChair_01", 0.4, -2.0, 170, 1.0], ["binoculars", 1.6, 1.2, 40, 1.0, 0.42], ["trashbag", -6.0, 0.0, 0, 1.0], ["k_shopping_cart", -6.6, -3.4, 300, 1.0]],
+			"signs": [["scrawl_plank", "WEIGH STATION", 0.0, 1.5, 11.6, 0, 52], ["spray", "WE TAX WHAT ROLLS", 0.0, 1.55, -1.45, 180, 60]],
+			"loot": [["crate", "Raider Crate", "raider_stash", 3.8, -2.4, [1.8, 0.6, 1.0], 4, "crate"], ["ammo", "Ammo Crate", "raider_ammo", 4.6, -5.2, [0.6, 1.0, 1.2], 90, "crate"], ["truck", "Truck Bed", "car_trunk", 7.1, 7.6, [1.5, 0.9, 1.2], 205, "crate"]],
+			"spawns": [["raider_gunner", 1.8, 3.4], ["raider_gunner", -5.0, -1.6], ["raider_gunner", 3.2, -7.6], ["raider_brute", -2.0, 6.0]],
+			"lamps": [[4.2, 2.3, -3.8]]
+		},
+		"viaduct_thirtieth": {
+			"map": [-1655, -973], "out_path": "res://world/landmarks/viaduct_thirtieth.scn",
+			"tents": [[4.4, 3.8, 215, 2.4, 3.2, 1.0, 1.8, 0.15, 0.0]],
+			"tarps": [],
+			"cars": [["wagon_78.closed", -6.4, 2.2, 168, 6, 0, 0, 0.82, 0.55]],
+			"props": [["old_bed_frame", 1.0, 7.0, 90, 1.0], ["folding_wooden_stool", 0.8, -0.6, 25, 1.0], ["barrel_stove", 1.9, 0.4, 0, 1.0], ["pp_bicycle", -3.0, 5.4, 60, 1.0], ["planter_box_02", 6.6, -2.2, 90, 1.0], ["planter_box_02", 6.6, -0.6, 90, 1.0], ["planter_box_01", 6.6, 0.8, 90, 1.0], ["wooden_bucket_01", 5.6, -1.4, 0, 1.0], ["compost_bags", 5.8, -3.6, 30, 1.0],
+				["wooden_crate_01", -0.4, 6.0, 10, 1.0], ["Lantern_01", -0.4, 6.0, 0, 1.0, 0.36], ["book_encyclopedia_set_01", 0.0, 6.2, 80, 1.0], ["gallinera_chair", 2.9, -1.6, 300, 1.0], ["k_shopping_cart", -4.4, -5.0, 200, 1.0]],
+			"signs": [["chalk", "DAYS WITHOUT A TRAIN", -0.2, 1.75, -11.45, 180, 44]],
+			"loot": [["wagon", "Station Wagon", "car_trunk", -6.9, 4.9, [1.6, 0.9, 1.0], 168, "crate"], ["bed", "Under the Bed", "story_camp", 1.0, 7.0, [1.0, 0.5, 1.9], 90, "crate"], ["garden", "Planter", "regional_garden", 6.6, -0.6, [0.6, 0.6, 1.2], 0, "crate"]],
+			"spawns": [["zombie_shambler", -8.0, -6.0], ["zombie_shambler", 3.0, -14.0]],
+			"lamps": [[-0.4, 0.75, 6.0]]
+		}
+	}
+}

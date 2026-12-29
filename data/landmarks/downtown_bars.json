@@ -641,7 +641,7 @@
 				{"text": "COPPERFIELDS", "pos": [12.28, 4.75, 0], "yaw_deg": 90, "size": 80, "color": [0.93, 0.86, 0.7], "style": "carved_wood"},
 				{"text": "RAIDER TERRITORY\nTURN BACK", "pos": [0, 6.6, -11.28], "size": 60, "color": [0.85, 0.12, 0.08], "style": "spray"}
 			],
-			"annex": [[-30, -11, -12, 11, 6.8, "nz"], [-30, 14, 12, 81, 7.0, "px"]],
+			"annex": [[-30, -11, -12, 11, 6.8, "nz"]],
 			"annex_names": [
 				["Hazel's Alterations", "faded_shop", 20, [0.9, 0.84, 0.7]],
 				["WATCH REPAIR", "channel_letters", 26, [0.9, 0.86, 0.74]],
@@ -743,10 +743,7 @@
 				{"text": "BRIX", "pos": [0, 4.75, -11.28], "size": 90, "color": [0.97, 0.97, 0.95], "style": "badge_lit", "sub": "BAR & GRILL"}
 			],
 			"annex": [
-				[-18, -11, -10, 11, 6.5, "nz nx"],
-				[10, -11, 21, 11, 6.0, "nz"],
-				[-18, 14, 21, 88, 6.5, "nx"],
-				[11, 88, 21, 110, 6.0, ""]
+				[10, -11, 21, 11, 6.0, "nz"]
 			],
 			"annex_names": [
 				["SEWING MACHINES", "channel_letters", 26, [0.9, 0.86, 0.74]],

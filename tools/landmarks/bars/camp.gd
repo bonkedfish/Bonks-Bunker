@@ -1,5 +1,5 @@
 # BarCamp - D-218 the raiders' things in the street round their bars: sandbags, scrap walls, lookout towers, wrecks, fire drums, tents, crates, rubbish.
-# Same places and solid shapes as before (data "outdoor"); only what you see is new. Wrecks are the game's own car models when they are installed.
+# Same places and solid shapes as before (data "outdoor"); only what you see is new. Wrecks are the game's own cars (D-225).
 # Depends on: BarMesh, seating.gd, fittings.gd, casino/outside.gd (cars).
 extends RefCounted
 
@@ -7,7 +7,7 @@ const F := preload("res://tools/landmarks/bars/fittings.gd")
 const Seat := preload("res://tools/landmarks/bars/seating.gd")
 const Cars := preload("res://tools/landmarks/casino/outside.gd")
 const Glow := preload("res://tools/landmarks/casino/shell.gd")
-const CAR := {"car_0": ["car_rusty_truck", 0], "car_1": ["car_sedan_a", 1], "car_2": ["car_crashed_car", 2]}
+const CAR := {"car_0": ["pickup_66.flat", 16, 1, 0, 0.85, 0.31], "car_1": ["sedan_80.burned", 4, 4, 0, 0.9, 0.62], "car_2": ["muscle_70.crash", 14, 4, 1, 0.75, 0.18]}  # car, paint, second paint, mode, wear, seed
 
 
 static func add(r: BarMesh, f: Dictionary) -> void:
@@ -23,7 +23,7 @@ static func add(r: BarMesh, f: Dictionary) -> void:
 		"tower": _tower(r, p, float(f.get("h", 4.0)))
 		"car_wreck":
 			var c: Array = CAR[str(f.get("mat", "car_0"))]
-			Cars._car(r, r.k, [c[0], p.x, p.z, yaw, c[1]], r.rng)
+			Cars.car(r.k, [c[0], p.x, p.z, yaw] + c.slice(1))
 		"fire_barrel": drum(r, p)
 		"tent": _tent(r, p, yaw, Color(0.36, 0.40, 0.26) if str(f.get("mat", "canvas")) == "canvas" else Color(0.55, 0.40, 0.24))
 		"crates":

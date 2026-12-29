@@ -1,0 +1,319 @@
+{
+	"note": "D-226 what can be read in the hotels. WRITTEN BY tools/places/hotel_plans.py from tools/places/hotels/campus.py (PlaceNotes puts them there; format: notes.json).",
+	"notes": {
+		"hampton_desk": {
+			"place": "hampton",
+			"at": [
+				-8.15,
+				1.22,
+				-4.1
+			],
+			"yaw": 270,
+			"look": "paper",
+			"title": "House rules, revised",
+			"text": "WELCOME, FAMILIES!\n\n1. The Site is across the road. This is not the Site. This is a hotel.\n2. Children sleep on 3. Grown-ups sleep when the children do.\n3. Nobody says 'yellow' in front of them. We say 'mustard'.\n4. If you hear 'housekeeping' and it is not Marisol's voice: it is not housekeeping.\n5. Waffles at six. Dale insists."
+		},
+		"hampton_waffle": {
+			"place": "hampton",
+			"at": [
+				22.7,
+				1.06,
+				-4.5
+			],
+			"yaw": 90,
+			"look": "paper",
+			"title": "The waffle ledger, Dale Hooper",
+			"text": "Day 1: 60 waffles.\nDay 9: 212. The Crowne sent its children over. Nobody told me. I heard them coming up the stairs. Best noise there is.\nDay 15: batter is pancake mix, beer and hope.\nDay 22: batter is hope.\nDay 23: made one waffle. Cut it into thirty-one. Nobody asked for syrup. They are good kids."
+		},
+		"hampton_pool": {
+			"place": "hampton",
+			"at": [
+				-18.8,
+				1.62,
+				2.5
+			],
+			"yaw": 90,
+			"look": "wall",
+			"title": "On the pool door, in crayon",
+			"text": "KEEP OUT\nsharks (2)\nalso Mr Hank says it is not water any more\n\nif you came down the big slide from the other hotel you have to tell Toby how"
+		},
+		"hampton_office": {
+			"place": "hampton",
+			"at": [
+				6.3,
+				0.9,
+				7.4
+			],
+			"yaw": 0,
+			"look": "paper",
+			"title": "Phone list, crossed out",
+			"text": "Omaha: rings.\nLincoln: rings.\nHospital, 22nd Ave: \"Please hold.\" Held for six hours. The music was nice. Then it stopped being music.\nCrowne, front desk: Mr Tilley answered on the first ring. He always does. He asked if the children were warm."
+		},
+		"hampton_r203": {
+			"place": "hampton",
+			"at": [
+				-19.25,
+				5.1,
+				-6.7
+			],
+			"yaw": 90,
+			"look": "paper",
+			"title": "School, day 12",
+			"text": "Spelling: BUS. HELP. TOMORROW.\nSums: If one bus has 44 seats and 41 people get on, how many come back?\n\nToby wrote: \"none, teacher, i counted.\"\n\nNo more sums."
+		},
+		"hampton_r307": {
+			"place": "hampton",
+			"at": [
+				-3.3,
+				7.54,
+				-6.7
+			],
+			"yaw": 180,
+			"look": "clipboard",
+			"title": "Mustard chart",
+			"text": "Ben: 38.2. Rosa: 38.9. Little Hank: 39.1, says he is fine, wants to be a bus driver.\n\nWe are not sending anybody to 22nd Avenue. We have a thermometer and a bathtub and each other. If a clean shirt asks, it is chickenpox. All of them. All thirty-one."
+		},
+		"hampton_r312": {
+			"place": "hampton",
+			"at": [
+				15.05,
+				8.3,
+				-6.5
+			],
+			"yaw": 270,
+			"look": "paper",
+			"title": "For whoever Ambrose sends",
+			"text": "You found my cart, then. Good.\n\nThirty-one children slept on this floor. A bus with a goat painted on it took them south one morning, a real driver, a real laugh. They waved. I counted them twice.\n\nI kept one thing that is not mine: a clean shirt's room card. Fairfield, across the lot, 407. I cleaned that room for eleven days. The list is in the machine.\n\nI am going to look for Bus 9. - Marisol",
+			"flag": "sq_checkout_marisol"
+		},
+		"hampton_r405": {
+			"place": "hampton",
+			"at": [
+				-10.6,
+				12.07,
+				-9.0
+			],
+			"yaw": 270,
+			"look": "wall",
+			"title": "Range card on the wallpaper",
+			"text": "Crowne front door: 160.\nTheir tents: 120.\nThe man on the fifth floor who waves: 175.\n\nHe only waves at night. I wave back. It would be rude."
+		},
+		"fairfield_desk": {
+			"place": "fairfield",
+			"at": [
+				-6.05,
+				1.22,
+				-4.1
+			],
+			"yaw": 270,
+			"look": "paper",
+			"title": "Sign-in sheet, ground floor",
+			"text": "NAME / COMPANY / PURPOSE\n\nMr Smith / - / work\nMr Smith / - / work\nMs Smith / - / work\nMr Smyth / - / (corrected by hand: SMITH)\n\nNight clerk's pencil: 44 Smiths. They all want the same pillow."
+		},
+		"fairfield_market": {
+			"place": "fairfield",
+			"at": [
+				24.8,
+				1.06,
+				-4.55
+			],
+			"yaw": 90,
+			"look": "paper",
+			"title": "The Market, honesty box",
+			"text": "Taken: 44 waters. Paid: 44 exact.\nTaken: 44 waters. Paid: 44 exact.\nTaken: 43 waters.\n\nSomebody went home."
+		},
+		"fairfield_quota": {
+			"place": "fairfield",
+			"at": [
+				-18.9,
+				0.9,
+				-5.75
+			],
+			"yaw": 180,
+			"look": "paper",
+			"title": "Printed, laminated",
+			"text": "QUOTA: ONE A VISIT. NEVER THE SAME KIND.\n\nThe town will ask who. Let the town choose. (It never does.)\nLocal help: young man, former hall monitor, Kearney High. Very good with lists. Give him a shirt."
+		},
+		"fairfield_pool": {
+			"place": "fairfield",
+			"at": [
+				-8.3,
+				1.62,
+				2.5
+			],
+			"yaw": 90,
+			"look": "wall",
+			"title": "Taped to the whirlpool",
+			"text": "SAMPLES, DO NOT DRAIN\nLazy river (Crowne): 3\nBox field, north of the Archway: 1. It has grown. It was a jar when we put it in."
+		},
+		"fairfield_shirts": {
+			"place": "fairfield",
+			"at": [
+				-14.91,
+				1.07,
+				6.68
+			],
+			"yaw": 0,
+			"look": "paper",
+			"title": "Laundry ticket 0001",
+			"text": "White shirts: 44. Starch: yes. Stains: 'n/a'.\n\nThe stains are not n/a. I have a nose. I have boiled forty-four shirts every night for eleven nights and they never once left a name in the collar."
+		},
+		"fairfield_r224": {
+			"place": "fairfield",
+			"at": [
+				-21.35,
+				5.1,
+				7.3
+			],
+			"yaw": 90,
+			"look": "paper",
+			"title": "A postcard nobody sent",
+			"text": "Dear Mother,\nThe work is steady. We count. Today a woman asked me if I had a mother. I said that is not on the form.\n\nIt should be on the form.\n\nSmith"
+		},
+		"fairfield_r312": {
+			"place": "fairfield",
+			"at": [
+				11.2,
+				8.28,
+				-8.4
+			],
+			"yaw": 180,
+			"look": "paper",
+			"title": "House rules",
+			"text": "Buy-in: one memory.\nSmith (tall) lost his sister's name.\nSmith (left-handed) lost what snow is.\nI am up two childhoods. I feel sick.\n\nColin says his casino does the same with watches. Amateur."
+		},
+		"fairfield_r407": {
+			"place": "fairfield",
+			"at": [
+				-8.76,
+				11.5,
+				-6.5
+			],
+			"yaw": 90,
+			"look": "terminal",
+			"title": "SITE 3 / FINAL COUNT",
+			"text": "GREEN 1,803 - released. WHITE 2,232 - relocated. YELLOW 41 - Bus 9.\n\nBUS 9 / 41 / destination: hospital, 22nd Avenue. Their doors shut at 18:40. Arrived 18:55. Driver knocked. Nobody opened. Driver waited. Driver walked back.\nBUS 9 is NOT returned. BUS 9 is still at the hospital.\n\nNight manager A. Tilley keeps asking. Moved to Crowne, floor 5. His card is with this list. Do not give him the list. He would go and get them.",
+			"flag": "sq_checkout_list"
+		},
+		"candlewood_desk": {
+			"place": "candlewood",
+			"at": [
+				6.05,
+				1.22,
+				-4.1
+			],
+			"yaw": 90,
+			"look": "paper",
+			"title": "Tenants' meeting, year three",
+			"text": "Present: 41 and a dog.\n- Tomatoes: 60 kilos. Casino wants 20 for a crate of batteries. Agreed, Colin haggles like a lonely man.\n- John Pork came by. Traded jerky. Nobody asked. Rule 9: nobody asks.\n- The boys at UNK have a doctor of sorts. He is sorts.\n- Clean trucks seen on 2nd Avenue. Everybody miscounts tonight. We are thirty-eight."
+		},
+		"candlewood_office": {
+			"place": "candlewood",
+			"at": [
+				0.0,
+				0.9,
+				7.4
+			],
+			"yaw": 0,
+			"look": "clipboard",
+			"title": "The last page of the Compact",
+			"text": "Year four, first snow.\nThe hall monitor stood in the lobby in a clean shirt with a rifle and said one. Just one. He knew our number. The real one.\n\nAda said: me then. She was eighty-one. She had her coat on already.\n\nWe left the week after, all of us, north, to the college kids. We left the keys in the doors. If you need a home, it is a good one. Water the tomatoes."
+		},
+		"candlewood_r204": {
+			"place": "candlewood",
+			"at": [
+				-24.75,
+				5.25,
+				-5.35
+			],
+			"yaw": 270,
+			"look": "paper",
+			"title": "Recipe card, much used",
+			"text": "COMPACT STEW\nWhat there is. Then water. Then what there was yesterday.\nStir with the good spoon. Whoever holds the spoon tells a story. No stories about before.\n\n(On the back: all right. ONE story about before.)"
+		},
+		"candlewood_r406": {
+			"place": "candlewood",
+			"at": [
+				-16.38,
+				11.65,
+				-5.3
+			],
+			"yaw": 270,
+			"look": "paper",
+			"title": "Ada's list",
+			"text": "To do:\n1. feed Biscuit\n2. seeds in the tin, labelled, for the girl with the lighter at UNK\n3. tell nobody I can hear the trucks before they come\n4. coat by the door\n\nDone. Done. Done. Done."
+		},
+		"tru_home2_desk": {
+			"place": "tru_home2",
+			"at": [
+				-6.05,
+				1.22,
+				-4.1
+			],
+			"yaw": 270,
+			"look": "paper",
+			"title": "The Line, article 1",
+			"text": "The carpet is ours up to the LINE. The LINE is where the carpet changes colour. The ice machine is on the LINE. The ice machine is neutral.\n\nSigned for the Tru side: Brenda. Signed for the Home2 side: Brenda (other Brenda).\n\nDay 1 of the war: somebody took ice after ten."
+		},
+		"tru_home2_truce": {
+			"place": "tru_home2",
+			"at": [
+				24.8,
+				1.06,
+				-4.5
+			],
+			"yaw": 90,
+			"look": "paper",
+			"title": "Peace treaty, back of a pancake box",
+			"text": "1. The pool is shared. (Tru: mornings. Home2: evenings. The thing in the deep end: always.)\n2. Prisoners get breakfast.\n3. The song stops.\n4. Whoever wins gets both logos.\n\nSigned by nobody. Syrup on it."
+		},
+		"tru_home2_pool": {
+			"place": "tru_home2",
+			"at": [
+				-8.3,
+				1.62,
+				2.5
+			],
+			"yaw": 90,
+			"look": "wall",
+			"title": "Score, painted on the tiles",
+			"text": "TRU 14 - HOME2 14\n\nLast point disputed. Both referees drowned. Rematch when?"
+		},
+		"tru_home2_r210": {
+			"place": "tru_home2",
+			"at": [
+				-16.7,
+				5.72,
+				-8.0
+			],
+			"yaw": 90,
+			"look": "wall",
+			"title": "Scratched beside the tally",
+			"text": "HOME2 PRISONER OF WAR\nday 5: they let me win at cards\nday 9: they let me win at everything\nday 11: door is not locked. has it ever been locked"
+		},
+		"tru_home2_r313": {
+			"place": "tru_home2",
+			"at": [
+				-1.7,
+				8.29,
+				-7.3
+			],
+			"yaw": 180,
+			"look": "paper",
+			"title": "War room, Tru side",
+			"text": "Plan A: take the ice machine.\nPlan B: take the OTHER ice machine.\nPlan C: marry somebody from Home2 (Brenda objects) (other Brenda blushes)\n\nCasualties: 11, a waffle iron, Gary."
+		},
+		"tru_home2_r414": {
+			"place": "tru_home2",
+			"at": [
+				0.35,
+				11.5,
+				-7.1
+			],
+			"yaw": 270,
+			"look": "paper",
+			"title": "Two name badges, taped together",
+			"text": "BRENDA (Tru) + BRENDA (Home2)\n\nThe war is over. We never told them. They were having such a good time.\n\nWe took the honeymoon suite, which is on the LINE."
+		}
+	}
+}

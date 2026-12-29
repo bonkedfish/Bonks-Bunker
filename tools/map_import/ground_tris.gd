@@ -31,12 +31,20 @@ static func paving(cell: Node) -> Dictionary:
 			if n is MultiMeshInstance3D and str(n.name).begins_with("curb_ramp_") and n.multimesh and n.multimesh.mesh:
 				var flat := _corners(n.multimesh.mesh)
 				for i in n.multimesh.instance_count:
-					var xf: Transform3D = n.transform * n.multimesh.get_instance_transform(i)
+					var xf: Transform3D = n.transform * instance_xf(n.multimesh, i)
 					var moved := PackedVector3Array()
 					for k in 6:  # the slope itself: the first quad of StreetMesh "curb_ramp"
 						moved.append(xf * flat[k])
 					_split(out, moved, "curb_ramp")
 	return out
+
+
+# As MultiMesh.get_instance_transform(), which answers "identity" for all of them when Godot runs --headless.
+static func instance_xf(mm: MultiMesh, i: int) -> Transform3D:
+	var b := mm.buffer
+	var k := b.size() / mm.instance_count * i
+	return Transform3D(Basis(Vector3(b[k], b[k + 4], b[k + 8]), Vector3(b[k + 1], b[k + 5], b[k + 9]), Vector3(b[k + 2], b[k + 6], b[k + 10])),
+		Vector3(b[k + 3], b[k + 7], b[k + 11]))
 
 
 static func terrain(cell: Node) -> PackedVector3Array:

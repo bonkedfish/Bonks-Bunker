@@ -28,6 +28,15 @@ func reset() -> void:
 	current = max_health
 
 
+# D-224 host: damage that goes round armor (radiation, acid, a fall): attacker -1, so it neither wears the armor out nor stops you eating.
+func apply_inner_damage(amount: float) -> bool:
+	var armor := resist
+	resist = 0.0
+	var killed := apply_damage(amount, -1)
+	resist = armor
+	return killed
+
+
 # Host only. Returns true if this hit killed.
 func apply_damage(amount: float, attacker_peer: int) -> bool:
 	if current <= 0.0 or amount <= 0.0 or invulnerable:

@@ -1,7 +1,7 @@
 {
 	"note": "D-195 Fallout 4 style loading screen (scripts/ui/loading_screen.gd): one model from data/art/prop_catalog.json (ids below) turning slowly under a soft key light on black, muted colour, a tip at the bottom and a spinner. Drag with the mouse to turn it, wheel to zoom. Stays up at least min_s and until the map around the player has loaded (or max_s).",
 	"min_s": 3.0,
-	"max_s": 25.0,
+	"max_s": 400.0,
 	"spin_deg_s": 12.0,
 	"saturation": 0.35,
 	"tint": [

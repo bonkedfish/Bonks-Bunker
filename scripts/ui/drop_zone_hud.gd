@@ -17,7 +17,7 @@ const FT := 3.28084
 const BAR_W := 520.0
 
 var _font: Font
-var _bg := StyleBoxFlat.new()
+var _bg: StyleBoxFlat
 var _redraw := 0.0
 var _carry: Dictionary = {}  # club id -> PackedFloat32Array carry (m) at power 0, 0.05 .. 1
 var _me: Node
@@ -28,8 +28,7 @@ func _ready() -> void:
 	add_to_group("bottom_prompts")  # D-211 captions move above it
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_font = ThemeDB.fallback_font
-	_bg.bg_color = Color(0, 0, 0, 0.55)
-	_bg.set_corner_radius_all(6)
+	_bg = CaptionBox.style(Vector2i(8, 8))  # D-221
 	var t := GolfBallRules.tuning()
 	for id: String in t.clubs:
 		var table := PackedFloat32Array()

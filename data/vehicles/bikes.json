@@ -1,6 +1,24 @@
 {
-	"note": "Motorcycles (D-083; D-124 chassis). D-124 adds per bike travel_m = suspension travel (m) and, in tuning: susp_static (fraction of travel sagged at rest), susp_spring / susp_damping (1/s^2, 1/s on that fraction), dive_per_mps2 / squat_per_mps2 (fraction of travel per m/s^2 of braking / drive), bump_gain (fraction/s per m/s the ground pushes the bike up), skid_min_mps / skid_full_mps (a skid starts above / is full by these speeds), skid_rate (/s), slide_deg (most the tail steps out), slide_rate (rad/s), slide_turn (extra turn rate per rad of slide - an assist), rider_lean_extra (the rider leans this much more than the bike), rider_shift_m (fore / aft per 10 m/s^2), rider_hang_m (sideways at full lean), engine_load_db (louder on the gas), engine_gear_pitch (per gear above 1st), skid_db, rider_tuck_deg per bar type. Read by BikeRules (scripts/rules/bike_rules.gd). Per bike: gear_top_kmh = road speed at the redline in each gear (N is extra, gear 0); accel = drive m/s^2 in 1st at peak torque (higher gears divide it by their top speed ratio, so every gear pulls less); torque = [rpm fraction of redline, torque fraction] points (linear between); wheelie = how hard throttle lifts the front (x drive accel, vs gravity_pitch); lean_deg = most lean; brake = m/s^2 with S held; tank_l = fuel litres; engine = sound set (assets/audio/bike_engine/<engine>_low|mid|high.ogg); spawn_weight = how often it is the one found parked. shape = how the code builds the mesh (metres: wheelbase, wheel radius, seat height, tank, bars, fenders, fairing, exhaust). schemes = stock colour schemes [body, trim, frame], one picked when a bike spawns. tuning = shared rules: clutch_release_s (clutch fully out after letting go of Shift), stall_rpm_frac (of idle: below it with the clutch out in gear, the engine stalls), gravity_pitch / pitch_spring / rider_pitch / air_pitch (rad/s^2: what pulls the nose down - gravity x cos(pitch) + spring x pitch, so a steady throttle holds a steady wheelie - what leaning back/forward adds on the ground, and in the air), turn_grip (x the turn rate a lean gives at speed: 1 = real physics, 2 = half the turn radius), clutch_kick (extra wheelie per 1000 rpm of clutch slip), loop_deg / endo_deg (crash past these), land_pitch_deg / land_vy (a landing crashes past this pitch or this downward speed m/s), impact_mps (losing this much speed in one tick against something = crash), crash_damage_per_mps (above crash_safe_mps), fuel litres per minute at idle and at full throttle at the redline, gas_can_l per can, spawn chance per cell, fuel_spawn range (fraction of the tank), dismount_max_mps, zombie hits.",
+	"note": "Motorcycles (D-083; D-124 chassis; D-223 seven bikes, weight and grip). D-223 per bike: mass_kg (a heavy one loses less speed hitting a zombie), agility (1/s, how quickly it falls into a lean), engine_brake (x engine_brake_mps2), offroad (0..1 how much of the grip lost on loose ground it gets back); shape = what is left of the old mesh numbers that rules and collisions use, the models come from tools/vehicles; schemes may have a fourth colour, the seat. D-223 tuning: throttle_s / front_brake_s / rear_brake_s = seconds until fully open / pressed, front_share of the braking, load_shift = weight that goes to the front wheel per g, drive_share = part of the grip the rear tyre can drive with, grip_lean = how much less it leans on slippery ground, counter_steer, gyro_mps (rolls half as quickly at this speed), bar_rate, rough_susp; surfaces = grip (road 1), x wet, extra drag m/s^2, roughness; surface_of = name of the ground's collision body -> surface (empty name = any other). D-124 adds per bike travel_m = suspension travel (m) and, in tuning: susp_static (fraction of travel sagged at rest), susp_spring / susp_damping (1/s^2, 1/s on that fraction), dive_per_mps2 / squat_per_mps2 (fraction of travel per m/s^2 of braking / drive), bump_gain (fraction/s per m/s the ground pushes the bike up), skid_min_mps / skid_full_mps (a skid starts above / is full by these speeds), skid_rate (/s), slide_deg (most the tail steps out), slide_rate (rad/s), slide_turn (extra turn rate per rad of slide - an assist), rider_lean_extra (the rider leans this much more than the bike), rider_shift_m (fore / aft per 10 m/s^2), rider_hang_m (sideways at full lean), engine_gear_pitch (per gear above 1st), sound (D-223: levels in dB, load_db = louder with the throttle open, pops = how often each engine pops when the throttle shuts; sound_m = how far it is heard), rider_pose per bar type (D-223: pelvis forward, back forward on top, elbows and knees out, how much further it bends at speed, how far the eyes look down at first in first person). Read by BikeRules (scripts/rules/bike_rules.gd). Per bike: gear_top_kmh = road speed at the redline in each gear (N is extra, gear 0); accel = drive m/s^2 in 1st at peak torque (higher gears divide it by their top speed ratio, so every gear pulls less); torque = [rpm fraction of redline, torque fraction] points (linear between); wheelie = how hard throttle lifts the front (x drive accel, vs gravity_pitch); lean_deg = most lean; brake = m/s^2 with S held; tank_l = fuel litres; engine = sound set (assets/audio/bike_engine/<engine>_low|mid|high.ogg); spawn_weight = how often it is the one found parked; near [x, z, metres] = found only around that place on the map (D-223: the police bike, downtown). shape = how the code builds the mesh (metres: wheelbase, wheel radius, seat height, tank, bars, fenders, fairing, exhaust). schemes = stock colour schemes [body, trim, frame], one picked when a bike spawns. tuning = shared rules: clutch_release_s (clutch fully out after letting go of Shift), stall_rpm_frac (of idle: below it with the clutch out in gear, the engine stalls), gravity_pitch / pitch_spring / rider_pitch / air_pitch (rad/s^2: what pulls the nose down - gravity x cos(pitch) + spring x pitch, so a steady throttle holds a steady wheelie - what leaning back/forward adds on the ground, and in the air), turn_grip (x the turn rate a lean gives at speed: 1 = real physics, 2 = half the turn radius), clutch_kick (extra wheelie per 1000 rpm of clutch slip), loop_deg / endo_deg (crash past these), land_pitch_deg / land_vy (a landing crashes past this pitch or this downward speed m/s), impact_mps (losing this much speed in one tick against something = crash), ledge_m (D-221 the wheels roll over anything up to this high instead of crashing: joints, kerbs, slab ends), ledge_slow (share of the speed the highest such ledge costs), crash_damage_per_mps (above crash_safe_mps), fuel litres per minute at idle and at full throttle at the redline, gas_can_l per can, spawn chance per cell, fuel_spawn range (fraction of the tank), dismount_max_mps, zombie hits.",
 	"tuning": {
+		"throttle_s": 0.16,
+		"front_brake_s": 0.30,
+		"rear_brake_s": 0.14,
+		"front_share": 0.68,
+		"load_shift": 0.42,
+		"drive_share": 0.95,
+		"grip_lean": 0.75,
+		"counter_steer": 0.05,
+		"gyro_mps": 70.0,
+		"bar_rate": 4.5,
+		"rough_susp": 0.30,
+		"surfaces": {
+			"road": {"grip": 1.0, "wet": 0.80, "drag": 0.0, "rough": 0.12},
+			"concrete": {"grip": 0.96, "wet": 0.76, "drag": 0.0, "rough": 0.08},
+			"dirt": {"grip": 0.54, "wet": 0.74, "drag": 0.4, "rough": 0.7},
+			"grass": {"grip": 0.42, "wet": 0.74, "drag": 0.7, "rough": 0.85}
+		},
+		"surface_of": {"Paving": "road", "Bridges": "concrete", "Terrain": "grass", "WaterBed": "dirt", "CraterGround": "dirt", "": "concrete"},
 		"susp_static": 0.3,
 		"susp_spring": 160.0,
 		"susp_damping": 14.0,
@@ -16,11 +34,23 @@
 		"rider_lean_extra": 0.3,
 		"rider_shift_m": 0.1,
 		"rider_hang_m": 0.06,
-		"engine_load_db": 5.0,
 		"engine_gear_pitch": -0.015,
-		"skid_db": -6.0,
-		"rider_tuck_deg": {"wide": 12.0, "clipons": 30.0, "ape": -4.0},
-		"clutch_release_s": 0.35,
+		"sound": {
+			"engine_db": -1.0,
+			"load_db": 2.0,
+			"tyre_db": -7.0,
+			"wind_db": -3.0,
+			"drive_db": -8.0,
+			"skid_db": -4.0,
+			"pops": {"single": 1.0, "twin": 0.8, "inline4": 0.7, "vtwin": 1.4, "bigtwin": 0.7, "boxer": 0.5}
+		},
+		"rider_pose": {
+			"wide": {"tilt_deg": 6.0, "tuck_deg": 16.0, "elbow_out": 0.95, "knee_out": 0.16, "fast_deg": 8.0, "fp_down_deg": 30.0},
+			"clipons": {"tilt_deg": 24.0, "tuck_deg": 26.0, "elbow_out": 0.35, "knee_out": 0.14, "fast_deg": 16.0, "fp_down_deg": 26.0},
+			"ape": {"tilt_deg": -14.0, "tuck_deg": 8.0, "elbow_out": 0.25, "knee_out": 0.30, "fast_deg": 0.0, "fp_down_deg": 14.0},
+			"bagger": {"tilt_deg": -8.0, "tuck_deg": 10.0, "elbow_out": 0.40, "knee_out": 0.30, "fast_deg": 0.0, "fp_down_deg": 14.0},
+			"tourer": {"tilt_deg": 0.0, "tuck_deg": 10.0, "elbow_out": 0.45, "knee_out": 0.20, "fast_deg": 4.0, "fp_down_deg": 18.0}
+		},		"clutch_release_s": 0.35,
 		"stall_rpm_frac": 0.6,
 		"rev_up_rpm_s": 14000.0,
 		"rev_down_rpm_s": 9000.0,
@@ -28,7 +58,6 @@
 		"engine_brake_mps2": 2.4,
 		"low_speed_turn": 1.6,
 		"turn_grip": 2.0,
-		"lean_rate": 3.2,
 		"full_lean_mps": 7.0,
 		"gravity_pitch": 9.0,
 		"rider_pitch": 5.0,
@@ -42,6 +71,8 @@
 		"land_pitch_deg": 42.0,
 		"land_vy": 14.0,
 		"impact_mps": 9.0,
+		"ledge_m": 0.25,
+		"ledge_slow": 0.06,
 		"crash_safe_mps": 4.0,
 		"crash_damage_per_mps": 2.3,
 		"crash_damage_max": 90.0,
@@ -57,7 +88,7 @@
 		"zombie_damage_per_mps": 4.0,
 		"zombie_hit_slow": 0.8,
 		"parked_view_m": 120.0,
-		"sound_m": 90.0
+		"sound_m": 170.0
 	},
 	"bikes": {
 		"dirt_250": {
@@ -69,11 +100,13 @@
 			"torque": [[0.0, 0.4], [0.3, 0.8], [0.65, 1.0], [0.9, 0.9], [1.0, 0.8]],
 			"wheelie": 1.63,
 			"lean_deg": 46.0,
+			"mass_kg": 132.0, "agility": 7.4, "engine_brake": 0.90, "offroad": 0.95,
 			"travel_m": 0.28, "brake": 8.5,
 			"tank_l": 7.0,
 			"engine": "single",
 			"spawn_weight": 3.0,
-			"shape": {"wheelbase": 1.45, "wheel_r": 0.36, "wheel_w": 0.11, "seat_h": 0.93, "tank": [0.42, 0.2, 0.26], "bars": "wide", "fenders": "dirt", "fairing": false, "exhaust": "high", "rider_y": 0.0},
+			"near": [],
+			"shape": {"wheelbase": 1.42, "wheel_r": 0.341, "seat_h": 0.93, "half_w": 0.18, "bars": "wide", "fenders": "dirt", "rider_y": 0.0, "speedo_kmh": 120.0, "tacho_rpm": 12000.0},
 			"schemes": [[[0.92, 0.42, 0.08], [0.1, 0.1, 0.1], [0.2, 0.2, 0.22]], [[0.12, 0.3, 0.75], [0.92, 0.92, 0.9], [0.2, 0.2, 0.22]], [[0.25, 0.6, 0.15], [0.08, 0.08, 0.08], [0.15, 0.15, 0.16]]]
 		},
 		"moto_450": {
@@ -85,11 +118,13 @@
 			"torque": [[0.0, 0.4], [0.3, 0.82], [0.6, 1.0], [0.9, 0.92], [1.0, 0.82]],
 			"wheelie": 1.39,
 			"lean_deg": 50.0,
+			"mass_kg": 126.0, "agility": 7.8, "engine_brake": 1.10, "offroad": 0.75,
 			"travel_m": 0.28, "brake": 9.5,
 			"tank_l": 9.0,
 			"engine": "single",
 			"spawn_weight": 2.0,
-			"shape": {"wheelbase": 1.48, "wheel_r": 0.31, "wheel_w": 0.14, "seat_h": 0.9, "tank": [0.45, 0.2, 0.28], "bars": "wide", "fenders": "moto", "fairing": false, "exhaust": "high", "rider_y": 0.0},
+			"near": [],
+			"shape": {"wheelbase": 1.48, "wheel_r": 0.305, "seat_h": 0.94, "half_w": 0.18, "bars": "wide", "fenders": "moto", "rider_y": 0.0, "speedo_kmh": 160.0, "tacho_rpm": 13000.0},
 			"schemes": [[[0.95, 0.95, 0.95], [0.85, 0.1, 0.12], [0.12, 0.12, 0.14]], [[0.95, 0.75, 0.1], [0.1, 0.1, 0.1], [0.12, 0.12, 0.14]], [[0.45, 0.2, 0.6], [0.95, 0.95, 0.95], [0.12, 0.12, 0.14]]]
 		},
 		"cafe_500": {
@@ -101,11 +136,13 @@
 			"torque": [[0.0, 0.5], [0.3, 0.88], [0.55, 1.0], [0.85, 0.9], [1.0, 0.78]],
 			"wheelie": 0.95,
 			"lean_deg": 45.0,
+			"mass_kg": 182.0, "agility": 6.2, "engine_brake": 1.00, "offroad": 0.35,
 			"travel_m": 0.12, "brake": 8.5,
 			"tank_l": 13.0,
 			"engine": "twin",
 			"spawn_weight": 2.0,
-			"shape": {"wheelbase": 1.4, "wheel_r": 0.33, "wheel_w": 0.12, "seat_h": 0.8, "tank": [0.55, 0.24, 0.32], "bars": "clipons", "fenders": "street", "fairing": false, "exhaust": "low", "rider_y": 0.0},
+			"near": [],
+			"shape": {"wheelbase": 1.40, "wheel_r": 0.325, "seat_h": 0.80, "half_w": 0.18, "bars": "clipons", "fenders": "street", "rider_y": 0.0, "pleat": 0.045, "speedo_kmh": 180.0, "tacho_rpm": 10000.0},
 			"schemes": [[[0.1, 0.32, 0.18], [0.9, 0.86, 0.72], [0.1, 0.1, 0.1]], [[0.72, 0.72, 0.74], [0.08, 0.08, 0.08], [0.1, 0.1, 0.1]], [[0.85, 0.38, 0.1], [0.9, 0.86, 0.72], [0.1, 0.1, 0.1]]]
 		},
 		"sport_600": {
@@ -117,11 +154,13 @@
 			"torque": [[0.0, 0.3], [0.35, 0.65], [0.7, 1.0], [0.92, 0.95], [1.0, 0.85]],
 			"wheelie": 1.25,
 			"lean_deg": 52.0,
+			"mass_kg": 196.0, "agility": 6.6, "engine_brake": 1.00, "offroad": 0.10,
 			"travel_m": 0.12, "brake": 10.5,
 			"tank_l": 17.0,
 			"engine": "inline4",
 			"spawn_weight": 1.5,
-			"shape": {"wheelbase": 1.38, "wheel_r": 0.3, "wheel_w": 0.17, "seat_h": 0.82, "tank": [0.5, 0.26, 0.34], "bars": "clipons", "fenders": "street", "fairing": true, "exhaust": "under", "rider_y": 0.0},
+			"near": [],
+			"shape": {"wheelbase": 1.385, "wheel_r": 0.306, "seat_h": 0.815, "half_w": 0.24, "bars": "clipons", "fenders": "street", "rider_y": 0.0, "screen_dark": 0.30, "speedo_kmh": 260.0, "tacho_rpm": 16000.0},
 			"schemes": [[[0.82, 0.08, 0.1], [0.95, 0.95, 0.95], [0.1, 0.1, 0.1]], [[0.06, 0.06, 0.07], [0.85, 0.66, 0.2], [0.1, 0.1, 0.1]], [[0.1, 0.25, 0.7], [0.75, 0.76, 0.8], [0.1, 0.1, 0.1]]]
 		},
 		"cruiser_1200": {
@@ -133,12 +172,50 @@
 			"torque": [[0.0, 0.7], [0.25, 0.95], [0.45, 1.0], [0.8, 0.85], [1.0, 0.7]],
 			"wheelie": 0.55,
 			"lean_deg": 34.0,
+			"mass_kg": 292.0, "agility": 4.5, "engine_brake": 1.35, "offroad": 0.20,
 			"travel_m": 0.1, "brake": 7.5,
 			"tank_l": 18.0,
 			"engine": "vtwin",
 			"spawn_weight": 1.5,
-			"shape": {"wheelbase": 1.65, "wheel_r": 0.34, "wheel_w": 0.15, "seat_h": 0.68, "tank": [0.55, 0.26, 0.36], "bars": "ape", "fenders": "cruiser", "fairing": false, "exhaust": "dual", "rider_y": 0.0},
+			"near": [],
+			"shape": {"wheelbase": 1.64, "wheel_r": 0.33, "seat_h": 0.685, "half_w": 0.22, "bars": "ape", "fenders": "cruiser", "rider_y": 0.0, "speedo_kmh": 180.0, "tacho_rpm": 8000.0},
 			"schemes": [[[0.05, 0.05, 0.06], [0.82, 0.82, 0.85], [0.06, 0.06, 0.06]], [[0.42, 0.06, 0.1], [0.92, 0.88, 0.76], [0.06, 0.06, 0.06]], [[0.06, 0.12, 0.35], [0.82, 0.82, 0.85], [0.06, 0.06, 0.06]]]
+		},
+		"bagger_1700": {
+			"name": "Homesteader Grand Tour 1700",
+			"gear_top_kmh": [60.0, 92.0, 122.0, 152.0, 180.0],
+			"idle_rpm": 850.0,
+			"redline_rpm": 5800.0,
+			"accel": 5.7,
+			"torque": [[0.0, 0.75], [0.25, 1.0], [0.5, 0.98], [0.8, 0.84], [1.0, 0.68]],
+			"wheelie": 0.35,
+			"lean_deg": 31.0,
+			"mass_kg": 385.0, "agility": 3.9, "engine_brake": 1.45, "offroad": 0.15,
+			"travel_m": 0.11, "brake": 7.2,
+			"tank_l": 22.0,
+			"engine": "bigtwin",
+			"spawn_weight": 1.0,
+			"near": [],
+			"shape": {"wheelbase": 1.63, "wheel_r": 0.325, "seat_h": 0.71, "half_w": 0.34, "bars": "bagger", "fenders": "cruiser", "rider_y": 0.0, "pleat": 0.07, "screen_dark": 0.32, "speedo_kmh": 200.0, "tacho_rpm": 8000.0},
+			"schemes": [[[0.30, 0.035, 0.045], [0.75, 0.70, 0.58], [0.04, 0.04, 0.04], [0.045, 0.040, 0.036]], [[0.030, 0.075, 0.13], [0.62, 0.62, 0.60], [0.04, 0.04, 0.04], [0.045, 0.040, 0.036]], [[0.035, 0.035, 0.037], [0.42, 0.22, 0.05], [0.04, 0.04, 0.04], [0.13, 0.06, 0.03]]]
+		},
+		"patrol_900": {
+			"name": "Constable Patrol 900",
+			"gear_top_kmh": [52.0, 82.0, 114.0, 146.0, 178.0],
+			"idle_rpm": 950.0,
+			"redline_rpm": 7200.0,
+			"accel": 6.2,
+			"torque": [[0.0, 0.6], [0.3, 0.92], [0.6, 1.0], [0.85, 0.9], [1.0, 0.75]],
+			"wheelie": 0.70,
+			"lean_deg": 40.0,
+			"mass_kg": 238.0, "agility": 5.1, "engine_brake": 1.15, "offroad": 0.40,
+			"travel_m": 0.16, "brake": 8.2,
+			"tank_l": 20.0,
+			"engine": "boxer",
+			"spawn_weight": 0.9,
+			"near": [1874.0, -1550.0, 1100.0],
+			"shape": {"wheelbase": 1.47, "wheel_r": 0.325, "seat_h": 0.84, "half_w": 0.36, "bars": "tourer", "fenders": "cruiser", "rider_y": 0.0, "screen_dark": 0.07, "speedo_kmh": 220.0, "tacho_rpm": 9000.0},
+			"schemes": [[[0.80, 0.79, 0.75], [0.03, 0.05, 0.14], [0.04, 0.04, 0.04]], [[0.035, 0.035, 0.038], [0.78, 0.76, 0.70], [0.04, 0.04, 0.04]], [[0.52, 0.45, 0.32], [0.10, 0.07, 0.04], [0.04, 0.04, 0.04], [0.12, 0.06, 0.03]]]
 		}
 	}
 }

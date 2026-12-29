@@ -17,7 +17,7 @@ func _ready() -> void:
 	add_to_group("discoveries")
 	for id: String in MapPlaces.known_at_start():
 		found[id] = true
-	multiplayer.peer_connected.connect(_on_peer)
+	NetState.on_join(self, _on_peer)  # D-221
 
 
 func known(id: String) -> bool:

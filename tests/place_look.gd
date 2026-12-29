@@ -1,6 +1,7 @@
 # PlaceLook - D-216: shots of a hand-built landmark from inside or outside, under the game's own sky, sun and exposure, with a fake local
 # player so tables and people build themselves. Job (--job=<json>): {"scene": "res://world/landmarks/x.scn", "size": [w, h], "out": dir, "warm": frames,
-# "shots": [{"name", "cam": [x, y, z], "look": [x, y, z], "fov", "hour", "frames", "hide": [node names]}], "people": true}
+# "shots": [{"name", "cam": [x, y, z], "look": [x, y, z], "fov", "hour", "frames", "hide": [node names]}], "people": true, "also": neighbours}
+# D-227 "site": {"roads": [[width, [[x, z], ...]], ...]} = the game's own ground instead of the brown plate, and the map's lanes drawn on it.
 # Run: studio.sh <project> <job> with STUDIO_SCENE=res://tests/place_look.tscn. Depends on: Atmosphere, DayNight.
 extends Node3D
 
@@ -23,6 +24,7 @@ class Me extends Node3D:
 
 
 func _ready() -> void:
+	ResourceLoader.set_abort_on_missing_resources(false)  # D-227 a copy without all models
 	var we := WorldEnvironment.new(); we.name = "WorldEnvironment"
 	we.environment = Environment.new()
 	we.environment.background_mode = Environment.BG_SKY
@@ -46,6 +48,7 @@ func _ready() -> void:
 	if bool(job.get("people", false)):  # the tables' own people and crowd: slow on the CPU renderer
 		me.add_to_group("players"); me.add_to_group("local_player")
 	add_child(me)
+	g.visible = bool(job.get("ground", true))  # D-227 false = the job brings map cells along
 	for j: Dictionary in job.get("jobs", [job]):  # D-218: several places in one run
 		await _place(j, me)
 	get_tree().quit()
@@ -61,9 +64,31 @@ func _place(job: Dictionary, me: Node3D) -> void:
 			lm.get_node(n).free()
 	add_child(me)
 	add_child(lm)
+	for a: Array in job.get("also", []):  # D-226 its neighbours: [scene, x, y, z, yaw] in its own frame
+		var nb := (load(str(a[0])) as PackedScene).instantiate() as Node3D
+		nb.transform = Transform3D(Basis(Vector3.UP, deg_to_rad(float(a[4]))), Vector3(a[1], a[2], a[3]))
+		lm.add_child(nb)
+	if job.has("site"):
+		var gm := (get_child(get_children().find_custom(func(n: Node) -> bool: return n is MeshInstance3D and (n as MeshInstance3D).mesh is PlaneMesh)) as MeshInstance3D)
+		(gm.mesh as PlaneMesh).size = Vector2(700, 700)
+		gm.material_override = StreetLooks.new().make_ground_material()
+		var tar := StreetLooks.new().make_surface_material("asphalt")  # the roads' own surface: UV = metres, UV2 = across / along, COLOR.b = half width / 16
+		for w: Array in job.site.roads:
+			var h := float(w[0]) * 0.5; var st := SurfaceTool.new(); st.begin(Mesh.PRIMITIVE_TRIANGLES); var run := 0.0
+			for i in (w[1] as Array).size() - 1:
+				var a := Vector3(w[1][i][0], 0.012, w[1][i][1]); var b := Vector3(w[1][i + 1][0], 0.012, w[1][i + 1][1])
+				var d := (b - a).normalized(); var x := Vector3(-d.z, 0, d.x) * h; var l := a.distance_to(b)
+				for q: Array in [[a - x, -h, 0.0], [b - x, -h, l], [b + x, h, l], [a - x, -h, 0.0], [b + x, h, l], [a + x, h, 0.0]]:
+					var v: Vector3 = q[0] + d * (h * 0.4 if q[2] > 0.0 else -h * 0.4)
+					st.set_color(Color(0, 0, h / 16.0, 1)); st.set_uv(Vector2(v.x, v.z)); st.set_uv2(Vector2(q[1], run + q[2])); st.set_normal(Vector3.UP); st.set_tangent(Plane(1, 0, 0, 1)); st.add_vertex(v)
+				run += l
+			var q := MeshInstance3D.new(); q.mesh = st.commit(); q.material_override = tar
+			lm.add_child(q)
 	for lid in lm.find_children("Ceiling_*", "StaticBody3D", false, false) if bool(job.get("probes", false)) else []:  # D-218: the rooms' probes as InteriorLook makes them
 		var bx := ((lid.get_child(0) as CollisionShape3D).shape as BoxShape3D).size
 		var y0 := float(lid.get_meta("floor_y"))
+		if job.has("probe_m") and not (job.shots as Array).any(func(q: Dictionary) -> bool: return absf(float(q.cam[1]) - y0 - 1.7) < 1.8 and AABB((lid as Node3D).position - bx * 0.5, bx).grow(float(job.probe_m)).has_point(Vector3(q.cam[0], (lid as Node3D).position.y, q.cam[2]))):
+			continue  # D-226 a big house: only the rooms near the cameras
 		var rp := ReflectionProbe.new()
 		rp.interior = true
 		rp.size = Vector3(bx.x + 0.3, (lid as Node3D).position.y - y0 + 0.3, bx.z + 0.3)
@@ -115,6 +140,12 @@ func _place(job: Dictionary, me: Node3D) -> void:
 			await get_tree().process_frame
 			print("shown at %d ms" % Time.get_ticks_msec())
 			get_window().size = Vector2i(job.size[0], job.size[1])
+		for pf: Node in lm.find_children("Floors", "Node3D", true, false):  # D-226 storeys are read in the background
+			for w in 60:
+				await get_tree().process_frame
+				if not pf.has_method("settled_at") or pf.settled_at(cam.global_position):
+					break
+				OS.delay_msec(60)
 		for i in int(job.get("warm", 6)) if first else int(s.get("frames", 4)):
 			await get_tree().process_frame
 		first = false

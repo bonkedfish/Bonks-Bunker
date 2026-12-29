@@ -1,7 +1,7 @@
 # ControlsList — the keybind list shown on the start screen and in the pause menu (D-063, D-068): each action's
 # keys read live from the InputMap, two action/key pairs per row, small text in a scroll box of fixed size (so the
 # list never pushes the Back button off the screen). D-206: tabs - "General" and "Futsal" (how to play the futsal
-# court: Rematch-style shooting, passing, skill moves and defending). Depends on: the project's InputMap actions.
+# court like Rematch). Depends on: the project's InputMap actions.
 extends RefCounted
 
 const CONTROLS := [
@@ -22,25 +22,28 @@ const EXTRA := [["Change any key above", "Settings > Change key bindings"], ["Lo
 	["Bike: lean back (wheelie) / forward (stoppie)", "Space / Ctrl"], ["Bike: start engine / refuel (gas can)", "B / R"],
 	["Pool: sit at / leave a table", "E"], ["Pool: shoot where you look", "Hold / release left click"]]
 
-# D-206 futsal: [what, action or "" , fixed key text]
+# D-206, D-226 futsal: [what, action or "" , fixed key text]
 const FUTSAL := [
-	["Join / leave a team", "", "E at a blue or red gate"],
-	["Shoot exactly where you look (hold = more power, too long = wild)", "", "Hold / release left click"],
-	["Pass exactly where you look (tap = soft, hold = harder)", "", "Hold / release right click"],
-	["Chip shot / lofted pass (hold while you release)", "futsal_lob", ""],
-	["Volley / header: shoot or pass when the ball is in the air", "", "Left / right click"],
-	["One-timer: charge before the ball reaches you", "", "Hold left click early"],
-	["Close control (ball stays at your feet)", "", "Walk with the ball"],
-	["Sprint dribble (bigger touches, uses stamina)", "sprint", ""],
-	["First touch: trap it dead / let it run on", "", "Walk / sprint as it arrives"],
-	["Knock the ball ahead and chase it", "futsal_knock", ""],
-	["Fake shot / feint (cancels a charge, AI defenders bite)", "futsal_feint", ""],
-	["Dodge (sidestep the way you steer, beats tackles)", "futsal_dodge", ""],
-	["Defending stance (reach further for loose balls)", "", "Hold right click away from the ball"],
-	["Poke tackle", "", "Release right click near the carrier"],
-	["Slide tackle (risky: you're down a moment after)", "", "Crouch while sprinting"],
-	["Jump (headers, blocks)", "jump", ""],
-	["Match", "", "5 minutes, golden goal if level, no fouls, walls in play"],
+	["Join a team", "", "E at a blue or red gate"],
+	["Leave the match", "", "Hold E"],
+	["Shoot at the dot (hold = harder; A / D or a flick of the mouse bends it)", "futsal_shoot", ""],
+	["Pass along the ground to the dot (hold = harder)", "futsal_pass", ""],
+	["Light tap: a soft pass", "", "Push + pass"],
+	["Lob (hold = farther)", "futsal_lob", ""],
+	["Volley, header, first time: hold early, let go as the ball comes", "", "Shoot / pass / lob"],
+	["With the ball: push it ahead (tap = short, hold = long)", "futsal_push", ""],
+	["Dribble stance / defence stance (slower, close; blocks shots)", "futsal_stance", ""],
+	["With the ball: dribble move, tackles miss you", "", "Stance + push + direction"],
+	["Rainbow flick over his head", "futsal_flick", ""],
+	["Fake shot", "", "Pass while you wind up a shot"],
+	["Without the ball: dash; under a high ball: dive", "futsal_push", ""],
+	["Tackle; at a sprint: sliding tackle (miss = you lie there)", "futsal_tackle", ""],
+	["Sprint (green bar)", "sprint", ""],
+	["Extra effort (small yellow bar)", "", "Sprint twice, keep holding"],
+	["Call for the ball", "futsal_call", ""],
+	["Look at the ball", "futsal_look", ""],
+	["Match", "", "4 minutes, 4 goals ahead wins at once, level = golden goal, no keepers, no fouls, walls in play"],
+	["Every speed and timing", "", "data/sports/futsal_feel.json"],
 ]
 
 const FONT := 13

@@ -41,7 +41,7 @@ var net_reserve := 0
 var net_reloading := false
 var net_mesh := ""
 var net_armed := false
-var _holstered := false  # D-202: host - its player is in a game (Player.busy_activity)
+var _holstered := false  # D-202: host - its player is in a game or in a no-weapons house (Player.weapons_away)
 var _fists_only := false  # D-205: host - its player is on the longboard (fists only)
 var net_weapon := ""   # D-123: held weapon id (other players' animations)
 var net_swings := 0    # D-123: melee swings started (other players see each one)
@@ -113,7 +113,7 @@ func weapon_in_slot(slot: int) -> Dictionary:
 
 # D-205: riding the Meepo longboard - guns away, fists out (every peer knows: net_riding is replicated).
 func _fists_now() -> bool:
-	return _player != null and "riding" in _player and bool(_player.riding)
+	return _player != null and "riding" in _player and (bool(_player.riding) or FightRing.fists(int(_player.peer_id)))  # D-227 in the ring
 
 
 # Slot index from intent flags.
@@ -216,10 +216,12 @@ func host_step(flags: int, aim_yaw: float, aim_pitch: float, view_tick: float, d
 		_charge = 0.0
 		net_charging = false
 		return
-	if _player.has_method("busy_activity") and _player.busy_activity():  # D-202: in a game - weapon holstered
+	if _player.has_method("weapons_away") and _player.weapons_away():  # D-202: in a game (D-221: or a no-weapons house) - weapon holstered
 		if not _holstered:
 			_holstered = true
 			_charge = 0.0
+			net_charging = false
+			_swing_at = -1.0  # D-221 a swing begun outside doesn't land inside
 			host_flush()
 			_reload_end = 0.0
 			_publish()

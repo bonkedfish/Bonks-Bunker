@@ -1,0 +1,15 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/rail_bed.gdshader" id="1_mbx0n"]
+[ext_resource type="Texture2D" path="res://assets/textures/ballast/detail.png" id="2_b2bgu"]
+[ext_resource type="Texture2D" path="res://assets/textures/w_mask/mask.png" id="3_c12sx"]
+[ext_resource type="Texture2D" path="res://assets/textures/ballast/albedo.jpg" id="4_01y1f"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_mbx0n")
+shader_parameter/stones = ExtResource("4_01y1f")
+shader_parameter/detail = ExtResource("2_b2bgu")
+shader_parameter/mask = ExtResource("3_c12sx")
+shader_parameter/near_m = null
+shader_parameter/rails_m = null

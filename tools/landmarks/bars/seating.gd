@@ -116,7 +116,7 @@ static func table(r: BarMesh, p: Vector3, rad := 0.42, h := 0.74, c := Color(0.6
 
 
 # A barrel standing (or lying with its ends along yaw), staves with hoops. r0 = middle radius.
-static func barrel(r: BarMesh, p: Vector3, h := 0.92, rad := 0.33, c := Color(0.75, 0.56, 0.4), lying := -999.0, solid := true) -> void:
+static func barrel(r: BarMesh, p: Vector3, h := 0.92, rad := 0.33, c := Color(0.75, 0.56, 0.4), lying := -999.0, solid := true, segs := 18) -> void:
 	var lay := lying > -900.0
 	if lay:
 		r.push(p + Vector3(0, rad, 0), lying, 90)
@@ -125,10 +125,10 @@ static func barrel(r: BarMesh, p: Vector3, h := 0.92, rad := 0.33, c := Color(0.
 		r.push(p, r.rng.randf() * 360.0)
 	var e := rad * 0.84
 	r.vary(c, 0.1)
-	r.turned(Vector3.ZERO, [[0.0, 0.03], [e - 0.03, 0.03], [e, 0.0], [rad * 0.94, h * 0.2], [rad, h * 0.5], [rad * 0.94, h * 0.8], [e, h], [e - 0.03, h], [e - 0.03, h - 0.03], [0.0, h - 0.03]], "barnwood", 18)
+	r.turned(Vector3.ZERO, [[0.0, 0.03], [e - 0.03, 0.03], [e, 0.0], [rad * 0.94, h * 0.2], [rad, h * 0.5], [rad * 0.94, h * 0.8], [e, h], [e - 0.03, h], [e - 0.03, h - 0.03], [0.0, h - 0.03]], "barnwood", segs)
 	r.plain()
 	for q: Array in [[0.03, e + 0.006], [0.2, rad * 0.945], [0.36, rad * 0.985], [0.64, rad * 0.985], [0.8, rad * 0.945], [0.97, e + 0.006]]:
-		r.turned(Vector3(0, h * float(q[0]) - 0.018, 0), [[q[1], 0.0], [float(q[1]) + 0.005, 0.0], [float(q[1]) + 0.005, 0.036], [q[1], 0.036]], "iron", 18)
+		r.turned(Vector3(0, h * float(q[0]) - 0.018, 0), [[q[1], 0.0], [float(q[1]) + 0.005, 0.0], [float(q[1]) + 0.005, 0.036], [q[1], 0.036]], "iron", segs)
 	r.pop()
 	if lay:
 		r.pop()
@@ -269,7 +269,7 @@ static func bunk(r: BarMesh, p: Vector3, yaw: float, c: Color, levels := 1, mat 
 	r.tint(0.6, 0.46, 0.34)
 	var top := hgt + (levels - 1) * 0.95 + (0.42 if levels > 1 else 0.24)
 	for e: Vector2 in [Vector2(-1, -1), Vector2(1, -1), Vector2(1, 1), Vector2(-1, 1)]:
-		r.soft(Vector3(e.x * 0.47, top * 0.5, e.y * 0.98), Vector3(0.075, top, 0.075), 0.01, mat)
+		r.soft(Vector3(e.x * 0.47, top * 0.5, e.y * 0.98), Vector3(top, 0.075, 0.075), 0.01, mat, 0, 0, 90)  # laid on its side and turned up: the grain runs along the post
 	if levels > 1:
 		for i in 4:
 			r.pipe(Vector3(-0.2, 0.35 + i * 0.28, -1.03), Vector3(0.2, 0.35 + i * 0.28, -1.03), 0.016, mat, 6)

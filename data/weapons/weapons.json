@@ -6,6 +6,7 @@
 		"feel": {"kick": [1.3, 0.35], "pattern": [[1.0, 0.4], [0.9, -0.5], [1.1, 0.2], [1.0, -0.2]], "recover": 9.0, "bloom": [0.35, 2.5, 3.5], "ads_spread": 0.5, "ads_zoom": 1.15, "vm_kick": [0.05, 0.012, 5.0], "flash": 1.0},
 		"reload_cues": [[0.15, "gun_mag_out"], [0.55, "gun_mag_in"], [0.85, "gun_slide"]], "eject": "fire"
 	},
+	"revolver_halflife": {"name": "Half-Life", "kind": "gun", "damage": 150.0, "fire_interval": 0.5, "range": 120.0, "mag_size": 8.0, "ammo_item": "ammo_44", "reload_time": 2.4, "noise_radius": 50.0, "mesh": "Pistol", "spread_deg": 0.35, "wear": 0.0, "mod_slots": [], "feel": {"kick": [3.8, 0.8], "pattern": [[1.0, 0.5], [1.0, -0.4], [1.1, 0.3]], "recover": 10.0, "bloom": [0.8, 3.0, 2.5], "ads_spread": 0.45, "ads_zoom": 1.2, "vm_kick": [0.09, 0.025, 11.0], "flash": 1.5}, "reload_cues": [[0.08, "revolver_open"], [0.3, "shell_in"], [0.5, "shell_in"], [0.7, "shell_in"], [0.9, "revolver_close"]], "eject": "reload", "card": "Eight rounds in a six-shot cylinder. Nobody at the station could explain it, and one of them tried."},
 	"revolver_44": {
 		"name": "Prairie .44 Revolver", "kind": "gun", "damage": 70.0, "fire_interval": 0.55, "range": 90.0, "mag_size": 6.0,
 		"ammo_item": "ammo_44", "reload_time": 2.4, "noise_radius": 45.0,
@@ -83,6 +84,11 @@
 		"arc_degrees": 60.0, "noise_radius": 2.0,
 		"mesh": "Knife", "wear": 0.002
 	},
+	"hammer_final_grade": {"name": "The Final Grade", "kind": "melee", "damage": 96.0, "windup": 0.26, "swing_interval": 0.84, "range": 2.4, "arc_degrees": 95.0, "noise_radius": 9.0, "mesh": "Axe", "wear": 0.0012},
+	"axe_second_opinion": {"name": "Second Opinion", "kind": "melee", "damage": 105.0, "windup": 0.3, "swing_interval": 0.92, "range": 2.4, "arc_degrees": 80.0, "noise_radius": 4.0, "mesh": "Axe", "wear": 0.0012},
+	"iron_seven": {"name": "Seven Iron", "kind": "melee", "damage": 46.0, "windup": 0.24, "swing_interval": 0.78, "range": 2.6, "arc_degrees": 90.0, "noise_radius": 3.0, "mesh": "WoodenBat_Barbed", "wear": 0.004},
+	"driver_handicap": {"name": "The Handicap", "kind": "melee", "damage": 96.0, "windup": 0.34, "swing_interval": 1.0, "range": 2.9, "arc_degrees": 115.0, "noise_radius": 5.0, "mesh": "WoodenBat_Barbed", "wear": 0.0012},
+	"bat_dnd": {"name": "Do Not Disturb", "kind": "melee", "damage": 74.0, "windup": 0.14, "swing_interval": 0.62, "range": 2.4, "arc_degrees": 95.0, "noise_radius": 1.0, "mesh": "WoodenBat_Barbed", "wear": 0.001},
 	"axe_fire": {
 		"name": "Fire Axe", "kind": "melee", "damage": 65.0, "windup": 0.35, "swing_interval": 1.05, "range": 2.3,
 		"arc_degrees": 70.0, "noise_radius": 4.0,
