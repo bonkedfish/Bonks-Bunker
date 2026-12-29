@@ -1737,3 +1737,4 @@ Tests: rail_line_test, rail_trains_test (headless), rail_cells_test (needs a win
 - hitch_test stood still for 8 s at the lake once (0.5 s a frame, while the PC was in use); ridden again alone with ride_cost --route: 2 of 8,265 frames over 20 ms.
 - Nobody has PLAYED any of D-227 yet: club boss and guest pass, college boss and quest, Section Gang, fight ladder with real fighters, driving over the bridges, all of it with two players.
 - 2026-12-28 18:03 the user asked for the release: beta2.1 (contains D-221..D-227), notes in data/release/notes/beta2.1.md.
+- 2026-12-28 18:47 RELEASED beta2.1: https://github.com/bonkedfish/Bonks-Bunker/releases/tag/beta2.1 - Windows + Mac, 2 parts each (Windows zip 3207 MB), uploaded in 803 s; source on main. Contains D-221..D-227. The Mac build has not been started on a Mac.
